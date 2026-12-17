@@ -12,6 +12,7 @@
 <p align="center">
   <a href="#what-you-can-do">Features</a> ·
   <a href="#get-started">Get started</a> ·
+  <a href="#art-director">Art Director</a> ·
   <a href="#walkthroughs">Walkthroughs</a> ·
   <a href="#connect-claude-code-or-codex">Connect AI</a> ·
   <a href="#build-from-source">Build from source</a> ·
@@ -69,8 +70,19 @@ Also included: on-device background removal, Brand Kit, Smart resize, linked com
 | --- | --- |
 | **In your browser** | Open [the editor](https://lukis.io/editor). Nothing to install. Your work stays in this browser until you save or share it. |
 | **Offline** | Download the offline editor from the [FAQ](https://lukis.io/#faq). It is a single HTML file. |
-| **With an assistant** | Pair Claude Code or Codex. See [Connect Claude Code or Codex](#connect-claude-code-or-codex). |
+| **With an assistant** | [Open Art Director](https://lukis.io/editor#director) to turn a public product link into an editable ad. [See the steps](#art-director). |
 | **From source** | Use stable Rust and Python 3.10 or newer. See [Build from source](#build-from-source). |
+
+## Art Director
+
+Start with a product page. Review the original logo, headline and illustration together, then change one part of the ad at a time.
+
+1. Open [Art Director](https://lukis.io/editor#director) and choose **Copy MCP URL**. Add `https://lukis.io/mcp` in Claude or Codex, keep the editor tab open and approve the connection in Lukis.
+2. Paste a public link such as `mycitysim.app` and choose **Design ad**. Check the brand against the source page.
+3. Select a step in the list or graph. To edit with Claude, choose **Start in Claude** and follow the prompt. When **Claude is listening** appears, select **Typography** and try “Make the headline 20% larger.”
+4. Compare versions at phone size. Choose **Add to canvas** to keep the one you like.
+
+Lukis draws illustrations in your browser by default. Art Director uses one connected assistant per session. The [Art Director guide](docs/director-web.md) covers chat, permissions and optional desktop rendering.
 
 ## Walkthroughs
 
@@ -218,12 +230,12 @@ More detail: [Studio walkthrough and tests](docs/studio.md) · [Review someone e
 
 ## Connect Claude Code or Codex
 
-There are three ways to let an assistant work in Lukis. In the editor, nothing changes until you approve it.
+Use [Art Director](#art-director) for a new ad. For other tasks, choose what to share with your assistant. Review proposed changes in the editor before applying them.
 
 | Way in | Best for | Start |
 | --- | --- | --- |
-| **Invite a chat** | The quickest start. The assistant drafts editable designs for you to review. | **Connect AI → Invite via prompt** on the homepage |
-| **Open canvas** | Live edits on one shared page, or across all six versions, for up to 30 minutes. | Paste `https://lukis.io/mcp` into your MCP client, then **Pair in editor** |
+| **Invite a chat** | Request editable drafts from an existing chat. | **Connect AI → Invite via prompt** on the homepage |
+| **Open canvas** | Live edits on one shared page, or across all six versions, for up to 30 minutes. | [Connect AI](https://lukis.io/editor#connect) → **Share from this canvas** → **Get pairing code** |
 | **Saved files** | Editing `.lukis` files in a folder from the command line. Edits are saved as new files. | [MCP setup guide](docs/MCP.md) |
 
 <details>
@@ -236,7 +248,7 @@ Go to **Connect AI → Invite via prompt** on the homepage, select your assistan
 <details>
 <summary><b>Open canvas</b>, step by step</summary>
 
-Copy the server URL from the homepage into your MCP client and choose **Pair in editor**. In the [hosted editor](https://lukis.io/editor#connect), share the active page for up to 30 minutes. Choose **All 6 versions** to allow price changes across all six designs and copy edits across three sizes in the selected language. Only the active page supplies layer details and previews. Review proposals before applying them. Keep the tab open and enter the pairing code only on Lukis’s authorisation page. See the [Connect AI guide](docs/connect.md).
+In [Connect AI](https://lukis.io/editor#connect), choose **This page** or **All 6 versions** under **Share from this canvas**. The second option links prices across all six designs and copy across three sizes in one language. Choose an assistant and select **Get pairing code**. Add `https://lukis.io/mcp` in the client. Enter the code only on the Lukis approval page. Keep the editor open and review each proposal. See the [Connect AI guide](docs/connect.md).
 
 </details>
 
@@ -274,13 +286,13 @@ python3 -m pip install "Pillow>=10"
 python3 site/build.py
 ```
 
-For an extracted ZIP, keep the archive one directory above the project root and replace the last command with
+For the [Lukis source ZIP](https://lukis.io/Lukis-0.4-source.zip), keep the archive one directory above the project root and replace the last command with
 
 ```sh
 python3 site/build.py --source-archive ../Lukis-0.4-source.zip
 ```
 
-Open `dist/index.html`.
+Open `dist/index.html`. For the hosted features, follow the [local Worker setup](docs/connect.md#local-development).
 
 </details>
 

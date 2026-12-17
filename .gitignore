@@ -1,0 +1,23 @@
+# Local builds and dependencies
+/target/
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local Worker configuration and credentials
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+
+# Local projects, browser checks and system files
+/designs/
+/proof/
+/playwright-report/
+/test-results/
+.DS_Store
