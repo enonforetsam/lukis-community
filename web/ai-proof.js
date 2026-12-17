@@ -36,6 +36,8 @@ const studioProof = (() => {
       const explanations = {
         asset: 'Replace the missing artwork.',
         blank: 'Add a visible layer.',
+        small: 'Enlarge the frame or shorten ' + label + ' for phone screens.',
+        safe: 'Move ' + label + ' clear of Story controls.',
         clip: 'Move ' + label + ' inside the artboard.',
         contrast: 'Increase contrast for ' + label + '.',
         covered: 'Check the stacking order. A shape covers ' + label + '.',
@@ -136,6 +138,28 @@ const studioProof = (() => {
     }
   }
 
+  // px is only a ceiling. Read the fitted em from Rust's outlined rows using
+  // the same font units as inlineRows. Do not parse or mount uploaded art.
+  function checkFeed(scene, issues) {
+    const copy = scene.layers.filter((l) => type(l) && l.text.trim());
+    if (!copy.length || issues.some((i) => i.level === 'error')) return;
+    const svg = render({ ...scene, layers: copy });
+    const xml = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    for (const group of xml.querySelectorAll('g[data-layer]')) {
+      const layerId = group.getAttribute('data-layer');
+      const l = copy.find((t) => t.id === layerId);
+      const row = group.querySelector(':scope > g');
+      if (!l || !row) continue;
+      const scale = row.transform.baseVal.getItem(1).matrix.a;
+      const em = scale * (l.font === 'condensed' ? 2048 : 1000);
+      const minimum = l.role === 'title' ? 48 : 28;
+      if (em + 0.05 < minimum) issues.push({ code: 'small', level: 'warning', layerId });
+      const b = bounds(l);
+      if (scene.size === 'story' && (b.y < 240 || b.y + b.h > 1600))
+        issues.push({ code: 'safe', level: 'warning', layerId });
+    }
+  }
+
   async function scan(scene) {
     const height = SIZES[scene.size];
     const page = { ...scene, layers: scene.layers.filter((l) => visible(l, height)) };
@@ -144,6 +168,7 @@ const studioProof = (() => {
     const price = page.layers.find((l) => l.id === 'price' && l.kind === 'text');
     if (price && page.price && price.text.trim() !== 'RM ' + page.price)
       issues.push({ code: 'price', layerId: price.id, level: 'error' });
+    checkFeed(page, issues);
     await checkPhotos(page, issues);
     return issues;
   }

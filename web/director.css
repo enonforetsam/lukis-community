@@ -1,0 +1,1617 @@
+/* Editor chrome only. Keep the scene, brand images and exported colours untouched. */
+#modal:has(#director) {
+  --dir: var(--action);
+  --dim: color-mix(in srgb, var(--muted) 76%, var(--ink));
+  --edge: color-mix(in srgb, var(--line) 86%, var(--ink));
+  --dir-base: var(--paper);
+  --dir-field: var(--cool);
+  --dir-stage: color-mix(in srgb, var(--board) 68%, var(--paper));
+  --dir-map: color-mix(in srgb, var(--cool) 75%, var(--board));
+  --dir-card: var(--paper);
+  --dir-ring: color-mix(in srgb, var(--dir) 18%, transparent);
+  --dir-wire: color-mix(in srgb, var(--dir) 58%, var(--line));
+  --dir-tint: color-mix(in srgb, var(--soft) 70%, var(--paper));
+  --dir-grid: color-mix(in srgb, var(--ink) 12%, transparent);
+  --dir-stroke: color-mix(in srgb, var(--muted) 56%, var(--line));
+  --dir-accent-ink: var(--paper);
+  --dir-art: var(--action);
+  --dir-print: var(--highlight);
+  --dir-shadow: var(--float);
+  width: min(1490px, 97vw);
+  max-width: 98vw;
+  max-height: 97dvh;
+  background: var(--dir-base);
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+}
+/* Volt's elevated blue surfaces distinguish AI tools from the deeper editor. */
+:root[data-theme='volt'] #modal:has(#director) {
+  --dir-base: var(--ai-surface);
+  --dir-stage: color-mix(in srgb, var(--board) 68%, var(--cool));
+  --dir-map: color-mix(in srgb, var(--paper) 65%, var(--board));
+  --dir-card: color-mix(in srgb, var(--dir-base) 84%, var(--paper));
+  --dir-field: color-mix(in srgb, var(--paper) 85%, var(--board));
+  --dir-tint: var(--themeTop);
+  --dir-accent-ink: var(--spotInk);
+  --dir-shadow: 0 8px 26px color-mix(in srgb, var(--themeTop) 42%, transparent);
+  --edge: color-mix(in srgb, var(--highlight) 28%, var(--dir-map));
+  --dim: color-mix(in srgb, var(--highlight) 35%, var(--ink));
+}
+#modal:has(#director) .dialogHead {
+  background: var(--dir-base);
+  height: 49px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--edge);
+}
+#modal:has(#director) #dialogBody {
+  padding: 0;
+  display: block;
+}
+#modal:has(#director) #dialogTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  font-size: var(--head);
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+#modal:has(#director) #dialogTitle .icon {
+  color: var(--dir);
+  width: 20px;
+  height: 20px;
+}
+#modal:has(#director) #close:hover {
+  background: var(--soft);
+}
+#modal:has(#director) #close {
+  color: var(--ink);
+  background: none;
+}
+#director {
+  height: min(980px, 95dvh);
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: clamp(228px, 20vw, 296px) minmax(0, 1fr) clamp(305px, 26vw, 386px);
+  grid-template-rows: 56px minmax(0, 1fr);
+  font:
+    500 var(--body) / 1.45 DM,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+#director * {
+  box-sizing: border-box;
+}
+#director button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.24;
+  font-family: inherit;
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--cool);
+  border-radius: var(--r);
+  border: 1px solid var(--edge);
+  padding: 8px 11px;
+  height: auto;
+  min-height: 30px;
+  box-shadow: none;
+  white-space: normal;
+  transition:
+    background var(--speed),
+    border-color var(--speed);
+}
+#director button:hover:enabled,
+#director button:focus-visible {
+  background: var(--soft);
+  border-color: var(--dir-stroke);
+}
+#director button:focus-visible,
+#director a:focus-visible {
+  outline: 2px solid var(--dir);
+  outline-offset: 2px;
+}
+#director button:disabled {
+  opacity: 0.62;
+}
+#director button.dirPrimary,
+#director button.dirPrimary:focus-visible {
+  font-weight: 700;
+  background: var(--dir);
+  color: var(--dir-accent-ink);
+  border-color: transparent;
+}
+#director button.dirPrimary:hover:enabled {
+  color: var(--dir-accent-ink);
+  background: var(--hover);
+}
+#director button[aria-pressed='true'] {
+  border-color: var(--dir);
+  color: var(--dir);
+  background: var(--dir-tint);
+}
+#director p,
+#director .dirHint {
+  font-size: var(--body);
+  line-height: 1.52;
+  color: var(--dim);
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+#dirBar,
+.dirTitle,
+.dirSection,
+#dirVersions,
+.dirCompose > div,
+#dirWorking,
+.dirSizes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+/* The title and project controls share a toolbar. Keep native dialog semantics. */
+@media (min-width: 941px) {
+  #modal:has(#dirBar) .dialogHead {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    height: 56px;
+    border: 0;
+    background: none;
+    pointer-events: none;
+  }
+  #modal:has(#dirBar) #close {
+    pointer-events: auto;
+  }
+  #modal:has(#dirBar) #dialogTitle {
+    padding-right: var(--l);
+    border-right: 1px solid var(--edge);
+  }
+  #director #dirBar {
+    padding: 8px 72px 8px 170px;
+  }
+  #director.dirFlow {
+    grid-template-columns: clamp(292px, 25vw, 365px) minmax(0, 1fr) clamp(305px, 26vw, 386px);
+  }
+}
+#director #dirBar button .icon {
+  width: 15px;
+  height: 15px;
+}
+#dirBar {
+  grid-column: 1/-1;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--edge);
+}
+#dirBar > strong {
+  max-width: 23%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: var(--head);
+}
+#dirBar > span,
+#dirBar > i {
+  color: var(--dim);
+  font-size: var(--small);
+}
+#dirBar > i {
+  flex: 1;
+}
+#dirBar > button {
+  flex: none;
+}
+#dirVersions {
+  margin-left: 10px;
+  overflow: auto;
+  padding: 3px;
+  gap: 4px;
+}
+#dirVersions button {
+  flex: none;
+  padding: 6px 10px;
+}
+#dirGraph,
+#dirStage,
+#dirPanel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#dirGraph,
+#dirStage {
+  padding: 20px;
+  background:
+    radial-gradient(var(--dir-grid) 0.9px, transparent 1px) center/17px 17px,
+    var(--dir-map);
+}
+#dirGraph {
+  border-right: 1px solid var(--edge);
+}
+#dirStage {
+  background-color: var(--dir-stage);
+  gap: 16px;
+}
+#director .dirTitle {
+  justify-content: space-between;
+  color: var(--ink);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 18px;
+}
+#director .dirTitle span {
+  color: var(--dim);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-weight: 500;
+  font-size: var(--micro);
+}
+.dirPlanTitle,
+.dirPolicy,
+.dirProgress,
+.dirStep {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+}
+.dirPlanTitle strong {
+  font-size: var(--head);
+  letter-spacing: -0.025em;
+}
+.dirPlanTitle span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: var(--small);
+}
+#director #dirToggle,
+#director #dirZoom {
+  width: 32px;
+  min-height: 32px;
+  padding: 6px;
+  flex: none;
+}
+#director #dirGraph {
+  padding: var(--l);
+  background: var(--dir-map);
+}
+#dirGraph .dirHint {
+  margin: 0;
+  font-size: var(--small);
+}
+.dirMap {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 12px -4px;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.dirList {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(8, minmax(58px, 1fr));
+  gap: 10px;
+}
+.dirNodes {
+  grid-template-columns: 43% 43%;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 0 12%;
+  align-items: center;
+  padding-right: 2%;
+}
+.dirNodes > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  stroke: var(--dir-wire);
+  fill: none;
+  stroke-width: 1.65;
+}
+#director .dirMap button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  gap: var(--m);
+  padding: 10px;
+  background: var(--dir-card);
+  border-radius: var(--rr);
+  opacity: 1;
+}
+#director .dirList button:not(:last-child):after {
+  position: absolute;
+  content: '';
+  left: 24px;
+  height: 12px;
+  bottom: -12px;
+  width: 2px;
+  background: var(--dir-wire);
+}
+#director .dirMap button:hover:enabled,
+#director .dirMap button:focus-visible {
+  border-color: var(--dir);
+  background: var(--dir-tint);
+}
+#director .dirMap button[aria-pressed='true'] {
+  background: var(--dir-tint);
+  border-color: var(--dir);
+  box-shadow: 0 0 0 3px var(--dir-ring);
+}
+.dirStep {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--dir-field);
+  color: var(--dim);
+  font-size: var(--micro);
+  font-weight: 700;
+}
+.dirStep .icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.3;
+}
+.dirMap .complete .dirStep {
+  color: var(--dir);
+  background: var(--dir-tint);
+}
+.dirMap [aria-pressed='true'] .dirStep {
+  background: var(--dir);
+  color: var(--dir-accent-ink);
+}
+.dirLabel {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.dirLabel strong {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.dirLabel small {
+  display: block;
+  color: var(--dim);
+  font-size: var(--small);
+  line-height: 1.36;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.dirMap button > .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+  opacity: 0.8;
+  flex: none;
+}
+.dirMap img {
+  width: 39px;
+  height: 40px;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 6px;
+}
+#director .dirNodes button {
+  height: 84%;
+  max-height: 120px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--s);
+  overflow: hidden;
+}
+.dirNodes .dirLabel {
+  flex: none;
+}
+.dirNodes .dirStep {
+  height: 18px;
+  width: 18px;
+  font-size: 10px;
+}
+.dirNodes button > .icon {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+}
+.dirNodes img {
+  width: 100%;
+  height: auto;
+  max-height: 42%;
+  min-height: 10px;
+}
+.dirNodes button:has(img) small {
+  display: none;
+}
+.dirNodes .dirLabel strong {
+  font-size: var(--body);
+}
+.dirMark img,
+.dirMap [data-node='brand'] img {
+  padding: 4px;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 6px;
+}
+#director .dirLightInk {
+  background: #17171b;
+}
+.dirMark img {
+  width: 100%;
+  height: 68px;
+  padding: 12px;
+}
+#dirStage > .dirTitle span {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 55%;
+}
+#dirStage > .dirTitle {
+  min-height: 32px;
+  flex: none;
+}
+#director.dirFocus #dirGraph,
+#director.dirFocus #dirPanel {
+  display: none;
+}
+#director.dirFocus #dirStage {
+  grid-column: 1/-1;
+}
+#director .dirLayouts button {
+  gap: 8px;
+  font-size: var(--small);
+  padding: 5px 12px 5px 5px;
+}
+.dirProgress {
+  align-self: center;
+  font-size: var(--body);
+  font-weight: 600;
+  min-height: 30px;
+  flex: none;
+}
+.dirSpin {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dirSpin {
+    animation: dirSpin 0.85s linear infinite;
+  }
+}
+@keyframes dirSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dirPicture {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+.dirPicture img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: var(--dir-shadow);
+}
+.dirLayouts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+}
+#director .dirLayouts button {
+  padding: 5px 9px 5px 5px;
+  overflow: hidden;
+  font-size: var(--micro);
+}
+.dirLayouts img {
+  width: 29px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.dirEmpty {
+  margin: auto;
+  max-width: 355px;
+  text-align: center;
+  overflow: auto;
+}
+.dirEmpty > svg {
+  width: 52px;
+  height: 52px;
+  color: var(--dir);
+}
+#director h3 {
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.036em;
+  line-height: 1.12;
+  margin: 12px 0;
+}
+#director .dirEmpty p {
+  font-size: var(--head);
+  margin: 15px auto 22px;
+}
+.dirEmpty button {
+  margin: 3px;
+}
+.dirRefs {
+  width: min(100%, 660px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--m);
+  overflow: auto;
+  text-align: center;
+  margin: auto;
+  scrollbar-width: thin;
+}
+.dirSite {
+  display: flex;
+  min-height: 130px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.dirSite img {
+  width: 100%;
+  max-height: 40dvh;
+  object-fit: contain;
+  border-radius: var(--rr);
+}
+.dirSources {
+  display: flex;
+  gap: var(--m);
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.dirSources > * {
+  width: calc(50% - 6px);
+  min-width: 0;
+}
+.dirSources > img {
+  object-fit: contain;
+  border-radius: var(--r);
+  height: 72px;
+}
+.dirSources .dirMark img {
+  display: block;
+  height: 72px;
+}
+#director .dirRefs h3 {
+  margin: 6px 0 0;
+  font-size: clamp(20px, 1.9vw, 29px);
+}
+#director .dirRefs p {
+  margin: 0 auto;
+  max-width: 54ch;
+  font-size: 14px;
+}
+.dirPolicy {
+  font-size: var(--small);
+  color: var(--dim);
+  line-height: 1.4;
+  margin-top: var(--s);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dirPolicy .icon {
+  width: 14px;
+  height: 14px;
+}
+.dirPolicyInfo summary {
+  list-style: none;
+  cursor: pointer;
+}
+.dirPolicyInfo summary::-webkit-details-marker {
+  display: none;
+}
+.dirPolicyInfo summary:hover {
+  color: var(--ink);
+}
+#director .dirPolicyInfo p {
+  font-size: var(--small);
+  margin: 10px 0 0;
+}
+#director .dirIdeas:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#director .dirIdeas button {
+  font-size: var(--small);
+  font-weight: 550;
+  padding: 6px 9px;
+  border-radius: var(--rr);
+  background: transparent;
+}
+#director .dirIdeas button:hover {
+  background: var(--dir-tint);
+  border-color: var(--dir);
+}
+#dirFoot > .dirIdeas:not([hidden]) {
+  margin-bottom: 10px;
+}
+@media (min-width: 941px) and (max-height: 795px) {
+  #director .dirIdeas:not([hidden]) {
+    display: none;
+  }
+}
+.dirPolicy i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.dirStepTitle {
+  font-size: var(--micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--dim);
+  margin: var(--l) 0 0;
+  border-top: 1px solid var(--edge);
+  padding-top: var(--l);
+}
+#dirPanel {
+  background: var(--dir-base);
+  border-left: 1px solid var(--edge);
+}
+#dirHead,
+#dirLog,
+#dirFoot {
+  padding: 17px 19px;
+}
+#dirHead {
+  border-bottom: 1px solid var(--edge);
+  max-height: 46%;
+  overflow: auto;
+  flex: none;
+}
+#dirHead .dirTitle {
+  color: var(--dir);
+  overflow-wrap: anywhere;
+}
+#dirHead .dirTitle button,
+#dirHead .dirSection button {
+  padding: 4px 8px;
+  font-size: var(--micro);
+  min-height: 26px;
+}
+#dirHead > img {
+  max-width: 100%;
+  max-height: 72px;
+}
+.dirSection,
+.dirCompose > div,
+#dirWorking {
+  justify-content: space-between;
+}
+.dirSection {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  margin-top: 3px;
+}
+#dirLog {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 42px;
+}
+.dirMsg {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  flex: none;
+}
+.dirMsg.user {
+  align-self: end;
+  background: var(--soft);
+  border-radius: 14px 14px 3px 14px;
+  padding: 10px 13px;
+  max-width: 92%;
+}
+.dirMsg.system {
+  font-size: var(--small);
+  color: var(--dim);
+}
+.dirDraft {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.dirDraft button {
+  margin: 3px 4px 3px 0;
+}
+#dirRun,
+#dirConnect {
+  width: 100%;
+}
+#dirFoot {
+  padding-top: 8px;
+}
+#dirFoot > p {
+  font-size: var(--small);
+}
+#director .dirCompose {
+  padding: 11px;
+  background: var(--dir-field);
+  border: 1px solid var(--dir-stroke);
+  border-radius: 13px;
+}
+#director .dirCompose:focus-within {
+  border-color: var(--dir);
+}
+#director textarea,
+#director input {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  outline: none;
+  resize: none;
+  box-shadow: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 2px;
+}
+#director input::placeholder,
+#director textarea::placeholder {
+  opacity: 1;
+  color: var(--dim);
+}
+.dirCompose span {
+  color: var(--dim);
+  font-size: var(--small);
+}
+#dirWorking {
+  color: var(--ink);
+  border-top: 1px solid var(--edge);
+  padding-top: var(--m);
+}
+#dirError {
+  color: var(--bad);
+  margin-bottom: 9px;
+}
+#director .dirCopy input {
+  border: 1px solid var(--dir-stroke);
+  padding: 6px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+@media (min-width: 941px) and (max-height: 780px) {
+  #director #dirGraph,
+  #dirStage,
+  #dirPanel > div {
+    padding: 10px 14px;
+  }
+  #director .dirHint {
+    display: none;
+  }
+  .dirList {
+    gap: 7px;
+    grid-template-rows: repeat(8, minmax(54px, 1fr));
+  }
+  #director .dirMap button {
+    padding-block: 6px;
+  }
+  .dirStepTitle {
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .dirNodes .dirStep {
+    display: none;
+  }
+  #dirStage {
+    gap: 10px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1140px) {
+  #dirBar > span,
+  #director .dirLayouts img,
+  #director #dirBar button .icon {
+    display: none;
+  }
+  #director .dirLayouts button {
+    padding: 8px;
+  }
+  #dirStage {
+    padding: 12px;
+  }
+  #director .dirLabel strong {
+    font-size: var(--body);
+  }
+  #director #dirGraph {
+    padding: 12px;
+  }
+  #director .dirList button {
+    gap: 8px;
+  }
+}
+@media (max-width: 940px) {
+  #director {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  #director #dirGraph,
+  #dirBar,
+  #dirStage,
+  #dirPanel {
+    padding: 10px;
+    flex: none;
+  }
+  #dirBar {
+    flex-wrap: wrap;
+    gap: var(--s);
+  }
+  #dirBar > strong {
+    max-width: 65%;
+  }
+  #dirBar > span,
+  #dirBar > i,
+  #director .dirHint,
+  .dirMap > svg,
+  .dirMap img,
+  .dirLabel small,
+  .dirMap button > .icon,
+  .dirPlanTitle,
+  #director #dirBar button .icon {
+    display: none;
+  }
+  #dirVersions {
+    margin: 0 0 0 auto;
+    max-width: 42%;
+  }
+  #director #dirGraph {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-right: none;
+    border-bottom: 1px solid var(--edge);
+  }
+  #director .dirMap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 3px;
+    scrollbar-width: thin;
+  }
+  #director .dirMap button {
+    grid-area: auto !important;
+    flex: none;
+    height: 43px;
+    min-height: 43px;
+    max-height: none;
+    gap: 6px;
+    flex-direction: row;
+    padding: 6px 10px;
+    align-items: center;
+  }
+  #director .dirMap button:after {
+    display: none;
+  }
+  #director .dirStep {
+    width: 20px;
+    height: 20px;
+  }
+  .dirLabel strong {
+    font-size: var(--small);
+  }
+  #dirStage {
+    height: clamp(335px, 47dvh, 610px);
+    gap: 10px;
+  }
+  #director.dirFocus #dirStage {
+    height: calc(93dvh - 160px);
+  }
+  #director .dirLayouts button {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+  .dirLayouts img {
+    display: none;
+  }
+  #dirPanel > div {
+    padding: 12px 16px;
+  }
+  #dirPanel {
+    min-height: 288px;
+    border-left: 0;
+  }
+  .dirStepTitle {
+    display: none;
+  }
+  .dirSection {
+    margin-top: 10px;
+  }
+  #dirLog {
+    max-height: 38dvh;
+  }
+  #dirHead {
+    max-height: none;
+  }
+  #director .dirRefs p {
+    font-size: var(--body);
+  }
+  .dirSources > img,
+  .dirSources .dirMark img {
+    height: 42px;
+  }
+}
+@media (max-width: 610px) {
+  #dirBar:has(#dirVersions) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #dirBar:has(#dirVersions) strong {
+    grid-column: 1/3;
+    max-width: 100%;
+  }
+  #dirBar #dirVersions {
+    max-width: 100%;
+    margin: 0;
+  }
+  #director #dirBar > button {
+    font-size: var(--micro);
+    padding: 7px 3px;
+    min-height: 36px;
+  }
+}
+#director .dirInvites {
+  display: flex;
+  gap: 8px;
+}
+#director .dirInvites button {
+  flex: 1;
+}
+#director .dirAuto {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    500 var(--small) / 1.3 DM,
+    system-ui,
+    sans-serif;
+  margin-bottom: 9px;
+  color: var(--dim);
+  cursor: pointer;
+}
+#director .dirAuto input {
+  appearance: auto;
+  accent-color: var(--dir);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+}
+#director .dirCompose:focus-within {
+  outline: 1px solid var(--dir);
+}
+#director .dirCopy input:focus-visible {
+  outline: 1px solid var(--dir);
+  outline-offset: 2px;
+}
+@media (max-width: 940px) {
+  #director button[data-node] {
+    min-height: 44px;
+  }
+}
+#director #dirHead {
+  overflow-wrap: anywhere;
+}
+
+#director .dirSource {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+#director .dirSource button {
+  flex: 1;
+  font-size: var(--micro);
+  min-height: 32px;
+}
+#director .dirSizes {
+  margin: 4px 0 9px;
+}
+#director #dirHead .dirSizes button {
+  padding: 8px;
+}
+#director #dirLog:empty {
+  padding: 0;
+  min-height: 0;
+}
+#director #dirHead .dirTitle {
+  letter-spacing: 0.04em;
+}
+#director #dirFoot {
+  overflow-y: auto;
+  max-height: 60%;
+}
+@media (max-width: 940px) {
+  #director #dirFoot {
+    max-height: none;
+  }
+}
+
+#director .dirEmpty:has(#dirBrowser) {
+  width: min(100%, 440px);
+  max-width: none;
+  padding: 10px 4px;
+  overflow: visible;
+}
+#director .dirEmpty:has(#dirBrowser) p {
+  max-width: 314px;
+  color: var(--dim);
+  margin: 12px auto 20px;
+  font-size: 14px;
+}
+#director .browserSamples {
+  display: flex;
+  height: clamp(115px, 21dvh, 205px);
+  justify-content: center;
+  align-items: center;
+  margin: 12px auto 30px;
+  width: 95%;
+  isolation: isolate;
+}
+.browserSamples img {
+  width: auto;
+  height: 85%;
+  max-width: 31%;
+  object-fit: cover;
+  object-position: center 72%;
+  box-shadow: var(--dir-shadow);
+  border-radius: 9px;
+}
+.browserSamples img:nth-child(1) {
+  transform: translate(11%, 4%) rotate(-11deg);
+}
+.browserSamples img:nth-child(2) {
+  height: 100%;
+  max-width: 38%;
+  position: relative;
+  z-index: 1;
+}
+.browserSamples img:nth-child(3) {
+  transform: translate(-11%, 4%) rotate(11deg);
+}
+#director #dirBrowser {
+  display: flex;
+  align-items: center;
+  background: var(--dir-field);
+  border: 1px solid var(--dir-stroke);
+  border-radius: 14px;
+  margin: 6px auto 18px;
+  padding: 4px;
+  width: 100%;
+  min-width: 0;
+}
+#director #dirBrowser:focus-within {
+  border-color: var(--dir);
+  box-shadow: 0 0 0 3px var(--dir-ring);
+}
+#director #dirUrl {
+  border: none;
+  box-shadow: none;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+  padding: 0 10px;
+  width: 0;
+}
+#director #dirBrowser button {
+  min-height: 40px;
+  margin: 0;
+  font-size: var(--body);
+  padding: 0 15px;
+}
+#director #dirStage:has(#dirBrowser) {
+  overflow-y: auto;
+}
+#director .dirConnected {
+  color: var(--dir);
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+#director .dirConnected::before {
+  content: '';
+  display: inline-block;
+  background: var(--dir);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 1px 1px;
+  box-shadow: 0 0 0 4px var(--dir-ring);
+}
+#director .dirEvidence img {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 135px;
+  margin-bottom: 6px;
+}
+#director .dirEvidence a,
+#director .dirMarkLink {
+  color: var(--dir);
+  display: block;
+}
+@media (max-width: 940px) {
+  #director #dirStage:has(#dirBrowser) {
+    height: auto;
+    min-height: 345px;
+  }
+  #director .browserSamples {
+    height: 116px;
+    margin: 5px auto 21px;
+  }
+  #director .dirEmpty:has(#dirBrowser) p {
+    margin: 8px auto 13px;
+  }
+  #director .dirEmpty button {
+    font-size: var(--micro);
+    margin: 2px;
+  }
+}
+
+#director #dirHead .dirTitle .dirConnected {
+  font-size: var(--head);
+  color: var(--dir);
+  font-weight: 630;
+}
+#director #dirBar:not(:has(#dirVersions button)) > strong {
+  max-width: none;
+}
+#director .dirHere {
+  display: none;
+}
+#director #dirReady:not([hidden]) ~ button {
+  display: none;
+}
+#director #dirRequest {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: var(--body);
+  margin: 0;
+}
+#director #dirCopyFeedback:not(:empty) {
+  overflow-wrap: anywhere;
+  margin: 10px 0 0;
+  color: var(--dir);
+  font-size: var(--body);
+  line-height: 1.4;
+  user-select: text;
+}
+@media (max-width: 940px) {
+  #director .dirHere {
+    display: inline-block;
+    font-size: var(--body);
+  }
+}
+
+#director .dirLive {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#director .dirLive [hidden] {
+  display: none;
+}
+#director .dirLive .dirChatTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 26px;
+  gap: 5px;
+}
+#director #dirChatStatus {
+  font-size: var(--body);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.12px;
+}
+#director #dirChatStatus.listening {
+  color: var(--dir);
+}
+#director #dirChatStop {
+  font-size: var(--micro);
+  min-height: 25px;
+  padding: 4px 7px;
+  flex-shrink: 0;
+}
+#director .dirLive textarea {
+  font-size: var(--head);
+  min-height: 58px;
+  display: block;
+  margin-bottom: 7px;
+}
+#director .dirLive textarea:disabled {
+  opacity: 0.74;
+}
+#director .dirLive #dirChatSend {
+  padding: 8px 13px;
+  font-size: var(--body);
+  flex-shrink: 0;
+}
+#director #dirChatHelp {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: var(--small);
+  color: var(--dim);
+  line-height: 1.45;
+}
+#director #dirChatStart {
+  flex-shrink: 0;
+  text-decoration: none;
+  border: 1px solid var(--dir-stroke);
+  border-radius: 9px;
+  background: var(--dir-tint);
+  padding: 9px 11px;
+  font-size: var(--small);
+  color: var(--dir);
+  font-weight: 620;
+}
+#director #dirChatStart:hover,
+#director #dirChatStart:focus-visible {
+  background: var(--soft);
+  border-color: var(--dir);
+}
+#director #dirChatNote {
+  display: block;
+  line-height: 1.4;
+  color: var(--dim);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+#director .dirLiveLabel {
+  display: block;
+  font-size: var(--micro);
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+#director .dirMsg.assistant .dirLiveLabel {
+  color: var(--dir);
+}
+#director .dirMsg:has(.dirLiveLabel) {
+  white-space: pre-wrap;
+}
+@media (max-width: 940px) {
+  #director .dirLive textarea {
+    font-size: 16px;
+  }
+  #director #dirFoot:has(.dirLive) {
+    padding: 12px 13px 16px;
+  }
+  #director #dirChatHelp {
+    font-size: var(--small);
+  }
+}
+@media (min-width: 941px) and (max-height: 820px) {
+  #director #dirPanel:has(.dirLive) #dirHead {
+    max-height: 40%;
+  }
+  #director #dirPanel:has(.dirLive) #dirLog {
+    padding-block: 10px;
+  }
+  #director .dirLive {
+    gap: 6px;
+  }
+  #director .dirLive textarea {
+    min-height: 42px;
+    margin-bottom: 3px;
+  }
+}
+
+/* Setup precedes the node workspace. Keep the primary action above the fold. */
+#modal:has(#dirGate) {
+  width: min(900px, 95vw);
+  height: fit-content;
+  max-height: 94dvh;
+}
+#modal:has(#dirGate) #dialogBody {
+  overflow-y: auto;
+  max-height: calc(94dvh - 51px);
+}
+#director:has(#dirGate) {
+  display: block;
+  min-height: 0;
+  height: auto;
+}
+#dirGate {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  background: var(--dir-base);
+  min-height: min(500px, 72dvh);
+}
+#dirGate .dirPoster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#dirGate .dirSignature {
+  overflow: visible;
+  pointer-events: none;
+}
+#dirGate .dirCover {
+  position: relative;
+  overflow: hidden;
+  background: var(--dir-map);
+}
+#director #dirGate .dirCover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+#director #dirGate:has(.dirRecovery) .dirCover img {
+  object-fit: contain;
+  padding: 20px;
+}
+#dirGate .dirIntro {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(26px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 17px;
+}
+#director #dirGate h3 {
+  font-size: clamp(32px, 3.6vw, 44px);
+  text-wrap: balance;
+  margin: 0;
+  letter-spacing: -0.037em;
+  line-height: 1.08;
+  font-weight: 750;
+}
+#director #dirGate p {
+  margin: 0;
+  color: var(--dim);
+  font-size: var(--head);
+  line-height: 1.5;
+}
+#director #dirGate #dirError {
+  color: var(--bad);
+}
+#dirGate .dirAddress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 13px;
+  background: var(--dir-field);
+  border: 1px solid var(--edge);
+  border-radius: var(--rr);
+}
+#dirGate .dirAddress .icon {
+  width: 16px;
+  height: 16px;
+}
+#dirGate .dirAddress code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--ink);
+  letter-spacing: -0.25px;
+  user-select: all;
+}
+#director #dirGate button {
+  min-height: 40px;
+  font-size: var(--body);
+}
+#director #dirGate button.dirPrimary {
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 12px 17px;
+}
+#dirGate ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 12px;
+}
+#dirGate li {
+  display: grid;
+  grid-template-columns: 23px 1fr;
+  gap: 10px;
+  align-items: start;
+  counter-increment: step;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+#dirGate li:before {
+  content: counter(step);
+  display: block;
+  color: var(--dir);
+  background: var(--dir-tint);
+  border: 1px solid var(--edge);
+  font-weight: 600;
+  font-size: var(--small);
+  text-align: center;
+  line-height: 21px;
+  border-radius: 50%;
+}
+#dirGate small {
+  color: var(--dim);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+#dirGate summary {
+  color: var(--ink);
+  font-weight: 560;
+  cursor: pointer;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  list-style: none;
+}
+#dirGate summary:hover {
+  color: var(--dir);
+}
+#dirGate summary::-webkit-details-marker {
+  display: none;
+}
+#dirGate summary::before {
+  content: '';
+  height: 6px;
+  width: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+#dirGate [open] summary::before {
+  transform: rotate(45deg);
+}
+#dirGate details {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+#director #dirOther p {
+  font-size: var(--body);
+  margin: 13px 0 8px;
+}
+#dirGate a {
+  color: var(--dir);
+}
+#dirGate .dirRecovery {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#dirGate .dirRecovery button {
+  flex-shrink: 0;
+}
+#dirGate :focus-visible {
+  outline: 2px solid var(--dir);
+  outline-offset: 3px;
+}
+@media (min-width: 656px) and (max-width: 810px) {
+  #director #dirGate .dirAddress button.dirPrimary {
+    padding-inline: var(--m);
+  }
+  #dirGate .dirAddress code {
+    font-size: var(--small);
+  }
+}
+@media (max-width: 835px) {
+  #dirGate {
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  }
+  #dirGate .dirIntro {
+    padding: 24px;
+    gap: 14px;
+  }
+}
+@media (max-width: 655px) {
+  #modal:has(#dirGate) {
+    width: min(94vw, 456px);
+  }
+  #dirGate {
+    display: block;
+    min-height: 0;
+  }
+  #dirGate .dirCover {
+    height: clamp(132px, 21dvh, 176px);
+  }
+  #director #dirGate .dirCover img {
+    object-position: 50% 57%;
+  }
+  #dirGate .dirIntro {
+    padding: 22px 19px 20px;
+    gap: 14px;
+  }
+  #director #dirGate h3 {
+    font-size: 30px;
+  }
+  #director #dirGate p,
+  #director #dirGate li {
+    font-size: 14px;
+  }
+  #dirGate .dirAddress {
+    flex-direction: column;
+    gap: 0;
+    padding: 6px;
+  }
+  #dirGate .dirAddress .icon {
+    width: 16px;
+    height: 16px;
+  }
+  #dirGate .dirAddress code {
+    padding: 7px 2px 12px;
+  }
+  #director #dirGate button.dirPrimary {
+    width: 100%;
+    min-height: 44px;
+  }
+  #dirGate summary {
+    min-height: 34px;
+  }
+}
+@media (max-height: 550px) and (max-width: 655px) {
+  #dirGate .dirCover {
+    display: none;
+  }
+}

@@ -2,14 +2,21 @@
 // No remote files, arbitrary edits or persisted auto-applies from URL data.
 function launch() {
   if (!location.hash) return;
+  if (location.hash === '#director') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    directorOpen();
+    return;
+  }
   if (location.hash === '#invite') {
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
     canvasInvites.launch();
     return;
   }
-  if (location.hash === '#connect') {
+  if (location.hash === '#connect' || location.hash === '#pair') {
+    const wait = location.hash === '#pair';
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-    connectAI();
+    if (wait) connectAI.wait();
+    else connectAI();
     return;
   }
   const options = new URLSearchParams(location.hash.slice(1));

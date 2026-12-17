@@ -130,6 +130,8 @@ function extraUI(l) {
       ],
       l.text.split('-').pop(),
     );
+  if (['image', 'vector'].includes(l.kind) && !l.hidden && l.opacity !== 0)
+    out += button('designFromArt', 'Make a poster', 'studioSpark', 'border');
   if (l.kind === 'vector') out += vectorPanel(l);
   if (l.kind === 'image') {
     out +=
@@ -162,6 +164,7 @@ function wireExtra(l) {
       changeLayer((a) => (a.text = a.text.slice(0, a.text.lastIndexOf('-') + 1) + v)),
     );
   if (['image', 'vector'].includes(l.kind)) {
+    if ($('designFromArt')) act('designFromArt', () => studioDialog());
     act('changePhoto', () => $('replaceImage').click());
     if (l.hidden) $('exportArtwork').hidden = true;
     else act('exportArtwork', () => exportMenu('layers'));

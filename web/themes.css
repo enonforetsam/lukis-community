@@ -173,6 +173,7 @@
   --toolbar: #cdff24;
   --selectedInk: #11145e;
   --highlight: #d6d0ff;
+  --ai-surface: color-mix(in srgb, var(--board) 82%, var(--highlight));
   --brand-loop: #cdff24;
   --good: #98f4ef;
   --bad: #ffbddc;

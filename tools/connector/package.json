@@ -1,0 +1,9 @@
+{
+  "name":"lukis-connect",
+  "private":true,
+  "version":"1.0.0",
+  "description":"Pair an open Lukis tab to a local signed-in design assistant",
+  "engines":{"node":">=22"},
+  "scripts":{"start":"node start.cjs"},
+  "dependencies":{"playwright":"1.62.1"}
+}

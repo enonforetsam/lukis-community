@@ -15,6 +15,12 @@
   background: var(--action);
   color: var(--paper);
 }
+/* Keep the pairing step in the same workspace as the Art Director. */
+:root[data-theme='volt'] #modal:has(#aiPanel) {
+  background: var(--ai-surface);
+  --muted: color-mix(in srgb, var(--highlight) 35%, var(--ink));
+  --line: color-mix(in srgb, var(--highlight) 32%, var(--board));
+}
 #modal:has(#aiPanel) {
   width: min(456px, 95vw);
   max-height: min(92dvh, 790px);
@@ -96,7 +102,9 @@
   padding: var(--l);
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: radial-gradient(var(--dot) .8px, transparent 1px) center / 14px 14px, var(--desk);
+  background:
+    radial-gradient(var(--dot) 0.8px, transparent 1px) center / 14px 14px,
+    var(--desk);
 }
 .aiScope > div:not(.aiArt) {
   min-width: 0;
@@ -108,7 +116,7 @@
 }
 .aiScope strong {
   font-size: 15px;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
   margin-bottom: 2px;
 }
 .aiArt {
@@ -266,4 +274,76 @@
 }
 #aiPanel details[open] .aiCopy {
   margin: var(--ui-2) 0;
+}
+#aiCampaignPanel label {
+  display: grid;
+  gap: var(--ui-1);
+  margin-block: var(--ui-3);
+  font-weight: 650;
+}
+#aiCampaignPanel input {
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+#aiArtPrompt {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-height: 26dvh;
+  overflow: auto;
+  margin-bottom: var(--ui-2);
+}
+#aiAssetsReady {
+  color: var(--hover);
+  font-weight: 650;
+}
+
+#aiPanel .quickMcp {
+  border: 1px solid color-mix(in srgb, var(--hover) 21%, var(--line));
+  padding: 16px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--hover) 5%, var(--paper));
+  gap: 12px;
+}
+.quickTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.22;
+  letter-spacing: -0.5px;
+}
+.quickTop svg {
+  width: 19px;
+  color: var(--hover);
+}
+.quickMcp small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quickMcp .aiCopy code {
+  font-size: 12px;
+  background: var(--paper);
+  padding-inline: 8px;
+  border-radius: 7px;
+}
+.quickMcp button {
+  padding: 8px 12px;
+}
+.mcpLight {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: var(--warning);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--warning) 16%, transparent);
+}
+
+#aiPanel #aiQuick {
+  background: var(--action);
+  color: var(--paper);
+  font-weight: 700;
+  min-height: 40px;
+}
+#aiPanel #aiQuick:hover {
+  background: var(--hover);
 }

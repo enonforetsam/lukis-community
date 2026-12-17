@@ -1,3 +1,4 @@
+import { readBrand } from './brand-read.mjs';
 import { invitation } from './ai-invite.mjs';
 import { connector } from './ai-mcp.mjs';
 export { LukisLink } from './ai-link.mjs';
@@ -101,6 +102,7 @@ export default {
     ) {
       return Response.redirect('https://lukis.io' + url.pathname + url.search, 308);
     }
+    if (url.pathname === '/api/brand-read') return readBrand(request, env);
     if (/^\/(?:mcp(?:\/|$)|oauth\/|api\/ai\/|\.well-known\/oauth-)/.test(url.pathname)) {
       try {
         if (url.pathname.startsWith('/api/ai/invite/')) return await invitation(request, env);

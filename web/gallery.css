@@ -736,3 +736,196 @@
     font-size: 12px;
   }
 }
+
+/* Match existing gallery controls. Keep research separate from printed copy. */
+#glContext {
+  border-block: 1px solid var(--line);
+  min-width: 0;
+  padding-block: 2px;
+  font-size: 12px;
+}
+#glContext summary {
+  cursor: pointer;
+  color: var(--action);
+  font-weight: 750;
+  line-height: 44px;
+}
+#glContext small,
+#researchStatus:not(:empty) {
+  display: block;
+  margin: 6px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+#glContext textarea {
+  width: 100%;
+  min-height: 72px;
+  background: var(--cool);
+  resize: vertical;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+}
+#glContext textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#glContext textarea[hidden] {
+  display: none;
+}
+#glContext :is(summary, textarea):focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+#copyResearch {
+  width: 100%;
+  margin-top: 8px;
+}
+#galleryBrief #galleryKind,
+#galleryBrief #studioLogo,
+#galleryBrief #gallerySite,
+#copyResearch,
+#galleryGenerate,
+#designFromArt {
+  min-height: 44px;
+}
+#galleryGenerate {
+  flex-shrink: 0;
+}
+#researchStatus:not(:empty) {
+  color: var(--ink);
+  font-weight: 650;
+}
+@media (max-width: 820px) {
+  #glContext textarea {
+    font-size: 16px;
+  }
+}
+
+.glFields {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+}
+@media (min-width: 821px) {
+  #galleryBrief {
+    gap: 9px;
+    max-height: min(760px, calc(94dvh - 58px));
+    overflow: hidden;
+  }
+  .glFields {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin: -3px -10px -3px -3px;
+    padding: 3px 10px 3px 3px;
+  }
+  .glFields > * {
+    flex-shrink: 0;
+  }
+}
+
+#studioUpload {
+  min-height: 44px;
+}
+#galleryBrief #studioFile[hidden] {
+  display: none;
+}
+#studioFileStatus {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#glContext [hidden] {
+  display: none;
+}
+#glContext button {
+  min-height: 44px;
+}
+#openProduct {
+  width: 100%;
+  margin-top: 8px;
+}
+#glContext .glSampleActions,
+#screenPalette {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#glContext .glSampleActions > * {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 4px;
+  font-size: 12px;
+}
+#screenStatus:not(:empty) {
+  display: block;
+  color: var(--ink);
+  margin: 8px 0;
+  line-height: 1.4;
+}
+#screenPreview {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  background: var(--cool);
+  border-radius: 6px;
+}
+#screenPalette {
+  margin: 7px 0;
+}
+#screenPalette button {
+  flex: 1;
+  min-width: 44px;
+  padding: 3px;
+  background: var(--sample);
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+#screenPalette button[aria-pressed="true"] {
+  border-color: var(--action);
+}
+#screenColour {
+  font-family: monospace;
+  font-weight: 700;
+}
+#glContext label:has(textarea) {
+  margin-top: 10px;
+}
+
+#galleryBrief .glAd:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#galleryBrief .glAd button {
+  min-height: 44px;
+  white-space: normal;
+  padding-inline: 6px;
+}
+#galleryBrief .glAd small {
+  font: inherit;
+}
+#galleryBrief .glAd span:empty,
+#galleryBrief .glAd[hidden],
+#galleryBrief .glAd [hidden],
+#galleryBrief label[hidden] {
+  display: none;
+}
+#studioGallery #galleryBrief.glAdMode .glPair {
+  grid-template-columns: minmax(0, 1fr);
+}
+#artBriefText {
+  max-width: 100%;
+  resize: vertical;
+  font-size: 16px;
+}

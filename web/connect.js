@@ -10,6 +10,90 @@ const connectAI = (() => {
     (['127.0.0.1', 'localhost'].includes(location.hostname) && location.protocol === 'http:');
   const names = { codex: 'Codex', claude: 'Claude', code: 'Claude Code', mcp: 'Other MCP' };
   const btn = $('connectAI');
+  const label = (s) => s.remoteName || names[s.client];
+  // A public URL identifies the service. Only the separately approved OAuth exchange
+  // activates a grant for this editor. Discovery stays in this browser profile.
+  function listen(s) {
+    if (!s.auto || typeof BroadcastChannel !== 'function') return;
+    try {
+      const channel = new BroadcastChannel('lukis-pair-v1');
+      s.stopListening = () => channel.close();
+      channel.onmessage = ({ data }) => {
+        if (
+          !valid(s) ||
+          !s.pair ||
+          s.authorized ||
+          data?.type !== 'discover' ||
+          !['native', 'claude'].includes(data.kind) ||
+          typeof data.challenge !== 'string' ||
+          !/^[0-9a-f-]{36}$/i.test(data.challenge) ||
+          !s.cap.isCurrent()
+        )
+          return;
+        channel.postMessage({
+          type: 'waiting',
+          challenge: data.challenge,
+          pair: s.pair,
+          design: s.title,
+          scope: 'page',
+          campaign: true,
+          brand: false,
+          catalogue: false,
+          expiresAt: s.expiresAt,
+        });
+      };
+    } catch {} // Other browser profiles and restrictive browsers use a one-time code.
+  }
+  function quick() {
+    if (session || !online || canvasInvites.active()) return menu();
+    const copied = navigator.clipboard?.writeText(url).then(
+      () => true,
+      () => false,
+    );
+    start(true);
+    const target = session;
+    if (target)
+      Promise.resolve(copied).then((ok) => {
+        if (validTarget(target)) {
+          target.copied = !!ok;
+          if (showing()) menu();
+        }
+      });
+  }
+  function validTarget(s) {
+    return session === s && !s.authorized;
+  }
+  function plug(s) {
+    const port = {
+      get name() {
+        return label(s);
+      },
+      get connected() {
+        return valid(s) && s.authorized && s.cap.isCurrent();
+      },
+      get expiry() {
+        return s.expiresAt;
+      },
+      get revision() {
+        return s.revision;
+      },
+      disconnect() {
+        clear(s, 'Assistant disconnected.');
+      },
+      invalidate() {
+        if (valid(s)) {
+          s.revision = uuid();
+          port.changed?.();
+        }
+      },
+    };
+    return port;
+  }
+  function presence(s) {
+    s.cursor?.remove();
+    const agent = s.client === 'codex' ? 'codex' : s.client === 'mcp' ? 'mcp' : 'claude';
+    s.cursor = agentPresence(agent, () => (s.pending ? review(s) : menu()));
+  }
   const showing = () => $('modal').open && $('aiPanel');
   const valid = (s) => s === session && s.socket.readyState === 1 && Date.now() < s.expiresAt;
   const url = location.origin + '/mcp';
@@ -44,11 +128,13 @@ const connectAI = (() => {
   function clear(s, message) {
     if (s !== session) return;
     session = null;
+    s.stopListening?.();
+    s.port?.lost?.();
     s.stopDraft?.();
     clearTimeout(s.timeout);
     s.cancel?.();
     s.socket.close();
-    if (s.cursor) $('modal').removeEventListener('close',s.cursor.welcome);
+    if (s.cursor) $('modal').removeEventListener('close', s.cursor.welcome);
     s.cursor?.remove();
     badge();
     if (showing()) menu(message);
@@ -84,18 +170,19 @@ const connectAI = (() => {
       }
     };
   }
-  function start() {
+  function start(auto = false, fromApproval = false) {
+    auto = auto === true;
     if (session || !online) return;
     let cap;
     try {
-      cap = aiCapture(scope);
+      cap = aiCapture(auto ? 'page' : scope);
     } catch (e) {
       menu(e.message);
       return;
     }
     const u = new URL('/api/ai/link', location.origin);
     u.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    u.searchParams.set('kind', client === 'claude' ? 'claude' : 'native');
+    u.searchParams.set('kind', auto ? 'auto' : client === 'claude' ? 'claude' : 'native');
     let socket;
     try {
       socket = new WebSocket(u);
@@ -103,8 +190,31 @@ const connectAI = (() => {
       menu('Open the hosted editor to pair with an assistant.');
       return;
     }
-    const s = { cap, scope, client, socket, revision: uuid(), status: 'shared',
-      shareBrand: !!$('aiShareKit')?.checked, catalogue: scope==='product' && !!$('aiCatalogue')?.checked };
+    const s = {
+      cap,
+      scope,
+      client,
+      socket,
+      revision: uuid(),
+      status: 'shared',
+      shareBrand: !!$('aiShareKit')?.checked,
+      catalogue: scope === 'product' && !!$('aiCatalogue')?.checked,
+    };
+    if (auto)
+      Object.assign(s, {
+        auto: true,
+        scope: 'page',
+        client: 'mcp',
+        shareBrand: false,
+        catalogue: false,
+        remoteName: 'MCP',
+        fromApproval: fromApproval === true,
+        title: [row()?.name_en?.slice(0, 84), cap.snapshot.design].filter(Boolean).join(' · ').slice(0, 159),
+      });
+    s.ad = !auto && $('aiCampaign')?.checked ? {} : undefined;
+    s.refreshAd = () => {
+      if (valid(s) && showing()) menu();
+    };
     session = s;
     deadline(s, Date.now() + 16000);
     badge();
@@ -119,19 +229,45 @@ const connectAI = (() => {
       } catch {
         return;
       }
+      if (req.type === 'client' && s.auto && s.authorized) {
+        const detected = { claude: 'Claude', codex: 'Codex', cursor: 'Cursor', mcp: 'MCP' }[req.client];
+        if (typeof detected !== 'string') return;
+        if (s.remoteName === 'MCP' && detected !== 'MCP') {
+          s.remoteName = detected;
+          s.client = ['claude', 'codex'].includes(req.client) ? req.client : 'mcp';
+          if (s.cursor) $('modal').removeEventListener('close', s.cursor.welcome);
+          presence(s);
+          badge();
+          s.port?.refresh?.();
+          if (showing()) menu();
+        }
+        return;
+      }
       if (req.type === 'pair' || req.type === 'authorized') {
-        if (req.type === 'pair') s.pair = req.pair;
-        else {
+        if (req.type === 'pair') {
+          s.pair = req.pair;
+          listen(s);
+        } else {
           s.authorized = true;
-          s.cursor = agentPresence(s.client === 'mcp' ? 'mcp' : s.client === 'codex' ? 'codex' : 'claude', () => s.pending ? review(s) : menu());
+          s.stopListening?.();
+          if (s.auto) {
+            if (req.kind === 'claude') {
+              s.remoteName = 'Claude';
+              s.client = 'claude';
+            }
+            s.port = plug(s);
+          }
+          presence(s);
           // An OAuth approval can land while setup still covers the canvas.
-          if ($('modal').open) $('modal').addEventListener('close',s.cursor.welcome,{once:true});
+          if ($('modal').open) $('modal').addEventListener('close', s.cursor.welcome, { once: true });
           else s.cursor.welcome();
           s.pair = null;
         }
         deadline(s, req.expiresAt);
         badge();
-        if (showing()) menu();
+        if (s.auto && s.authorized && (showing() || $('dirGate') || !$('modal').open) && s.cap.isCurrent())
+          directorOpen();
+        else if (showing()) menu();
         return;
       }
       if (!s.authorized || req.type !== 'tool') return;
@@ -156,6 +292,8 @@ const connectAI = (() => {
       throw Error('The design changed. Ask the designer to share the current version in Lukis.');
   }
   async function run(s, { name, args }) {
+    if (s.auto && !['lukis_get_selection', 'lukis_art_director', 'lukis_live_chat'].includes(name))
+      throw Error('This connection is limited to Art Director.');
     if (name === 'lukis_status')
       return {
         data: {
@@ -170,15 +308,47 @@ const connectAI = (() => {
         s.read = true;
         redraw();
       }
+      if (s.auto)
+        return {
+          data: { director: true, revision: s.revision, active_version: s.port?.version?.() || null },
+        };
       s.cursor.point(s.cap.snapshot);
-      return { data: { ...s.cap.snapshot, revision: s.revision, brand_kit: s.shareBrand, catalogue: s.catalogue } };
+      return {
+        data: {
+          ...s.cap.snapshot,
+          revision: s.revision,
+          brand_kit: s.shareBrand,
+          catalogue: s.catalogue,
+          campaign: studioAdStatus(s),
+        },
+      };
+    }
+    if (name === 'lukis_live_chat') {
+      if (!s.auto || !s.port?.connected || !s.port.chat)
+        throw Error('Open Art Director in the paired Lukis tab first.');
+      if (s.busy || s.pending) throw Error('Wait for the current review to finish.');
+      return s.port.chat(args);
     }
     if (!s.read) throw Error('Read the shared design with lukis_get_selection first.');
     if (s.pending) throw Error('Wait until the designer applies or discards the pending changes.');
     if (s.busy) throw Error('Wait for the active preview to finish.');
+    if (name === 'lukis_art_director') {
+      if (!s.auto || !s.port?.connected || args.revision !== s.revision)
+        throw Error('Check the connection and read the latest design first.');
+      if (!s.port.execute) throw Error('Open Art Director in the paired Lukis tab.');
+      s.busy = true;
+      try {
+        const answer = await s.port.execute(args);
+        current(s);
+        return { data: { ...answer.data, revision: s.revision }, png: answer.png };
+      } finally {
+        s.busy = false;
+      }
+    }
     if (name !== 'lukis_preview' && name !== 'lukis_propose') {
       s.busy = true;
-      const cap = s.cap, prior = s.preview;
+      const cap = s.cap,
+        prior = s.preview;
       const drawing = !['lukis_search_assets', 'lukis_get_brand_kit'].includes(name);
       try {
         if (drawing) {
@@ -197,6 +367,7 @@ const connectAI = (() => {
       }
     }
     if (name === 'lukis_preview') {
+      if (s.ad) throw Error('Use lukis_create_design to prepare the campaign.');
       s.stopDraft?.();
       if (args.revision !== s.revision) throw Error('Stale revision. Read the design again.');
       s.busy = true;
@@ -228,6 +399,7 @@ const connectAI = (() => {
     }
     if (name !== 'lukis_propose' || !s.preview || args.preview_id !== s.preview.id)
       throw Error('Preview the change again and use its latest preview_id.');
+    studioCheckAd(s);
     s.pending = s.preview;
     s.cursor.pending(true);
     s.preview = null;
@@ -278,6 +450,7 @@ const connectAI = (() => {
       Object.assign(s, {
         cap,
         revision: uuid(),
+        ad: s.ad ? {} : undefined,
         pending: null,
         preview: null,
         status: 'shared',
@@ -289,13 +462,7 @@ const connectAI = (() => {
     }
   }
   const option = (id, value, current, label) =>
-    '<button id="' +
-    id +
-    '" type="button" aria-pressed="' +
-    (value === current) +
-    '">' +
-    label +
-    '</button>';
+    '<button id="' + id + '" type="button" aria-pressed="' + (value === current) + '">' + label + '</button>';
   const block = (id, value, noun) =>
     '<div class="aiCopy"><code id="' +
     id +
@@ -318,9 +485,8 @@ const connectAI = (() => {
     const title = document.createElement('strong');
     title.textContent = scope === 'page' ? boardTitle(active) : active.p.sku + ' · 6 versions';
     const info = document.createElement('span');
-    info.textContent = scope === 'page'
-      ? cap(size) + ' · 1080 × ' + active.h
-      : 'English and Malay · 3 sizes each';
+    info.textContent =
+      scope === 'page' ? cap(size) + ' · 1080 × ' + active.h : 'English and Malay · 3 sizes each';
     const caption = document.createElement('div');
     caption.append(title, info);
     strip.append(caption);
@@ -338,6 +504,88 @@ const connectAI = (() => {
     } catch {
       // A missing preview must leave the scope and page names readable.
       info.textContent = pages.join(', ');
+    }
+  }
+  function campaignPanel(s) {
+    const { request, logo, art } = s.ad;
+    if (!request)
+      return (
+        '<section><b>Campaign ad</b><p>Send a public product link to ' +
+        names[s.client] +
+        '. After visual research, the art brief and upload controls will appear here.</p></section>'
+      );
+    const ready = logo && art;
+    return (
+      '<section id="aiCampaignPanel"><b>' +
+      esc(request.brief.title) +
+      ' · Campaign ad</b>' +
+      '<p>' +
+      esc(request.brief.subtitle) +
+      ' · ' +
+      esc(request.brief.cta) +
+      '</p>' +
+      '<details><summary>View art brief</summary><div id="aiArtPrompt">' +
+      esc(request.prompt) +
+      '</div></details><button id="aiCopyArt" class="border">Copy art brief</button>' +
+      '<p>Use the approved logo and an original image without lettering. Your assistant can see them in rendered previews. They stay out of the project until you apply.</p>' +
+      '<label>' +
+      (logo ? '✓ Logo selected · Replace' : 'Brand logo') +
+      '<input id="aiAdLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>' +
+      '<label>' +
+      (art ? '✓ Artwork selected · Replace' : 'Campaign artwork') +
+      ' · 1080 × ' +
+      SIZES[request.size] +
+      '<input id="aiAdArt" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
+      (ready
+        ? '<p id="aiAssetsReady" role="status">Ready. Ask ' +
+          names[s.client] +
+          ' to resume the brief and propose the strongest direction.</p>'
+        : '') +
+      '</section>'
+    );
+  }
+
+  function campaignInputs(s) {
+    const ad = s.ad,
+      request = ad.request;
+    copy('aiCopyArt', request.prompt, 'Copy art brief');
+    for (const id of ['aiAdLogo', 'aiAdArt']) {
+      $(id).onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (s.busy || s.pending) return menu('Wait for the current request to finish.');
+        s.busy = true;
+        s.stopDraft?.();
+        s.preview = null;
+        ad.proof = null;
+        const isLogo = id === 'aiAdLogo';
+        delete ad[isLogo ? 'logo' : 'art'];
+        let message = '';
+        try {
+          const value = await readArtwork(file);
+          current(s);
+          if (s.ad !== ad || ad.request !== request) return;
+          if (value.text === (isLogo ? ad.art?.text : ad.logo?.value.text))
+            throw Error('Choose a different file for the logo and artwork.');
+          if (isLogo) {
+            ad.logo = { id: 'uadmark', kind: 'logo', name: 'Approved logo', value };
+          } else {
+            const { kind, text, fill, width, height } = value;
+            if (
+              kind !== 'image' ||
+              width < 720 ||
+              Math.abs(((width / height) * SIZES[request.size]) / 1080 - 1) > 0.01
+            )
+              throw Error('Use a PNG, JPEG or WebP at least 720 px wide in the requested proportions.');
+            ad.art = shape(kind, text, fill, 0, 0, width, height);
+          }
+        } catch (e) {
+          message = e.message;
+        } finally {
+          s.busy = false;
+          if (valid(s) && showing()) menu(message);
+        }
+      };
     }
   }
   function menu(message = '') {
@@ -367,15 +615,32 @@ const connectAI = (() => {
     };
     if (!online) {
       open(
-        '<p>This copy runs offline. Save your project as a .lukis file, then open it in the web editor to connect an assistant. You can also use the local MCP server with a saved file.</p><a class="aiAction" href="https://lukis.io/editor#connect" target="_blank" rel="noopener noreferrer">Open Lukis online ↗</a>',
+        '<button id="directorOffline" class="primary aiWide">' +
+          icon('studioSpark') +
+          'Open Art Director</button>' +
+          '<p>This copy runs offline. Save your project as a .lukis file, then open it in the web editor to connect an assistant. You can also use the local MCP server with a saved file.</p><a class="aiAction" href="https://lukis.io/editor#connect" target="_blank" rel="noopener noreferrer">Open Lukis online ↗</a>',
       );
+      $('directorOffline').onclick = directorOpen;
       return;
     }
     if (!s) {
       const independent = row().independent;
       open(
-        '<button id="chatInvite" class="border aiWide">' + icon('pointer') + 'Invite a chat with a prompt</button>' +
-        '<section><b>Share from this canvas</b>' +
+        '<section class="quickMcp"><div class="quickTop">' +
+          icon('link') +
+          '<strong>Connect with one link</strong></div>' +
+          '<p>Copy the server URL into Claude, Codex or another MCP client. Approve this page in the same browser to open Art Director.</p>' +
+          '<div class="aiCopy"><code>' +
+          esc(url) +
+          '</code><button class="primary" id="aiQuick">Copy MCP URL</button></div>' +
+          '<small>Current page only · 30 minutes · You approve every addition</small></section>' +
+          '<button id="directorOnline" class="border aiWide">' +
+          icon('studioSpark') +
+          'Open Art Director</button>' +
+          '<button id="chatInvite" class="border aiWide">' +
+          icon('pointer') +
+          'Invite a chat with a prompt</button>' +
+          '<section><b>Share from this canvas</b>' +
           (independent
             ? '<p>Only this page will be shared.</p>'
             : '<div class="aiChoices">' +
@@ -388,8 +653,13 @@ const connectAI = (() => {
             : 'A price change affects all six versions. Text edits affect three sizes in one language.') +
           '</p></section>' +
           '<div class="studioGrants">' +
+          '<label><input type="checkbox" id="aiCampaign">Campaign ad · Require a logo and original artwork before review</label>' +
           '<label><input type="checkbox" id="aiShareKit">Share Brand Kit styles, names and text variables</label>' +
-          (scope === 'product' ? '<label><input type="checkbox" id="aiCatalogue">Allow local drafts for all '+doc.products.length+' products</label>' : '') +
+          (scope === 'product'
+            ? '<label><input type="checkbox" id="aiCatalogue">Allow local drafts for all ' +
+              doc.products.length +
+              ' products</label>'
+            : '') +
           '</div><section><b>Choose an assistant</b><div class="aiChoices aiClientChoices">' +
           Object.keys(names)
             .map((k) => option('ai-' + k, k, client, names[k]))
@@ -402,10 +672,14 @@ const connectAI = (() => {
           icon('link') +
           'Get pairing code</button>',
       );
+      $('aiQuick').onclick = quick;
+      $('directorOnline').onclick = directorOpen;
       $('chatInvite').onclick = () => canvasInvites.menu();
       showArtboards();
       const choose = (id) => {
+        const campaign = $('aiCampaign').checked;
         menu();
+        $('aiCampaign').checked = campaign;
         $(id).focus({ preventScroll: true });
       };
       for (const k of Object.keys(names))
@@ -428,20 +702,51 @@ const connectAI = (() => {
     }
     const title =
       '<div class="aiTitle"><b>' +
-      esc(names[s.client]) +
+      esc(label(s)) +
       '</b><span>' +
       esc(s.cap.snapshot.design) +
       ' · ' +
       (s.scope === 'page' ? '1 page' : '6 versions') +
-      (s.shareBrand ? ' · Brand Kit' : '') + (s.catalogue ? ' · Catalogue drafts' : '') +
+      (s.shareBrand ? ' · Brand Kit' : '') +
+      (s.catalogue ? ' · Catalogue drafts' : '') +
       '</span></div>';
     const footer =
       '<div class="aiBottom"><span>Keep this tab open</span><button class="border" id="aiDisconnect">' +
       (s.authorized ? 'Disconnect' : 'Cancel pairing') +
       '</button></div>';
-    if (!s.authorized) {
+    if (s.auto && !s.authorized) {
+      open(
+        '<section class="quickMcp"><div class="quickTop"><i class="mcpLight"></i><strong role="status">' +
+          (s.pair ? 'Waiting for your assistant' : 'Preparing a secure link…') +
+          '</strong></div>' +
+          '<div class="aiCopy"><code>' +
+          esc(url) +
+          '</code><button id="aiCopyMcp" class="border">' +
+          (s.copied ? 'Copied ✓' : 'Copy URL') +
+          '</button></div>' +
+          (s.fromApproval
+            ? '<p>Return to the approval tab, choose <b>Find my design again</b> and approve <b>' +
+              esc(s.title) +
+              '</b>. Keep this tab open.</p></section>'
+            : '<p>Paste the URL into your assistant’s MCP settings. Choose Connect, then approve <b>' +
+              esc(s.title) +
+              '</b> in this browser.</p></section>') +
+          (s.fromApproval
+            ? ''
+            : '<section><b>Where to paste it</b><p><a target="_blank" rel="noopener noreferrer" href="https://claude.ai/customize/connectors">Claude connectors ↗</a> → Add custom connector. If prompted, choose OAuth and automatic registration (DCR).</p><p>Codex → Settings → MCP servers → Add server → Streamable HTTP</p><p>Already added Lukis? Reconnect to approve this tab.</p></section>') +
+          (s.pair
+            ? '<details><summary>Using another browser?</summary><p>Enter this code only on the Lukis approval screen within five minutes.</p><div class="aiCopy"><code id="aiPair">' +
+              s.pair.match(/.{4}/g).join('-') +
+              '</code><button id="aiCopyPair" class="border">Copy code</button></div></details>'
+            : '') +
+          footer,
+      );
+      copy('aiCopyMcp', url, 'Copy URL');
+      if (s.pair) copy('aiCopyPair', s.pair, 'Copy code');
+    } else if (!s.authorized) {
       const web = s.client === 'claude',
-        cli = s.client === 'code' ? 'claude' : 'codex', generic = s.client === 'mcp';
+        cli = s.client === 'code' ? 'claude' : 'codex',
+        generic = s.client === 'mcp';
       const setup =
         web || cli === 'codex'
           ? url
@@ -455,18 +760,24 @@ const connectAI = (() => {
               '</b>' +
               (web && localServer
                 ? '<p>Claude web cannot reach this private address. Cancel pairing and select Claude Code on this computer, or use an HTTPS deployment for Claude web.</p>'
-                : web ? '<p>Open <a target="_blank" rel="noopener noreferrer" href="https://claude.ai/customize/connectors">Claude connectors ↗</a> and add a custom connector. Choose OAuth and Automatic registration (DCR).</p>'
-                : generic ? '<p>Add this Streamable HTTP endpoint in an MCP client with OAuth and a local callback. Connect, then approve the pairing in Lukis.</p>'
-                : cli === 'codex'
-                  ? '<p>In the desktop app, open Settings → MCP servers → Add server. Select Streamable HTTP, add this URL, then choose Authenticate.</p>'
-                  : '<p>Run this in Terminal. Already added Lukis? Run <code>' +
-                    cli +
-                    ' mcp login ' + serverName + '</code> to pair again.</p>') +
+                : web
+                  ? '<p>Open <a target="_blank" rel="noopener noreferrer" href="https://claude.ai/customize/connectors">Claude connectors ↗</a> and add a custom connector. Choose OAuth and Automatic registration (DCR).</p>'
+                  : generic
+                    ? '<p>Add this Streamable HTTP endpoint in an MCP client with OAuth and a local callback. Connect, then approve the pairing in Lukis.</p>'
+                    : cli === 'codex'
+                      ? '<p>In the desktop app, open Settings → MCP servers → Add server. Select Streamable HTTP, add this URL, then choose Authenticate.</p>'
+                      : '<p>Run this in Terminal. Already added Lukis? Run <code>' +
+                        cli +
+                        ' mcp login ' +
+                        serverName +
+                        '</code> to pair again.</p>') +
               block('aiSetup', setup, web || cli === 'codex' ? 'Copy URL' : 'Copy') +
               (!web && !generic && cli === 'codex'
                 ? '<details><summary>Use Codex CLI</summary>' +
                   block('aiTerminal', codexSetup, 'Copy') +
-                  '<p>To pair again, run <code>codex mcp login ' + serverName + '</code>.</p></details>'
+                  '<p>To pair again, run <code>codex mcp login ' +
+                  serverName +
+                  '</code>.</p></details>'
                 : '') +
               '</section>' +
               '<section><b>2. Authorize on Lukis</b><div class="aiCopy aiCode"><code id="aiPair">' +
@@ -494,26 +805,48 @@ const connectAI = (() => {
           ' · Until ' +
           esc(time) +
           '</p>' +
+          (!s.pending
+            ? '<button id="aiToDirector" class="border aiWide">' +
+              icon('studioSpark') +
+              (s.auto ? 'Open Art Director' : 'Art Director · Connect image tools') +
+              '</button>'
+            : '') +
           (stale
             ? '<p>The canvas has changed. New requests are paused. Share the updated version to keep working on this page.</p><button class="primary aiWide" id="aiRenew">Share current version</button>'
-            : s.pending
-              ? '<p>' + (s.pending.plan.exportOnly ? 'Review the requested local download.' :
-                s.pending.plan.mode === 'create' ? 'Choose from '+s.pending.plan.items.length+' editable options.' :
-                s.pending.plan.mode === 'campaign' ? esc(s.pending.plan.summary) :
-                'Review proposed changes to '+s.pending.plan.changed.length+' design(s).') +
-                '</p><button id="aiReview" class="primary aiWide">Review changes</button>'
-              : '<section><b>Try this in ' +
-                names[s.client] +
-                '</b>' +
-                block('aiPrompt', prompt, 'Copy prompt') +
-                block('aiCreatePrompt','Use Lukis to make three poster directions for Kopi Pagi, RM 6.90. Add the call to action “Order now”. Inspect the images, check legibility and propose the designs for my review.', 'Copy brief') +
-                '</section><p>Ask for a proposal and check it here before applying.</p>') +
+            : s.auto && !s.pending
+              ? '<p>Send a public product link to ' +
+                esc(label(s)) +
+                ' or paste it in Art Director. Your assistant can propose changes. You choose when to add them.</p>'
+              : s.pending
+                ? '<p>' +
+                  (s.pending.plan.exportOnly
+                    ? 'Review the requested local download.'
+                    : s.pending.plan.mode === 'create'
+                      ? 'Choose from ' + s.pending.plan.items.length + ' editable options.'
+                      : s.pending.plan.mode === 'campaign'
+                        ? esc(s.pending.plan.summary)
+                        : 'Review proposed changes to ' + s.pending.plan.changed.length + ' design(s).') +
+                  '</p><button id="aiReview" class="primary aiWide">Review changes</button>'
+                : s.ad
+                  ? campaignPanel(s)
+                  : '<section><b>Try this in ' +
+                    names[s.client] +
+                    '</b>' +
+                    block('aiPrompt', prompt, 'Copy prompt') +
+                    block(
+                      'aiCreatePrompt',
+                      'Ask what I’m promoting and for its official public link or a screenshot. Open the product in a visual browser and inspect the rendered screen before designing. Stay on public screens. If blocked, ask for a redacted screenshot. Cite what you saw, including the logo, type, colours and a distinctive moment. Keep the actual logo intact or reserve space for it. Show three different Lukis posters and check them at phone size before review.',
+                      'Copy brief',
+                    ) +
+                    '</section><p>Ask for a proposal and check it here before applying.</p>') +
           footer,
       );
+      if ($('aiToDirector')) $('aiToDirector').onclick = () => directorOpen();
+      if ($('aiCampaignPanel')) campaignInputs(s);
       if ($('aiRenew')) $('aiRenew').onclick = () => renew(s);
       if ($('aiReview')) $('aiReview').onclick = () => review(s);
       if ($('aiPrompt')) copy('aiPrompt', prompt, 'Copy prompt');
-      if ($('aiCreatePrompt')) copy('aiCreatePrompt',$('aiCreatePromptText').textContent,'Copy brief');
+      if ($('aiCreatePrompt')) copy('aiCreatePrompt', $('aiCreatePromptText').textContent, 'Copy brief');
     }
     $('aiDisconnect').onclick = () => clear(s, 'Sharing stopped.');
   }
@@ -521,5 +854,9 @@ const connectAI = (() => {
   addEventListener('pagehide', () => {
     if (session) clear(session);
   });
+  menu.pendingDirector = () => (!session ? null : session.authorized ? 'canvas' : 'pending');
+  menu.director = () => (session?.port?.connected ? session.port : null);
+  menu.quick = quick;
+  menu.wait = () => (!session && online && !canvasInvites.active() ? start(true, true) : menu());
   return menu;
 })();

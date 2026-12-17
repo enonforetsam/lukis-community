@@ -18,6 +18,7 @@ function commandMenu() {
       'folder layers', grouping === 'Ungroup' ? 'Ctrl Shift G' : 'Ctrl G']] : []),
     ...(undo.length ? [['Undo', 'undo', () => $('undo').click(), 'back', 'Ctrl Z']] : []),
     ...(redo.length ? [['Redo', 'redo', () => $('redo').click(), 'forward', 'Ctrl Shift Z']] : []),
+    ['Art Director', 'studioSpark', () => directorOpen(), 'plan nodes assistant claude campaign chat'],
     ['Connect AI', 'link', () => connectAI(), 'claude codex mcp assistant pair disconnect'],
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],

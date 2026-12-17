@@ -47,6 +47,7 @@ const canvasInvites = (() => {
     s.socket.close();
     s.cursor?.remove();
     s.cancel?.();
+    s.cancelDirector?.();
     if (open('chatReview')?.dataset.agent === s.agent) closeDialog();
     badge();
     if (open('invitePanel')) menu(message);
@@ -65,7 +66,7 @@ const canvasInvites = (() => {
     s.cursor?.idle();
     Object.assign(s, { cap, revision: uuid(), preview: null, read: false });
   }
-  function start(agent, id = uuid(), copied = false) {
+  function start(agent, id = uuid(), copied = false, director = false) {
     if (guests.has(agent) || !Object.hasOwn(names, agent)) return;
     const url = new URL('/api/ai/invite/' + id, location.origin);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -76,7 +77,7 @@ const canvasInvites = (() => {
     } catch {
       return menu('Could not open a private channel. Please try again.');
     }
-    const s = { agent, id, copied, socket, status: 'authorized' };
+    const s = { agent, id, copied, socket, director, status: 'authorized' };
     guests.set(agent, s);
     deadline(s, Date.now() + 16000);
     badge();
@@ -95,12 +96,7 @@ const canvasInvites = (() => {
         deadline(s, req.expiresAt);
         s.waiting = true;
         if (open('invitePanel')) menu();
-      } else if (
-        req.type === 'request' &&
-        s.waiting &&
-        !s.authorized &&
-        /^\d{6}$/.test(req.check)
-      ) {
+      } else if (req.type === 'request' && s.waiting && !s.authorized && /^\d{6}$/.test(req.check)) {
         s.check = req.check;
         badge();
         if (open('invitePanel') || (!$('modal').open && !busy())) menu();
@@ -110,9 +106,14 @@ const canvasInvites = (() => {
         s.authorized = true;
         s.check = null;
         s.cursor = agentPresence(agent, () => (s.pending ? review(s) : menu()));
-        if (open('invitePanel')) closeDialog();
+        const inviting = open('invitePanel');
         badge();
-        s.cursor.welcome();
+        if (s.director && inviting) {
+          directorOpen(s);
+        } else {
+          if (inviting) closeDialog();
+          s.cursor.welcome();
+        }
       } else if (req.type === 'tool' && connected(s)) {
         let reply;
         try {
@@ -138,6 +139,14 @@ const canvasInvites = (() => {
           expires_at: new Date(s.expiresAt).toISOString(),
         },
       };
+    if (['director_poll', 'director_reply', 'director_asset'].includes(name)) {
+      if (!connected(s)) throw Error('Reconnect in Lukis.');
+      if (s.pending || s.busy) throw Error('Wait for the current review or preview.');
+      const reply = await directorGuestCall(s, name, args);
+      // Keep even a signed-in guest below the existing socket message limit.
+      if (JSON.stringify(reply).length > 260000) throw Error('Use a smaller preview.');
+      return reply;
+    }
     if (name === 'idle') {
       s.cursor.idle();
       return { data: { activity: 'idle' } };
@@ -301,6 +310,9 @@ const canvasInvites = (() => {
           check.slice(3) +
           '</strong>' +
           '<p>This chat can suggest new designs for 30 minutes. You decide what to add.</p>' +
+          (pending.director
+            ? '<p>This chat receives your requests, recent messages, brief and previews. It returns product references and design decisions. Lukis draws the illustration on this device. Disable other AI connectors in your chat to prevent them from being used.</p>'
+            : '') +
           '<label class="guestScope"><input type="checkbox" id="guestRead"><span>Also share the current page<b>' +
           esc(boardTitle(board())) +
           '</b><small>Allow access to visible layers, text and previews.</small></span></label>' +
@@ -317,7 +329,7 @@ const canvasInvites = (() => {
           ' chat.</h3>' +
           '<p>Send it, then come back to match the number. Keep this tab open. The invitation lasts five minutes.</p>' +
           '<textarea aria-label="Invitation prompt" readonly id="chatPrompt" rows="5">' +
-          esc(lukisInvitePrompt(agent, pending.id)) +
+          esc(lukisInvitePrompt(agent, pending.id, pending.director)) +
           '</textarea>' +
           '<button id="copyChat" class="primary">' +
           icon('copy') +
@@ -372,6 +384,9 @@ const canvasInvites = (() => {
           names[g.agent] +
           '</button></section>';
       }
+      if (all().some(connected))
+        body +=
+          '<button id="inviteDirector" class="border">' + icon('studioSpark') + 'Open Art Director</button>';
       if (guests.size < 2)
         body +=
           '<div class="guestRow">' +
@@ -426,6 +441,7 @@ const canvasInvites = (() => {
           }
         };
     } else {
+      if ($('inviteDirector')) $('inviteDirector').onclick = () => directorOpen();
       for (const el of $('invitePanel').querySelectorAll('[data-invite]'))
         el.onclick = () => start(el.dataset.invite);
       for (const el of $('invitePanel').querySelectorAll('[data-do]')) {
@@ -481,5 +497,22 @@ const canvasInvites = (() => {
     else menu();
   }
   addEventListener('pagehide', () => all().forEach((g) => end(g)));
-  return { menu, launch, active: () => guests.size > 0 };
+  function startDirector(agent) {
+    if (location.protocol !== 'https:' && !['127.0.0.1', 'localhost'].includes(location.hostname))
+      return connectAI();
+    const prior = guests.get(agent);
+    if (prior && connected(prior)) return directorOpen();
+    if (all().some((g) => !g.authorized)) return menu('Finish or cancel the pending invitation first.');
+    return start(agent, uuid(), false, true);
+  }
+  return {
+    menu,
+    launch,
+    startDirector,
+    directorGuests: () =>
+      all()
+        .filter(connected)
+        .sort((a, b) => Number(b.director) - Number(a.director)),
+    active: () => guests.size > 0,
+  };
 })();

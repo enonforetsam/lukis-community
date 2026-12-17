@@ -31,6 +31,7 @@ sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.py", "fixtures/products
            "tests/mcp-sdk.cjs", "tests/mcp.py", "tests/assets.cjs", "tests/elements.cjs", "tests/uploads.cjs",
            "tests/check-assets.py", "tests/export-render.cjs", "src", "assets", "fonts", "web"]
 downloads = ['Campaign-review.lukis-history', 'Lukis-Reactions-Pack.zip', 'Lukis-exports.zip']
+sources.extend(['tests/art-brief.cjs', 'tests/creative-brief.mjs', 'tests/subject-directions.cjs'])
 sources.extend(['tools/cutout.py','site/cutout-worker.js','tests/cutout.cjs',
                 'tests/icon-categories.cjs','tests/layer-groups.cjs','tests/layer-hover.cjs','tests/sidebars.cjs'])
 sources.extend(['site/community.md', 'site/tour.html', 'site/tour.css', 'site/tour.js',
@@ -39,6 +40,14 @@ sources.extend(['site/community.md', 'site/tour.html', 'site/tour.css', 'site/to
                 *[f'docs/showcase/button-{b}.png' for b in ('editor', 'tour', 'ai', 'source')],
                 *[f'docs/showcase/tile-{t}.png' for t in ('campaign', 'versions', 'inspect', 'ai', 'elements', 'export')],
                 'fixtures/Lukis-Reactions-Pack.zip', 'fixtures/Lukis-exports.zip', 'tests/tour.cjs'])
+CONNECTOR='Lukis-Connect.zip'
+connector_files=['tools/'+f for f in ('campaign-browser.cjs','campaign-logo.cjs','serve-director.cjs',
+  'director-codex.cjs','director-image.cjs','director-claude.cjs','director-pair.html')]
+connector_files.extend(['tools/connector/'+f for f in ['start.cjs','start.command','README.txt','package.json','package-lock.json']])
+sources.extend(connector_files+['docs/director-web.md','tests/director-guest.cjs','tests/director-invite.mjs',
+  'tests/director-engine.mjs','tests/director-ui.cjs','tests/director-codex.cjs','tests/director-image.cjs',
+  'tests/director-claude.cjs','tests/director-edit.cjs','tests/director-server.cjs','tests/director-chat.cjs','tests/director-vector.cjs'])
+sources.extend(['site/brand-read.mjs','tests/brand-read.mjs','tests/mcp-director.mjs','tests/mcp-browser.cjs'])
 readme = Path('site/community.md').read_text()
 
 def main():
@@ -48,7 +57,7 @@ def main():
     slug = config.get('vars', {}).get('LUKIS_PUBLIC_REPO', '')
     repo = 'https://github.com/' + slug if slug else ''
     PUBLIC.mkdir(exist_ok=True)
-    allowed = {"cutout-v1", "index.html", "editor.html", "404.html", "robots.txt", SOURCE, "_headers", *FILES, *downloads}
+    allowed = {CONNECTOR,"cutout-v1", "index.html", "editor.html", "404.html", "robots.txt", SOURCE, "_headers", *FILES, *downloads}
     extra = {p.name for p in PUBLIC.iterdir()} - allowed
     if extra or any(p.is_symlink() for p in PUBLIC.iterdir()):
         raise SystemExit("Use a clean dist/public directory")
@@ -76,6 +85,13 @@ def main():
                        env={**os.environ, "LUKIS_GITHUB": repo})
         page = (scratch/"index.html").read_text()
         (PUBLIC/SOURCE).write_bytes(archive.read_bytes())
+    with ZipFile(PUBLIC/CONNECTOR, "w", compression=ZIP_DEFLATED) as output:
+        for filename in connector_files:
+            path=Path(filename)
+            if path.is_symlink() or not path.is_file() or filename not in files:
+                raise SystemExit(f"Check connector source {filename}")
+            name=filename.removeprefix('tools/connector/').replace('start.command','Start Lukis Connect.command')
+            output.write(path, "Lukis Connect/"+name)
     for filename in downloads:
         (PUBLIC/filename).write_bytes((ROOT/'fixtures'/filename).read_bytes())
     page = page.replace('download href="' + EDITOR + '"', 'download="' + EDITOR + '" href="/editor"')
@@ -111,6 +127,8 @@ def main():
   Content-Disposition: attachment; filename="Campaign-review.lukis-history"
 /Lukis-Reactions-Pack.zip
   Content-Disposition: attachment; filename="Lukis-Reactions-Pack.zip"
+/Lukis-Connect.zip
+  Content-Disposition: attachment; filename="Lukis-Connect.zip"
 /Lukis-exports.zip
   Content-Disposition: attachment; filename="Lukis-exports.zip"
 /Lukis-0.4-source.zip

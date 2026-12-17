@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Lukis Connect</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191e;color:#f4f6f7;font:15px/1.48 system-ui;padding:30px}main{max-width:440px;margin:auto}
+b,small{color:#ceff65}small{font-weight:bold;text-transform:uppercase;letter-spacing:.11em}
+h1{font-size:31px;line-height:1.1;letter-spacing:-.05em}p{color:#c7cbd2}a{color:#ceff65}
+button{font:600 15px system-ui;width:100%;padding:16px;border:1px solid #555b68;color:white;background:#272a30;border-radius:10px;margin:5px 0;cursor:pointer}
+button:hover,button:focus{border-color:#ceff65}button:first-of-type{color:#15191a;background:#ceff65}
+#note{font-size:13px;color:#c7cbd2}#status{margin:14px 0;color:#ceff65}
+</style></head><body><main><small>Lukis Connect &nbsp; / &nbsp; This computer</small>
+<h1 id="title">Connect your AI</h1>
+<div id="choices" hidden>
+<p>Choose one assistant for this <b>lukis.io</b> tab. Access lasts 30 minutes. Lukis never switches to another image service.</p>
+<button id="codex">Codex with native images</button>
+<button id="claude">Claude Code with Lukis illustration</button>
+<p id="note">Only the chosen assistant receives your brief, recent messages, previews and public product views. Lukis draws Claude’s plans locally. Native Codex images use your Codex allowance.</p>
+</div>
+<p id="status" role="status"></p><button id="stop" hidden>Disconnect</button></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const trusted='https://lukis.io';
+const partner=window.opener;
+const available=__AVAILABLE__;
+el('codex').hidden=!available.codex;
+el('claude').hidden=!available.claude;
+const state=el('status');
+let port,session,busy,expired,closed=false;
+async function request(op,params,signal){
+ const response=await fetch('/api/director',{method:'POST',headers:{'content-type':'application/json','x-lukis-director':'__NONCE__'},
+   body:JSON.stringify({...params,op,session}),signal,keepalive:op==='close'});
+ const value=await response.json();
+ if(!response.ok)throw Error(value.error || 'Check local sign-in and try again.');
+ return value;
+}
+function closePair(){
+ if(closed)return;
+ closed=true;clearTimeout(expired);
+ busy?.controller.abort();
+ if(session)request('close',{}).catch(()=>{});
+ port?.postMessage({op:'disconnect'});port?.close();
+ el('choices').hidden=true;el('stop').hidden=true;
+ el('title').textContent='Disconnected';
+ state.textContent='Close this window to finish.';
+}
+async function connect(mode){
+ if(closed || session)return;
+ el('choices').hidden=true;
+ try{
+   const answer=await request('open',{mode}); session=answer.session;
+   if(closed || partner.closed){request('close',{}).catch(()=>{});return closePair()}
+   const channel=new MessageChannel();
+   port=channel.port1;
+   port.onmessage=async e=>{
+     const {op,id,params}=e.data||{};
+     if(op==='close')return closePair();
+     if(op==='cancel' && id===busy?.id){busy?.controller.abort();return}
+     if(!['turn','art'].includes(op)||typeof id!=='string'||closed)return;
+     if(op==='art' && (!answer.art || params?.provider!=='codex'))
+       return port.postMessage({id,error:'Only a Codex connection can request native Codex images.'});
+     if(busy)return port.postMessage({id,error:'Another job is still finishing.'});
+     const job=busy={id,controller:new AbortController()};
+     state.textContent=op==='art'?'Generating your illustration…':'Preparing the response…';
+     try{
+       const value=await request(op,params,job.controller.signal);
+       if(!closed&&!job.controller.signal.aborted)port.postMessage({id,value});
+     }catch(err){
+       if(!closed)port.postMessage({id,error:err.message});
+     }finally{busy=null;if(!closed)state.textContent='Connected to lukis.io. Keep this window open.'}
+   };
+   partner.postMessage({type:'lukis-connected',mode},trusted,[channel.port2]);
+   expired=setTimeout(closePair,1800000);
+   el('title').textContent=answer.provider+(answer.art?' · Codex images':' · Lukis illustration');
+   el('stop').hidden=false; state.textContent='Connected. Return to your Lukis tab and keep this window open.';
+ }catch(err){state.textContent=err.message;el('choices').hidden=false}
+}
+if(partner){
+ partner.postMessage({type:'lukis-ready'},trusted);
+ window.addEventListener('message',e=>{
+   if(e.origin!==trusted || e.source!==partner || e.data?.type!=='lukis-request' || closed || session)return;
+   el('choices').hidden=false;state.textContent='';
+ });
+ state.textContent='Waiting for the editor at lukis.io…';
+ for(const id of ['codex','claude'])el(id).onclick=()=>connect(id);
+ el('stop').onclick=closePair;
+ addEventListener('pagehide',closePair);
+ setInterval(()=>{if(partner.closed)closePair()},1500);
+}else state.textContent='Choose Connect this computer in Art Director at lukis.io to start.';
+</script></body></html>

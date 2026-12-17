@@ -1,5 +1,38 @@
 # Connect AI in the Lukis editor
 
+## Brief a connected assistant
+
+For a new ad, tell the assistant what you’re promoting and what people should do. You can share an official public link or a screenshot with private details removed. Keep pairing information and private links out of the brief.
+
+> Open the city game and look at the title screen. Show how a riverside village grows into a skyline. Keep the game’s existing branding.
+
+Before drafting, the guide asks the assistant to open the product in its own visual browser, wait for it to load and inspect the screen. Look for a source and a short description of the logo, colours, type and one distinctive scene in its reply. A title screen can show the brand. To check gameplay behind a sign-in, give the assistant a gameplay screenshot. An assistant with text-only browsing will need a screenshot too.
+
+Use artwork you have permission to share. An invited chat can leave space for the logo so you can add it in Lukis. An MCP assistant can place a logo from a shared Brand Kit using its ID.
+
+Compare the drafts at phone size. Can you tell what the product does, read its name and find the next step at a glance? Ask for a different idea if two drafts share the same composition.
+
+## Make an ad with a paired assistant
+
+Send the product’s public link and ask for an ad. The HTTP MCP guide tells your assistant to start a campaign for a URL or named product. Select **Campaign ad** in **Connect AI** before pairing to enforce that choice in the editor. A lighter chat invitation has separate limits.
+
+### How the assistant uses its tools
+
+The assistant checks which tools it can use in this session. The model name alone cannot establish access to browsing, image generation or visual review. Ask it to explain which screen it saw, why the image fits the headline and which checks it could run.
+
+1. **Inspect the product.** With the local companion, the assistant uses `inspect_product` to examine public screenshots. Otherwise it uses its visual browser or a redacted screenshot you supply. It submits an observed scene and an original concept with `lukis_create_design` and `campaign: true`. The editor returns `needs_artwork` and a production brief while assets are missing.
+2. **Prepare the artwork.** If the companion offers `campaign_artwork`, the assistant calls it with the brief already prepared. The companion handles local import of matching assets, including the separate logo. If the tool is absent, the assistant can generate an illustration using its own available image tools. For any remaining gaps, add the approved logo and artwork through **Connect AI**. With no generator, choose **Copy art brief** for an image provider you trust. Keep private details out of the brief.
+3. **Resume and compare.** Once both assets are ready, the assistant rechecks the selection. After a manual import, ask it to resume. It calls `lukis_create_design` with `resume: true`, the prepared product name and the current revision. It compares three compositions, then uses `lukis_compare_designs` with one index in `keep` to see the chosen phone preview. Only a single, current, issue-free proof can be proposed.
+4. **Review before applying.** Cover the headline. Does the picture still explain the promise? Compare the logo with the source, check the line and find the action at phone size. If an assistant cannot inspect the preview, check the result yourself. Reject weak work and replace the art.
+
+The companion runs separately from the HTTP connector. Lukis does not install an image generator, change your model or grant the assistant general file access. The design tools return rendered previews without exposing local paths or raw uploads.
+
+Changing the art brief discards stale artwork. A brand change also clears the mark. Renewing the share clears the campaign inputs. Disconnect to return to general edits. Regular templates and the catalogue batch tool remain separate.
+
+### For browser integrations
+
+`tools/campaign-logo.cjs` is a helper for a trusted visual browser runner. Call `const collect = await watchLogo(page, origin)` before navigation on a fresh anonymous Playwright page. After the public page renders, call `await collect()` once. It ranks raster candidates from visible, same-origin images already loaded in the page and skips authenticated requests. Treat all results as untrusted. Confirm the correct logo visually and check usage rights. A canvas or an external image host may yield no match. Request a permitted file in that case. This helper does not run in the offline editor. Neither the editor nor the connector runs a hosted browser or an image generator.
+
 ## Invite a chat
 
 On the online homepage go to **Connect AI → Invite via prompt**, pick **Codex** or **Claude Code**, then select **Copy prompt**. The same tab opens the editor. Send the prompt in a new chat that can use curl and reach the site. Compare the six digits the chat shows with those in Lukis. Choose **Approve chat** only if they match. A client label tells you which invitation you chose. The number confirms which chat received it.
@@ -12,7 +45,7 @@ When a guest signals work on a shared page, a blue glow for Codex or an orange g
 
 When the coloured cursor arrives, try this in your chat.
 
-> Create three different portrait posters for Kedai Pagi. Use a coffee illustration and RM 6.90 on each. Show me a cream, green and pink direction.
+> Create three different portrait posters for Kedai Pagi. Use a coffee illustration and RM 6.90 on each. Try a kopitiam ticket, a close-up of the cup and a bold type poster.
 
 The review animates the submitted layers. **Add to canvas** keeps the group editable. One undo removes the group. **Discard** leaves the project unchanged. To finish a review later, close the dialog and select **Review AI** in the toolbar. New designs support editable text, shapes, built-in illustrations and café presets. Use a custom layout for exact menu items and prices.
 
@@ -99,7 +132,7 @@ Use Node 22+, Wrangler 4 and Playwright with Chromium. Run the helper below. It 
 node tools/serve-studio.mjs 18397
 # In a second terminal
 export LUKIS_TEST_ORIGIN=http://127.0.0.1:18397
-node --test tests/ai-auth.mjs tests/ai-invite.mjs
+node --test tests/ai-auth.mjs tests/ai-invite.mjs tests/creative-brief.mjs
 node tests/ai-create.cjs
 node tests/invite-home.cjs
 node tests/invite-web.cjs

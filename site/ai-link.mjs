@@ -1,5 +1,17 @@
 import { DurableObject } from 'cloudflare:workers';
 
+// Display hints only. Self-reported MCP names never confer capabilities.
+function clientLabel(name, kind) {
+  if (kind === 'claude') return 'claude';
+  const id = typeof name === 'string' && name.length <= 64 ? name.trim().toLowerCase() : '';
+  if (['codex', 'codex-mcp-client', 'codex-app-server', 'codex_cli_rs', 'codex-cli', 'openai-codex'].includes(id))
+    return 'codex';
+  if (['claude', 'claude-ai', 'claude.ai', 'claude-code', 'claude code', 'claude-desktop'].includes(id))
+    return 'claude';
+  if (['cursor', 'cursor-vscode', 'cursor-composer'].includes(id)) return 'cursor';
+  return 'mcp';
+}
+
 function sameHash(stored, supplied) {
   return (
     !!stored &&
@@ -14,6 +26,7 @@ function sameHash(stored, supplied) {
 // authentication metadata. Art and pending proposals live in the editor.
 export class LukisLink extends DurableObject {
   pending = new Map();
+  chatPending = false;
   socket() {
     const [ws] = this.ctx.getWebSockets();
     if (!ws || ws.readyState !== WebSocket.OPEN) return null;
@@ -31,7 +44,7 @@ export class LukisLink extends DurableObject {
     const invite = pathname.startsWith('/api/ai/invite/');
     const pair = request.headers.get('X-Lukis-Link');
     const kind = invite ? 'invite' : searchParams.get('kind');
-    if (!invite && (!pair || !['native', 'claude'].includes(kind)))
+    if (!invite && (!pair || !['native', 'claude', 'auto'].includes(kind)))
       return new Response(null, { status: 400 });
     const [client, ws] = Object.values(new WebSocketPair());
     const expiresAt = Date.now() + 300000;
@@ -55,10 +68,17 @@ export class LukisLink extends DurableObject {
   }
   grant({ clientId, redirect, challenge, codeHash, kind }) {
     const s = this.socket();
-    if (!s || s.state.kind === 'invite' || s.state.kind !== kind || s.state.tokenHash || s.state.codeHash)
+    if (
+      !s ||
+      !['native', 'claude'].includes(kind) ||
+      (s.state.kind !== 'auto' && s.state.kind !== kind) ||
+      s.state.tokenHash ||
+      s.state.codeHash
+    )
       return false;
     s.ws.serializeAttachment({
       ...s.state,
+      callbackKind: kind,
       clientId,
       redirect,
       challenge,
@@ -81,17 +101,35 @@ export class LukisLink extends DurableObject {
       return null;
     const expiresAt = Date.now() + 1800000;
     // Consume the grant synchronously so two overlapping exchanges cannot succeed.
-    s.ws.serializeAttachment({ tokenHash, expiresAt });
+    const { kind, callbackKind } = s.state;
+    s.ws.serializeAttachment({ kind, callbackKind, tokenHash, expiresAt });
     await this.ctx.storage.setAlarm(expiresAt);
-    s.ws.send(JSON.stringify({ type: 'authorized', expiresAt }));
+    s.ws.send(JSON.stringify({ type: 'authorized', kind: callbackKind || kind, expiresAt }));
     return { expiresAt };
+  }
+  identify(hash, name) {
+    const s = this.socket();
+    if (s?.state.kind !== 'auto' || !sameHash(s.state.tokenHash, hash)) return false;
+    const client = clientLabel(name, s.state.callbackKind);
+    if (!s.state.client || (s.state.client === 'mcp' && client !== 'mcp')) {
+      s.ws.serializeAttachment({ ...s.state, client });
+      s.ws.send(JSON.stringify({ type: 'client', client }));
+    }
+    return true;
   }
   async run(hash, job) {
     const s = this.socket();
     if (s?.state.kind === 'invite' && sameHash(s.state.pendingHash, hash))
       return { status: 'awaiting_approval', check: s.state.check, expiresAt: s.state.expiresAt };
     if (!sameHash(s?.state.tokenHash, hash)) return null;
-    if (!job) return { ok: true };
+    const director = s.state.kind === 'auto';
+    if (!job) return director ? { ok: true, director: true } : { ok: true };
+    const isDirection = job.name === 'lukis_art_director';
+    const isChat = job.name === 'lukis_live_chat';
+    if ((isDirection || isChat) && !director) return null;
+    if (director && !isDirection && !isChat && job.name !== 'lukis_get_selection') return null;
+    if (isChat && this.chatPending)
+      return { error: 'A chat turn is already waiting. Leave it open and stop here.' };
     if (this.pending.size >= 3)
       return { error: 'Another preview is in progress. Try again shortly.' };
     const id = crypto.randomUUID();
@@ -99,12 +137,24 @@ export class LukisLink extends DurableObject {
       const finish = (reply) => {
         clearTimeout(timer);
         this.pending.delete(id);
+        if (isChat) {
+          this.chatPending = false;
+          if (!reply || Date.now() >= s.state.expiresAt) reply = { data: { status: 'closed' } };
+        }
         resolve(reply);
       };
-      const timer = setTimeout(
-        () => finish({ error: 'Bring the Lukis tab to the front and retry.' }),
-        14500,
-      );
+      // A live turn waits in the editor for up to 90s. Leave room for a render
+      // and network latency without extending the authenticated grant.
+      const timer = isChat
+        ? setTimeout(
+            () => finish({ error: 'Live chat timed out. Stop here.' }),
+            Math.min(110000, Math.max(0, s.state.expiresAt - Date.now())),
+          )
+        : setTimeout(
+            () => finish({ error: 'Bring the Lukis tab to the front and retry.' }),
+            isDirection ? 25000 : 14500,
+          );
+      if (isChat) this.chatPending = true;
       this.pending.set(id, finish);
       try {
         s.ws.send(JSON.stringify({ type: 'tool', id, ...job }));

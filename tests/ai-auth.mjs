@@ -215,3 +215,154 @@ test('cross-origin, no consent, invalid or mismatched credentials cannot issue a
   assert.equal(new URL(denied.headers.get('location')).searchParams.get('error'), 'access_denied');
   assert(!f.grant());
 });
+
+test('authorization pages use fresh script/style nonces and keep consent explicit', async () => {
+  const f = await setup(web);
+  const first = await f.authorize(f.auth);
+  const page = await first.text();
+  const policy = first.headers.get('Content-Security-Policy');
+  const [, nonce] = page.match(/<script nonce="([0-9a-f]{64})">/);
+  assert(policy.includes("script-src 'nonce-" + nonce + "'"));
+  assert(policy.includes("style-src 'nonce-" + nonce + "'"));
+  assert(policy.includes("frame-ancestors 'none'"));
+  assert(policy.includes("form-action 'self' https://claude.ai"));
+  assert(!policy.includes('unsafe-inline'));
+  assert(!policy.includes('unsafe-eval'));
+  const second = await f.authorize(f.auth);
+  assert(!(await second.text()).includes(nonce));
+  assert(page.includes('data-kind="claude"'));
+  assert.equal(first.headers.get('Cache-Control'), 'no-store');
+  assert(!f.grant());
+});
+
+// Run LUKIS_AUTH_BROWSER=1 node --test tests/ai-auth.mjs with Playwright.
+// Both pages run on a mock HTTPS origin. No MCP client or external traffic.
+test(
+  'same-browser consent requires a unique waiting tab and a real approval',
+  {
+    skip: !process.env.LUKIS_AUTH_BROWSER,
+    timeout: 30000,
+  },
+  async () => {
+    const { createRequire } = await import('node:module');
+    const { chromium } = createRequire(import.meta.url)('playwright');
+    const browser = await chromium.launch();
+    try {
+      const context = await browser.newContext({ viewport: { width: 360, height: 760 } });
+      const errors = [],
+        approvals = [];
+      let f = await setup(web);
+      await context.route('**/*', async (route) => {
+        const req = route.request();
+        const url = new URL(req.url());
+        if (url.origin !== site) {
+          errors.push('unexpected network access');
+          return route.abort();
+        }
+        if (url.pathname === '/editor')
+          return route.fulfill({ contentType: 'text/html', body: 'Editor' });
+        assert.equal(url.pathname, '/oauth/authorize');
+        assert(!url.href.includes(pair));
+        if (req.method() === 'POST') {
+          assert.equal(req.headers().origin, site);
+          const body = new URLSearchParams(req.postData());
+          const response = await f.post(body, req.headers().origin);
+          approvals.push([body.get('decision'), body.get('pair'), response.status]);
+          // Do not follow callback redirects.
+          return route.fulfill({ status: 200, contentType: 'text/plain', body: 'finished' });
+        }
+        const res = await f.authorize(url.searchParams);
+        return route.fulfill({
+          status: res.status,
+          headers: Object.fromEntries(res.headers),
+          body: await res.text(),
+        });
+      });
+      async function waiting(id) {
+        const editor = await context.newPage();
+        await editor.goto(site + '/editor');
+        await editor.evaluate((pair) => {
+          window.mode = 'active';
+          window.link = new BroadcastChannel('lukis-pair-v1');
+          link.onmessage = ({ data }) => {
+            if (data.type !== 'discover' || !['native', 'claude'].includes(data.kind)) return;
+            window.probe = data;
+            const reply = {
+              type: 'waiting',
+              challenge: data.challenge,
+              pair,
+              expiresAt: Date.now() + 240000,
+              design: '<svg onload=alert(0)> & my label',
+              scope: 'page',
+              brand: true,
+            };
+            link.postMessage({ ...reply, challenge: 'old' });
+            link.postMessage({ ...reply, expiresAt: Date.now() - 100 });
+            link.postMessage({ ...reply, scope: 'unknown' });
+            if (window.mode !== 'active') return;
+            link.postMessage(reply);
+            link.postMessage(reply);
+          };
+        }, id);
+        return editor;
+      }
+      const editor = await waiting(pair);
+      const consent = await context.newPage();
+      consent.setDefaultTimeout(4500);
+      consent.on('pageerror', (e) => errors.push(e.name));
+      const open = () => consent.goto(site + '/oauth/authorize?' + new URLSearchParams(f.auth));
+      const finish = async (selector) => {
+        await consent.click(selector);
+        await consent.getByText('finished').waitFor();
+      };
+      await open();
+      await consent.waitForSelector('#matched');
+      assert.equal(await editor.evaluate(() => window.probe.kind), 'claude');
+      assert.equal(await consent.textContent('#project'), '<svg onload=alert(0)> & my label');
+      assert.equal(await consent.locator('#project svg').count(), 0);
+      assert.equal(await consent.textContent('#scope'), 'Current page · Brand Kit');
+      assert.equal(await consent.inputValue('#pair'), '');
+      assert.equal(await consent.isVisible('#pair'), false);
+      assert.equal(await consent.evaluate(() => localStorage.length + sessionStorage.length), 0);
+      assert.equal(await consent.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+      assert(!f.grant());
+      assert.deepEqual(approvals, []);
+      await finish('button[value=deny]');
+      assert.deepEqual(approvals.pop(), ['deny', null, 303]);
+      assert(!f.grant());
+
+      const other = await waiting('XXXXYYYYZZZZ');
+      await open();
+      await consent.waitForSelector('#pair');
+      assert.match(await consent.textContent('#status'), /Several designs/);
+      assert.equal(await consent.inputValue('#pair'), '');
+      assert(!f.grant());
+      await other.close();
+      await editor.evaluate(() => (window.mode = 'expired'));
+      await consent.click('#find');
+      await consent.waitForSelector('#pair');
+      assert.match(await consent.textContent('#status'), /No waiting design/);
+      await editor.evaluate(() => (window.mode = 'active'));
+      await consent.click('#find');
+      await consent.waitForSelector('#matched');
+      await consent.click('#manualPair');
+      assert(await consent.isVisible('#pair'));
+      await consent.fill('#pair', pair);
+      await finish('#allow');
+      assert.deepEqual(approvals.pop(), ['allow', pair, 303]);
+      assert(f.grant());
+
+      f = await setup(native);
+      await open();
+      await consent.waitForSelector('#matched');
+      assert.equal(await editor.evaluate(() => window.probe.kind), 'native');
+      assert(!f.grant());
+      await finish('#allow');
+      assert.deepEqual(approvals.pop(), ['allow', pair, 303]);
+      assert(f.grant());
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser.close();
+    }
+  },
+);

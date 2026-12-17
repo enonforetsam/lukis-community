@@ -2,6 +2,28 @@
 
 Open the standalone editor in a recent browser. **Design Git** and **Inspect** are in the top bar. On small screens use **Tools**. Save a project file before moving between browsers, offline copies or devices.
 
+## Start a poster from a product or an image
+
+In **AI Studio**, enter a headline and choose what you’re promoting. On a phone, open **Edit brief** first. Choosing a category clears untouched sample copy. Under **Product details & research**, describe what people actually do. For a game, try the player’s first decision and its visible result. For an app or website, name the task that brings people there. The local illustrator matches keywords in these notes. Only the headline, label, subtitle, price and call to action print on the poster.
+
+With an official public link, choose **Open product**. This opens a separate browser tab. Wait until the app loads and check the logo, typography, colours and one distinctive scene. A sign-in menu can show the identity. It cannot establish how a feature works. Keep to public screens and hide any private details.
+
+Return to Lukis and choose **Sample tab** in a supported desktop browser. Share just the product tab. Lukis reads one frame, stops sharing and extracts colours locally. On a phone or if tab sharing is unavailable, choose **Screenshot** and add a PNG, JPG or WebP. Check the preview and select the main colour. Enter a short observation under **What to show**. The preview stays in the open brief and is cleared when you change the link or close AI Studio. Only the palette influences the design. Brand Kit colours take priority. Use **Use my artwork** separately for an approved image you want printed.
+
+**Copy research prompt** asks an assistant with a visual browser to inspect the loaded product, name the screen and cite its source before designing. Only the category and public link enter the request. Paste its checked description under **What to show**. If you have only notes, choose **Use notes only** to continue without sampling colours. A pasted URL alone never counts as a visual check. For a shared canvas, see [Connect AI](connect.md).
+
+Choose **Use my artwork** to preview your own image with the brief before inserting anything. Select a visible uploaded photo or vector and choose **Make a poster** to reuse it in three editable designs. **Use page** suggests visible text and the selected or largest image. Check those fields before choosing **Update designs**. Select **Automatic** under Artwork to try the built-in illustrations. Compare the designs at feed size. **Add to canvas** makes independent boards. Undo removes them together.
+
+If your Brand Kit contains a logo, **Headline on poster** can replace the printed headline with that exact file. The headline still guides the brief. A matching full-page image with no top label or price gives you a **Key art** direction with the logo above the scene. Leave room in your image for the logo and check its contrast before publishing. This choice is separate from applying Brand Kit colours and type.
+
+## Campaign ad
+
+Use this option for a finished product ad. Select **Campaign ad** in **AI Studio**. Open the public product or inspect an approved screenshot. Enter its brand name, a short headline, a distinctive scene and one action. Describe what changes for the customer. Use an approved Brand Kit logo or upload one separately.
+
+**Copy art brief** includes the brand name, headline, scene notes, art direction and format. It leaves the action and screenshot out. Review these fields before sharing them. Ask an image provider to illustrate the idea with room for the logo. If the headline describes a change, check that both the beginning and end are recognisable together. Use **Use my artwork** for the finished PNG, JPG or WebP. Match the canvas proportions within 1% and use a source at least 720 px wide. Aim for the full 1080 px design width.
+
+Compare all three directions on a phone. In **Key art**, keep the logo readable against the full image. Look for dense lettering, an obscured subject or a stock-looking scene. Replace the artwork if the story is unclear. Save the approved design as a .lukis file to preserve its separate logo, art and text.
+
 ## Try a linked edit
 
 Open [Stereo Nights](../fixtures/Stereo-Nights.lukis) from the project menu. In **Tools → Brand Kit → Text**, choose **Venue**, change the text and select **Update links**. The venue changes on all six posters. **Undo** restores them together. Reopen the original project to keep working on your campaign.

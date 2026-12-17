@@ -403,7 +403,18 @@ async function studioTool(s, name, args, agent) {
   }
   if (args.revision !== s.revision) throw Error('Read the current revision first.');
   let plan, items;
-  if (name === 'lukis_create_design') {
+  if (s.ad && (!['lukis_create_design', 'lukis_compare_designs', 'lukis_render_preview',
+      'lukis_critique_design'].includes(name) || args.type_from || (args.refine && name !== 'lukis_create_design')))
+    throw Error('Campaign mode preserves the approved assets. Compare the layouts or revise the campaign brief.');
+  if (name === 'lukis_create_design' && (args.campaign || args.resume || s.ad)) {
+    const waiting = studioAdRequest(s, args);
+    if (waiting) return waiting;
+    const { request, art, logo } = s.ad;
+    plan = await studioCampaignPlan({
+      ...ctx, brief: request.brief, upload: art, logo, source: { ...design(), size: request.size },
+    });
+    s.ad.proof = new Set(plan.items);
+  } else if (name === 'lukis_create_design') {
     const brand = args.use_brand ? studioBrand(s) : [];
     const directions = await studioDirections(
       args.brief,
@@ -538,6 +549,9 @@ async function studioTool(s, name, args, agent) {
       data.cleared = plan.cleared;
     }
   }
+  if (s.ad && plan) data.message = items.length === 1
+    ? 'Inspect the phone preview for logo fidelity, legibility and composition. Only propose a clean proof.'
+    : 'Choose the strongest clean direction with lukis_compare_designs and keep:[one index]. Check the returned phone preview.';
   const png = plan?.mode === 'campaign' || plan?.exportOnly ? undefined : await studioSheet(items);
   if (!ctx.current()) throw Error('The canvas changed. Read it again.');
   if (enc.encode(JSON.stringify(data)).length > 59000)

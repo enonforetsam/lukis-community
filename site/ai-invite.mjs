@@ -61,9 +61,123 @@ async function body(request) {
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const field = (v) => typeof v === 'string' && v.length <= 240;
 const changeKeys = ['price_myr', 'title', 'cta', 'bg', 'accent', 'layer', 'fill', 'text'];
+const jobId = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const binaryLimit = 6 * 1024 * 1024;
+const assetTypes = ['image/png', 'image/jpeg', 'image/webp'];
+
+function validReply(args) {
+  if (typeof args.job !== 'string' || !jobId.test(args.job) || !isObject(args.result)) return false;
+  try {
+    return new TextEncoder().encode(JSON.stringify(args.result)).length <= 8192;
+  } catch {
+    return false;
+  }
+}
+
+// Use the approved invitation cookie for a single binary upload. Do not put
+// sensitive URLs, account credentials or image data in the request target.
+function imageType(bytes) {
+  if (bytes.length < 24) return '';
+  if ([137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return 'image/png';
+  if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'image/jpeg';
+  const ascii = (offset) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
+  return ascii(0) === 'RIFF' && ascii(8) === 'WEBP' ? 'image/webp' : '';
+}
+
+function base64(bytes) {
+  if (typeof bytes.toBase64 === 'function') return bytes.toBase64();
+  // Keep slices on complete triplets in older runtimes.
+  let value = '';
+  const step = 24576;
+  for (let i = 0; i < bytes.length; i += step)
+    value += btoa(String.fromCharCode(...bytes.subarray(i, i + step)));
+  return value;
+}
+
+async function assetBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) throw Error('Missing asset.');
+  const parts = [];
+  let length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > binaryLimit) {
+      await reader.cancel();
+      return null;
+    }
+    parts.push(value);
+  }
+  const bytes = new Uint8Array(length);
+  let offset = 0;
+  for (const part of parts) {
+    bytes.set(part, offset);
+    offset += part.byteLength;
+  }
+  return bytes;
+}
+
+function cookieFrom(headers) {
+  return headers.get('Cookie')?.match(/(?:^|;\s*)lukis_invite=([a-f0-9]{64})(?:;|$)/)?.[1];
+}
+
+function deliver(result, action) {
+  if (!result) return error('Invalid or closed invitation.', 401);
+  if (result.status === 'awaiting_approval' && action !== 'status')
+    return error('Waiting for the designer to approve in Lukis.', 403);
+  // Fail closed for stale editor tabs. Never relay an old image job or its
+  // prompt to a chat that may have external image connectors installed.
+  if (action === 'director_poll' && result.data) {
+    const task = result.data;
+    if (task.waiting === true) return json({ data: { waiting: true } });
+    if (task.task !== 'turn' || task.policy !== 'lukis-local-art-v1' || 'prompt' in task || 'provider' in task)
+      return error('Stop here. Save the design and reopen Art Director in an updated tab. Lukis draws illustrations locally.', 409);
+  }
+  return json(result);
+}
+
+async function upload(request, url, link) {
+  const job = url.searchParams.get('job');
+  const slot = url.searchParams.get('slot');
+  if (
+    request.method !== 'POST' ||
+    [...url.searchParams].length !== 2 ||
+    !jobId.test(job) ||
+    !['screen1', 'screen2', 'logo'].includes(slot)
+  )
+    return error('Use the supplied job and one original reference slot (screen1, screen2 or logo).', 400);
+  const cookie = cookieFrom(request.headers);
+  if (!cookie) return error('Use the private cookie file from join.', 401);
+  const hash = await digest(cookie);
+  const channel = link();
+  // Verify actual approval before consuming a potentially large body, and
+  // verify again in run() in case the guest was revoked during the upload.
+  const grant = await channel.run(hash, null);
+  if (!grant?.ok) return deliver(grant, 'director_asset');
+  const mime = request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+  if (!assetTypes.includes(mime)) return error('Use PNG, JPEG or WebP.', 415);
+  const tooLarge = () => error('Maximum image size is 6 MiB.', 413);
+  if (Number(request.headers.get('Content-Length')) > binaryLimit) return tooLarge();
+  let bytes;
+  try {
+    bytes = await assetBody(request);
+  } catch {
+    return error('Unable to read the image.', 400);
+  }
+  if (!bytes) return tooLarge();
+  if (imageType(bytes) !== mime) return error('The image does not match its type.', 415);
+  const image = 'data:' + mime + ';base64,' + base64(bytes);
+  const result = await channel.run(hash, { name: 'director_asset', args: { job, slot, image } });
+  return deliver(result, 'director_asset');
+}
+
 function valid(action, args) {
   const count = Object.keys(args).length;
   switch (action) {
+    case 'director_reply':
+      return count === 2 && validReply(args);
+    case 'director_poll':
     case 'join':
     case 'status':
     case 'read':
@@ -117,7 +231,7 @@ export async function invitation(request, env) {
       return error('Invalid editor connection.', 400);
     return link().fetch(request);
   }
-  if (url.search) return error('Use the invitation URL without a query.', 400);
+  if (url.search) return upload(request, url, link);
   if (request.method === 'GET') return instructions();
   if (request.method !== 'POST') return error('Use GET or POST.', 405, { Allow: 'GET, POST' });
   if (h.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
@@ -142,11 +256,8 @@ export async function invitation(request, env) {
       'Set-Cookie': `lukis_invite=${token}; Path=${url.pathname}; Max-Age=2100; HttpOnly; SameSite=Strict${secure}`,
     });
   }
-  const cookie = h.get('Cookie')?.match(/(?:^|;\s*)lukis_invite=([a-f0-9]{64})(?:;|$)/);
+  const cookie = cookieFrom(h);
   if (!cookie) return error('Use the private cookie file from join.', 401);
-  const result = await link().run(await digest(cookie[1]), { name: action, args });
-  if (!result) return error('Invalid or closed invitation.', 401);
-  if (result.status === 'awaiting_approval' && action !== 'status')
-    return error('Waiting for the designer to approve in Lukis.', 403);
-  return json(result);
+  const result = await link().run(await digest(cookie), { name: action, args });
+  return deliver(result, action);
 }

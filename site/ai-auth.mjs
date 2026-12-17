@@ -266,8 +266,102 @@ const escape = (s) =>
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
+// The browser discovers only editors waiting for an explicit new connection.
+// The offer is kept in this page's memory. The editor code is included only on
+// the same-origin approval POST, never sent on denial. The server consumes it before redirecting.
+const discover = String.raw`
+(() => {
+  const el = id => document.getElementById(id);
+  const form = el('authorize'), input = el('pair');
+  if (!window.BroadcastChannel || !crypto.randomUUID || !('onformdata' in form) || el('retry')) return;
+  let channel, timer, offer;
+  const close = () => {
+    clearTimeout(timer);
+    channel?.close();
+    channel = null;
+    offer = null;
+  };
+  function manual(message) {
+    close();
+    el('status').textContent = message;
+    el('manual').hidden = false;
+    el('matched').hidden = true;
+    el('manualPair').hidden = true;
+    el('allow').disabled = input.disabled = false;
+    el('find').hidden = false;
+  }
+  function valid(d) {
+    return d && d.type === 'waiting' && typeof d.pair === 'string' &&
+      /^[A-Z2-9]{12}$/.test(d.pair.replace(/[- ]/g,'')) &&
+      typeof d.design === 'string' && d.design.trim() && ['page','product'].includes(d.scope) &&
+      Number.isFinite(d.expiresAt) && d.expiresAt > Date.now();
+  }
+  function find() {
+    close();
+    let bc;
+    try { bc = new BroadcastChannel('lukis-pair-v1'); }
+    catch { return manual('Use the pairing code from your editor.'); }
+    const challenge = crypto.randomUUID();
+    channel = bc;
+    input.value = '';
+    el('allow').disabled = input.disabled = true;
+    el('manual').hidden = el('matched').hidden = el('find').hidden = true;
+    el('manualPair').hidden = false;
+    el('status').textContent = 'Looking for your open Lukis design…';
+    bc.onmessage = event => {
+      const d = event.data;
+      if (bc !== channel || event.origin !== location.origin ||
+          d?.challenge !== challenge || !valid(d)) return;
+      const id = d.pair.replace(/[- ]/g,'');
+      if (offer && offer.pair !== id)
+        return manual('Several designs are waiting. Enter the code from the one you want to connect.');
+      if (!offer) offer = { ...d, pair:id };
+    };
+    timer = setTimeout(() => {
+      if (!valid(offer))
+        return manual('No waiting design found in this browser.');
+      el('project').textContent = offer.design.slice(0, 160);
+      const scope = [offer.scope === 'page' ? 'Current page' : 'Six versions'];
+      if (offer.brand) scope.push('Brand Kit');
+      if (offer.catalogue) scope.push('Catalogue drafts');
+      if (offer.campaign) scope.push('Campaign artwork');
+      el('scope').textContent = scope.join(' · ');
+      el('status').textContent = 'Ready to share';
+      el('matched').hidden = false;
+      el('allow').disabled = false;
+      timer = setTimeout(() => manual('This pairing expired. Start a new connection in Lukis.'),
+        Math.min(300000, offer.expiresAt - Date.now()));
+    },850);
+    bc.postMessage({ type:'discover', challenge, kind:form.dataset.kind });
+  }
+  el('manualPair').onclick = () => { manual(''); input.focus(); };
+  el('find').onclick = find;
+  form.addEventListener('submit', event => {
+    if (event.submitter?.value === 'deny') {
+      close();
+      input.value = '';
+      return;
+    }
+    if (input.disabled && (el('matched').hidden || !valid(offer))) {
+      event.preventDefault();
+      manual('Pairing expired. Start a new connection in Lukis.');
+    }
+  });
+  form.addEventListener('formdata', event => {
+    const data = event.formData;
+    if (data.get('decision') === 'allow' && input.disabled && !el('matched').hidden && valid(offer))
+      data.set('pair', offer.pair);
+    if (data.get('decision') !== 'allow') data.delete('pair');
+  });
+  addEventListener('pagehide', close);
+  addEventListener('pageshow', event => { if (event.persisted) find(); });
+  find();
+})();
+`;
+
 function consent(p, invalid = false) {
   const dest = new URL(p.redirect_uri);
+  const nonce = random();
   const app = p.redirect_uri === CLAUDE ? 'Claude' : 'a local app';
   const keep = [
     'response_type',
@@ -289,7 +383,7 @@ function consent(p, invalid = false) {
     'Referrer-Policy': 'same-origin',
     'Content-Security-Policy':
       SAFE['Content-Security-Policy'] +
-      "; style-src 'unsafe-inline'; form-action 'self' " +
+      `; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; form-action 'self' ` +
       dest.origin,
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   };
@@ -297,11 +391,11 @@ function consent(p, invalid = false) {
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect to Lukis</title>
-<style>
+<style nonce="${nonce}">
 *{box-sizing:border-box}
 :root{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#10372e;background:#fff6df}
 body{margin:0;display:grid;min-height:100svh;place-items:center;padding:24px 14px}
-main{width:min(100%,460px);padding:clamp(22px,6vw,36px);background:#fffdf5;border-radius:16px;border:1px solid #d9d8c7;box-shadow:0 6px 24px #22222e08}
+main{width:min(100%,460px);min-width:0;padding:clamp(22px,6vw,36px);background:#fffdf5;border-radius:16px;border:1px solid #d9d8c7;box-shadow:0 6px 24px #22222e08}
 header{display:flex;align-items:center;gap:6px;font-size:22px;letter-spacing:-.05em;font-weight:750;margin-bottom:26px}
 svg{width:29px;color:#d23712}
 h1{font-size:clamp(23px,6vw,29px);line-height:1.17;letter-spacing:-.04em;margin:0}
@@ -320,23 +414,40 @@ button.secondary:hover{background:#fff6df}
 :focus-visible{outline:3px solid #00624d;outline-offset:3px}
 [role=alert]{color:#ac233b;margin-bottom:8px}
 a{color:#00624d}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin-bottom:9px} .notice{margin-top:16px}
+#status:empty{display:none}
+#matched{padding:14px 17px;border-radius:12px;background:#e2f4e8;overflow-wrap:anywhere}
+#project{display:block;font-size:19px;font-weight:700;letter-spacing:-.035em;margin-bottom:4px}
+.text{padding:10px 0 0;min-height:34px;font-size:13px;text-decoration:underline;text-underline-offset:3px;background:none;color:#00624d;border:0}
+.text:hover{background:none;color:#10372e}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M2 22 12 4a7 7 0 0 1 12 7l-9 15A7 7 0 1 1 2 22ZM17 30l8-14c3-5 12-1 9 5l-4 8Q26 35 17 30Z"/></svg>Lukis</header>
 <h1>Connect ${app}?</h1>
-<p>For up to 30 minutes, ${app} can read the design details you selected, see previews and propose changes. You decide what to apply in Lukis.</p>
-<form action="/oauth/authorize" method="post" autocomplete="off">${keep}
+<p>For 30 minutes, ${app} can view your selection and propose changes. You choose what to apply.</p>
+<form action="/oauth/authorize" id="authorize" data-kind="${p.redirect_uri === CLAUDE ? 'claude' : 'native'}" method="post" autocomplete="off">${keep}
+<small id="status" role="status"></small>
+<div id="matched" hidden>
+<bdi id="project" dir="auto"></bdi><small id="scope"></small>
+</div>
+<button class="text" type="button" id="manualPair" hidden>Use a pairing code instead</button>
+<div id="manual">
+<p><a id="openEditor" href="/editor#pair" target="_blank" rel="noopener noreferrer">Open Lukis to pair ↗</a> then come back to this tab.</p>
 <label for="pair">Pairing code</label>
 <input type="text" id="pair" name="pair" placeholder="ABCD-EFGH-JKLM" autocapitalize="characters" spellcheck="false"
 maxlength="24" required aria-describedby="hint${invalid ? ' retry' : ''}"${invalid ? ' aria-invalid="true"' : ''}>
 ${invalid ? '<small id="retry" role="alert">That code could not be used. Check your app choice in Lukis and try a fresh code.</small>' : ''}
-<small id="hint">Open <a href="/editor" target="_blank" rel="noopener noreferrer">Lukis</a>, select your design and choose <strong>Connect AI</strong>. Enter the code here within five minutes. Keep the editor open.</small>
+<small id="hint">For another browser, enter the code in Lukis under “Using another browser?” within five minutes.</small>
+<button class="text" type="button" id="find" hidden>Find my design again</button>
+</div>
+<small class="notice">In Art Director, ${app} can see previews and public brand references from links you approve.</small>
 <nav aria-label="Permission">
 <button name="decision" value="allow" id="allow">Allow access</button>
 <button name="decision" value="deny" class="secondary" formnovalidate>Cancel</button>
 </nav></form>
-<footer>Return to <b>${escape(dest.host)}</b><br>Only continue if you started this connection yourself. You can disconnect in the editor at any time.</footer>
-</main></body></html>`,
+<footer>Return to <b>${escape(dest.host)}</b><br>Continue only if you started this. Disconnect anytime in Lukis.</footer>
+</main><script nonce="${nonce}">${discover}</script></body></html>`,
     { headers, status: invalid ? 400 : 200 },
   );
 }
