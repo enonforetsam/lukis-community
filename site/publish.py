@@ -36,7 +36,7 @@ downloads = ['Campaign-review.lukis-history', 'Lukis-Reactions-Pack.zip', 'Lukis
 sources.extend(['tests/art-brief.cjs', 'tests/creative-brief.mjs', 'tests/subject-directions.cjs'])
 sources.extend(['tools/cutout.py','site/cutout-worker.js','tests/cutout.cjs',
                 'tests/icon-categories.cjs','tests/layer-groups.cjs','tests/layer-hover.cjs','tests/sidebars.cjs'])
-sources.extend(['site/community.md', 'site/tour.html', 'site/tour.css', 'site/tour.js',
+sources.extend(['site/community.md', 'site/community.gitignore', 'site/tour.html', 'site/tour.css', 'site/tour.js',
                 'docs/showcase/compare.png', 'docs/showcase/inspect.png', 'docs/showcase/pack.png',
                 'docs/showcase/hero.png', 'docs/showcase/ai-studio.png', 'docs/showcase/dither.png',
                 *[f'docs/showcase/button-{b}.png' for b in ('editor', 'tour', 'ai', 'source')],
@@ -76,6 +76,10 @@ def main():
                     raise SystemExit(f"Unexpected source path {name}")
                 output.write(path, "lukis/" + name)
             output.writestr("lukis/README.md",readme)
+            # lukis-community mirrors this ZIP, so it carries the public .gitignore too.
+            if "site/community.gitignore" not in files:
+                raise SystemExit("Track site/community.gitignore")
+            output.write("site/community.gitignore", "lukis/.gitignore")
         # Run in isolation to keep the private offline package intact.
         scratch = Path(tmp)/"out"
         scratch.mkdir()
