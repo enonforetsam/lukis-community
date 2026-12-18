@@ -1,9 +1,5 @@
 # Connect AI in the Lukis editor
 
-For a link-to-ad workflow, start with [Art Director](director-web.md). **Copy MCP URL** starts a limited connection for the current revision, Art Director previews and chat. Your assistant receives the context of the step you send. It cannot browse canvas layers through this connection.
-
-For direct edits to existing layers, use [manual canvas sharing](#connect-with-mcp). For a local folder of saved designs, use the [file server](MCP.md).
-
 ## Brief a connected assistant
 
 For a new ad, tell the assistant what you’re promoting and what people should do. You can share an official public link or a screenshot with private details removed. Keep pairing information and private links out of the brief.
@@ -18,16 +14,18 @@ Compare the drafts at phone size. Can you tell what the product does, read its n
 
 ## Make an ad with a paired assistant
 
-For a manual canvas share, select **Campaign ad** under **Share from this canvas** before pairing. This requires a separate logo and original artwork before review. Send your assistant the public link and ask for an ad.
+Send the product’s public link and ask for an ad. The HTTP MCP guide tells your assistant to start a campaign for a URL or named product. Select **Campaign ad** in **Connect AI** before pairing to enforce that choice in the editor. A lighter chat invitation has separate limits.
 
 ### How the assistant uses its tools
 
-1. **Inspect the product.** Ask the assistant to describe the screen it saw. Supply a redacted screenshot if it cannot inspect the page. It submits an observed scene and an original concept with `lukis_create_design` and `campaign: true`.
-2. **Supply approved artwork.** On `needs_artwork`, the assistant pauses. Import the original logo and artwork separately in **Connect AI**. Keep the work with the connected assistant. Do not request quotes, spend credits, send references to other services or ask another image tool to fill the gap.
+The assistant checks which tools it can use in this session. The model name alone cannot establish access to browsing, image generation or visual review. Ask it to explain which screen it saw, why the image fits the headline and which checks it could run.
+
+1. **Inspect the product.** With the local companion, the assistant uses `inspect_product` to examine public screenshots. Otherwise it uses its visual browser or a redacted screenshot you supply. It submits an observed scene and an original concept with `lukis_create_design` and `campaign: true`. The editor returns `needs_artwork` and a production brief while assets are missing.
+2. **Prepare the artwork.** If the companion offers `campaign_artwork`, the assistant calls it with the brief already prepared. The companion handles local import of matching assets, including the separate logo. If the tool is absent, the assistant can generate an illustration using its own available image tools. For any remaining gaps, add the approved logo and artwork through **Connect AI**. With no generator, choose **Copy art brief** for an image provider you trust. Keep private details out of the brief.
 3. **Resume and compare.** Once both assets are ready, the assistant rechecks the selection. After a manual import, ask it to resume. It calls `lukis_create_design` with `resume: true`, the prepared product name and the current revision. It compares three compositions, then uses `lukis_compare_designs` with one index in `keep` to see the chosen phone preview. Only a single, current, issue-free proof can be proposed.
 4. **Review before applying.** Cover the headline. Does the picture still explain the promise? Compare the logo with the source, check the line and find the action at phone size. If an assistant cannot inspect the preview, check the result yourself. Reject weak work and replace the art.
 
-The manual canvas tools return previews without exposing local paths or raw uploads. For locally rendered illustrations, use [Art Director](director-web.md).
+The companion runs separately from the HTTP connector. Lukis does not install an image generator, change your model or grant the assistant general file access. The design tools return rendered previews without exposing local paths or raw uploads.
 
 Changing the art brief discards stale artwork. A brand change also clears the mark. Renewing the share clears the campaign inputs. Disconnect to return to general edits. Regular templates and the catalogue batch tool remain separate.
 
@@ -57,7 +55,9 @@ For local development both the editor and chat must be able to reach the same lo
 
 ## Connect with MCP
 
-In [Connect AI](https://lukis.io/editor#connect), find **Share from this canvas**. Choose **This page** for colours, positions and unlinked text. For a product, choose **All 6 versions** to include price, product name and call to action. Prices affect six designs. Names and calls to action affect three sizes in the selected language. Only the active page supplies layer details and preview images. Select an assistant.
+Copy the server URL from the homepage into your MCP client. Choose **Pair in editor** (**Pair** on smaller screens) to open the online editor in a new tab. Copying the URL alone shares nothing.
+
+You can also go to [Connect AI](https://lukis.io/editor#connect) or click the link icon beside Export. Select a design and an assistant. Choose **This page** for page colours, layer position and unlinked text. For a product, choose **All 6 versions** to include price, product name and call to action. Prices affect six designs. Names and calls to action affect three sizes of the selected language. Only the active page supplies layer details and preview images.
 
 Select **Get pairing code** and keep the editor tab open. Set up one client below. Complete the approval page on the same Lukis site within five minutes. Enter the code only on that page. Never send it to the assistant. This proves access to the open tab without a permanent Lukis account. It grants the selected client up to 30 minutes to request previews and suggest changes.
 
@@ -124,17 +124,9 @@ The Worker uses public OAuth clients with dynamically registered, restricted ret
 
 ## Local development
 
-Build the [editor and landing page](../README.md#build-from-source) first. In a Git checkout, run `python3 site/publish.py` to assemble `dist/public` locally. This downloads and verifies the cutout assets. It does not deploy anything.
+Build the editor from source, then run `python3 site/build.py` and `python3 site/publish.py` in the Git checkout. The public source ZIP includes the Worker code and client tests. If testing an extracted ZIP, use the source-archive build option in the README, place the generated editor at `dist/public/editor.html` and omit the publishing script.
 
-For an extracted Lukis source ZIP, skip `site/publish.py`. After building the landing page with `--source-archive`, stage both pages for the local tests.
-
-```sh
-mkdir -p dist/public
-cp dist/Lukis.html dist/public/editor.html
-cp dist/index.html dist/public/index.html
-```
-
-Use Node.js 22.15 or newer, Wrangler 4 and Playwright with Chromium. Run the helper below. It uses a temporary configuration with no production routes and isolated simulator state. Set LUKIS_WRANGLER to the installed executable if needed. Use the same loopback origin for the editor and OAuth server. These checks use only the fictional café sample.
+Use Node 22+, Wrangler 4 and Playwright with Chromium. Run the helper below. It uses a temporary configuration with no production routes and isolated simulator state. Set LUKIS_WRANGLER to the installed executable if needed. Use the same loopback origin for the editor and OAuth server. These checks use only the fictional café sample.
 
 ```sh
 node tools/serve-studio.mjs 18397

@@ -553,6 +553,8 @@ function initCamera() {
     (e) => {
       if (viewFrame) camera();
       if (e.target.closest('textarea,input,[contenteditable]')) return;
+      // Secondary presses belong to the context menu.
+      if (contextClick(e)) return;
       if (e.pointerType === 'touch') contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const grab = cam.space || cam.mode === 'pan' || e.button === 1;
       if (contacts.size >= 2) {

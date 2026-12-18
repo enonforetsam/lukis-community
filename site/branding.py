@@ -6,8 +6,13 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 BRAND = Path(__file__).resolve().parents[1] / "assets/brand"
-FILES = ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "lukis-share.png")
+FILES = ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "lukis-share.png",
+         "icon-192.png", "icon-512.png", "icon-maskable-512.png")
 ORIGIN = "https://lukis.io"
+# Editor header colour in the default (volt) theme, web/themes.css --themeTop.
+THEME_COLOR = "#11145e"
+# Editor page background in the default (volt) theme, web/themes.css --paper. Used for the launch splash.
+BACKGROUND_COLOR = "#11248b"
 
 
 def asset_url(filename):
@@ -60,6 +65,18 @@ def public_head(page, *, editor=False):
     if editor:
         # This response is also the standalone download. Keep its data icon and offline CSP.
         tags.append(f'<meta name="description" content="{escape(description)}">')
+        # Hosted-only app tags. The portable dist/Lukis.html never carries a manifest.
+        tags.extend(['<link rel="manifest" href="/manifest.webmanifest">',
+                     f'<meta name="theme-color" content="{THEME_COLOR}">',
+                     f'<link rel="apple-touch-icon" sizes="180x180" href="{asset_url("apple-touch-icon.png")}">',
+                     '<meta name="apple-mobile-web-app-title" content="Lukis">',
+                     '<meta name="mobile-web-app-capable" content="yes">',
+                     '<meta name="apple-mobile-web-app-capable" content="yes">'])
+        # Only the editor's own CSP meta changes (the same strings occur in generated exports).
+        csp = ("worker-src 'self' blob:; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'self' ",
+               "worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'unsafe-inline'; font-src data:; manifest-src 'self'; connect-src 'self' ")
+        assert page.count(csp[0]) == 1
+        page = page.replace(*csp)
     else:
         page = page.replace("img-src data:", "img-src 'self' data:", 1)
         page = page.replace(favicon_data(), asset_url("favicon.svg"), 1)

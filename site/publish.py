@@ -4,10 +4,12 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
+import base64
+import hashlib
 import subprocess
 import sys
 
-from branding import BRAND, FILES, asset_url, public_head
+from branding import BACKGROUND_COLOR, BRAND, FILES, THEME_COLOR, asset_url, public_head
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -26,7 +28,7 @@ sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.py", "fixtures/products
            "tests/asset-loading.cjs", "tests/autosave.cjs", "tests/camera.cjs", "tests/fast-edit.cjs",
            "tests/drag.cjs", "tests/worker.cjs", "tests/batch-cache.py", "tests/perf",
            "tests/controls.cjs", "tests/brand-demo.cjs", "tests/dropdowns.cjs", "tests/appearance.cjs", "tests/stars.cjs", "tests/picker.cjs", "tests/dither.cjs", "tests/palettes.cjs", "tests/themes.cjs", "tests/loading.cjs", "tests/motion.cjs", "tests/check-production.py", "site/build.py", "site/site.js", "site/page.css", "site/motion.js",
-           "site/index.html", "site/render.cjs", "site/publish.py", "site/edge.mjs", "site/ai-invite.mjs", "site/invite-help.mjs", "site/ai-auth.mjs", "site/ai-link.mjs", "site/ai-mcp.mjs", "wrangler.jsonc",
+           "site/index.html", "site/render.cjs", "site/publish.py", "site/edge.mjs", "site/sw.js", "tests/offline.cjs", "site/ai-invite.mjs", "site/invite-help.mjs", "site/ai-auth.mjs", "site/ai-link.mjs", "site/ai-mcp.mjs", "wrangler.jsonc",
            "tests/activity.cjs", "tests/guest-hello.cjs", "tests/ai-invite.mjs", "tests/ai-create.cjs", "tests/invite-web.cjs", "tests/invite-home.cjs", "tests/ai-design.cjs", "tests/ai-auth.mjs", "tests/ai-web.cjs", "docs/connect.md",
            "tests/mcp-sdk.cjs", "tests/mcp.py", "tests/assets.cjs", "tests/elements.cjs", "tests/uploads.cjs",
            "tests/check-assets.py", "tests/export-render.cjs", "src", "assets", "fonts", "web"]
@@ -57,7 +59,7 @@ def main():
     slug = config.get('vars', {}).get('LUKIS_PUBLIC_REPO', '')
     repo = 'https://github.com/' + slug if slug else ''
     PUBLIC.mkdir(exist_ok=True)
-    allowed = {CONNECTOR,"cutout-v1", "index.html", "editor.html", "404.html", "robots.txt", SOURCE, "_headers", *FILES, *downloads}
+    allowed = {CONNECTOR,"cutout-v1", "index.html", "editor.html", "404.html", "robots.txt", "sw.js", "manifest.webmanifest", SOURCE, "_headers", *FILES, *downloads}
     extra = {p.name for p in PUBLIC.iterdir()} - allowed
     if extra or any(p.is_symlink() for p in PUBLIC.iterdir()):
         raise SystemExit("Use a clean dist/public directory")
@@ -106,6 +108,27 @@ def main():
     assert 'href="https://github.com/' not in check and "Lukis-0.4.html#" not in page
     (PUBLIC/"index.html").write_text(page)
     (PUBLIC/"editor.html").write_text(public_head((OUT/"Lukis.html").read_text(), editor=True))
+    # The service worker pins the exact editor bytes, so it changes whenever the editor does.
+    editor_bytes = (PUBLIC/"editor.html").read_bytes()
+    digest = hashlib.sha256(editor_bytes)
+    worker = (ROOT/"site/sw.js").read_text()
+    assert worker.count("__VERSION__") == 1 and worker.count("__INTEGRITY__") == 1
+    worker = worker.replace("__VERSION__", digest.hexdigest()[:16])
+    worker = worker.replace("__INTEGRITY__", "sha256-" + base64.b64encode(digest.digest()).decode("ascii"))
+    (PUBLIC/"sw.js").write_text(worker)
+    icon = lambda name, size, purpose: {"src": asset_url(name), "sizes": f"{size}x{size}",
+                                         "type": "image/png", "purpose": purpose}
+    (PUBLIC/"manifest.webmanifest").write_text(json.dumps({
+        "id": "/editor", "name": "Lukis", "short_name": "Lukis",
+        "description": "Design posters, social posts and campaigns. Works offline.",
+        "start_url": "/editor", "scope": "/editor", "display": "standalone",
+        "background_color": BACKGROUND_COLOR, "theme_color": THEME_COLOR,
+        "categories": ["design", "graphics", "productivity"],
+        "launch_handler": {"client_mode": "focus-existing"},
+        "icons": [icon("icon-192.png", 192, "any"), icon("icon-512.png", 512, "any"),
+                  icon("icon-maskable-512.png", 512, "maskable")],
+        "file_handlers": [{"action": "/editor", "accept": {"application/x-lukis": [".lukis"]}}],
+    }, indent=2) + "\n")
     (PUBLIC/"404.html").write_text(f'<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><link rel="icon" type="image/svg+xml" href="{asset_url("favicon.svg")}"><body style="font:18px system-ui;padding:10vw;color:#10372e;background:#fff6df"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
     (PUBLIC/"robots.txt").write_text("User-agent: *\nAllow: /\n")
     (PUBLIC/"_headers").write_text("""/*
@@ -122,6 +145,8 @@ def main():
   Cache-Control: public, max-age=31536000, immutable
 /editor
   X-Robots-Tag: noindex
+/manifest.webmanifest
+  Content-Type: application/manifest+json
 /Campaign-review.lukis-history
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Campaign-review.lukis-history"

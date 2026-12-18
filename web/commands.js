@@ -23,6 +23,7 @@ function commandMenu() {
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
     ...contextCommands(),
+    ...arrangeCommands(),
     ...designActions().map(commandRow),
     ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],
     ['Dither', 'dither', showDither, 'dithering pixel print texture artboard mono duotone effect'],

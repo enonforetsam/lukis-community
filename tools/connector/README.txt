@@ -3,8 +3,6 @@ Use the AI you have signed in to on this computer
 
 You need Node.js 22 or newer, Google Chrome and a signed-in Claude Code or Codex CLI. Each connection uses exactly one assistant.
 
-These steps use the extracted Lukis Connect package. If you cloned the source repository, download https://lukis.io/Lukis-Connect.zip and open the extracted folder first. The package includes the server files beside the launcher.
-
 On a Mac, double-click Start Lukis Connect.command and approve the local install of Playwright on first use. Alternatively, in Terminal, open this folder, then run the following two commands.
 
 npm install --ignore-scripts

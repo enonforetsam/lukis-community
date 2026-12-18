@@ -182,6 +182,7 @@ function pick(id = '', reveal = false, add = false) {
   }
 }
 function cancelDrag() {
+  cancelHold();
   endMeasure();
   if (!hitDrag) return;
   const el = hitDrag;
@@ -196,7 +197,7 @@ function cancelDrag() {
 let lastHit = 0,
   lastId = '';
 function drag(e, b, orig) {
-  if (e.button !== 0 || cam.mode === 'pan' || cam.space) return;
+  if (contextClick(e) || e.button !== 0 || cam.mode === 'pan' || cam.space) return;
   e.preventDefault();
   if ((e.metaKey || e.ctrlKey) && !e.target.closest('.turn,.corner')) {
     lastId = '';
@@ -262,11 +263,27 @@ function drag(e, b, orig) {
     references;
   b.setPointerCapture(e.pointerId);
   hitDrag = b;
+  // A still touch opens the layer menu, as a secondary click does.
+  if (e.pointerType === 'touch' && !resize && !turn)
+    holdForMenu(() => {
+      if (hitDrag !== b || moved) return;
+      b.onpointermove = b.onpointerup = b.onpointercancel = null;
+      if (b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId);
+      hitDrag = null;
+      lastId = '';
+      clearLines();
+      endMeasure();
+      tab = 'design';
+      panel();
+      hit();
+      openObjectMenu({ x: e.clientX, y: e.clientY }, 'touch');
+    });
   b.onpointermove = (ev) => {
     const dx = Math.round((ev.clientX - e.clientX) * r),
       dy = Math.round((ev.clientY - e.clientY) * r);
-    if (!moved && Math.hypot(dx, dy) < 3 * r) return;
+    if (!moved && Math.hypot(dx, dy) < (ev.pointerType === 'touch' ? 8 : 3) * r) return;
     moved = true;
+    cancelHold();
     if (!turn && !references) references = guideReferences(rest);
     view.classList.add('moving');
     $('onObject').hidden = true;
@@ -317,6 +334,7 @@ function drag(e, b, orig) {
     } else draw(s);
   };
   b.onpointerup = () => {
+    cancelHold();
     hitDrag = null;
     b.onpointermove = null;
     clearLines();
@@ -423,8 +441,16 @@ function shortcuts(e) {
     mod = e.metaKey || e.ctrlKey;
   let action;
   // On macOS Option + K can produce a dead key instead of the letter K.
+  // Use the physical bracket keys when Option changes the character on a Mac.
+  const bracket =
+    k === ']' ? 1 : k === '[' ? -1 : e.code === 'BracketRight' ? 1 : e.code === 'BracketLeft' ? -1 : 0;
   if (mod && e.altKey && (e.code === 'KeyK' || k === 'k')) action = componentsDialog;
-  else if (mod) {
+  else if (k === 'contextmenu' || (e.shiftKey && !mod && k === 'f10')) action = openSelectionMenu;
+  else if (mod && bracket) {
+    if (selection.size)
+      action = () =>
+        arrangeSelection(e.altKey ? (bracket > 0 ? 'front' : 'back') : bracket > 0 ? 'up' : 'down');
+  } else if (mod) {
     action = {
       k: commandMenu,
       g: e.shiftKey ? ungroupLayers : groupLayers,
@@ -432,6 +458,7 @@ function shortcuts(e) {
       y: () => historyStep(redo, undo),
       s: () => $('save').click(),
       c: copyLayers,
+      x: cutLayers,
       v: pasteLayers,
       d: () => {
         if (selection.size) {
@@ -439,17 +466,7 @@ function shortcuts(e) {
           pasteLayers();
         }
       },
-      a: () => {
-        selection = new Set(
-          design()
-            .layers.filter((l) => !l.hidden && !l.locked)
-            .map((l) => l.id),
-        );
-        selected = [...selection].pop() || '';
-        tab = 'design';
-        panel();
-        hit();
-      },
+      a: selectAllLayers,
     }[k];
   } else if (e.code === 'Space' && !e.target.matches('button:focus-visible')) {
     cam.space = true;
@@ -516,7 +533,11 @@ function shortcuts(e) {
 function help() {
   dialog(
     'Canvas shortcuts',
-    '<p>Drag outside a page to pan. Drag from empty space inside a page to select multiple objects. Double-click text to edit it. Drag a title to move a whole page.</p><p><b>Ctrl or ⌘ + K</b> &nbsp; Quick actions<br><b>Shift + F</b> &nbsp; Toggle panels<br><b>P</b> &nbsp; Preview<br><b>H / V</b> &nbsp; Pan / select<br><b>0 / Shift 1</b> &nbsp; Fit active page / fit all<br><b>S / Alt</b> &nbsp; Toggle snapping / suspend<br><b>Shift + click</b> &nbsp; Select multiple objects<br><b>Ctrl or ⌘ + click</b> &nbsp; Cycle overlapping layers<br><b>Ctrl or ⌘ + G</b> &nbsp; Group layers<br><b>Ctrl or ⌘ + Shift + G</b> &nbsp; Ungroup<br><b>Double-click a group</b> &nbsp; Select one layer<br><b>Shift + A</b> &nbsp; Auto Layout<br><b>Ctrl or ⌘ + Alt + K</b> &nbsp; Components<br><b>Shift + rotate</b> &nbsp; 15° steps<br><b>Ctrl or ⌘ + D</b> &nbsp; Duplicate selection<br><b>T, R, O</b> &nbsp; Text, rectangle, ellipse</p>' +
+    '<p>Drag outside a page to pan. Drag from empty space inside a page to select multiple objects. Double-click text to edit it. Drag a title to move a whole page.</p><p><b>Ctrl or ⌘ + K</b> &nbsp; Quick actions<br><b>Shift + F</b> &nbsp; Toggle panels<br><b>P</b> &nbsp; Preview<br><b>H / V</b> &nbsp; Pan / select<br><b>0 / Shift 1</b> &nbsp; Fit active page / fit all<br><b>S / Alt</b> &nbsp; Toggle snapping / suspend<br><b>Shift + click</b> &nbsp; Select multiple objects<br><b>' +
+      (macKeys ? '⌘ + click' : 'Ctrl + click') +
+      '</b> &nbsp; Cycle overlapping layers<br><b>' +
+      (macKeys ? 'Right-click or Control + click' : 'Right-click') +
+      '</b> &nbsp; Layer actions<br><b>Shift + F10</b> &nbsp; Layer actions from the keyboard<br><b>Ctrl or ⌘ + ] / [</b> &nbsp; Bring forward / send backward<br><b>Ctrl or ⌘ + Alt + ] / [</b> &nbsp; Bring to front / send to back<br><b>Ctrl or ⌘ + X</b> &nbsp; Cut<br><b>Ctrl or ⌘ + G</b> &nbsp; Group layers<br><b>Ctrl or ⌘ + Shift + G</b> &nbsp; Ungroup<br><b>Double-click a group</b> &nbsp; Select one layer<br><b>Shift + A</b> &nbsp; Auto Layout<br><b>Ctrl or ⌘ + Alt + K</b> &nbsp; Components<br><b>Shift + rotate</b> &nbsp; 15° steps<br><b>Ctrl or ⌘ + D</b> &nbsp; Duplicate selection<br><b>T, R, O</b> &nbsp; Text, rectangle, ellipse</p>' +
       button('credits', 'Asset credits', 'file'),
   );
   act('credits', credits);

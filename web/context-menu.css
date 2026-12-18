@@ -1,0 +1,125 @@
+/* Layer and canvas menu. Shares the editor dropdown surface and theme rail. */
+.ctxMenu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 236px;
+  max-width: min(320px, calc(100vw - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  background: var(--themeRail, var(--paper));
+  color: var(--ink);
+  font:
+    550 var(--body) / 1.3 DM,
+    system-ui,
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  padding: var(--ui-1);
+  box-shadow:
+    var(--float),
+    0 var(--s) var(--xl) color-mix(in srgb, var(--veil) 65%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ctxMenu:focus {
+  outline: none;
+}
+.ctxMenu [role^='menuitem'] {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-2);
+  width: 100%;
+  min-height: 30px;
+  padding: 0 var(--ui-2);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+.ctxMenu .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ctxMenu span.icon {
+  display: inline-block;
+}
+.ctxMenu .ctxLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctxMenu .ctxHint,
+.ctxMenu .ctxKey {
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 520;
+}
+/* Opened by touch: no keyboard hints. */
+.ctxMenu.touch .ctxKey {
+  display: none;
+}
+.ctxMenu .ctxKey {
+  flex: none;
+  margin-inline-start: var(--ui-3);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ctxMenu [role^='menuitem'] > .icon:last-child:not(:first-child) {
+  margin-inline-start: var(--ui-3);
+  color: var(--muted);
+}
+.ctxMenu [aria-checked='false'] > .icon:last-child {
+  visibility: hidden;
+}
+.ctxMenu [aria-checked='true'] > .icon:last-child {
+  color: var(--themeSpot, var(--action));
+  stroke-width: 2.5;
+}
+.ctxMenu [role^='menuitem']:focus,
+.ctxMenu [aria-expanded='true'] {
+  background: var(--cool);
+  color: var(--ink);
+  outline: none;
+}
+.ctxMenu.keyboard [role^='menuitem']:focus {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+.ctxMenu [aria-disabled='true'] {
+  opacity: 0.45;
+}
+.ctxMenu .danger {
+  color: var(--bad);
+}
+.ctxMenu .danger:focus {
+  background: color-mix(in srgb, var(--bad) 14%, transparent);
+  color: var(--bad);
+}
+.ctxMenu [role='separator'] {
+  height: 1px;
+  margin: var(--ui-1) calc(-1 * var(--ui-1));
+  background: var(--line);
+}
+#hit {
+  -webkit-touch-callout: none;
+}
+@media (pointer: coarse) {
+  .ctxMenu [role^='menuitem'] {
+    min-height: var(--ui-hit);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ctxMenu:popover-open {
+    animation: appear var(--speed) var(--ease, ease);
+  }
+}

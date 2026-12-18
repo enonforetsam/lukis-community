@@ -677,7 +677,6 @@ function layerPanel(l, s) {
   const kitName = l.id === 'restaurant-name' && row().restaurantKit;
   const type = ['text', 'button'].includes(l.kind),
     linked = ['title', 'price', 'cta'].includes(l.id);
-  const idx = s.layers.indexOf(l);
   let fields =
     '<div class="group layerProps"><div class="row"><h3 class="ellipsis">' +
     esc(label(l)) +
@@ -805,18 +804,11 @@ function layerPanel(l, s) {
         delete a.cover;
       }, 'field'),
     );
-  $('forward').disabled = idx === s.layers.length - 1;
-  $('back').disabled = idx === 0;
-  for (const [id, delta] of [
-    ['forward', 1],
-    ['back', -1],
-  ])
-    act(id, () =>
-      changeLayer((a, x) => {
-        x.layers.splice(idx, 1);
-        x.layers.splice(idx + delta, 0, a);
-      }),
-    );
+  // Same order rules as Layers and the canvas menu, including folders.
+  $('forward').disabled = !arrangePlan('up');
+  $('back').disabled = !arrangePlan('down');
+  act('forward', () => arrangeSelection('up'));
+  act('back', () => arrangeSelection('down'));
   act('hide', () => changeLayer((a) => (a.hidden = !a.hidden)));
   act('duplicate', () =>
     changeLayer((a, x) => {
@@ -1053,6 +1045,7 @@ function projectMenu() {
       button('projectVersions', 'Design Git', 'historyTree') +
       button('projectRecovery', 'Recover PNG or SVG', 'reset') +
       button('saveAs', 'Save project', 'save') +
+      (appHosted && !appInstalled() ? button('installApp', 'Install Lukis app', 'download') : '') +
       (rescueDraft === null ? '' : button('rescueFile', 'Download unreadable draft', 'download')) +
       button('source', 'Download product CSV', 'download') +
       button('sample', 'Restore café example', 'reset'),
@@ -1073,6 +1066,7 @@ function projectMenu() {
       closeDialog();
     });
   });
+  if ($('installApp')) act('installApp', installApp);
   act('projectVersions', () => versionMenu());
   act('projectRecovery', () => {closeDialog(); $('recoverInput').click();});
   act('rename', () => {
@@ -1373,6 +1367,7 @@ async function start() {
   initCamera();
   act('touchHelp', help);
   setupDropdowns();
+  setupCanvasMenu();
   document.addEventListener('keydown', shortcuts);
   view.addEventListener('dragover', (e) => {
     e.preventDefault();

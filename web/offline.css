@@ -1,0 +1,67 @@
+/* Offline badge and update chip. */
+#netStatus {
+  flex: none;
+  margin-left: var(--xs);
+  padding: 2px 8px;
+  border-radius: 999px;
+  /* Fixed amber: theme --warning is dark in some themes and light in others. */
+  background: #ffd88a;
+  color: #3b2500;
+  font-size: var(--micro, 11px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: help;
+}
+#netStatus[hidden] {
+  display: none;
+}
+#appUpdate {
+  position: fixed;
+  z-index: 11;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: var(--s, 8px);
+  max-width: calc(100vw - 32px);
+  padding: 4px 4px 4px var(--l, 16px);
+  border-radius: var(--r, 8px);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+  font-size: var(--small, 13px);
+}
+#appUpdate button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--l, 16px);
+  border: 0;
+  border-radius: var(--r, 8px);
+  background: var(--action);
+  color: var(--paper);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 980px) {
+  #appUpdate {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--l, 16px), env(safe-area-inset-left, 0px));
+    padding-right: max(4px, env(safe-area-inset-right, 0px));
+  }
+  /* The phone header has no spare width: hang the badge from its lower edge instead. */
+  #netStatus {
+    position: absolute;
+    top: 100%;
+    left: 8px;
+    margin: 0;
+    padding: 0 8px 1px;
+    border-radius: 0 0 8px 8px;
+    font-size: 10px;
+    pointer-events: auto;
+  }
+}

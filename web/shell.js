@@ -260,6 +260,7 @@ function showObjectActions() {
     toolButton('objCopy', 'copy', 'Duplicate') +
     toolButton('objLock', 'lock', 'Lock') +
     toolButton('objDelete', 'trash', 'Delete') +
+    toolButton('objMore', 'more', 'More actions (Shift F10)') +
     toolButton('objDone', 'close', 'Deselect');
   act('objEdit', () => {
     if (multi) {
@@ -276,6 +277,9 @@ function showObjectActions() {
   });
   act('objLock', lockCurrent);
   act('objDelete', removeLayer);
+  $('objMore').setAttribute('aria-haspopup', 'menu');
+  $('objMore').setAttribute('aria-expanded', 'false');
+  act('objMore', toggleMoreMenu);
   act('objDone', () => pick());
   positionActions();
 }

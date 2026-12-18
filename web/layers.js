@@ -302,46 +302,9 @@ function drawLayers() {
   // layers into a block, retaining their internal order.
   function reorder(entry, move, moving = movingIds(entry)) {
     if (!moving.size) return;
-    const inside = entry.parent && groups.get(entry.parent);
-    const within =
-      inside &&
-      moving.size < inside.length &&
-      inside.filter((l) => moving.has(l.id)).length === moving.size;
-    const before = within ? inside.map((l) => l.id) : [...ids];
-    let order;
-    if (move === 'up' || move === 'down') {
-      if (move === 'down') before.reverse();
-      // Step past a neighbouring folder as one unit. Do not split its
-      // contiguous members when moving another layer up or down.
-      const units = [];
-      const parent = new Map(stack.map((l) => [l.id, l.layerGroup?.id]));
-      for (const id of before) {
-        const prev = units.at(-1)?.[0];
-        if (
-          !within &&
-          parent.get(id) &&
-          parent.get(id) === parent.get(prev) &&
-          moving.has(id) === moving.has(prev)
-        )
-          units.at(-1).push(id);
-        else units.push([id]);
-      }
-      for (let i = 1; i < units.length; i++) {
-        if (moving.has(units[i][0]) && !moving.has(units[i - 1][0]))
-          [units[i - 1], units[i]] = [units[i], units[i - 1]];
-      }
-      order = move === 'down' ? units.flat().reverse() : units.flat();
-    } else {
-      order = before.filter((k) => !moving.has(k));
-      const index = before.slice(0, move).filter((k) => !moving.has(k)).length;
-      order.splice(index, 0, ...before.filter((k) => moving.has(k)));
-    }
-    if (within) {
-      const children = new Set(before);
-      let i = 0;
-      const sorted = order;
-      order = ids.map((id) => (children.has(id) ? sorted[i++] : id));
-    }
+    const parent = new Map(stack.map((l) => [l.id, l.layerGroup?.id]));
+    const inside = entry.parent ? groups.get(entry.parent).map((l) => l.id) : null;
+    const order = restack(ids, parent, moving, move, inside);
     if (ids.every((k, i) => k === order[i])) return;
     changeLayer((_, scene) => {
       const byId = new Map(scene.layers.map((a) => [a.id, a]));

@@ -13,8 +13,9 @@ const volt = styles.match(/:root\[data-colour="volt"\]\s*\{([^}]+)\}/)[1];
 const ground = volt.match(/--cream:\s*(#[a-f0-9]+)/i)[1];
 const brand = master.match(/fill="(#[a-f0-9]+)"/i)[1];
 // Let the single Loop fill a tab at 16 px, with extra safe area under iOS corner masks.
-const icon = (touch) => {
-  const fit = touch ? 'translate(9.5 9.5) scale(.84)' : 'translate(6.5 6.5) scale(.90)';
+// The maskable icon keeps the Loop inside the central 80% safe circle that Android may crop to.
+const icon = (touch, fitOverride) => {
+  const fit = fitOverride || (touch ? 'translate(9.5 9.5) scale(.84)' : 'translate(6.5 6.5) scale(.90)');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${brand}"><rect width="100" height="100" rx="${touch ? 0 : 23}" fill="${ground}"/><g transform="${fit}">${path}</g></svg>`;
 };
 const font = (name) =>
@@ -71,10 +72,25 @@ function ico(images) {
   return Buffer.concat([header, ...images.map((img) => img.png)]);
 }
 
+// Installed-app icons: same artwork as the touch icon, plus a maskable variant.
+async function appIcons(page) {
+  for (const [name, size, svg] of [
+    ['icon-192.png', 192, icon(true)],
+    ['icon-512.png', 512, icon(true)],
+    ['icon-maskable-512.png', 512, icon(true, 'translate(17 17) scale(.66)')],
+  ]) {
+    await page.setViewportSize({ width: size, height: size });
+    await page.setContent('<style>body{margin:0}svg{width:100%;display:block}</style>' + svg);
+    fs.writeFileSync(out + name, await page.screenshot({ omitBackground: true }));
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+    // --app-icons-only rewrites just the installed-app icons (no WebAssembly build needed).
+    if (process.argv.includes('--app-icons-only')) return await appIcons(page);
     await page.setContent(card());
     await page.evaluate(async () => {
       await document.fonts.ready;
@@ -96,6 +112,7 @@ function ico(images) {
       else images.push({ size, png });
     }
     fs.writeFileSync(out + 'favicon.ico', ico(images));
+    await appIcons(page);
   } finally {
     await browser.close();
   }
