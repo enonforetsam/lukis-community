@@ -20,7 +20,7 @@ If your Brand Kit contains a logo, **Headline on poster** can replace the printe
 
 Use this option for a finished product ad. Select **Campaign ad** in **AI Studio**. Open the public product or inspect an approved screenshot. Enter its brand name, a short headline, a distinctive scene and one action. Describe what changes for the customer. Use an approved Brand Kit logo or upload one separately.
 
-**Copy art brief** includes the brand name, headline, scene notes, art direction and format. It leaves the action and screenshot out. Review these fields before sharing them. Ask an image provider to illustrate the idea with room for the logo. If the headline describes a change, check that both the beginning and end are recognisable together. Use **Use my artwork** for the finished PNG, JPG or WebP. Match the canvas proportions within 1% and use a source at least 720 px wide. Aim for the full 1080 px design width.
+**Copy art brief** includes the brand name, headline, scene notes, art direction and format. It leaves the action and screenshot out. Use approved artwork with room for the original logo. For an illustration drawn in Lukis, try [Art Director](director-web.md). If the headline describes a change, check that both the beginning and end are recognisable together. Use **Use my artwork** for the finished PNG, JPG or WebP. Match the canvas proportions within 1% and use a source at least 720 px wide. Aim for the full 1080 px design width.
 
 Compare all three directions on a phone. In **Key art**, keep the logo readable against the full image. Look for dense lettering, an obscured subject or a stock-looking scene. Replace the artwork if the story is unclear. Save the approved design as a .lukis file to preserve its separate logo, art and text.
 
