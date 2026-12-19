@@ -239,6 +239,8 @@ function showObjectActions() {
   if (!l || l.hidden || l.locked || tab === 'layers') {
     bar.hidden = true;
     bar.replaceChildren();
+    closeBarColour();
+    toolStripSync();
     return;
   }
   const multi = selection.size > 1;
@@ -281,9 +283,49 @@ function showObjectActions() {
   $('objMore').setAttribute('aria-expanded', 'false');
   act('objMore', toggleMoreMenu);
   act('objDone', () => pick());
+  barColourTool(bar, l, multi);
+  wordActions(bar, l, multi);
   positionActions();
+  // On phones the tools strip stands in for this bar (web/phone-tools.js).
+  toolStripSync();
+}
+// On phones each action shows a short word under its icon. The words follow
+// what the button does. A few rarely used actions live in More there.
+function wordActions(bar, l, multi) {
+  const edit = multi
+    ? 'Options'
+    : l.kind === 'image'
+      ? 'Edit image'
+      : ['text', 'button'].includes(l.kind)
+        ? 'Edit text'
+        : 'Edit';
+  const words = {
+    objEdit: edit,
+    objFont: 'Fonts',
+    objColour: 'Colour',
+    objLayout: 'Layout',
+    objComponent: 'Components',
+    objKit: 'Brand kit',
+    objCopy: 'Duplicate',
+    objLock: 'Lock',
+    objDelete: 'Delete',
+    objMore: 'More',
+    objDone: 'Deselect',
+  };
+  for (const [id, word] of Object.entries(words)) {
+    const b = $(id);
+    if (!b) continue;
+    const span = document.createElement('span');
+    span.className = 'objWord';
+    span.textContent = word;
+    b.append(span);
+  }
 }
 function positionActions() {
+  placeActions();
+  placeBarColour();
+}
+function placeActions() {
   const bar = $('onObject');
   if (
     !bar.firstChild ||
@@ -528,6 +570,11 @@ function hint(e) {
 
 // Keep a lower selection above the touch inspector without changing the saved camera.
 function keepInView() {
+  // On phones the sheet component moves the camera instead (phone-sheet.js).
+  if (phone()) {
+    view.style.setProperty('--rise', '0px');
+    return;
+  }
   const sheet = main.classList.contains('right') && narrow();
   const b = board(),
     l = selected && layer();

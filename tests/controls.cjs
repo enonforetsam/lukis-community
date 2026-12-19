@@ -72,7 +72,8 @@ const widths = [
             sizes.some((r) => !near(r.width, sizes[0].width) || !near(r.height, sizes[0].height))
           )
             problems.push('unequal format buttons');
-          if (mobile) {
+          // Phones (540px and under) hide this row; Size lives in a sheet.
+          if (mobile && rect('#formats').width > 0) {
             const f = rect('#formats');
             const gaps = [
               sizes[0].left - f.left,
@@ -97,16 +98,20 @@ const widths = [
         }, touch);
         if (issues.length) errors.push([width, touch ? 'touch' : 'mouse', issues]);
       }
-      await page.setViewportSize({ width: 390, height: 844 });
+      // Phones (540px and under) move Size into a sheet; the hover tips are
+      // checked at the widest width that still has the format row.
+      const narrowWidth = touch ? 390 : 560;
+      await page.setViewportSize({ width: narrowWidth, height: 844 });
       if (touch) {
-        await page.tap('[data-format=square]');
-        assert.equal(await page.getAttribute('[data-format=square]', 'aria-pressed'), 'true');
+        await page.evaluate(() => phoneViewSheet());
+        await page.tap('.viewSheet [data-size=square]');
+        assert.equal(await page.getAttribute('.viewSheet [data-size=square]', 'aria-pressed'), 'true');
         assert(await page.isHidden('#tip'));
       } else {
         await page.hover('[data-format=square]');
         await page.waitForSelector('#tip');
         const bounds = await page.locator('#tip').boundingBox();
-        assert(bounds.x >= 0 && bounds.x + bounds.width <= 390);
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= narrowWidth);
         await page.keyboard.press('Tab');
         await page.focus('[data-format=story]');
         await page.keyboard.press('Enter');

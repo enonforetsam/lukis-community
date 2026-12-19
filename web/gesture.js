@@ -226,6 +226,8 @@ function drag(e, b, orig) {
   const s = copyScene(design()),
     l = s.layers.find((x) => x.id === orig.id);
   const peers = componentPeers(s, l);
+  // A tap on text that was already the only selection starts typing on touch.
+  const reselect = e.pointerType === 'touch' && selection.size === 1 && selection.has(l.id);
   const drill = peers.length > 1 && !(selection.size === 1 && selection.has(l.id));
   if (!selection.has(l.id)) selection = new Set(peers);
   selected = l.id;
@@ -355,7 +357,8 @@ function drag(e, b, orig) {
       hit();
     } else if (drill) pick(l.id);
     else if (dbl && l.kind === 'image') openPhotoTools();
-    else if (dbl && ['text', 'button'].includes(l.kind)) beginInline(l.id);
+    else if ((dbl || (reselect && !turn && !resize)) && ['text', 'button'].includes(l.kind))
+      beginInline(l.id);
     else pick(l.id, dbl);
   };
   b.onpointercancel = cancelDrag;

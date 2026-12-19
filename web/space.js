@@ -44,6 +44,18 @@ function centerBoard() {
   cam.y = b.y + b.h / 2;
   cam.id = b.id;
   cam.auto = true;
+  if (phone()) {
+    // Slim chrome: the artboard gets all the room between the top bar and the
+    // tools, with only a few pixels of margin.
+    const tools = document.querySelector('.tools'),
+      H = view.clientHeight,
+      above = 8,
+      below = Math.max(64, H - tools.offsetTop + 8);
+    cam.z = Math.max(0.01, Math.min((view.clientWidth - 12) / 1080, (H - above - below) / b.h));
+    cam.y -= (above - below) / 2 / cam.z;
+    camera();
+    return;
+  }
   // Reserve the actual touch controls, including the home indicator inset.
   // Leave width-limited pages centred unless the caption needs more room.
   const bar = $('canvasBar'),
@@ -78,7 +90,10 @@ function frameBoards(a) {
   cam.y = (y2 + y1) / 2;
   cam.z = Math.max(
     0.0001,
-    Math.min((view.clientWidth - 48) / (x2 - x1), (view.clientHeight - 166) / (y2 - y1)),
+    Math.min(
+      (view.clientWidth - (phone() ? 24 : 48)) / (x2 - x1),
+      (view.clientHeight - (phone() ? 150 : 166)) / (y2 - y1),
+    ),
   );
   cam.y += (narrow() ? 0 : 22) / cam.z;
   camera();

@@ -80,7 +80,7 @@ function pickColour(trigger) {
     cancelAnimationFrame(frame);
     events.abort();
     trigger.removeAttribute('aria-expanded');
-    main.classList.remove('pickingColour');
+    main.classList.remove('pickingColour', 'pickingSheet');
     card.close();
     if (commit && value !== original) {
       preview(value);
@@ -228,6 +228,8 @@ function pickColour(trigger) {
   };
 
   function position() {
+    // On a phone the sheet component sizes, places and keeps the poster in view.
+    if (phone()) return;
     const viewport = window.visualViewport;
     const width = viewport?.width || innerWidth, height = viewport?.height || innerHeight;
     const x = viewport?.offsetLeft || 0, y = viewport?.offsetTop || 0;
@@ -255,7 +257,7 @@ function pickColour(trigger) {
   }
   sync();
   trigger.setAttribute('aria-expanded', 'true');
-  if (!pack) main.classList.add('pickingColour');
+  if (!pack) main.classList.add(phone() ? 'pickingSheet' : 'pickingColour');
   card.showModal();
   card.scrollTop = 0;
   position();

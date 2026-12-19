@@ -87,3 +87,129 @@
   background: Highlight;
   color: HighlightText;
 }
+
+/* Editing on a phone: touch selection stays inside the editor, and a tool bar
+   rides on top of the keyboard. */
+#inlineEditor.touchEdit,
+#inlineEditor.touchEdit #inlineText {
+  touch-action: none;
+}
+#inlineEditor.touchEdit #inlineText {
+  font-size: 16px;
+  -webkit-touch-callout: none;
+}
+#inlineEditor.touchEdit.nativeDraft #inlineText {
+  touch-action: auto;
+}
+#inlineHelp:empty {
+  display: none;
+}
+#inlineBar {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: var(--float);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#inlineBar.keyboard {
+  padding-bottom: 6px;
+}
+#inlineBar .inlineTools {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#inlineBar button {
+  min-height: 48px;
+  flex-direction: column;
+  gap: 2px;
+}
+#inlineBar .inlineTools button {
+  flex: 1 0 auto;
+  min-width: 52px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+#inlineBar .inlineTools button.active {
+  background: var(--soft);
+  color: var(--action);
+}
+#inlineBar .icon {
+  width: 20px;
+  height: 20px;
+}
+#inlineBar #inlineDone {
+  flex: none;
+  min-width: 76px;
+  font-size: 15px;
+}
+#inlinePop {
+  position: fixed;
+  z-index: 41;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  max-height: 40dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  box-shadow: var(--float);
+  -webkit-user-select: none;
+  user-select: none;
+}
+#inlinePop[hidden] {
+  display: none;
+}
+#inlinePop button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+#inlinePop button[aria-checked='true'] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+  color: var(--action);
+}
+#inlinePop .swatch {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--paint);
+}
+#inlinePop .swatch[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--action);
+}
+/* The bottom bar sits under the keyboard. The text bar replaces it. */
+@media (max-width: 980px) {
+  body:has(#inlineBar) .tools {
+    visibility: hidden;
+  }
+}

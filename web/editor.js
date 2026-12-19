@@ -165,6 +165,7 @@ function side(which = '') {
   if (which === 'left') setFold('foldLeft', false);
   if (which === 'right') setFold('foldRight', false);
   keepInView();
+  phoneSheet.panels(which);
 }
 function dialog(title, body) {
   $('modal').onkeydown = null;
@@ -1037,7 +1038,8 @@ function fileRead(id, handler) {
 function projectMenu() {
   dialog(
     'Project',
-    field('name', 'Project name', doc.name) +
+    phoneProjectRows() +
+      field('name', 'Project name', doc.name) +
       button('rename', 'Rename project', 'check') +
       button('new', 'New blank project', 'plus') +
       button('read', 'Open .lukis or scene JSON', 'file') +
@@ -1050,6 +1052,7 @@ function projectMenu() {
       button('source', 'Download product CSV', 'download') +
       button('sample', 'Restore café example', 'reset'),
   );
+  phoneProjectWire();
   if (rescueDraft !== null) act('rescueFile', () => {
     download('Lukis-unreadable.lukis', rescueDraft, 'application/json');
     if (!pauseAutosave) return;

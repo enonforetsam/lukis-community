@@ -245,7 +245,7 @@
     min-height: 44px;
     padding: 8px;
   }
-  main.pickingColour :is(#right, #shade, #neighbors, #guides, #hit, .tools, #canvasBar, #caption, #onObject) {
+  main.pickingColour :is(#right, #shade, #neighbors, #guides, #hit, .tools, #toolStrip, #canvasBar, #caption, #onObject) {
     visibility: hidden;
   }
   main.pickingColour #viewport #holder {

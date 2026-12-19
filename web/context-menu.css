@@ -118,6 +118,20 @@
     min-height: var(--ui-hit);
   }
 }
+/* Touch items are at least 44px tall, even where the pointer reports as fine. */
+.ctxMenu.touch [role^='menuitem'] {
+  min-height: 44px;
+}
+.ctxMenu.sheet {
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  padding-bottom: calc(var(--ui-1) + env(safe-area-inset-bottom));
+  border-radius: calc(var(--rr) + 4px);
+}
+.ctxMenu.sheet [role^='menuitem'] {
+  font-size: 16px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .ctxMenu:popover-open {
     animation: appear var(--speed) var(--ease, ease);

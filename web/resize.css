@@ -34,6 +34,9 @@
 #onObject :is(#objFont, #objLayout):hover {
   box-shadow: inset 0 0 0 1px var(--action);
 }
+#onObject .objWord {
+  display: none;
+}
 #onObject button:focus-visible {
   outline-offset: -2px;
 }
@@ -247,18 +250,30 @@
   }
   #onObject #objEdit {
     font-size: 0;
-    gap: 0;
   }
   #onObject .line {
     display: none;
   }
-}
-@media (max-width: 390px) {
-  #onObject button {
-    min-width: clamp(36px, 11.6vw, 44px);
-    padding-inline: 3px;
-  }
+  /* Five labelled actions fit at 360px. The rest are in More. */
   #onObject {
     gap: 0;
+  }
+  #onObject button {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 56px;
+    min-height: 54px;
+    padding: 4px 2px;
+  }
+  #onObject .objWord {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  #onObject :is(#objComponent, #objKit, #objLock, #objDone) {
+    display: none;
   }
 }

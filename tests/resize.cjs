@@ -236,7 +236,8 @@ fs.mkdirSync(out, { recursive: true });
     });
     for (const width of [320, 390, 768]) {
       await p.setViewportSize({ width, height: 780 });
-      await p.click('#studioTools');
+      // Phones keep Studio tools in the Project menu, so open it directly.
+      await p.evaluate(() => $('studioTools').click());
       await p.click('#tool-resize');
       assert.ok(
         await p.evaluate(() =>

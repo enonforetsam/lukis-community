@@ -346,6 +346,29 @@ function objectMenuItems(at) {
       : []),
     { label: 'Show in Layers', icon: 'layers', run: showInLayers },
     { label: 'Export selection…', icon: 'download', run: () => exportMenu('layers') },
+    // The phone selection bar keeps five actions, so these live here.
+    ...(matchMedia('(max-width: 540px)').matches
+      ? [
+          { label: 'Components', icon: 'component', run: () => componentsDialog() },
+          ...(one ? [{ label: 'Brand kit', icon: 'brandKit', run: () => brandKitDialog() }] : []),
+          ...(!one || (one.flow && !type)
+            ? [{ label: 'Auto layout', icon: 'autoLayout', run: () => autoLayoutDialog() }]
+            : []),
+          // The full inspector; the strip's tools cover the common settings.
+          ...(one && (type || one.kind === 'image')
+            ? [{
+                label: 'All settings',
+                icon: 'options',
+                run: () => {
+                  if (main.classList.contains('focusOnly')) toggleFocus();
+                  tab = 'design';
+                  side('right');
+                  panel();
+                },
+              }]
+            : []),
+        ]
+      : []),
     '-',
     {
       label: 'Hide',
@@ -445,10 +468,17 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
   };
   const listen = (target, type, fn, capture = false) =>
     target.addEventListener(type, fn, { signal: state.events.signal, capture });
+  // A long-press menu on a phone is a bottom sheet, where thumbs reach and
+  // nothing can run off the edge of a 360px screen. The More button keeps its
+  // menu beside it.
+  const sheet = matchMedia('(max-width: 540px)').matches;
 
   function build(list, name) {
     const el = document.createElement('div');
-    el.className = 'ctxMenu' + (by === 'keyboard' ? ' keyboard' : by === 'touch' ? ' touch' : '');
+    el.className =
+      'ctxMenu' +
+      (by === 'keyboard' ? ' keyboard' : by === 'touch' ? ' touch' : '') +
+      (sheet ? ' sheet phoneSheet' : '');
     el.setAttribute('role', 'menu');
     el.setAttribute('aria-label', name);
     el.tabIndex = -1;
@@ -511,6 +541,12 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
       vy = vv?.offsetTop || 0,
       vw = vv?.width || innerWidth,
       vh = vv?.height || innerHeight;
+    if (sheet) {
+      // The CSS puts it at the bottom, at most half the screen; phone-sheet.js
+      // adds the handle and title and keeps the design in view above it.
+      el.showPopover();
+      return;
+    }
     el.style.maxHeight = vh - 16 + 'px';
     el.showPopover();
     const w = el.offsetWidth;
@@ -576,7 +612,13 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
       return;
     }
     closeSub();
-    const sub = build(entry.item.submenu, entry.item.label);
+    // A sheet has no beside, so a submenu replaces it and offers a way back.
+    const sub = build(
+      sheet
+        ? [{ label: entry.item.label, icon: 'prev', back: true }, '-', ...entry.item.submenu]
+        : entry.item.submenu,
+      entry.item.label,
+    );
     sub.parent = entry;
     state.sub = sub;
     entry.el.setAttribute('aria-expanded', 'true');
@@ -587,6 +629,7 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
   }
   function choose(entry) {
     if (entry.item.disabled) return;
+    if (entry.item.back) return closeSub(true);
     if (entry.item.submenu) return openSub(entry, true);
     closeCanvasMenu(true);
     entry.item.run();
@@ -667,7 +710,8 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
       const entry = menu.entries.find((x) => x.el === e.target.closest('[role^="menuitem"]'));
       if (!entry) return;
       // A long-press menu opens under a lifting finger. Ignore that lift.
-      if (state.hold && performance.now() - state.openedAt < 400) return;
+      // Wait for the finger that opened it to lift, however long it is held.
+      if (state.hold && (!state.lift || performance.now() - state.lift < 150)) return;
       choose(entry);
     });
     menu.el.addEventListener('pointerup', (e) => {
@@ -680,6 +724,7 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
     menu.el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
   wire(root);
+  if (hold) listen(document, 'pointerup', () => (state.lift ||= performance.now()), true);
 
   const inside = (node) => node instanceof Node && node.closest?.('.ctxMenu');
   listen(document, 'pointerdown', (e) => {
@@ -724,7 +769,7 @@ function openSelectionMenu() {
   const focused = document.activeElement?.closest?.('#hit .target');
   if (focused) selectForMenu(focused.dataset.id);
   const more = $('objMore');
-  if (selection.size && more && !$('onObject').hidden) {
+  if (selection.size && more && more.offsetWidth && !$('onObject').hidden) {
     openObjectMenu({ rect: more.getBoundingClientRect() }, 'keyboard', more);
     return;
   }

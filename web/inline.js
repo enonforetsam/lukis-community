@@ -2,6 +2,10 @@
 // counterpart is the renderer's SVG, including its font fitting and line wraps.
 let inlineSession = null;
 
+// Phones and narrow windows edit on the canvas too, with a tool bar above the
+// on-screen keyboard instead of keyboard shortcuts.
+const touchEdit = () => narrow() || matchMedia('(pointer: coarse)').matches;
+
 function stopInline(commit = true) {
   const s = inlineSession;
   if (!s) return;
@@ -9,18 +13,28 @@ function stopInline(commit = true) {
   s.events.abort();
   s.editor.remove();
   s.help.remove();
+  s.bar?.remove();
+  s.pop?.remove();
   holder.classList.remove('editingText');
   positionActions();
-  if (s.key !== key() || s.id !== selected) return;
-  const copy = $('copyText');
-  if (commit && copy && s.input.value !== s.original) {
-    // The inspector already knows how to propagate products and invalidate approvals.
-    copy.value = s.input.value;
-    copy.dispatchEvent(new Event('change', { bubbles: true }));
-  } else {
-    if (copy) copy.value = s.original;
-    draw();
+  if (s.key === key() && s.id === selected) {
+    const copy = $('copyText');
+    const styled = commit && s.edits.length;
+    if (commit && copy && s.input.value !== s.original) {
+      // The inspector already knows how to propagate products and invalidate approvals.
+      copy.value = s.input.value;
+      copy.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      if (copy) copy.value = s.original;
+      if (!styled) draw();
+    }
+    // Font, size, colour and alignment use the same edit as the inspector fields.
+    if (styled)
+      changeLayer((a) => {
+        for (const edit of s.edits) edit(a);
+      });
   }
+  s.restore?.();
 }
 
 // Each outlined row has an origin and font scale. Within it one path per
@@ -85,9 +99,12 @@ function beginInline(id) {
   const scene = design();
   const l = scene.layers.find((a) => a.id === id);
   if (!l || l.hidden || l.locked || !['text', 'button'].includes(l.kind)) return;
-  // On touch screens prefer native text selection handles and keyboard scrolling.
-  if (narrow() || matchMedia('(pointer: coarse)').matches) return pick(id, true);
+  const touch = touchEdit();
+  // Close any sheet first, so the page and the keyboard have the screen.
+  phoneToolsClose();
+  if (touch && (main.classList.contains('left') || main.classList.contains('right'))) side();
   if (cam.z < 0.14) centerBoard();
+  const saved = touch ? { x: cam.x, y: cam.y, z: cam.z, auto: cam.auto, id: cam.id } : null;
   pick(id);
   const copy = $('copyText');
   if (!copy) return;
@@ -96,6 +113,7 @@ function beginInline(id) {
   const prefix = id === 'price' ? 'RM ' : '';
   const editor = document.createElement('div');
   editor.id = 'inlineEditor';
+  if (touch) editor.classList.add('touchEdit');
   position(editor, l);
   editor.innerHTML =
     '<textarea id="inlineText" spellcheck="false" wrap="off"></textarea>' +
@@ -120,10 +138,14 @@ function beginInline(id) {
   input.enterKeyHint = linked ? 'done' : 'enter';
   if (prefix) input.inputMode = 'decimal';
   const keyLabel = linked ? 'Enter' : /Mac/.test(navigator.platform) ? '⌘ Enter' : 'Ctrl Enter';
-  const hint = keyLabel + ' to finish  ·  Esc to cancel';
+  const hint = touch ? '' : keyLabel + ' to finish  ·  Esc to cancel';
   const events = new AbortController();
   const options = { signal: events.signal };
-  inlineSession = { id, key: key(), editor, input, help, original: copy.value, events };
+  // Style changes made from the tool bar are previewed here and applied on
+  // commit, so cancelling leaves the layer as it was.
+  const edits = [];
+  let bar, pop, popKind, afterFocus, cur = l;
+  inlineSession = { id, key: key(), editor, input, help, original: copy.value, events, edits };
   let group = $('poster').querySelector('[data-layer="' + CSS.escape(id) + '"]');
   let rows = [],
     dragFrom,
@@ -177,14 +199,16 @@ function beginInline(id) {
     try {
       // Render just this layer. Large photos on other layers stay in place.
       const tmp = document.createElement('template');
-      tmp.innerHTML = render({ ...scene, layers: [{ ...l, text }] });
+      cur = { ...l };
+      for (const edit of edits) edit(cur);
+      tmp.innerHTML = render({ ...scene, layers: [{ ...cur, text }] });
       const updated = tmp.content.querySelector('[data-layer]');
       group.replaceWith(updated);
       group = updated;
       editor.classList.remove('nativeDraft');
-      rows = inlineRows(group, l, text, prefix.length);
+      rows = inlineRows(group, cur, text, prefix.length);
       if (tmp.content.querySelector('svg').dataset.overflow === 'true' && text.trim()) {
-        note = 'Text may not fit  ·  ' + hint;
+        note = 'Text may not fit' + (hint ? '  ·  ' + hint : '');
       }
     } catch (e) {
       // Let the user see and correct unsupported glyphs, including IME drafts.
@@ -205,10 +229,29 @@ function beginInline(id) {
     const row = nearest(rows, (r) => Math.abs(r.top + r.h / 2 - p.y));
     return nearest(row.points, (q) => Math.abs(q.x - p.x)).i;
   }
+  let lastTap;
+  function selectWord(i) {
+    const word = [...input.value.matchAll(/\S+/gu)].find(
+      (w) => w.index <= i && w.index + w[0].length >= i,
+    );
+    if (word) select(word.index, word.index + word[0].length);
+  }
   input.onpointerdown = (e) => {
     if (!rows.length || e.button !== 0) return;
     e.preventDefault();
     const i = pointer(e);
+    if (e.pointerType === 'touch') {
+      // A second quick tap in the same place picks the word, as on a phone.
+      const again =
+        lastTap &&
+        e.timeStamp - lastTap.t < 380 &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 28;
+      lastTap = again ? null : { t: e.timeStamp, x: e.clientX, y: e.clientY };
+      if (again) {
+        dragFrom = undefined;
+        return selectWord(i);
+      }
+    }
     dragFrom = e.shiftKey ? anchor() : i;
     input.setPointerCapture(e.pointerId);
     select(dragFrom, i);
@@ -217,12 +260,7 @@ function beginInline(id) {
     if (rows.length && input.hasPointerCapture(e.pointerId)) select(dragFrom, pointer(e));
   };
   input.ondblclick = (e) => {
-    if (!rows.length) return;
-    const i = pointer(e);
-    const word = [...input.value.matchAll(/\S+/gu)].find(
-      (w) => w.index <= i && w.index + w[0].length >= i,
-    );
-    if (word) select(word.index, word.index + word[0].length);
+    if (rows.length) selectWord(pointer(e));
   };
   input.onkeydown = (e) => {
     if (e.isComposing || e.keyCode === 229) return;
@@ -256,14 +294,21 @@ function beginInline(id) {
   };
   input.oninput = preview;
   input.onkeyup = showSelection;
-  input.onblur = () => stopInline();
+  input.onblur = (e) => {
+    // Tapping a tool keeps the keyboard up. Anything else that takes focus finishes.
+    if (bar?.contains(e.relatedTarget) || pop?.contains(e.relatedTarget)) {
+      input.focus({ preventScroll: true });
+      return;
+    }
+    stopInline();
+  };
   input.addEventListener('selectionchange', showSelection, options);
   document.addEventListener('selectionchange', showSelection, options);
   // Canvas gestures prevent native blur. Commit before they switch selection.
   document.addEventListener(
     'pointerdown',
     (e) => {
-      if (editor.contains(e.target)) return;
+      if (editor.contains(e.target) || bar?.contains(e.target) || pop?.contains(e.target)) return;
       const target = e.target.closest('#hit .target');
       stopInline();
       if ($('modal').open) {
@@ -285,7 +330,196 @@ function beginInline(id) {
     },
     { ...options, capture: true },
   );
+  if (touch) {
+    input.oncontextmenu = (e) => e.preventDefault();
+    const tool = (id, ic, word, label) =>
+      '<button type="button" id="' + id + '" aria-label="' + label + '">' + icon(ic) +
+      '<span>' + word + '</span></button>';
+    bar = document.createElement('div');
+    bar.id = 'inlineBar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Text tools');
+    bar.innerHTML =
+      '<div class="inlineTools">' +
+      tool('inlineFont', 'text', 'Font', 'Choose a font') +
+      tool('inlineSmaller', 'minus', 'Smaller', 'Make text smaller') +
+      tool('inlineBigger', 'plus', 'Bigger', 'Make text bigger') +
+      tool('inlineColour', 'swatch', 'Colour', 'Change colour') +
+      tool('inlineAlign', 'left', 'Align', 'Change alignment') +
+      '</div><button type="button" id="inlineDone" class="primary" aria-label="Done editing">Done</button>';
+    pop = document.createElement('div');
+    pop.id = 'inlinePop';
+    pop.hidden = true;
+    pop.setAttribute('role', 'group');
+    document.body.append(pop, bar);
+    inlineSession.bar = bar;
+    inlineSession.pop = pop;
+    // Keep the keyboard up while a tool is used.
+    for (const el of [bar, pop]) {
+      el.addEventListener('pointerdown', (e) => e.preventDefault());
+      el.addEventListener('mousedown', (e) => e.preventDefault());
+    }
+    const refocus = () => input.focus({ preventScroll: true });
+    // Pan the page, and zoom out if needed, so the text stays above the keyboard
+    // and the tools. Never zoom in, and never move text that is already in view.
+    function keepVisible() {
+      const b = board();
+      if (!b || phoneSheet.isOpen()) return;
+      const vv = window.visualViewport,
+        vr = view.getBoundingClientRect(),
+        H = view.clientHeight,
+        W = view.clientWidth;
+      const top = vv?.offsetTop ?? 0,
+        low = top + (vv?.height ?? innerHeight) - bar.offsetHeight - (pop.hidden ? 0 : pop.offsetHeight + 6) - 8;
+      const toolbar = $('canvasBar');
+      const chrome = toolbar.offsetTop < H / 2 ? toolbar.offsetTop + toolbar.offsetHeight + 36 : 36;
+      const freeTop = Math.max(chrome, top - vr.top + 8),
+        freeBottom = low - vr.top;
+      if (freeBottom - freeTop < 60) return;
+      const r = bounds(cur);
+      const need = Math.min((freeBottom - freeTop) / (r.h * 1.2), (W - 24) / Math.max(1, r.w));
+      const z = cam.z > need ? Math.max(0.15, need) : cam.z;
+      const cx = b.x + r.x + r.w / 2,
+        cy = b.y + r.y + r.h / 2;
+      const y0 = (cy - cam.y) * z + H / 2 - (r.h * z) / 2;
+      const x0 = (cx - cam.x) * z + W / 2 - (r.w * z) / 2;
+      let moved = z !== cam.z;
+      if (moved || y0 < freeTop || y0 + r.h * z > freeBottom) {
+        cam.y = cy - ((freeTop + freeBottom) / 2 - H / 2) / z;
+        moved = true;
+      }
+      if (x0 < 8 || x0 + r.w * z > W - 8) {
+        cam.x = cx;
+        moved = true;
+      }
+      if (!moved) return;
+      cam.auto = false;
+      cam.z = z;
+      camera();
+    }
+    function layout() {
+      const vv = window.visualViewport;
+      const w = vv?.width ?? innerWidth,
+        h = vv?.height ?? innerHeight,
+        x = vv?.offsetLeft ?? 0,
+        y = vv?.offsetTop ?? 0;
+      // With the keyboard up, the home-indicator gap is behind it.
+      bar.classList.toggle('keyboard', innerHeight - h > 120);
+      bar.style.left = x + 'px';
+      bar.style.width = w + 'px';
+      bar.style.top = y + h - bar.offsetHeight + 'px';
+      if (!pop.hidden) {
+        pop.style.left = x + 8 + 'px';
+        pop.style.width = w - 16 + 'px';
+        pop.style.top = y + h - bar.offsetHeight - pop.offsetHeight - 6 + 'px';
+      }
+      keepVisible();
+    }
+    let frame = 0;
+    const later = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    };
+    window.visualViewport?.addEventListener('resize', later, options);
+    window.visualViewport?.addEventListener('scroll', later, options);
+    window.addEventListener('orientationchange', later, options);
+    events.signal.addEventListener('abort', () => cancelAnimationFrame(frame));
+    function sync() {
+      const align = $('inlineAlign');
+      align.innerHTML = icon(cur.align || 'center') + '<span>Align</span>';
+      for (const [id, name] of [['inlineFont', 'font'], ['inlineColour', 'colour']]) {
+        $(id).setAttribute('aria-expanded', String(popKind === name && !pop.hidden));
+        $(id).classList.toggle('active', popKind === name && !pop.hidden);
+      }
+      if (pop.hidden) return;
+      if (popKind === 'font')
+        pop.innerHTML = typefaces
+          .map(([face, name]) =>
+            '<button type="button" role="radio" aria-checked="' + (cur.font === face) + '" data-face="' +
+            face + '">' + esc(name) + (cur.font === face ? icon('check') : '') + '</button>')
+          .join('');
+      else {
+        const paints = [...new Set(['#231F29', '#FFFFFF', cur.fill, ...pagePaints()].map((c) => c.toUpperCase()))].slice(0, 12);
+        pop.innerHTML = paints
+          .map((c) =>
+            '<button type="button" class="swatch" role="radio" aria-checked="' +
+            (cur.fill?.toUpperCase() === c) + '" aria-label="Colour ' + c + '" data-paint="' + c +
+            '" style="--paint:' + c + '"></button>')
+          .join('');
+      }
+    }
+    function restyle(edit) {
+      edits.push(edit);
+      preview();
+      sync();
+      layout();
+    }
+    function toggle(kind) {
+      popKind = popKind === kind && !pop.hidden ? '' : kind;
+      pop.hidden = !popKind;
+      sync();
+      layout();
+    }
+    act('inlineFont', () => toggle('font'));
+    act('inlineColour', () => toggle('colour'));
+    // Size in the inspector is a maximum, and text also shrinks to fit its box.
+    // Step it until the text visibly changes, so a tap always does something.
+    function resize(factor) {
+      const was = rows[0]?.h;
+      let px = cur.px,
+        kept = false;
+      for (let i = 0; i < 30 && !kept; i++) {
+        px = clamp(Math.round(px * factor), 12, 1600);
+        const size = px;
+        edits.push((a) => (a.px = size));
+        preview();
+        const now = rows[0]?.h;
+        kept = !was || !now || (factor < 1 ? now < was * 0.97 : now > was * 1.03);
+        if (!kept) edits.pop();
+        if (px === 12 || px === 1600) break;
+      }
+      preview();
+      sync();
+      layout();
+      if (!kept && factor > 1) toast('Text fills its box. Make the box bigger to grow it.');
+    }
+    act('inlineSmaller', () => resize(0.9));
+    act('inlineBigger', () => resize(1.1));
+    act('inlineAlign', () => {
+      const next = { left: 'center', center: 'right', right: 'left' }[cur.align || 'center'];
+      restyle((a) => (a.align = next));
+    });
+    act('inlineDone', () => stopInline());
+    pop.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b?.dataset.face) restyle((a) => setTypeface(a, b.dataset.face));
+      else if (b?.dataset.paint) restyle((a) => (a.fill = b.dataset.paint));
+    };
+    // The editor leaves the camera where the keyboard needs it, then puts it back.
+    const page = key();
+    inlineSession.restore = () => {
+      if (key() === page && cam.id === saved.id) {
+        Object.assign(cam, saved);
+        camera();
+      }
+    };
+    afterFocus = () => {
+      sync();
+      layout();
+    };
+    sync();
+    // On iOS the keyboard opens only when focus happens inside the tap that
+    // began editing. If the tap was a pointer event, the matching touch end or
+    // click is another chance. Nothing here waits.
+    const rescue = () => {
+      if (inlineSession?.input === input && document.activeElement !== input) refocus();
+    };
+    document.addEventListener('touchend', rescue, { ...options, capture: true, once: true });
+    document.addEventListener('click', rescue, { ...options, capture: true, once: true });
+  }
   preview();
   input.focus({ preventScroll: true });
   select(0, input.value.length);
+  // Layout happens after focus, so the keyboard request is not delayed.
+  afterFocus?.();
 }
