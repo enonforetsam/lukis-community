@@ -1,0 +1,35 @@
+/* Drag handle for the floating bar (see bar-move.js). */
+#onObject .barGrip {
+  min-width: 18px;
+  width: 18px;
+  padding: 0;
+  margin-right: -2px;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0.65;
+}
+#onObject .barGrip:hover,
+#onObject .barGrip:focus-visible,
+#onObject.placed .barGrip {
+  opacity: 1;
+}
+#onObject .barGrip .icon {
+  width: 14px;
+  height: 18px;
+  stroke-width: 3.4;
+}
+#onObject.placed .barGrip {
+  color: var(--action);
+}
+#onObject.moving,
+#onObject.moving .barGrip {
+  cursor: grabbing;
+}
+#onObject.moving {
+  user-select: none;
+}
+@media (max-width: 540px) {
+  #onObject .barGrip {
+    display: none;
+  }
+}

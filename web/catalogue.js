@@ -5,11 +5,23 @@ const collectionState = {
   page: 'Browse', style: 'All', detail: false, pack: null, similar: null,
   sets: null, byId: new Map(), all: [], observer: null,
 };
+async function prepareCatalogue() {
+  const block = $('pack-index');
+  if (block?.dataset.compression !== 'gzip') return;
+  const source = dec.decode(await decodeWasm(block.textContent));
+  JSON.parse(source);
+  block.textContent = source;
+  block.type = 'application/json';
+  delete block.dataset.compression;
+}
 const keywordGroups = [
   'birthday hari-jadi hari-lahir kek-birthday', 'wedding kenduri nikah perkahwinan kahwin pengantin',
   'delivery penghantaran hantar courier kurier', 'commerce perniagaan business niaga',
   'discount diskaun sale promosi promotion promo jualan murah', 'shopping beli belanja',
   'food makanan makan', 'drink drinks minuman minum', 'rice nasi', 'soup sup', 'tea teh',
+  'kuih kueh', 'mee mi',
+  'ginger-root halia', 'garlic bawang-putih', 'salt garam', 'crab ketam', 'squid sotong',
+  'curry-leaf curry-leaves daun-kari',
   'coffee kopi latte espresso', 'cafe kafe kopitiam', 'menu hidangan restaurant restoran',
   'cat kucing kitty kitten', 'dog anjing puppy', 'rabbit arnab', 'fish ikan',
   'bird burung', 'chicken ayam', 'beef daging', 'duck itik', 'horse kuda', 'tiger harimau',
@@ -41,6 +53,7 @@ for (const group of keywordGroups) {
   const keys = group.split(' ').map((key) => key.replaceAll('-', ' '));
   for (const key of keys) assetAliases.set(key, keys);
 }
+const maxAliasWords = Math.max(...[...assetAliases.keys()].map(key => key.split(' ').length));
 const assetWords = (value) => searchText(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 function readAssetList(key) {
@@ -152,7 +165,9 @@ async function insertAsset(item, point) {
     if (!item.pack.native && !item.body && !item.svg) await openCollection(item.pack);
     if (doc !== project || key() !== target) return;
     const before = design().layers.length;
-    if (item.photo) await placePhoto(item.photo, point);
+    if (item.photo) {
+      if (!await placePhoto(item.photo, point)) return;
+    }
     else if (item.symbol) element('icon', item.symbol + '-regular', point);
     else placeElement(item, point);
     if (doc === project && key() === target && design().layers.length > before)
@@ -163,9 +178,14 @@ async function insertAsset(item, point) {
 function assetSearch(value, candidates = collectionState.all, limit) {
   const query = assetWords(value);
   if (!query) return candidates;
-  const words = [...new Set(query.split(' '))];
-  const phrases = assetAliases.get(query);
-  const lookups = (phrases ? [query] : words).map((word) =>
+  const words = query.split(' '), groups = [];
+  for (let i = 0; i < words.length;) {
+    let end = Math.min(words.length, i + maxAliasWords);
+    while (end > i + 1 && !assetAliases.has(words.slice(i, end).join(' '))) end--;
+    groups.push(words.slice(i, end).join(' '));
+    i = end;
+  }
+  const lookups = [...new Set(groups)].map((word) =>
     (assetAliases.get(word) || [word]).map((term) => ' ' + term + ' '));
   const scores = [];
   for (const item of candidates) {
@@ -250,7 +270,11 @@ function elementOptions(options) {
     };
   }
   if (focused) {
-    act('clearScope', () => changeCollectionPage(state.pack ? 'Packs' : 'Browse'));
+    act('clearScope', () => {
+      const page = state.pack ? 'Packs' : 'Browse';
+      changeCollectionPage(page);
+      options.querySelector('[data-view="' + page + '"]').focus({ preventScroll: true });
+    });
     $('query').placeholder = 'Search this selection';
   } else {
     on('elementfilter', (v) => { filterBy = v; tiles(); });
@@ -282,6 +306,9 @@ function catalogueSection(parent, text, action, run) {
 function assetDetails(item) {
   const pack = item.pack;
   const saved = favourites.includes(item.id);
+  const opener = document.activeElement;
+  const position = [...$('tiles').querySelectorAll('[data-element]')]
+    .findIndex(cell => cell.dataset.element === item.id);
   dialog(item.name,
     '<div class="assetDetail"><img id="assetDetailArt" alt=""><div><strong>' +
     esc(pack.name) + '</strong><p>' + esc([item.style, item.photo?.author || pack.author, pack.license].join(' · ')) +
@@ -295,14 +322,25 @@ function assetDetails(item) {
   act('saveAsset', () => {
     rememberAsset('saved', favourites, item.id, saved);
     closeDialog();
-    if (collectionState.page === 'Saved') tiles();
+    if (collectionState.page === 'Saved') {
+      tiles();
+      let cells = $('tiles').querySelectorAll('.assetCell');
+      const more = $('tiles').querySelector('.moreAssets');
+      while (cells.length <= position && more && !more.hidden) {
+        more.click();
+        cells = $('tiles').querySelectorAll('.assetCell');
+      }
+      const cell = cells[Math.min(Math.max(position, 0), cells.length - 1)];
+      (cell?.querySelector(opener.classList.contains('assetInfo') ? '.assetInfo' : '[data-element]') ||
+        $('clearFilters')).focus();
+    }
     else for (const cell of $('tiles').querySelectorAll('[data-element]')) {
       if (cell.dataset.element === item.id) cell.parentElement.classList.toggle('isSaved', !saved);
     }
     toast(saved ? 'Removed from saved' : 'Saved to Elements');
   });
-  act('seePack', () => { closeDialog(); changeCollectionPage('Browse', pack); });
-  act('assetSimilar', () => { closeDialog(); changeCollectionPage('Browse', null, item); });
+  act('seePack', () => { closeDialog(); changeCollectionPage('Browse', pack); $('clearScope').focus(); });
+  act('assetSimilar', () => { closeDialog(); changeCollectionPage('Browse', null, item); $('clearScope').focus(); });
 }
 
 function observeAssetThumb(img, item) {
@@ -378,7 +416,7 @@ function noAssets(list, title, description = 'Try a different word, type or styl
     '</p><button id="clearFilters" class="border">' + (q || filterBy !== 'All' ||
       collectionState.style !== 'All' ? 'Clear filters' : 'Browse elements') + '</button>';
   list.append(empty);
-  act('clearFilters', () => changeCollectionPage('Browse'));
+  act('clearFilters', () => { changeCollectionPage('Browse'); $('query').focus(); });
 }
 
 function renderAssetResults(list, card, items, title) {
@@ -417,6 +455,9 @@ function previewGroup(list, card, title, items, limit, open) {
   };
   const head = catalogueSection(list, title, 'See all ' + items.length.toLocaleString('en'),
     items.length > limit ? toggle : null);
+  // Keep offscreen buttons in tab order without laying out every preview.
+  grid.style.contentVisibility = 'auto';
+  grid.style.containIntrinsicHeight = 'auto 180px';
   if (!open && head.lastChild?.tagName === 'BUTTON') head.lastChild.setAttribute('aria-expanded', 'false');
   for (const item of items.slice(0, limit)) assetCell(grid, card, item);
   list.append(grid);
@@ -474,8 +515,8 @@ function elementTiles(list, card) {
 function featuredAssets(category, items) {
   const highlights = {
     Shapes: ['rect','ellipse','burst','flower','star','heart','arch','diamond'],
-    Malaysia: ['my-sate-ayam-food-truck', 'my-kopi-o-cup', 'my-rumah-kampung-hills',
-      'my-bunga-raya-sprig', 'nasi-lemak', 'my-beca-transport'],
+    Malaysia: ['my-sate-ayam-food-truck', 'my-makan-kopitiam-cup', 'my-rumah-kampung-hills',
+      'my-bunga-raya-sprig', 'nasi-lemak', 'my-warisan-moon-kite'],
     Events: ['event-raya-pelita','event-birthday-birthday-cake','event-lunar-tanglung-merah',
       'event-wedding-engagement-ring','event-deepavali-diya','event-ramadan-masjid'],
     Stickers: ['fluent-tiger', 'fluent-ice-cream', 'cassette', 'hibiscus', 'fluent-rocket', 'cup'],

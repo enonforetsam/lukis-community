@@ -59,23 +59,29 @@ fs.mkdirSync(dest('.'), { recursive: true });
     for (const width of [1440, 1231, 1101, 981, 781, 768, 671, 670, 452, 390, 357, 320]) {
       await stage(width);
       assert(await p.isVisible('#redo'));
-      if (width >= 375) assert(await p.isVisible('#commands'));
-      const bounds = await p.evaluate(() =>
-        ['export', 'studioTools', 'project'].map((id) => {
+      const phone = width <= 540;
+      if (phone) {
+        assert(!(await p.isVisible('#studioTools')));
+        await p.click('#project');
+        assert(await p.isVisible('#phSearch'));
+      } else assert(await p.isVisible('#commands'));
+      const bounds = await p.evaluate((toolsId) =>
+        ['export', toolsId, 'project'].map((id) => {
           const { x, width, right } = $(id).getBoundingClientRect();
           return [x, width, right];
         }),
+        phone ? 'phStudio' : 'studioTools',
       );
       assert(
         bounds.every(([x, w, right]) => x >= 0 && w > 0 && right <= width),
         width + ' header ' + JSON.stringify(bounds),
       );
       if ([1440, 390, 320].includes(width)) {
-        await p.click('#studioTools');
+        await p.click(phone ? '#phStudio' : '#studioTools');
         await fits();
         if (width !== 320) await snap('tools-' + width);
         await close();
-      }
+      } else if (phone) await close();
     }
     await stage(1440);
     await p.reload();

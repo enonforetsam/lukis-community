@@ -11,7 +11,14 @@ let draftPhotos = new Map(),
   draftPending,
   draftWriting;
 let draftTick,
-  draftSequence = 0;
+  draftSequence = 0,
+  draftSavedSequence = 0;
+
+// The local checkpoint can already be durable while its IndexedDB mirror is
+// writing. Conversely, a failed photo save has no queued job but is still dirty.
+function draftIsSaved() {
+  return draftSequence === draftSavedSequence;
+}
 
 function draftDB() {
   if (!draftConnection)
@@ -156,18 +163,40 @@ function draftPublish(marker, inline) {
     throw e;
   }
   versionLastWrite = marker;
+  draftSavedSequence = draftSequence;
   if (typeof syncGuestFrames === 'function') syncGuestFrames();
 }
 
-function draftStatus(message = '', pending = false) {
+let phoneWarningShown = false;
+function draftStatus(message = '', pending = false, cause) {
   const status = $('status');
-  if (message && status.title !== message) toast(message);
+  const blocked = message.startsWith('Could not save locally.') && matchMedia('(max-width: 540px)').matches;
+  if (blocked && !phoneWarningShown) {
+    phoneWarningShown = true;
+    const banner = document.createElement('div');
+    banner.id = 'draftBanner';
+    banner.setAttribute('role', 'alert');
+    const reason = cause?.name === 'QuotaExceededError' ? phoneWord('Browser storage is full.', 'Storan pelayar penuh.') :
+      cause?.name === 'SecurityError' || cause?.message === 'blocked' ? phoneWord('This browser blocked storage.', 'Pelayar ini menyekat storan.') :
+      phoneWord('This browser could not save your work.', 'Pelayar ini tidak dapat menyimpan kerja anda.');
+    banner.innerHTML = `<span>${reason}</span><button class="primary">${phoneWord('Save project','Simpan projek')}</button>`;
+    banner.querySelector('button').onclick = () => { $('save').click(); banner.remove(); };
+    document.querySelector('header').after(banner);
+  } else if (!blocked && message && status.title !== message) toast(message);
+  if (!message && !pending) $('draftBanner')?.remove();
   status.classList.toggle('unsaved', !!message);
+  status.dataset.state = message ? 'warn' : pending ? 'saving' : 'saved';
+  // Phones show a short word under the icon. The long form stays on desktop.
   status.innerHTML = message
-    ? 'Save to file'
+    ? '<span class="statusSave" role="button" tabindex="0">Save<span class="long"> to file</span></span>'
     : pending
-      ? 'Saving…'
-      : icon('check') + '<span>Saved locally</span>';
+      ? '<i class="busy"></i>Saving…'
+      : icon('check') + '<span>Saved<span class="long"> locally</span></span>';
+  if (!message && !pending) {
+    status.classList.remove('fresh');
+    void status.offsetWidth;
+    status.classList.add('fresh');
+  }
   status.title =
     message ||
     (pending
@@ -200,6 +229,9 @@ function draftRetire(db, token, keep) {
       for (const [, , , id] of get.result.images)
         if (!keep.has(id)) tx.objectStore('photos').delete(id);
     };
+    // A reload can abort cleanup even after the new marker is durable.
+    // Join the transaction on flush, without invalidating the new save on abort.
+    return new Promise(resolve => { tx.oncomplete = tx.onabort = () => resolve(); });
   } catch {} // Obsolete records do not affect the committed draft.
 }
 
@@ -228,18 +260,19 @@ async function draftWrite(job) {
     });
     staged = true;
     if (stale()) {
-      draftRetire(db, token, new Set(draftPhotos.values()));
+      await draftRetire(db, token, new Set(draftPhotos.values()));
       return false;
     }
     versionCheckSave();
     if (inline === null) draftPublish(JSON.stringify({ ...ref, token, indexed: true }), null);
-    draftRetire(db, draftStored, new Set(photos.values()));
+    const retired = draftRetire(db, draftStored, new Set(photos.values()));
     draftStored = token;
     draftPhotos = photos;
     if (inline === null) draftStatus();
+    await retired;
     return true;
   } catch (err) {
-    if (staged) draftRetire(db, token, new Set(draftPhotos.values()));
+    if (staged) await draftRetire(db, token, new Set(draftPhotos.values()));
     if (stale()) return false;
     if (inline !== null) return true; // Already saved in the local checkpoint.
     try {
@@ -248,7 +281,7 @@ async function draftWrite(job) {
       draftStatus();
       return true;
     } catch (error) {
-      draftStatus(draftWarning(error));
+      draftStatus(draftWarning(error), false, error);
       return false;
     }
   }
@@ -256,13 +289,24 @@ async function draftWrite(job) {
 
 async function flushAutosave() {
   clearTimeout(draftTick);
-  if (draftWriting) return;
-  while (draftPending) {
+  // Join the running transaction instead of returning early to Restart. An
+  // edit during that transaction may have queued a more recent revision.
+  while (draftWriting || draftPending) {
+    if (draftWriting) {
+      await draftWriting.done;
+      continue;
+    }
     const job = (draftWriting = draftPending);
     draftPending = null;
-    job.resolve(await draftWrite(job));
-    draftWriting = null;
+    let saved = false;
+    try {
+      saved = await draftWrite(job);
+    } finally {
+      draftWriting = null;
+      job.resolve(saved);
+    }
   }
+  return draftIsSaved();
 }
 
 function save() {
@@ -279,6 +323,7 @@ function save() {
     versionCheckSave();
     if (versionStarting) {
       versionStarting = false;
+      draftSavedSequence = sequence;
       draftStatus();
       return true;
     }
@@ -297,14 +342,14 @@ function save() {
     draftStatus('', inline === null);
     // Fold bursts of changes into one background write, away from the
     // pointer/keyboard callback. One outstanding transaction at most.
-    const done = new Promise((resolve) => {
-      draftPending = { sequence, ref, token, inline, resolve };
-    });
+    const job = { sequence, ref, token, inline };
+    job.done = new Promise((resolve) => { job.resolve = resolve; });
+    draftPending = job;
     clearTimeout(draftTick);
     draftTick = setTimeout(flushAutosave, 0);
-    return inline === null ? done : true;
+    return inline === null ? job.done : true;
   } catch (e) {
-    draftStatus(draftWarning(e));
+    draftStatus(draftWarning(e), false, e);
     return false;
   }
 }
@@ -313,10 +358,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') flushAutosave();
 });
 window.addEventListener('beforeunload', (event) => {
-  if (
-    (draftPending || draftWriting)?.inline !== null &&
-    (draftPending || draftWriting)?.sequence === draftSequence
-  ) {
+  if (!draftIsSaved()) {
     flushAutosave();
     event.preventDefault();
     event.returnValue = true;

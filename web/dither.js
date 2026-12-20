@@ -114,12 +114,15 @@ function showDither() {
     // tile directly at thumbnail size would change its coverage as we resize.
     const request = ++generation;
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(async () => {
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(paintPreview);
+    });
+    async function paintPreview() {
       const current = () => request === generation && preview.isConnected && $('modal').open;
       if (!current()) return;
       const image = new Image();
       try {
-        image.src = thumbSvg(render({ ...original, dither: comparing ? undefined : next }));
+        image.src = thumbSvg(render({ ...original, dither: comparing ? undefined : next }, true));
         await image.decode();
         if (!current()) return;
         preview.setAttribute(
@@ -130,7 +133,7 @@ function showDither() {
       } catch {
         if (current()) error('Could not preview this design. Close Dither and try again.');
       }
-    });
+    }
   }
   function commit(effect) {
     if (key() !== id || !versionEqual(design(), original)) {

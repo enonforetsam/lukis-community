@@ -6,6 +6,32 @@ let inlineSession = null;
 // on-screen keyboard instead of keyboard shortcuts.
 const touchEdit = () => narrow() || matchMedia('(pointer: coarse)').matches;
 
+function parkInline() {
+  const s = inlineSession;
+  if (!s || s.parked) return;
+  s.parked = true;
+  s.range = [s.input.selectionStart, s.input.selectionEnd, s.input.selectionDirection];
+  s.editor.style.visibility = 'hidden';
+  s.help.hidden = true;
+  $('modal').addEventListener('close', () => {
+    // Dialog owners may restore their trigger's focus during the same close event.
+    setTimeout(() => { if (inlineSession === s) resumeInline(); }, 0);
+  }, { once: true, signal: s.events.signal });
+}
+
+function resumeInline() {
+  const s = inlineSession;
+  if (!s?.parked || $('modal').open) return;
+  if (s.key !== key() || s.id !== selected) return stopInline(false);
+  s.editor.style.visibility = '';
+  s.help.hidden = false;
+  s.refresh();
+  if (inlineSession !== s) return;
+  s.input.focus({ preventScroll: true });
+  s.input.setSelectionRange(...s.range);
+  s.parked = false;
+}
+
 function stopInline(commit = true) {
   const s = inlineSession;
   if (!s) return;
@@ -49,7 +75,7 @@ function inlineRows(group, l, text, prefix) {
     return [{ top: (l.h - h) / 2, h, points: [{ i: 0, x }] }];
   }
   const scale = rows[0].transform.baseVal.getItem(1).matrix.a;
-  const em = scale * (l.font === 'condensed' ? 2048 : 1000);
+  const em = scale * (faceUnits[l.font] || 1000);
   const ascent = Math.max(
     em * 0.67,
     ...rows.map((g) => {
@@ -93,11 +119,11 @@ function inlineRows(group, l, text, prefix) {
   });
 }
 
-function beginInline(id) {
+function beginInline(id, clickAt) {
   if (inlineSession?.id === id) return;
   stopInline();
-  const scene = design();
-  const l = scene.layers.find((a) => a.id === id);
+  let scene = design();
+  let l = scene.layers.find((a) => a.id === id);
   if (!l || l.hidden || l.locked || !['text', 'button'].includes(l.kind)) return;
   const touch = touchEdit();
   // Close any sheet first, so the page and the keyboard have the screen.
@@ -106,7 +132,7 @@ function beginInline(id) {
   if (cam.z < 0.14) centerBoard();
   const saved = touch ? { x: cam.x, y: cam.y, z: cam.z, auto: cam.auto, id: cam.id } : null;
   pick(id);
-  const copy = $('copyText');
+  let copy = $('copyText');
   if (!copy) return;
   const linked =
     ['title', 'cta', 'price'].includes(id) || (id === 'restaurant-name' && !!row().restaurantKit);
@@ -145,7 +171,7 @@ function beginInline(id) {
   // commit, so cancelling leaves the layer as it was.
   const edits = [];
   let bar, pop, popKind, afterFocus, cur = l;
-  inlineSession = { id, key: key(), editor, input, help, original: copy.value, events, edits };
+  const session = inlineSession = { id, key: key(), editor, input, help, original: copy.value, events, edits };
   let group = $('poster').querySelector('[data-layer="' + CSS.escape(id) + '"]');
   let rows = [],
     dragFrom,
@@ -208,7 +234,7 @@ function beginInline(id) {
       editor.classList.remove('nativeDraft');
       rows = inlineRows(group, cur, text, prefix.length);
       if (tmp.content.querySelector('svg').dataset.overflow === 'true' && text.trim()) {
-        note = 'Text may not fit' + (hint ? '  ·  ' + hint : '');
+        note = touch ? phoneWord('Text may not fit', 'Teks mungkin tidak muat') : 'Text may not fit' + (hint ? '  ·  ' + hint : '');
       }
     } catch (e) {
       // Let the user see and correct unsupported glyphs, including IME drafts.
@@ -220,6 +246,15 @@ function beginInline(id) {
     if (help.textContent !== note) help.textContent = note;
     showSelection();
   }
+  session.refresh = () => {
+    scene = design();
+    l = scene.layers.find((a) => a.id === id);
+    copy = $('copyText');
+    group = $('poster').querySelector('[data-layer="' + CSS.escape(id) + '"]');
+    if (!l || !copy || !group) return stopInline(false);
+    position(editor, l);
+    preview();
+  };
   function select(a, b) {
     input.setSelectionRange(Math.min(a, b), Math.max(a, b), b < a ? 'backward' : 'forward');
     showSelection();
@@ -229,7 +264,7 @@ function beginInline(id) {
     const row = nearest(rows, (r) => Math.abs(r.top + r.h / 2 - p.y));
     return nearest(row.points, (q) => Math.abs(q.x - p.x)).i;
   }
-  let lastTap;
+  let lastTap, clicks;
   function selectWord(i) {
     const word = [...input.value.matchAll(/\S+/gu)].find(
       (w) => w.index <= i && w.index + w[0].length >= i,
@@ -239,6 +274,7 @@ function beginInline(id) {
   input.onpointerdown = (e) => {
     if (!rows.length || e.button !== 0) return;
     e.preventDefault();
+    if (document.activeElement !== input) input.focus({ preventScroll: true });
     const i = pointer(e);
     if (e.pointerType === 'touch') {
       // A second quick tap in the same place picks the word, as on a phone.
@@ -250,6 +286,16 @@ function beginInline(id) {
       if (again) {
         dragFrom = undefined;
         return selectWord(i);
+      }
+    } else {
+      const again =
+        clicks &&
+        e.timeStamp - clicks.t < 420 &&
+        Math.hypot(e.clientX - clicks.x, e.clientY - clicks.y) < 6;
+      clicks = { t: e.timeStamp, x: e.clientX, y: e.clientY, n: again ? clicks.n + 1 : 1 };
+      if (clicks.n > 1 && !e.shiftKey) {
+        dragFrom = undefined;
+        return clicks.n === 2 ? selectWord(i) : select(0, input.value.length);
       }
     }
     dragFrom = e.shiftKey ? anchor() : i;
@@ -264,7 +310,12 @@ function beginInline(id) {
   };
   input.onkeydown = (e) => {
     if (e.isComposing || e.keyCode === 229) return;
-    if (e.key === 'Escape' || (e.key === 'Enter' && (linked || e.ctrlKey || e.metaKey))) {
+    // On touch the text tools bar takes Tab (see its keydown handler below).
+    if (e.key === 'Tab' && !e.shiftKey && !session.bar) {
+      e.preventDefault();
+      parkInline();
+      $('studioTools').focus({ preventScroll: true });
+    } else if (e.key === 'Escape' || (e.key === 'Enter' && (linked || e.ctrlKey || e.metaKey))) {
       e.preventDefault();
       e.stopPropagation();
       stopInline(e.key !== 'Escape');
@@ -294,21 +345,37 @@ function beginInline(id) {
   };
   input.oninput = preview;
   input.onkeyup = showSelection;
-  input.onblur = (e) => {
-    // Tapping a tool keeps the keyboard up. Anything else that takes focus finishes.
-    if (bar?.contains(e.relatedTarget) || pop?.contains(e.relatedTarget)) {
-      input.focus({ preventScroll: true });
-      return;
-    }
-    stopInline();
+  const inTools = (node) => bar?.contains(node) || pop?.contains(node);
+  const leave = (e) => {
+    if (e.relatedTarget === input || inTools(e.relatedTarget)) return;
+    if (e.relatedTarget === $('studioTools')) parkInline();
+    else if (!session.parked) stopInline();
   };
+  input.onblur = leave;
+  document.addEventListener('focusin', (e) => {
+    if (!session.parked || e.target === input || e.target === $('studioTools')) return;
+    if ($('modal').contains(e.target) && ($('studioList') || $('brandOnce'))) return;
+    stopInline();
+  }, options);
+  $('studioTools').addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !session.parked || $('modal').open) return;
+    e.preventDefault();
+    e.stopPropagation();
+    resumeInline();
+  }, options);
   input.addEventListener('selectionchange', showSelection, options);
   document.addEventListener('selectionchange', showSelection, options);
   // Canvas gestures prevent native blur. Commit before they switch selection.
   document.addEventListener(
     'pointerdown',
     (e) => {
-      if (editor.contains(e.target) || bar?.contains(e.target) || pop?.contains(e.target)) return;
+      if (inTools(e.target)) return;
+      if (editor.contains(e.target)) {
+        if (session.parked) resumeInline();
+        return;
+      }
+      if (e.target.closest('#studioTools')) return parkInline();
+      if (session.parked && $('modal').contains(e.target) && ($('studioList') || $('brandOnce'))) return;
       const target = e.target.closest('#hit .target');
       stopInline();
       if ($('modal').open) {
@@ -338,47 +405,90 @@ function beginInline(id) {
     bar = document.createElement('div');
     bar.id = 'inlineBar';
     bar.setAttribute('role', 'toolbar');
-    bar.setAttribute('aria-label', 'Text tools');
+    bar.setAttribute('aria-label', phoneWord('Text tools', 'Alat teks'));
     bar.innerHTML =
       '<div class="inlineTools">' +
-      tool('inlineFont', 'text', 'Font', 'Choose a font') +
-      tool('inlineSmaller', 'minus', 'Smaller', 'Make text smaller') +
-      tool('inlineBigger', 'plus', 'Bigger', 'Make text bigger') +
-      tool('inlineColour', 'swatch', 'Colour', 'Change colour') +
-      tool('inlineAlign', 'left', 'Align', 'Change alignment') +
-      '</div><button type="button" id="inlineDone" class="primary" aria-label="Done editing">Done</button>';
+      tool('inlineFont', 'text', phoneWord('Font','Fon'), phoneWord('Choose a font','Pilih fon')) +
+      tool('inlineSmaller', 'minus', phoneWord('Smaller','Kecil'), phoneWord('Make text smaller','Kecilkan teks')) +
+      tool('inlineBigger', 'plus', phoneWord('Bigger','Besar'), phoneWord('Make text bigger','Besarkan teks')) +
+      tool('inlineColour', 'swatch', phoneWord('Colour','Warna'), phoneWord('Change colour','Tukar warna')) +
+      tool('inlineAlign', 'left', phoneWord('Align','Jajar'), phoneWord('Change alignment','Tukar penjajaran')) +
+      '</div><button type="button" id="inlineDone" class="primary">' + phoneWord('Done','Siap') + '</button>';
     pop = document.createElement('div');
     pop.id = 'inlinePop';
     pop.hidden = true;
-    pop.setAttribute('role', 'group');
-    document.body.append(pop, bar);
+    pop.setAttribute('role', 'radiogroup');
+    help.classList.add('touchEdit');
+    help.style.bottom = 'auto';
+    document.body.append(help, bar, pop);
     inlineSession.bar = bar;
     inlineSession.pop = pop;
-    // Keep the keyboard up while a tool is used.
-    for (const el of [bar, pop]) {
-      el.addEventListener('pointerdown', (e) => e.preventDefault());
-      el.addEventListener('mousedown', (e) => e.preventDefault());
-    }
     const refocus = () => input.focus({ preventScroll: true });
+    const buttons = [...bar.querySelectorAll('button')];
+    const currentTool = () => bar.querySelector('[tabindex="0"]');
+    const checked = () => pop.querySelector('[tabindex="0"]');
+    function rove(button) {
+      for (const b of buttons) b.tabIndex = b === button ? 0 : -1;
+    }
+    rove(buttons[0]);
+    // The toolbar lives outside the canvas, after unrelated page controls.
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || e.shiftKey || e.isComposing) return;
+      e.preventDefault();
+      e.stopPropagation();
+      currentTool().focus();
+    });
+    for (const el of [bar, pop]) {
+      el.addEventListener('focusout', leave);
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (document.activeElement !== input) refocus();
+      });
+      el.addEventListener('mousedown', (e) => e.preventDefault());
+      el.onkeydown = (e) => {
+        e.stopPropagation();
+        const radio = el === pop;
+        const items = radio ? [...pop.children] : buttons;
+        const index = items.indexOf(e.target);
+        const step = { ArrowLeft: -1, ArrowRight: 1, ...(radio && { ArrowUp: -1, ArrowDown: 1 }) }[e.key];
+        if (step || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          const next = e.key === 'Home' ? items[0] : e.key === 'End' ? items.at(-1) :
+            items[(index + step + items.length) % items.length];
+          if (radio) next.click();
+          else {
+            if (popKind) toggle(popKind);
+            rove(next);
+          }
+          next.focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          if (popKind) {
+            currentTool().focus();
+            toggle(popKind);
+          } else stopInline(false);
+        } else if (e.key === 'Tab' && e.shiftKey && !radio) {
+          e.preventDefault();
+          refocus();
+        }
+      };
+    }
     // Pan the page, and zoom out if needed, so the text stays above the keyboard
     // and the tools. Never zoom in, and never move text that is already in view.
-    function keepVisible() {
+    function keepVisible(toolsTop, vr) {
       const b = board();
+      // An open phone sheet moves the camera itself (phone-sheet.js).
       if (!b || phoneSheet.isOpen()) return;
       const vv = window.visualViewport,
-        vr = view.getBoundingClientRect(),
         H = view.clientHeight,
         W = view.clientWidth;
-      const top = vv?.offsetTop ?? 0,
-        low = top + (vv?.height ?? innerHeight) - bar.offsetHeight - (pop.hidden ? 0 : pop.offsetHeight + 6) - 8;
-      const toolbar = $('canvasBar');
-      const chrome = toolbar.offsetTop < H / 2 ? toolbar.offsetTop + toolbar.offsetHeight + 36 : 36;
-      const freeTop = Math.max(chrome, top - vr.top + 8),
-        freeBottom = low - vr.top;
-      if (freeBottom - freeTop < 60) return;
+      const top = vv?.offsetTop ?? 0;
+      const freeTop = Math.max(8, top - vr.top + 8),
+        freeBottom = toolsTop - 8 - vr.top;
+      if (freeBottom <= freeTop) return;
       const r = bounds(cur);
       const need = Math.min((freeBottom - freeTop) / (r.h * 1.2), (W - 24) / Math.max(1, r.w));
-      const z = cam.z > need ? Math.max(0.15, need) : cam.z;
+      const z = Math.min(saved.z, need);
       const cx = b.x + r.x + r.w / 2,
         cy = b.y + r.y + r.h / 2;
       const y0 = (cy - cam.y) * z + H / 2 - (r.h * z) / 2;
@@ -397,68 +507,123 @@ function beginInline(id) {
       cam.z = z;
       camera();
     }
+    const heights = new Map();
     function layout() {
+      const barHeight = heights.get(bar);
+      if (!barHeight) return;
       const vv = window.visualViewport;
       const w = vv?.width ?? innerWidth,
         h = vv?.height ?? innerHeight,
         x = vv?.offsetLeft ?? 0,
         y = vv?.offsetTop ?? 0;
+      const vr = view.getBoundingClientRect();
+      const visible = y + h - Math.max(y, vr.top);
+      const warning = heights.get(help) ? heights.get(help) + 6 : 0;
+      const barTop = y + h - barHeight;
+      const toolsTop = barTop - (pop.hidden ? 0 : (heights.get(pop) || 0) + 6) - warning;
+      keepVisible(toolsTop, vr);
       // With the keyboard up, the home-indicator gap is behind it.
       bar.classList.toggle('keyboard', innerHeight - h > 120);
       bar.style.left = x + 'px';
       bar.style.width = w + 'px';
-      bar.style.top = y + h - bar.offsetHeight + 'px';
+      bar.style.top = barTop + 'px';
+      help.style.left = x + w / 2 + 'px';
+      help.style.maxWidth = w - 16 + 'px';
       if (!pop.hidden) {
+        // Leave room for the selected line above even a tall list and keyboard.
+        const room = Math.min(h * 0.4, visible - barHeight - warning - 92);
+        // A row needs 48px plus the ring and border on both sides. Two rows share an 8px gap.
+        const single = room < 114;
+        const changed = single !== pop.classList.contains('singleRow');
+        pop.classList.toggle('singleRow', single);
+        pop.style.maxHeight = Math.max(58, room) + 'px';
         pop.style.left = x + 8 + 'px';
         pop.style.width = w - 16 + 'px';
-        pop.style.top = y + h - bar.offsetHeight - pop.offsetHeight - 6 + 'px';
+        pop.style.top = toolsTop + warning + 'px';
+        if (changed) revealChoice();
       }
-      keepVisible();
+      help.style.top = toolsTop + 'px';
     }
     let frame = 0;
     const later = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(layout);
     };
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) heights.set(entry.target, entry.borderBoxSize[0].blockSize);
+      later();
+    });
+    for (const el of [bar, pop, help]) observer.observe(el, { box: 'border-box' });
+    input.addEventListener('input', later, options);
     window.visualViewport?.addEventListener('resize', later, options);
     window.visualViewport?.addEventListener('scroll', later, options);
     window.addEventListener('orientationchange', later, options);
-    events.signal.addEventListener('abort', () => cancelAnimationFrame(frame));
+    events.signal.addEventListener('abort', () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    });
     function sync() {
       const align = $('inlineAlign');
-      align.innerHTML = icon(cur.align || 'center') + '<span>Align</span>';
+      align.innerHTML = icon(cur.align || 'center') + '<span>' + phoneWord('Align','Jajar') + '</span>';
       for (const [id, name] of [['inlineFont', 'font'], ['inlineColour', 'colour']]) {
         $(id).setAttribute('aria-expanded', String(popKind === name && !pop.hidden));
         $(id).classList.toggle('active', popKind === name && !pop.hidden);
       }
       if (pop.hidden) return;
+      const font = popKind === 'font';
+      for (const b of pop.children) {
+        const active = font ? b.dataset.face === cur.font : b.dataset.paint === cur.fill?.toUpperCase();
+        b.setAttribute('aria-checked', String(active));
+        b.tabIndex = active ? 0 : -1;
+        if (font && active && !b.querySelector('svg')) b.insertAdjacentHTML('beforeend', icon('check'));
+        if (font && !active) b.querySelector('svg')?.remove();
+      }
+      if (!checked()) pop.firstElementChild.tabIndex = 0;
+    }
+    // Keep the focused radio and the swatch order stable while previewing edits.
+    function populate() {
+      const colour = phoneWord('Colour', 'Warna');
+      pop.setAttribute('aria-label', popKind === 'font' ? phoneWord('Font', 'Fon') : colour);
       if (popKind === 'font')
         pop.innerHTML = typefaces
           .map(([face, name]) =>
-            '<button type="button" role="radio" aria-checked="' + (cur.font === face) + '" data-face="' +
-            face + '">' + esc(name) + (cur.font === face ? icon('check') : '') + '</button>')
+            '<button type="button" role="radio" data-face="' + face + '">' + esc(name) + '</button>')
           .join('');
       else {
         const paints = [...new Set(['#231F29', '#FFFFFF', cur.fill, ...pagePaints()].map((c) => c.toUpperCase()))].slice(0, 12);
         pop.innerHTML = paints
           .map((c) =>
-            '<button type="button" class="swatch" role="radio" aria-checked="' +
-            (cur.fill?.toUpperCase() === c) + '" aria-label="Colour ' + c + '" data-paint="' + c +
+            '<button type="button" class="swatch" role="radio" aria-label="' + colour + ' ' + c + '" data-paint="' + c +
             '" style="--paint:' + c + '"></button>')
           .join('');
       }
+    }
+    function revealChoice() {
+      checked()?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
     function restyle(edit) {
       edits.push(edit);
       preview();
       sync();
       layout();
+      revealChoice();
     }
     function toggle(kind) {
       popKind = popKind === kind && !pop.hidden ? '' : kind;
       pop.hidden = !popKind;
+      if (popKind) {
+        rove($(kind === 'font' ? 'inlineFont' : 'inlineColour'));
+        populate();
+      }
       sync();
       layout();
+      if (popKind) {
+        // Measure once at the final width, before moving focus into the list.
+        heights.set(pop, pop.offsetHeight);
+        layout();
+        revealChoice();
+      }
+      if (popKind && bar.contains(document.activeElement)) checked().focus();
     }
     act('inlineFont', () => toggle('font'));
     act('inlineColour', () => toggle('colour'));
@@ -479,9 +644,11 @@ function beginInline(id) {
         if (px === 12 || px === 1600) break;
       }
       preview();
+      if (!kept && factor > 1)
+        help.textContent = phoneWord('Enlarge the box for bigger text.', 'Besarkan kotak untuk teks lebih besar.');
+      heights.set(help, help.offsetHeight);
       sync();
       layout();
-      if (!kept && factor > 1) toast('Text fills its box. Make the box bigger to grow it.');
     }
     act('inlineSmaller', () => resize(0.9));
     act('inlineBigger', () => resize(1.1));
@@ -505,6 +672,7 @@ function beginInline(id) {
     };
     afterFocus = () => {
       sync();
+      heights.set(bar, bar.offsetHeight);
       layout();
     };
     sync();
@@ -512,14 +680,19 @@ function beginInline(id) {
     // began editing. If the tap was a pointer event, the matching touch end or
     // click is another chance. Nothing here waits.
     const rescue = () => {
-      if (inlineSession?.input === input && document.activeElement !== input) refocus();
+      if (inlineSession?.input === input && !inTools(document.activeElement) && document.activeElement !== input) refocus();
     };
     document.addEventListener('touchend', rescue, { ...options, capture: true, once: true });
     document.addEventListener('click', rescue, { ...options, capture: true, once: true });
   }
   preview();
   input.focus({ preventScroll: true });
-  select(0, input.value.length);
+  if (clickAt && rows.length) {
+    const i = pointer(clickAt);
+    clicks = { t: performance.now(), x: clickAt.clientX, y: clickAt.clientY, n: clickAt.word ? 2 : 1 };
+    if (clickAt.word) selectWord(i);
+    else select(i, i);
+  } else select(0, input.value.length);
   // Layout happens after focus, so the keyboard request is not delayed.
   afterFocus?.();
 }

@@ -11,12 +11,19 @@ Object.assign(icons, {
   layerSelect: 'M8 4H4v4M16 4h4v4M4 16v4h4M16 20h4v-4M8 12l3 3 5-6',
 });
 
+window.addEventListener('resize', () => {
+  if ($('layerStack') && desktopTools.matches !== !!$('layerSearch')) drawLayers();
+});
+
 function drawLayers() {
   const panelEl = $('panel');
   const stack = [...design().layers].reverse();
   const ids = stack.map((l) => l.id);
-  const available = stack.filter((l) => !l.locked).map((l) => l.id);
+  let available = stack.filter((l) => !l.locked).map((l) => l.id);
   const previous = $('layerStack');
+  const query = previous?.dataset.board === key() ? $('layerSearch')?.value : '';
+  const ms = lang === 'ms';
+  const placeholder = ms ? 'Cari lapisan' : 'Search layers';
   const scroll = previous?.scrollTop || 0;
   const name = (l) =>
     typeof l.label === 'string' && l.label ? l.label : String(label(l) || cap(l.kind));
@@ -51,6 +58,14 @@ function drawLayers() {
     tool('all', 'layerSelect', 'Select all unlocked layers') +
     tool('help', 'help', 'Layer shortcuts') +
     '</div>' +
+    (desktopTools.matches
+      ? '<div class="ly-search">' + icon('search') +
+        '<input id="layerSearch" type="search" autocomplete="off" aria-controls="layerStack" aria-label="' +
+        placeholder + '" placeholder="' + placeholder + '">' +
+        tool('reset', 'close', ms ? 'Kosongkan carian' : 'Clear search') + '</div>' +
+        '<p class="ly-empty" id="layerNoResults" hidden>' +
+        (ms ? 'Tiada lapisan sepadan.' : 'No matching layers.') + '</p>'
+      : '') +
     '<div id="layerStack" role="list" aria-label="Layers, front to back"></div>' +
     '<div class="ly-footer" hidden>' +
     '<button type="button" data-action="edit"></button>' +
@@ -61,6 +76,9 @@ function drawLayers() {
     '<span class="ly-status" role="status"></span></section>';
   const root = $('layerPanel');
   const list = $('layerStack');
+  list.dataset.board = key();
+  const search = $('layerSearch');
+  let filtering = false;
   const control = (action, el = root) => el.querySelector('[data-action="' + action + '"]');
   const heading = root.querySelector('h3');
   heading.title = heading.textContent = boardTitle(board());
@@ -98,7 +116,7 @@ function drawLayers() {
       const action = {
         grip: 'Select or drag',
         fold: folder && folded(folder.id) ? 'Expand' : 'Collapse',
-        inspect: state(entry, 'locked') ? 'Locked' : folder ? 'Select group' : 'Edit',
+        inspect: state(entry, 'locked') ? (folder ? 'Locked' : 'Show locked') : folder ? 'Select group' : 'Edit',
         rename: 'Rename',
         lock: state(entry, 'locked') ? 'Unlock' : 'Lock',
         eye: state(entry, 'hidden') ? 'Show' : 'Hide',
@@ -123,6 +141,7 @@ function drawLayers() {
     for (const row of entries) if (row.parent === id) row.el.hidden = closed;
     disclosure(entry);
   }
+  const rows = document.createDocumentFragment();
   for (const entry of entries) {
     const { layer, folder, parent, members } = entry;
     const el = (entry.el = document.createElement('div'));
@@ -139,6 +158,7 @@ function drawLayers() {
     el.setAttribute('role', 'listitem');
     el.classList.toggle('ly-hidden', hidden);
     el.classList.toggle('ly-locked', locked);
+    el.classList.toggle('ly-peek', !!layer && layer.id === peekId);
     el.innerHTML =
       (folder ? tool('fold', 'layerExpand', '') : tool('grip', 'layerGrip', '')) +
       '<button type="button" data-action="inspect" class="item">' +
@@ -154,8 +174,79 @@ function drawLayers() {
       control('grip', el).disabled = locked;
       updateName(entry);
     }
-    control('inspect', el).setAttribute('aria-disabled', locked);
-    list.append(el);
+    // Locked rows still answer a click: they show the layer on the canvas.
+    control('inspect', el).setAttribute('aria-disabled', locked && !!folder);
+    rows.append(el);
+  }
+  list.append(rows);
+
+  let filterFrame;
+  function indexLayers() {
+    const kinds = {
+      ...nativeShapes,
+      ellipse: nativeShapes.ellipse + ' elips',
+      text: 'teks', button: 'butang', image: 'photo imej foto gambar', vector: 'svg vektor',
+    };
+    const folders = new Map(entries.filter((e) => e.folder).map((e) => [e.folder.id, e.folder.name]));
+    for (const entry of entries) {
+      const l = entry.layer;
+      if (!l) continue;
+      const words = ['text', 'button'].includes(l.kind) ? l.text : '';
+      entry.search = [name(l), l.kind, kinds[l.kind], words, folders.get(entry.parent)]
+        .join('\n').toLowerCase();
+    }
+  }
+  function filterLayers() {
+    cancelAnimationFrame(filterFrame);
+    filterFrame = 0;
+    if (!list.isConnected) return;
+    const terms = search.value.toLowerCase().match(/\S+/g) || [];
+    filtering = terms.length > 0;
+    list.classList.toggle('ly-filtered', filtering);
+    control('reset').hidden = !search.value;
+    available = [];
+    let count = 0;
+    // Flatten matches without touching the saved disclosure state or paint order.
+    for (const { layer, parent, el, search } of entries) {
+      const hidden = filtering ? !layer || !terms.every((term) => search.includes(term)) : !!parent && folded(parent);
+      if (el.hidden !== hidden) el.hidden = hidden;
+      if (!layer || (filtering && hidden)) continue;
+      count++;
+      if (!layer.locked) available.push(layer.id);
+    }
+    const total = stack.length;
+    $('layerNoResults').hidden = !filtering || count > 0;
+    root.querySelector('.ly-count').textContent = filtering ? count + ' / ' + total : total;
+    root.querySelector('.ly-status').textContent = ms
+      ? `${count} daripada ${total} lapisan` : `${count} of ${total} layers`;
+    const all = control('all');
+    all.disabled = !available.length;
+    all.title = filtering
+      ? (ms ? 'Pilih lapisan sepadan yang tidak dikunci' : 'Select matching unlocked layers')
+      : (ms ? 'Pilih semua lapisan yang tidak dikunci' : 'Select all unlocked layers');
+    all.setAttribute('aria-label', all.title);
+    refreshOrder();
+  }
+  if (search) {
+    indexLayers();
+    search.value = query || '';
+    search.oninput = () => {
+      if (!filterFrame) filterFrame = requestAnimationFrame(() => {
+        filterLayers();
+        list.scrollTop = 0;
+      });
+    };
+    search.onkeydown = (e) => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' && search.value) control('reset').click();
+      else if (e.key === 'ArrowDown' || e.key === 'Enter') {
+        if (filterFrame) filterLayers();
+        list.querySelector('.ly-row:not([hidden]) .item')?.focus();
+      }
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
   }
 
   function refresh() {
@@ -165,8 +256,9 @@ function drawLayers() {
       const active = !!ids.length && ids.every((id) => selection.has(id));
       el.classList.toggle('ly-selected', active);
       const toggle = control(folder ? 'inspect' : 'grip', el);
+      const wasActive = toggle.getAttribute('aria-pressed') === 'true';
       toggle.setAttribute('aria-pressed', active);
-      if (!folder) toggle.innerHTML = icon(active ? 'check' : 'layerGrip');
+      if (!folder && active !== wasActive) toggle.innerHTML = icon(active ? 'check' : 'layerGrip');
     }
     const count = selection.size;
     const action = layerGroupAction(stack);
@@ -177,10 +269,15 @@ function drawLayers() {
       action === 'Ungroup' ? 'Ungroup (Ctrl or ⌘ + Shift + G)' : action + ' (Ctrl or ⌘ + G)';
     root.querySelector('.ly-footer').hidden = !count;
     control('edit').textContent = count === 1 ? 'Edit layer' : 'Edit ' + count + ' layers';
-    control('up').disabled = ids.slice(0, count).every((id) => selection.has(id));
-    control('down').disabled = ids.slice(ids.length - count).every((id) => selection.has(id));
+    refreshOrder();
+  }
+  function refreshOrder() {
+    const count = selection.size;
+    control('up').disabled = filtering || ids.slice(0, count).every((id) => selection.has(id));
+    control('down').disabled = filtering || ids.slice(ids.length - count).every((id) => selection.has(id));
   }
   const activeRow = () => entries.find((entry) => entry.layer?.id === selected);
+  if (search) filterLayers();
   refresh();
   list.scrollTop = scroll;
   if (!previous && selected) {
@@ -200,9 +297,9 @@ function drawLayers() {
     if (!ids.length) return;
     const next = new Set(selection);
     if (range && activeRow()) {
-      const a = entries.indexOf(activeRow()),
-        b = entries.indexOf(entry);
-      ids = entries.slice(Math.min(a, b), Math.max(a, b) + 1).flatMap(editable);
+      const rows = filtering ? visibleRows() : entries;
+      const a = rows.indexOf(activeRow()), b = rows.indexOf(entry);
+      if (a >= 0) ids = rows.slice(Math.min(a, b), Math.max(a, b) + 1).flatMap(editable);
     }
     const remove = !range && ids.every((id) => selection.has(id));
     for (const id of ids) {
@@ -276,12 +373,14 @@ function drawLayers() {
               entry.layer = stack[ids.indexOf(layer.id)] = target;
             }
             updateName(entry);
+            if (search) indexLayers();
           },
           'field',
           false,
         );
       }
-      if (focus) control('inspect', el).focus();
+      if (filtering) filterLayers();
+      if (focus) (el.hidden ? search : control('inspect', el)).focus();
     }
     input.onblur = () => finish(true, false);
     input.onkeydown = (e) => {
@@ -338,6 +437,11 @@ function drawLayers() {
     const action = b.dataset.action;
     const entry = entryFor(b.closest('.ly-row'));
     switch (action) {
+      case 'reset':
+        search.value = '';
+        filterLayers();
+        list.scrollTop = 0;
+        return search.focus();
       case 'all':
         return choose(available);
       case 'help':
@@ -363,7 +467,12 @@ function drawLayers() {
         return toggle(entry, e.shiftKey);
       case 'inspect': {
         const ids = editable(entry);
-        if (!ids.length) return control('lock', entry.el).focus();
+        // A locked layer can't join the selection. Show it on the canvas
+        // with its Unlock badge, and keep the keyboard on the lock toggle.
+        if (!ids.length) {
+          if (entry.layer && !entry.layer.hidden) peekLocked(entry.layer.id);
+          return control('lock', entry.el).focus();
+        }
         if (e.shiftKey || e.ctrlKey || e.metaKey) return toggle(entry);
         if (entry.folder) return choose(ids, ids[0]);
         if (!entry.parent && selection.size > 1 && selection.has(ids[0])) return inspect();
@@ -384,11 +493,13 @@ function drawLayers() {
       end: Math.max(ids.length, rows.length),
     };
     let act;
-    if (key === 'escape' && selection.size) act = () => choose([]);
+    if (filtering && entry && !e.altKey && (key === 'escape' || (key === 'arrowup' && i === 0)))
+      act = () => search.focus();
+    else if (key === 'escape' && selection.size) act = () => choose([]);
     else if (!entry) return;
     else if (Object.hasOwn(nav, key)) {
       const move = nav[key];
-      if (e.altKey) act = () => reorder(entry, move);
+      if (e.altKey) act = () => !filtering && reorder(entry, move);
       else {
         const pos = move === 'up' ? i - 1 : move === 'down' ? i + 1 : move;
         act = () => control('inspect', rows[clamp(pos, 0, rows.length - 1)].el).focus();
@@ -406,7 +517,7 @@ function drawLayers() {
     }
   };
   list.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
+    if (filtering || !e.isPrimary || e.button !== 0) return;
     const handle = e.target.closest('button');
     if (!handle || !['grip', 'inspect'].includes(handle.dataset.action)) return;
     const entry = entryFor(handle.closest('.ly-row'));

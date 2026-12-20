@@ -227,6 +227,7 @@ const errors = [];
     ]);
     await page.waitForSelector('#importFailures');
     assert.equal(await page.locator('#importFailures li').count(), 3);
+    assert.match(await page.locator('#importFailures').innerText(), /The file is empty\./);
     assert.equal((await state()).layers.length, 1);
     await shot('skipped');
     await page.click('#okay');
@@ -253,6 +254,9 @@ const errors = [];
     assert.equal(info.layers.length, 100);
     assert.equal(info.count, 100);
     assert.equal(await page.locator('#importFailures li').count(), 1);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'okay');
+    assert.equal(await page.locator('#retryImage').count(), 0);
+    assert.match(await page.locator('#importFailures').innerText(), /100 layers/);
     const artboardHeight = await page.evaluate(() => SIZES[size]);
     assert(
       info.layers.every(
@@ -268,9 +272,36 @@ const errors = [];
     await page.click('#undo');
     assert.equal((await state()).layers.length, 0);
 
+    const ms = await browser.newPage({ locale: 'ms-MY' });
+    ms.on('pageerror', (e) => errors.push(e.message));
+    await ms.goto(url);
+    await ms.waitForSelector('#poster svg');
+    await ms.click('#project');
+    await ms.click('#new');
+    await ms.waitForFunction(() => design().layers.length === 0);
+    const history = await ms.evaluate(() => undo.length);
+    await ms.setInputFiles('#image', { ...png, name: 'kosong.png', buffer: Buffer.alloc(0) });
+    const report = await ms.locator('#importFailures').innerText();
+    for (const label of ['1 fail dilangkau', 'kosong.png', 'Fail ini kosong.', 'Maksimum 60 MB', 'SVG: Maksimum 2 MB'])
+      assert(report.includes(label), report);
+    assert.match(await ms.locator('#modal').innerText(), /Karya tidak dapat ditambah/);
+    assert.equal(await ms.locator('#okay').innerText(), 'Kembali');
+    assert.equal(await ms.locator('#retryImage:focus').innerText(), 'Pilih imej lain');
+    assert.deepEqual(await ms.evaluate(() => [design().layers.length, undo.length]), [0, history]);
+    // Chromium sometimes drops the file picker when Retry is pressed while the
+    // dialog is still animating in (also before the 2026-12-19 merge).
+    await ms.waitForFunction(() => !$('modal').getAnimations().length);
+    const [chooser] = await Promise.all([ms.waitForEvent('filechooser'), ms.keyboard.press('Enter')]);
+    await chooser.setFiles(png);
+    await ms.waitForFunction(() => !importingArtwork && design().layers.length === 1);
+    assert.equal(await ms.evaluate(() => $('modal').open), false);
+    assert.equal(await ms.evaluate(() => undo.length), history + 1);
+    await ms.close();
+
     await page.setViewportSize({ width: 390, height: 844 });
     await upload(svg());
-    await page.click('#openRight');
+    await page.click('#toolStrip [data-tool=more]');
+    await page.locator('.ctxMenu [role=menuitem]').filter({ hasText: /^All settings$/ }).click();
     await page.waitForSelector('#vectorColor0');
     await shot('vector-mobile');
     assert(await page.locator('#panel').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));

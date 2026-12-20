@@ -216,7 +216,8 @@ async function checkPixels() {
       assert.deepEqual(await p.evaluate(() => design().dither), setting);
       const original = await p.evaluate(() => render(design()));
       if (mobile) {
-        await click('#studioTools');
+        await click('#project');
+        await click('#phStudio');
         await click('#tool-themes');
       } else await click('#editorThemes');
       await click('#deskDither');

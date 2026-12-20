@@ -1,3 +1,22 @@
+const inspectionOverlaps = (a, b) =>
+  Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) + 0.5 &&
+  Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y) + 0.5;
+const inspectionContains = (a, b) =>
+  b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h;
+
+// A photo, illustration or translucent overlay needs human review. Only
+// return a flat paint when it covers this entire text box.
+function inspectionPaper(layers, i, stock) {
+  const box = bounds(layers[i]);
+  for (let j = i - 1; j >= 0; j--) {
+    const a = layers[j];
+    if (a.hidden || (a.opacity ?? 100) <= 0 || !inspectionOverlaps(bounds(a), box)) continue;
+    return a.kind === 'rect' && !a.rotation && (a.opacity ?? 100) === 100 &&
+      inspectionContains(a, box) ? a.fill : null;
+  }
+  return stock;
+}
+
 // Automated checks deliberately separate hard export errors from suggestions.
 // No document is changed during inspection. Reuse the renderer output if available.
 function inspectScene(scene, product, renderedSvg) {
@@ -50,11 +69,6 @@ function inspectScene(scene, product, renderedSvg) {
     );
   }
   const overflow = svg.includes('data-overflow="true"');
-  const overlaps = (a, b) =>
-    Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) + 0.5 &&
-    Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y) + 0.5;
-  const contains = (a, b) =>
-    b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h;
   const onPage = (a) =>
     a.x >= -0.01 && a.y >= -0.01 && a.x + a.w <= 1080.01 && a.y + a.h <= height + 0.01;
   for (const [i, l] of layers.entries()) {
@@ -64,7 +78,7 @@ function inspectScene(scene, product, renderedSvg) {
       add('error', 'asset', named(l) + ' needs an asset.', l);
     if (!isText(l)) {
       // Covers and oversized background shapes commonly bleed on purpose.
-      if (outside && !l.cover && !contains(box, { x: 0, y: 0, w: 1080, h: height }))
+      if (outside && !l.cover && !inspectionContains(box, { x: 0, y: 0, w: 1080, h: height }))
         add(
           'warning',
           'clip',
@@ -100,19 +114,8 @@ function inspectScene(scene, product, renderedSvg) {
         box.w <= 1080 && box.h <= height ? { fix: 'Move inside' } : {},
       );
 
-    const behind = layers
-      .slice(0, i)
-      .reverse()
-      .find((a) => overlaps(bounds(a), box) && (a.opacity ?? 100) > 0);
-    // Estimate contrast only over a flat paint. A photo or illustration needs human review.
-    const solid =
-      !behind ||
-      (behind.kind === 'rect' &&
-        !behind.rotation &&
-        (behind.opacity ?? 100) === 100 &&
-        contains(behind, box));
-    if ((solid || l.kind === 'button') && l.text.trim()) {
-      const bg = l.kind === 'button' ? l.fill : behind?.fill || scene.bg;
+    const bg = l.kind === 'button' ? l.fill : inspectionPaper(layers, i, scene.bg);
+    if (bg && l.text.trim()) {
       const fg = l.kind === 'button' ? '#FFF6DF' : l.fill;
       const ratio = inspectionRatio(fg, bg, l.kind === 'button' ? 100 : (l.opacity ?? 100));
       if (ratio < (l.px < 24 ? 4.5 : 3)) {
@@ -132,7 +135,7 @@ function inspectScene(scene, product, renderedSvg) {
     const blocker = layers
       .slice(i + 1)
       .find(
-        (a) => a.kind === 'rect' && !a.rotation && (a.opacity ?? 100) === 100 && contains(a, box),
+        (a) => a.kind === 'rect' && !a.rotation && (a.opacity ?? 100) === 100 && inspectionContains(a, box),
       );
     if (blocker)
       add('warning', 'covered', named(l) + ' is hidden behind ' + named(blocker) + '.', l, {
@@ -147,7 +150,7 @@ function inspectScene(scene, product, renderedSvg) {
   for (const [i, a] of texts.entries()) {
     if ((a.opacity ?? 100) === 0 || !a.text.trim()) continue;
     for (const b of texts.slice(i + 1)) {
-      if ((b.opacity ?? 100) === 0 || !b.text.trim() || !overlaps(bounds(a), bounds(b))) continue;
+      if ((b.opacity ?? 100) === 0 || !b.text.trim() || !inspectionOverlaps(bounds(a), bounds(b))) continue;
       ink ??= inspectionInk(svg, height);
       if (ink(a, b)) {
         const first = b.id === 'price' ? b : a,

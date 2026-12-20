@@ -1,0 +1,171 @@
+{
+  "id": "decor-press",
+  "name": "Print textures / Tekstur cetakan",
+  "category": "Backgrounds",
+  "style": "Retro",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "pattern repeat background print swatch corak berulang latar belakang cetakan",
+  "items": [
+    {
+      "id": "decor-press-picnic-gingham",
+      "name": "Picnic checks / Corak petak piknik",
+      "tags": "gingham tablecloth checks cafe fabric alas meja berkelah kain kotak kafe",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#FF9776\" d=\"M9 0h12v120h-12ZM0 9h120v12H0ZM39 0h12v120h-12ZM0 39h120v12H0ZM69 0h12v120h-12ZM0 69h120v12H0ZM99 0h12v120h-12ZM0 99h120v12H0Z\"/><path fill=\"#145865\" d=\"M9 9h12v12h-12ZM39 9h12v12h-12ZM69 9h12v12h-12ZM99 9h12v12h-12ZM9 39h12v12h-12ZM39 39h12v12h-12ZM69 39h12v12h-12ZM99 39h12v12h-12ZM9 69h12v12h-12ZM39 69h12v12h-12ZM69 69h12v12h-12ZM99 69h12v12h-12ZM9 99h12v12h-12ZM39 99h12v12h-12ZM69 99h12v12h-12ZM99 99h12v12h-12Z\"/>"
+    },
+    {
+      "id": "decor-press-folding-fans",
+      "name": "Folding fans / Kipas lipat",
+      "tags": "shell scallop deco scales kerang sisik hiasan",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#145865\" d=\"M20 32l-18 -18q18 -18 36 0ZM60 32l-18 -18q18 -18 36 0ZM100 32l-18 -18q18 -18 36 0ZM20 72l-18 -18q18 -18 36 0ZM60 72l-18 -18q18 -18 36 0ZM100 72l-18 -18q18 -18 36 0ZM20 112l-18 -18q18 -18 36 0ZM60 112l-18 -18q18 -18 36 0ZM100 112l-18 -18q18 -18 36 0Z\"/><path fill=\"#FF9776\" d=\"M20 31l-12 -21 5 -3 7 24 7 -24 5 3ZM60 31l-12 -21 5 -3 7 24 7 -24 5 3ZM100 31l-12 -21 5 -3 7 24 7 -24 5 3ZM20 71l-12 -21 5 -3 7 24 7 -24 5 3ZM60 71l-12 -21 5 -3 7 24 7 -24 5 3ZM100 71l-12 -21 5 -3 7 24 7 -24 5 3ZM20 111l-12 -21 5 -3 7 24 7 -24 5 3ZM60 111l-12 -21 5 -3 7 24 7 -24 5 3ZM100 111l-12 -21 5 -3 7 24 7 -24 5 3Z\"/><path fill=\"#D94329\" d=\"M16 32a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM56 32a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM96 32a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM16 72a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM56 72a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM96 72a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM16 112a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM56 112a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM96 112a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"/>"
+    },
+    {
+      "id": "decor-press-paper-pinwheels",
+      "name": "Paper pinwheels / Kincir angin kertas",
+      "tags": "spin windmill toy carnival mainan putar pesta",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#D94329\" d=\"M15 15v-13l10 4ZM15 15v13l-10 -4ZM45 15v-13l10 4ZM45 15v13l-10 -4ZM75 15v-13l10 4ZM75 15v13l-10 -4ZM105 15v-13l10 4ZM105 15v13l-10 -4ZM15 45v-13l10 4ZM15 45v13l-10 -4ZM45 45v-13l10 4ZM45 45v13l-10 -4ZM75 45v-13l10 4ZM75 45v13l-10 -4ZM105 45v-13l10 4ZM105 45v13l-10 -4ZM15 75v-13l10 4ZM15 75v13l-10 -4ZM45 75v-13l10 4ZM45 75v13l-10 -4ZM75 75v-13l10 4ZM75 75v13l-10 -4ZM105 75v-13l10 4ZM105 75v13l-10 -4ZM15 105v-13l10 4ZM15 105v13l-10 -4ZM45 105v-13l10 4ZM45 105v13l-10 -4ZM75 105v-13l10 4ZM75 105v13l-10 -4ZM105 105v-13l10 4ZM105 105v13l-10 -4Z\"/><path fill=\"#65BCA2\" d=\"M15 15h13l-4 10ZM15 15h-13l4 -10ZM45 15h13l-4 10ZM45 15h-13l4 -10ZM75 15h13l-4 10ZM75 15h-13l4 -10ZM105 15h13l-4 10ZM105 15h-13l4 -10ZM15 45h13l-4 10ZM15 45h-13l4 -10ZM45 45h13l-4 10ZM45 45h-13l4 -10ZM75 45h13l-4 10ZM75 45h-13l4 -10ZM105 45h13l-4 10ZM105 45h-13l4 -10ZM15 75h13l-4 10ZM15 75h-13l4 -10ZM45 75h13l-4 10ZM45 75h-13l4 -10ZM75 75h13l-4 10ZM75 75h-13l4 -10ZM105 75h13l-4 10ZM105 75h-13l4 -10ZM15 105h13l-4 10ZM15 105h-13l4 -10ZM45 105h13l-4 10ZM45 105h-13l4 -10ZM75 105h13l-4 10ZM75 105h-13l4 -10ZM105 105h13l-4 10ZM105 105h-13l4 -10Z\"/>"
+    },
+    {
+      "id": "decor-press-stacked-arches",
+      "name": "Stacked arches / Gerbang bertingkat",
+      "tags": "rainbow doorway arcade pelangi pintu lengkung",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#532F60\" d=\"M2 27v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM32 27v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM62 27v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM92 27v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM2 57v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM32 57v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM62 57v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM92 57v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM2 87v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM32 87v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM62 87v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM92 87v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM2 117v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM32 117v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM62 117v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12ZM92 117v-12a13 13 0 0 1 26 0v12h-5v-12a8 8 0 0 0 -16 0v12Z\"/><path fill=\"#FF9776\" d=\"M9 27v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM39 27v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM69 27v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM99 27v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM9 57v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM39 57v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM69 57v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM99 57v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM9 87v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM39 87v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM69 87v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM99 87v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM9 117v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM39 117v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM69 117v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12ZM99 117v-12a6 6 0 0 1 12 0v12h-5v-12a1 1 0 0 0 -2 0v12Z\"/>"
+    },
+    {
+      "id": "decor-press-citrus-blossom",
+      "name": "Citrus blossom / Bunga limau",
+      "tags": "petal flower orange garden floral kelopak kebun oren",
+      "w": 120,
+      "h": 120,
+      "body": "<g transform=\"translate(20 20)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(60 20)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(100 20)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(20 60)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(60 60)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(100 60)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(20 100)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(60 100)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(100 100)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/><g transform=\"rotate(72 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(144 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(216 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><g transform=\"rotate(288 0 0)\"><ellipse fill=\"#D94329\" cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"8\"/></g><ellipse fill=\"#145865\" cx=\"0\" cy=\"0\" rx=\"5\" ry=\"5\"/></g>"
+    },
+    {
+      "id": "decor-press-stairway-checks",
+      "name": "Stairway checks / Petak bertangga",
+      "tags": "checkerboard block pixel chess grid papan dam catur tangga blok piksel",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#145865\" d=\"M1 19v-6h6v-6h6v-6h6v18ZM41 19v-6h6v-6h6v-6h6v18ZM81 19v-6h6v-6h6v-6h6v18ZM21 39v-6h6v-6h6v-6h6v18ZM61 39v-6h6v-6h6v-6h6v18ZM101 39v-6h6v-6h6v-6h6v18ZM1 59v-6h6v-6h6v-6h6v18ZM41 59v-6h6v-6h6v-6h6v18ZM81 59v-6h6v-6h6v-6h6v18ZM21 79v-6h6v-6h6v-6h6v18ZM61 79v-6h6v-6h6v-6h6v18ZM101 79v-6h6v-6h6v-6h6v18ZM1 99v-6h6v-6h6v-6h6v18ZM41 99v-6h6v-6h6v-6h6v18ZM81 99v-6h6v-6h6v-6h6v18ZM21 119v-6h6v-6h6v-6h6v18ZM61 119v-6h6v-6h6v-6h6v18ZM101 119v-6h6v-6h6v-6h6v18Z\"/><path fill=\"#F5AD23\" d=\"M21 19v-6h6v-6h6v-6h6v18ZM61 19v-6h6v-6h6v-6h6v18ZM101 19v-6h6v-6h6v-6h6v18ZM1 39v-6h6v-6h6v-6h6v18ZM41 39v-6h6v-6h6v-6h6v18ZM81 39v-6h6v-6h6v-6h6v18ZM21 59v-6h6v-6h6v-6h6v18ZM61 59v-6h6v-6h6v-6h6v18ZM101 59v-6h6v-6h6v-6h6v18ZM1 79v-6h6v-6h6v-6h6v18ZM41 79v-6h6v-6h6v-6h6v18ZM81 79v-6h6v-6h6v-6h6v18ZM21 99v-6h6v-6h6v-6h6v18ZM61 99v-6h6v-6h6v-6h6v18ZM101 99v-6h6v-6h6v-6h6v18ZM1 119v-6h6v-6h6v-6h6v18ZM41 119v-6h6v-6h6v-6h6v18ZM81 119v-6h6v-6h6v-6h6v18Z\"/>"
+    },
+    {
+      "id": "decor-press-double-tide",
+      "name": "Double tide / Ombak berkembar",
+      "tags": "water wave sea ripple surf air laut alun pantai",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#145865\" d=\"M0 5c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 25c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 45c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 65c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 85c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 105c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0Z\"/><path fill=\"#65BCA2\" d=\"M0 12c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 32c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 52c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 72c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 92c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0ZM0 112c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0c10 -10 20 10 30 0v4c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0c-10 10 -20 -10 -30 0Z\"/>"
+    },
+    {
+      "id": "decor-press-bamboo-lattice",
+      "name": "Bamboo lattice / Kekisi buluh",
+      "tags": "weave basket mat woven wicker anyaman bakul tikar silang",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M4 2v16h4v-16ZM12 2v16h4v-16ZM22 4h16v4h-16ZM22 12h16v4h-16ZM44 2v16h4v-16ZM52 2v16h4v-16ZM62 4h16v4h-16ZM62 12h16v4h-16ZM84 2v16h4v-16ZM92 2v16h4v-16ZM102 4h16v4h-16ZM102 12h16v4h-16ZM2 24h16v4h-16ZM2 32h16v4h-16ZM24 22v16h4v-16ZM32 22v16h4v-16ZM42 24h16v4h-16ZM42 32h16v4h-16ZM64 22v16h4v-16ZM72 22v16h4v-16ZM82 24h16v4h-16ZM82 32h16v4h-16ZM104 22v16h4v-16ZM112 22v16h4v-16ZM4 42v16h4v-16ZM12 42v16h4v-16ZM22 44h16v4h-16ZM22 52h16v4h-16ZM44 42v16h4v-16ZM52 42v16h4v-16ZM62 44h16v4h-16ZM62 52h16v4h-16ZM84 42v16h4v-16ZM92 42v16h4v-16ZM102 44h16v4h-16ZM102 52h16v4h-16ZM2 64h16v4h-16ZM2 72h16v4h-16ZM24 62v16h4v-16ZM32 62v16h4v-16ZM42 64h16v4h-16ZM42 72h16v4h-16ZM64 62v16h4v-16ZM72 62v16h4v-16ZM82 64h16v4h-16ZM82 72h16v4h-16ZM104 62v16h4v-16ZM112 62v16h4v-16ZM4 82v16h4v-16ZM12 82v16h4v-16ZM22 84h16v4h-16ZM22 92h16v4h-16ZM44 82v16h4v-16ZM52 82v16h4v-16ZM62 84h16v4h-16ZM62 92h16v4h-16ZM84 82v16h4v-16ZM92 82v16h4v-16ZM102 84h16v4h-16ZM102 92h16v4h-16ZM2 104h16v4h-16ZM2 112h16v4h-16ZM24 102v16h4v-16ZM32 102v16h4v-16ZM42 104h16v4h-16ZM42 112h16v4h-16ZM64 102v16h4v-16ZM72 102v16h4v-16ZM82 104h16v4h-16ZM82 112h16v4h-16ZM104 102v16h4v-16ZM112 102v16h4v-16Z\"/>"
+    },
+    {
+      "id": "decor-press-dot-fade",
+      "name": "Dot fade / Titik memudar",
+      "tags": "halftone separuh tona komik comic pop art retro gradient kecerunan dots raster screen polka bintik cetakan skrin",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M5 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM17 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM29 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM41 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM53 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM65 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM77 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM89 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM101 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM113 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM5 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM17 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM29 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM41 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM53 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM65 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM77 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM89 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM101 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM113 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM4 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM16 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM28 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM40 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM52 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM64 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM76 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM88 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM100 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM112 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM4 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM16 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM28 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM40 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM52 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM64 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM76 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM88 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM100 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM112 42a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM3 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM15 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM27 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM39 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM51 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM63 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM75 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM87 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM99 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM111 54a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM3 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM15 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM27 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM39 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM51 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM63 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM75 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM87 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM99 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM111 66a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM2 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM14 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM26 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM38 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM50 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM62 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM74 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM86 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM98 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM110 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM2 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM14 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM26 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM38 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM50 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM62 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM74 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM86 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM98 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM110 90a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM1 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM25 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM37 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM49 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM61 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM73 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM85 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM97 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM109 102a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM1 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM13 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM25 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM37 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM49 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM61 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM73 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM85 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM97 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM109 114a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/>"
+    },
+    {
+      "id": "decor-press-diamond-flash",
+      "name": "Diamond flash / Kilauan belah ketupat",
+      "tags": "halftone separuh tona komik comic pop art retro gradient kecerunan burst radial sparkle sinar cahaya berkilau",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M28 6l2 -2 2 2 -2 2ZM40 6l2 -2 2 2 -2 2ZM52 6l2 -2 2 2 -2 2ZM64 6l2 -2 2 2 -2 2ZM76 6l2 -2 2 2 -2 2ZM88 6l2 -2 2 2 -2 2ZM16 18l2 -2 2 2 -2 2ZM27 18l3 -3 3 3 -3 3ZM39 18l3 -3 3 3 -3 3ZM51 18l3 -3 3 3 -3 3ZM63 18l3 -3 3 3 -3 3ZM75 18l3 -3 3 3 -3 3ZM87 18l3 -3 3 3 -3 3ZM100 18l2 -2 2 2 -2 2ZM4 30l2 -2 2 2 -2 2ZM15 30l3 -3 3 3 -3 3ZM27 30l3 -3 3 3 -3 3ZM38 30l4 -4 4 4 -4 4ZM50 30l4 -4 4 4 -4 4ZM62 30l4 -4 4 4 -4 4ZM74 30l4 -4 4 4 -4 4ZM87 30l3 -3 3 3 -3 3ZM99 30l3 -3 3 3 -3 3ZM112 30l2 -2 2 2 -2 2ZM4 42l2 -2 2 2 -2 2ZM15 42l3 -3 3 3 -3 3ZM26 42l4 -4 4 4 -4 4ZM37 42l5 -5 5 5 -5 5ZM49 42l5 -5 5 5 -5 5ZM61 42l5 -5 5 5 -5 5ZM73 42l5 -5 5 5 -5 5ZM86 42l4 -4 4 4 -4 4ZM99 42l3 -3 3 3 -3 3ZM112 42l2 -2 2 2 -2 2ZM4 54l2 -2 2 2 -2 2ZM15 54l3 -3 3 3 -3 3ZM26 54l4 -4 4 4 -4 4ZM37 54l5 -5 5 5 -5 5ZM48 54l6 -6 6 6 -6 6ZM60 54l6 -6 6 6 -6 6ZM73 54l5 -5 5 5 -5 5ZM86 54l4 -4 4 4 -4 4ZM99 54l3 -3 3 3 -3 3ZM112 54l2 -2 2 2 -2 2ZM4 66l2 -2 2 2 -2 2ZM15 66l3 -3 3 3 -3 3ZM26 66l4 -4 4 4 -4 4ZM37 66l5 -5 5 5 -5 5ZM48 66l6 -6 6 6 -6 6ZM60 66l6 -6 6 6 -6 6ZM73 66l5 -5 5 5 -5 5ZM86 66l4 -4 4 4 -4 4ZM99 66l3 -3 3 3 -3 3ZM112 66l2 -2 2 2 -2 2ZM4 78l2 -2 2 2 -2 2ZM15 78l3 -3 3 3 -3 3ZM26 78l4 -4 4 4 -4 4ZM37 78l5 -5 5 5 -5 5ZM49 78l5 -5 5 5 -5 5ZM61 78l5 -5 5 5 -5 5ZM73 78l5 -5 5 5 -5 5ZM86 78l4 -4 4 4 -4 4ZM99 78l3 -3 3 3 -3 3ZM112 78l2 -2 2 2 -2 2ZM4 90l2 -2 2 2 -2 2ZM15 90l3 -3 3 3 -3 3ZM27 90l3 -3 3 3 -3 3ZM38 90l4 -4 4 4 -4 4ZM50 90l4 -4 4 4 -4 4ZM62 90l4 -4 4 4 -4 4ZM74 90l4 -4 4 4 -4 4ZM87 90l3 -3 3 3 -3 3ZM99 90l3 -3 3 3 -3 3ZM112 90l2 -2 2 2 -2 2ZM16 102l2 -2 2 2 -2 2ZM27 102l3 -3 3 3 -3 3ZM39 102l3 -3 3 3 -3 3ZM51 102l3 -3 3 3 -3 3ZM63 102l3 -3 3 3 -3 3ZM75 102l3 -3 3 3 -3 3ZM87 102l3 -3 3 3 -3 3ZM100 102l2 -2 2 2 -2 2ZM28 114l2 -2 2 2 -2 2ZM40 114l2 -2 2 2 -2 2ZM52 114l2 -2 2 2 -2 2ZM64 114l2 -2 2 2 -2 2ZM76 114l2 -2 2 2 -2 2ZM88 114l2 -2 2 2 -2 2Z\"/>"
+    },
+    {
+      "id": "decor-press-corner-pixels",
+      "name": "Corner pixels / Piksel penjuru",
+      "tags": "halftone separuh tona komik comic pop art retro gradient kecerunan digital square mosaic dither petak mozek sudut",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M1 1h10v10h-10ZM13 1h10v10h-10ZM26 2h8v8h-8ZM38 2h8v8h-8ZM51 3h6v6h-6ZM63 3h6v6h-6ZM76 4h4v4h-4ZM88 4h4v4h-4ZM101 5h2v2h-2ZM113 5h2v2h-2ZM1 13h10v10h-10ZM14 14h8v8h-8ZM26 14h8v8h-8ZM39 15h6v6h-6ZM51 15h6v6h-6ZM64 16h4v4h-4ZM76 16h4v4h-4ZM89 17h2v2h-2ZM101 17h2v2h-2ZM2 26h8v8h-8ZM14 26h8v8h-8ZM27 27h6v6h-6ZM39 27h6v6h-6ZM52 28h4v4h-4ZM64 28h4v4h-4ZM77 29h2v2h-2ZM89 29h2v2h-2ZM2 38h8v8h-8ZM15 39h6v6h-6ZM27 39h6v6h-6ZM40 40h4v4h-4ZM52 40h4v4h-4ZM65 41h2v2h-2ZM77 41h2v2h-2ZM3 51h6v6h-6ZM15 51h6v6h-6ZM28 52h4v4h-4ZM40 52h4v4h-4ZM53 53h2v2h-2ZM65 53h2v2h-2ZM3 63h6v6h-6ZM16 64h4v4h-4ZM28 64h4v4h-4ZM41 65h2v2h-2ZM53 65h2v2h-2ZM4 76h4v4h-4ZM16 76h4v4h-4ZM29 77h2v2h-2ZM41 77h2v2h-2ZM4 88h4v4h-4ZM17 89h2v2h-2ZM29 89h2v2h-2ZM5 101h2v2h-2ZM17 101h2v2h-2ZM5 113h2v2h-2Z\"/>"
+    },
+    {
+      "id": "decor-press-sound-stripes",
+      "name": "Even stripes / Jalur sekata",
+      "tags": "screen print bars vinyl line garis jalur lurus seragam",
+      "w": 128,
+      "h": 128,
+      "body": "<path fill=\"#322D42\" d=\"M0 0h4v128h-4ZM8 0h4v128h-4ZM16 0h4v128h-4ZM24 0h4v128h-4ZM32 0h4v128h-4ZM40 0h4v128h-4ZM48 0h4v128h-4ZM56 0h4v128h-4ZM64 0h4v128h-4ZM72 0h4v128h-4ZM80 0h4v128h-4ZM88 0h4v128h-4ZM96 0h4v128h-4ZM104 0h4v128h-4ZM112 0h4v128h-4ZM120 0h4v128h-4Z\"/>"
+    },
+    {
+      "id": "decor-press-speed-screen",
+      "name": "Speed screen / Garis laju",
+      "tags": "halftone separuh tona komik comic pop art retro gradient kecerunan motion racing diagonal slant gerakan lumba serong pantas",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M5 16l8 -12h2l-8 12ZM23 16l8 -12h6l-8 12ZM41 16l8 -12h10l-8 12ZM61 16l8 -12h10l-8 12ZM83 16l8 -12h6l-8 12ZM105 16l8 -12h2l-8 12ZM5 36l8 -12h2l-8 12ZM23 36l8 -12h6l-8 12ZM41 36l8 -12h10l-8 12ZM61 36l8 -12h10l-8 12ZM83 36l8 -12h6l-8 12ZM105 36l8 -12h2l-8 12ZM5 56l8 -12h2l-8 12ZM23 56l8 -12h6l-8 12ZM41 56l8 -12h10l-8 12ZM61 56l8 -12h10l-8 12ZM83 56l8 -12h6l-8 12ZM105 56l8 -12h2l-8 12ZM5 76l8 -12h2l-8 12ZM23 76l8 -12h6l-8 12ZM41 76l8 -12h10l-8 12ZM61 76l8 -12h10l-8 12ZM83 76l8 -12h6l-8 12ZM105 76l8 -12h2l-8 12ZM5 96l8 -12h2l-8 12ZM23 96l8 -12h6l-8 12ZM41 96l8 -12h10l-8 12ZM61 96l8 -12h10l-8 12ZM83 96l8 -12h6l-8 12ZM105 96l8 -12h2l-8 12ZM5 116l8 -12h2l-8 12ZM23 116l8 -12h6l-8 12ZM41 116l8 -12h10l-8 12ZM61 116l8 -12h10l-8 12ZM83 116l8 -12h6l-8 12ZM105 116l8 -12h2l-8 12Z\"/>"
+    },
+    {
+      "id": "decor-press-paper-fibres",
+      "name": "Paper fibres / Serat kertas",
+      "tags": "texture tekstur tactile print cetak recycled fleck pulp speckle kitar semula pulpa bintik",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M9 8l3 -6 2 4 -4 7ZM29 13l-4 4 -1 -8ZM52 7l6 -2 -2 4 -8 1ZM70 11l6 -2 -2 4 -8 1ZM93 8l-6 -4 9 2 2 4ZM110 9l-6 -4 9 2 2 4ZM13 30l-6 -4 9 2 2 4ZM31 28l3 -6 2 4 -4 7ZM51 30l-4 4 -1 -8ZM69 29l-6 -4 9 2 2 4ZM88 33l6 -2 -2 4 -8 1ZM112 27l6 -2 -2 4 -8 1ZM12 50l6 -2 -2 4 -8 1ZM32 50l-4 4 -1 -8ZM49 47l6 -2 -2 4 -8 1ZM67 53l6 -2 -2 4 -8 1ZM92 52l6 -2 -2 4 -8 1ZM113 50l6 -2 -2 4 -8 1ZM7 70l-4 4 -1 -8ZM31 68l6 -2 -2 4 -8 1ZM51 70l6 -2 -2 4 -8 1ZM68 72l3 -6 2 4 -4 7ZM92 73l-4 4 -1 -8ZM109 68l6 -2 -2 4 -8 1ZM9 93l3 -6 2 4 -4 7ZM28 89l-6 -4 9 2 2 4ZM51 92l-6 -4 9 2 2 4ZM71 89l3 -6 2 4 -4 7ZM89 89l-4 4 -1 -8ZM107 90l-6 -4 9 2 2 4ZM7 107l3 -6 2 4 -4 7ZM32 111l-6 -4 9 2 2 4ZM52 109l6 -2 -2 4 -8 1ZM67 113l-4 4 -1 -8ZM92 108l6 -2 -2 4 -8 1ZM112 108l-6 -4 9 2 2 4Z\"/>"
+    },
+    {
+      "id": "decor-press-terrazzo-chips",
+      "name": "Terrazzo chips / Serpihan terazo",
+      "tags": "texture tekstur tactile print cetak tile stone marble floor jubin batu marmar lantai",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#145865\" d=\"M12 10l4 -5 4 6 -5 3ZM69 10l4 -5 4 6 -5 3ZM32 31l4 -5 4 6 -5 3ZM88 32l-4 -3 7 -1 -1 6ZM30 52l4 -5 4 6 -5 3ZM88 50l-4 -3 7 -1 -1 6ZM48 71l4 -5 4 6 -5 3ZM110 71l4 -5 4 6 -5 3ZM52 90l-4 -3 7 -1 -1 6ZM109 89l4 -5 4 6 -5 3ZM12 109l-4 -3 7 -1 -1 6ZM72 109l4 -5 4 6 -5 3Z\"/><path fill=\"#FF9776\" d=\"M29 12l-5 1 2 -5 6 1ZM88 10l-2 5 -4 -3 1 -6ZM50 30l-5 1 2 -5 6 1ZM110 30l-2 5 -4 -3 1 -6ZM49 52l-2 5 -4 -3 1 -6ZM111 48l-2 5 -4 -3 1 -6ZM11 70l-5 1 2 -5 6 1ZM68 72l-2 5 -4 -3 1 -6ZM8 89l-2 5 -4 -3 1 -6ZM71 88l-2 5 -4 -3 1 -6ZM31 111l-5 1 2 -5 6 1ZM90 109l-5 1 2 -5 6 1Z\"/><path fill=\"#65BCA2\" d=\"M49 11l-3 4 -2 -7 6 1ZM108 9l-3 4 -2 -7 6 1ZM8 32l3 -4 2 3 -1 6ZM69 32l-3 4 -2 -7 6 1ZM11 51l-3 4 -2 -7 6 1ZM70 49l-3 4 -2 -7 6 1ZM32 71l3 -4 2 3 -1 6ZM92 69l3 -4 2 3 -1 6ZM30 90l-3 4 -2 -7 6 1ZM90 90l3 -4 2 3 -1 6ZM48 110l-3 4 -2 -7 6 1ZM110 111l3 -4 2 3 -1 6Z\"/>"
+    },
+    {
+      "id": "decor-press-woodcut-grain",
+      "name": "Woodcut grain / Ira kayu",
+      "tags": "texture tekstur tactile print cetak wood tree linocut carving ukiran kayu pokok papan",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M0 5c25 0 30 1 54 1s30 -1 66 -1v3c-36 0 -42 2 -66 2s-29 -2 -54 -2ZM0 14c25 0 30 3 54 3s30 -3 66 -3v3c-36 0 -42 4 -66 4s-29 -4 -54 -4ZM0 23c25 0 30 2 54 2s30 -2 66 -2v3c-36 0 -42 3 -66 3s-29 -3 -54 -3ZM0 32c25 0 30 -2 54 -2s30 2 66 2v3c-36 0 -42 -1 -66 -1s-29 1 -54 1ZM0 43c25 0 30 -6 54 -6s30 6 66 6v3c-36 0 -42 -5 -66 -5s-29 5 -54 5ZM0 55c25 0 30 -9 54 -9s30 9 66 9v3c-36 0 -42 -8 -66 -8s-29 8 -54 8ZM0 68c25 0 30 9 54 9s30 -9 66 -9v3c-36 0 -42 10 -66 10s-29 -10 -54 -10ZM0 77c25 0 30 8 54 8s30 -8 66 -8v3c-36 0 -42 9 -66 9s-29 -9 -54 -9ZM0 86c25 0 30 6 54 6s30 -6 66 -6v3c-36 0 -42 7 -66 7s-29 -7 -54 -7ZM0 95c25 0 30 4 54 4s30 -4 66 -4v3c-36 0 -42 5 -66 5s-29 -5 -54 -5ZM0 104c25 0 30 2 54 2s30 -2 66 -2v3c-36 0 -42 3 -66 3s-29 -3 -54 -3ZM0 113c25 0 30 1 54 1s30 -1 66 -1v3c-36 0 -42 2 -66 2s-29 -2 -54 -2Z\"/><path fill=\"#322D42\" d=\"M31 64Q53 46 77 64Q55 80 31 64ZM38 64Q54 74 70 64Q54 52 38 64ZM46 64Q54 57 62 64Q54 69 46 64Z\"/>"
+    },
+    {
+      "id": "decor-press-running-stitch",
+      "name": "Running stitch / Jahitan jelujur",
+      "tags": "texture tekstur tactile print cetak thread sewing dash cloth benang jahit fabrik kain",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 5h9M23 5h9M43 5h9M63 5h9M83 5h9M103 5h9M8 15h9M28 15h9M48 15h9M68 15h9M88 15h9M108 15h9M3 25h9M23 25h9M43 25h9M63 25h9M83 25h9M103 25h9M8 35h9M28 35h9M48 35h9M68 35h9M88 35h9M108 35h9M3 45h9M23 45h9M43 45h9M63 45h9M83 45h9M103 45h9M8 55h9M28 55h9M48 55h9M68 55h9M88 55h9M108 55h9M3 65h9M23 65h9M43 65h9M63 65h9M83 65h9M103 65h9M8 75h9M28 75h9M48 75h9M68 75h9M88 75h9M108 75h9M3 85h9M23 85h9M43 85h9M63 85h9M83 85h9M103 85h9M8 95h9M28 95h9M48 95h9M68 95h9M88 95h9M108 95h9M3 105h9M23 105h9M43 105h9M63 105h9M83 105h9M103 105h9M8 115h9M28 115h9M48 115h9M68 115h9M88 115h9M108 115h9\"/>"
+    },
+    {
+      "id": "decor-press-dry-roller",
+      "name": "Dry roller / Penggelek kering",
+      "tags": "texture tekstur tactile print cetak ink brush streak grunge paint dakwat berus cat kasar",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M11 5l9 -3 11 2 -5 2 4 3 -11 -1 -6 2 3 -3ZM42 5l18 -3 17 2 -5 2 4 3 -17 -1 -15 2 3 -3ZM1 14l19 -3 13 2 -5 2 4 3 -13 -1 -16 2 3 -3ZM46 14l14 -3 19 2 -5 2 4 3 -19 -1 -11 2 3 -3ZM92 14l8 -3 16 2 -5 2 4 3 -16 -1 -5 2 3 -3ZM9 23l11 -3 10 2 -5 2 4 3 -10 -1 -8 2 3 -3ZM46 23l14 -3 13 2 -5 2 4 3 -13 -1 -11 2 3 -3ZM85 23l15 -3 18 2 -5 2 4 3 -18 -1 -12 2 3 -3ZM40 32l20 -3 11 2 -5 2 4 3 -11 -1 -17 2 3 -3ZM84 32l16 -3 18 2 -5 2 4 3 -18 -1 -13 2 3 -3ZM92 41l8 -3 11 2 -5 2 4 3 -11 -1 -5 2 3 -3ZM10 50l10 -3 13 2 -5 2 4 3 -13 -1 -7 2 3 -3ZM41 50l19 -3 16 2 -5 2 4 3 -16 -1 -16 2 3 -3ZM1 59l19 -3 19 2 -5 2 4 3 -19 -1 -16 2 3 -3ZM45 59l15 -3 20 2 -5 2 4 3 -20 -1 -12 2 3 -3ZM83 59l17 -3 13 2 -5 2 4 3 -13 -1 -14 2 3 -3ZM7 68l13 -3 13 2 -5 2 4 3 -13 -1 -10 2 3 -3ZM84 68l16 -3 15 2 -5 2 4 3 -15 -1 -13 2 3 -3ZM10 77l10 -3 12 2 -5 2 4 3 -12 -1 -7 2 3 -3ZM43 77l17 -3 10 2 -5 2 4 3 -10 -1 -14 2 3 -3ZM82 77l18 -3 13 2 -5 2 4 3 -13 -1 -15 2 3 -3ZM10 86l10 -3 11 2 -5 2 4 3 -11 -1 -7 2 3 -3ZM53 86l7 -3 14 2 -5 2 4 3 -14 -1 -4 2 3 -3ZM80 86l20 -3 17 2 -5 2 4 3 -17 -1 -17 2 3 -3ZM5 95l15 -3 10 2 -5 2 4 3 -10 -1 -12 2 3 -3ZM47 95l13 -3 11 2 -5 2 4 3 -11 -1 -10 2 3 -3ZM13 104l7 -3 12 2 -5 2 4 3 -12 -1 -4 2 3 -3ZM47 104l13 -3 12 2 -5 2 4 3 -12 -1 -10 2 3 -3ZM81 104l19 -3 19 2 -5 2 4 3 -19 -1 -16 2 3 -3ZM5 113l15 -3 14 2 -5 2 4 3 -14 -1 -12 2 3 -3ZM47 113l13 -3 15 2 -5 2 4 3 -15 -1 -10 2 3 -3Z\"/>"
+    },
+    {
+      "id": "decor-press-cork-crumbs",
+      "name": "Cork crumbs / Butiran gabus",
+      "tags": "texture tekstur tactile print cetak coarse crumbs crumbly stipple porous kasar berliang remah",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M13 12l4 8 -8 -2 -2 -6ZM18 15l4 -4 2 6ZM37 11l-8 4 4 -9ZM42 14l4 -4 2 6ZM61 11l4 8 -8 -2 -2 -6ZM66 14l4 -4 2 6ZM83 12l-8 4 4 -9ZM88 15l4 -4 2 6ZM108 13l-8 4 4 -9ZM113 16l4 -4 2 6ZM11 37l-8 4 4 -9ZM16 40l4 -4 2 6ZM36 36l4 8 -8 -2 -2 -6ZM41 39l4 -4 2 6ZM61 35l-8 2 3 -9 7 2ZM66 38l4 -4 2 6ZM85 35l-8 4 4 -9ZM90 38l4 -4 2 6ZM108 36l4 8 -8 -2 -2 -6ZM113 39l4 -4 2 6ZM13 59l-8 2 3 -9 7 2ZM18 62l4 -4 2 6ZM37 61l4 8 -8 -2 -2 -6ZM42 64l4 -4 2 6ZM60 59l4 8 -8 -2 -2 -6ZM65 62l4 -4 2 6ZM85 61l-8 4 4 -9ZM90 64l4 -4 2 6ZM109 59l-8 2 3 -9 7 2ZM114 62l4 -4 2 6ZM11 85l-8 2 3 -9 7 2ZM16 88l4 -4 2 6ZM35 85l-8 2 3 -9 7 2ZM40 88l4 -4 2 6ZM59 85l-8 4 4 -9ZM64 88l4 -4 2 6ZM83 84l-8 2 3 -9 7 2ZM88 87l4 -4 2 6ZM108 85l-8 2 3 -9 7 2ZM113 88l4 -4 2 6ZM11 109l-8 2 3 -9 7 2ZM16 112l4 -4 2 6ZM37 108l4 8 -8 -2 -2 -6ZM42 111l4 -4 2 6ZM59 108l4 8 -8 -2 -2 -6ZM64 111l4 -4 2 6ZM83 109l4 8 -8 -2 -2 -6ZM88 112l4 -4 2 6ZM108 108l-8 2 3 -9 7 2ZM113 111l4 -4 2 6Z\"/>"
+    },
+    {
+      "id": "decor-press-chalk-hatching",
+      "name": "Chalk hatching / Lorekan kapur",
+      "tags": "texture tekstur tactile print cetak sketch pencil shading scribble pensel lakaran contengan",
+      "w": 120,
+      "h": 120,
+      "body": "<path fill=\"#322D42\" d=\"M1 9l19 -7 -18 12ZM3 17l19 -6 -18 10ZM28 22l7 -19 -2 18ZM37 23l8 -21 -2 20ZM49 10l19 -7 -18 12ZM51 18l19 -6 -18 10ZM74 20l7 -19 -2 18ZM83 21l8 -21 -2 20ZM99 11l19 -7 -18 12ZM101 19l19 -6 -18 10ZM3 46l7 -19 -2 18ZM12 47l8 -21 -2 20ZM27 33l19 -7 -18 12ZM29 41l19 -6 -18 10ZM52 46l7 -19 -2 18ZM61 47l8 -21 -2 20ZM74 35l19 -7 -18 12ZM76 43l19 -6 -18 10ZM99 46l7 -19 -2 18ZM108 47l8 -21 -2 20ZM1 57l19 -7 -18 12ZM3 65l19 -6 -18 10ZM26 70l7 -19 -2 18ZM35 71l8 -21 -2 20ZM50 58l19 -7 -18 12ZM52 66l19 -6 -18 10ZM75 70l7 -19 -2 18ZM84 71l8 -21 -2 20ZM98 57l19 -7 -18 12ZM100 65l19 -6 -18 10ZM3 92l7 -19 -2 18ZM12 93l8 -21 -2 20ZM26 83l19 -7 -18 12ZM28 91l19 -6 -18 10ZM51 92l7 -19 -2 18ZM60 93l8 -21 -2 20ZM73 82l19 -7 -18 12ZM75 90l19 -6 -18 10ZM99 93l7 -19 -2 18ZM108 94l8 -21 -2 20ZM2 106l19 -7 -18 12ZM4 114l19 -6 -18 10ZM26 117l7 -19 -2 18ZM35 118l8 -21 -2 20ZM51 107l19 -7 -18 12ZM53 115l19 -6 -18 10ZM74 117l7 -19 -2 18ZM83 118l8 -21 -2 20ZM97 105l19 -7 -18 12ZM99 113l19 -6 -18 10Z\"/>"
+    }
+  ]
+}

@@ -7,6 +7,7 @@
   const outlines = [];
 
   function clear() {
+    hitArea.classList.remove('tracing');
     highlighted?.classList.remove('ly-hover');
     for (const el of outlines) el.remove();
     outlines.length = 0;
@@ -15,8 +16,8 @@
 
   function trace(layer) {
     if (layer.hidden) return;
-    // Locked layers have no interactive target. Use the same geometry without
-    // enabling clicks or putting preview marks into artwork and downloads.
+    // Draw the outline over the artwork without enabling clicks or putting
+    // preview marks into artwork and downloads.
     const el = document.createElement('span');
     el.className = 'ly-outline';
     el.dataset.hoverId = layer.id;
@@ -39,14 +40,14 @@
       (canvas && (cam.space || cam.mode === 'pan'))
     )
       return clear();
-    const next = e.target.closest(canvas ? '.target[data-id]' : '.ly-row');
+    const next = e.target.closest(canvas ? '.target[data-id], .lockTarget' : '.ly-row');
     if (!next) return clear();
     if (next === source && highlighted?.isConnected && outlines[0]?.isConnected) return;
     clear();
     const list = $('layerStack');
     if (!list || !list.clientHeight || list.classList.contains('ly-dragging')) return;
     const member = (id) => list.querySelector('.ly-row[data-layer="' + CSS.escape(id) + '"]');
-    const row = canvas ? member(next.dataset.id) : next;
+    const row = canvas ? member(next.dataset.id || next.dataset.lock) : next;
     if (!row || row.classList.contains('ly-hidden')) return;
 
     if (row.classList.contains('ly-group')) {
@@ -56,6 +57,7 @@
       if (layer) trace(layer);
     }
     if (!outlines.length) return;
+    hitArea.classList.add('tracing');
     source = next;
     highlighted = row.hidden
       ? list.querySelector('.ly-group[data-group="' + CSS.escape(row.dataset.group) + '"]')

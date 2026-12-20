@@ -29,7 +29,7 @@
   }
   #toolStrip .stripRow {
     display: flex;
-    gap: var(--xs);
+    gap: 0;
     height: 100%;
     overflow-x: auto;
     overflow-y: hidden;
@@ -53,14 +53,17 @@
     -webkit-mask-image: linear-gradient(to right, transparent, #000 30px, #000 calc(100% - 30px), transparent);
     mask-image: linear-gradient(to right, transparent, #000 30px, #000 calc(100% - 30px), transparent);
   }
+  /* Equal slots across the whole strip, like the bottom bar it stands in for:
+     a short strip (the page's three tools) spreads out instead of leaving a gap.
+     Seven 48px slots fill a 360px phone exactly; narrower phones scroll. */
   #toolStrip button {
-    flex: none;
+    flex: 1 1 0;
     flex-direction: column;
     justify-content: center;
     gap: 4px;
-    min-width: 58px;
+    min-width: 48px;
     height: 52px;
-    padding: 0 var(--s);
+    padding: 0 2px;
     color: var(--toolIcon);
     border-radius: var(--r);
     white-space: nowrap;
@@ -83,11 +86,11 @@
     height: 20px;
   }
   #toolStrip span {
-    font-size: 10.5px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(10px, 2.9vw, 11px);
     font-weight: 550;
-  }
-  #toolStrip .stripDone {
-    color: var(--highlight);
   }
   /* The keyboard and the text bar own the bottom while typing on the canvas. */
   body:has(#inlineBar) #toolStrip {
@@ -316,5 +319,43 @@
   .tsSeg .icon {
     width: 20px;
     height: 20px;
+  }
+}
+@media (max-width: 540px) {
+  /* The strip replaces the older selection rail and its Colour button
+     (mobile-quick.css), which would otherwise show as an empty pill. */
+  #phoneRail,
+  #phoneRail:has(#onObject:not([hidden])) {
+    display: none !important;
+  }
+  /* Seven tools fit at 360px with Malay words too. */
+  #desk .tools button span {
+    font-size: clamp(10px, 2.9vw, 11px);
+  }
+  /* A tap on the empty poster selects the background (select-bars.js), and
+     the strip then has its Colour and Photo, so Paper leaves the bar. */
+  #desk #phoneBg {
+    display: none !important;
+  }
+  /* 48px targets for the Project menu rows and the header, as the rest of
+     the phone chrome. */
+  .projectRows button {
+    min-height: 48px;
+  }
+  body header :is(#undo, #redo, #export, #project) {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+@media (max-width: 540px) {
+  /* The swatch sheet from mobile-quick.js (Paper, background Colour) keeps its
+     own layout inside the shared sheet: side padding, its own scrolling and
+     one grab handle (the shared one). */
+  #phonePaint.phoneSheet[open] {
+    padding: 0 16px env(safe-area-inset-bottom, 0px) !important;
+    overflow: auto;
+  }
+  #phonePaint.phoneSheet .dialogHead::before {
+    display: none;
   }
 }

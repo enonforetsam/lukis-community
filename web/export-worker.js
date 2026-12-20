@@ -12,7 +12,7 @@ async function renderBatch(job, raster, progress, parallel = 1, signal) {
       const i = next++;
       const { name, product, lang, size, layer, scene } = items[i];
       try {
-        const page = scene ?? make(product, lang, size);
+        const page = scene ?? make(product, lang, size, items[i].businessName || '');
         let frame;
         for (const [j, type] of formats.entries()) {
           if (signal?.aborted) return;
@@ -41,7 +41,8 @@ async function renderBatch(job, raster, progress, parallel = 1, signal) {
     }
   }
   await Promise.all(Array.from({ length: parallel }, consume));
-  if (!signal?.aborted) return files.length === 1 ? files[0][1] : zip(files);
+  // Phones that can share files ask for the parts, so each file is shared as itself.
+  if (!signal?.aborted) return job.parts ? files : files.length === 1 ? files[0][1] : zip(files);
 }
 
 function exportWorkerMain() {
@@ -110,7 +111,7 @@ function exportWorkerMain() {
           : 1;
       const progress = (count) => postMessage({ count });
       const result = await renderBatch(job, raster, progress, parallel);
-      postMessage({ result });
+      postMessage({ result }, result instanceof Uint8Array ? [result.buffer] : []);
     } catch (err) {
       postMessage({ error: err.message });
     }
@@ -122,7 +123,9 @@ function exportWorkerSource() {
   // travels separately via structured clone, never as executable source.
   return [
     '"use strict"; let wasm; const enc = new TextEncoder(), dec = new TextDecoder();',
-    'const table = ' + JSON.stringify(table) + ', SIZES = ' + JSON.stringify(SIZES) + ';',
+    'const socialSizes = ' + JSON.stringify(socialSizes) + ';',
+    'const table = ' + JSON.stringify(table) + ', SIZES = ' +
+      JSON.stringify(SIZES, Object.getOwnPropertyNames(SIZES)) + ';',
     'const key = ' + key + ', make = ' + make + ', render = ' + render + ';',
     call,
     bounds,

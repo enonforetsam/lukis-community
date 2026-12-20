@@ -22,7 +22,7 @@ pub struct Dither {
 }
 
 impl Dither {
-    pub fn wrap(&self, art: &str, height: u32) -> Result<String, String> {
+    pub fn wrap(&self, art: &str, width: u32, height: u32) -> Result<String, String> {
         if !(2..=16).contains(&self.cell)
             || !(1..=100).contains(&self.amount)
             || !super::color(&self.ink)
@@ -66,7 +66,7 @@ impl Dither {
         };
         // A discrete N-entry lookup of ((N-1)*channel + threshold)/N
         // selects between adjacent ink levels with the required coverage.
-        write!(out, r##"</g><filter id="{id}" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="{height}" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="{matrix} 0 0 0 0 1" result="tone"/><feImage xlink:href="#{id}-tile" x="0" y="0" width="{period}" height="{period}"/><feTile/><feComposite in2="tone" operator="arithmetic" k2="{threshold}" k3="{source}"/><feComponentTransfer>"##).unwrap();
+        write!(out, r##"</g><filter id="{id}" filterUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="{height}" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="{matrix} 0 0 0 0 1" result="tone"/><feImage xlink:href="#{id}-tile" x="0" y="0" width="{period}" height="{period}"/><feTile/><feComposite in2="tone" operator="arithmetic" k2="{threshold}" k3="{source}"/><feComponentTransfer>"##).unwrap();
         for (i, channel) in ["R", "G", "B"].iter().enumerate() {
             let value = |hex: &str| {
                 u8::from_str_radix(&hex[1 + 2 * i..3 + 2 * i], 16).unwrap() as f32 / 255.

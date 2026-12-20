@@ -87,6 +87,12 @@ fs.mkdirSync(out, { recursive: true });
     await p.setViewportSize({ width: 1440, height: 900 });
     assert(!(await measure(320)).overflow);
     await shot('wide');
+    // Chromium retains script-controlled animations after CSS removes them.
+    // Exercise the preference switch on a fresh boot without the measurement overrides.
+    await p.reload();
+    await p.waitForFunction(() => !!window.startEngine);
+    const boot = p.locator('#boot');
+    assert.equal(await boot.evaluate((el) => el.getAnimations({ subtree: true }).length), 5);
     await p.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal((await measure(0)).count, 0);
     assert(await p.locator('.bootSelection').isVisible());

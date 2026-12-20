@@ -585,9 +585,11 @@ loadStarCount();
   }
   function choose(event) {
     if (event.target.name !== 'colour') return;
-    handoff = event.target.value;
-    sync(handoff);
+    const id = (handoff = event.target.value);
     try { localStorage.setItem('lukis.theme', handoff); } catch {}
+    if (root.dataset.colour === id) return sync(id);
+    // The new mode blooms out from its swatch, edged with dither dots.
+    bloomTheme(event.target.closest('label').querySelector('.modeSample'), () => sync(id));
   }
   group.addEventListener('click', choose);
   function restore() {

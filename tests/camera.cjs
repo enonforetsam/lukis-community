@@ -15,6 +15,13 @@ const assert = require('node:assert/strict');
     await p.goto(pathToFileURL(resolve(process.argv[2] || 'dist/Lukis.html')).href);
     await p.waitForSelector('#poster svg');
     await p.waitForFunction(() => !document.querySelector('#boot'));
+    assert.equal(await p.evaluate(() => {
+      const original = indexBoards;
+      let passes = 0;
+      indexBoards = () => { passes++; original(); };
+      try { paint(); } finally { indexBoards = original; }
+      return passes;
+    }), 1, 'paint should build the board index only once');
     await p.evaluate(() => {
       go('K17-ms-story');
       showLibrary('pages');
@@ -124,7 +131,8 @@ const assert = require('node:assert/strict');
       ),
       'only six linked thumbnails should be rebuilt',
     );
-    await p.click('[data-scene="K01-en-portrait"]');
+    // A click selects a board in the overview. A double-click opens it.
+    await p.dblclick('[data-scene="K01-en-portrait"]');
     assert.equal(await p.evaluate(() => key()), 'K01-en-portrait');
     assert.equal(await p.evaluate(() => $('neighbors').style.transform), '');
     assert.deepEqual(errors, []);

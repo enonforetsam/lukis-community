@@ -1,0 +1,335 @@
+{
+  "id": "studio-accents",
+  "name": "Poster accents / Hiasan poster",
+  "category": "Graphics",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "studio emphasis callout annotation accent hiasan penegasan catatan",
+  "items": [
+    {
+      "id": "studio-accents-relay-keyline",
+      "name": "Relay arrow · Keyline / Anak panah berganti · Kontur",
+      "tags": "arrow right speed laju kanan keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M7 50H57V26L111 60L57 94V70H7L20 60Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-relay-offset",
+      "name": "Relay arrow · Offset / Anak panah berganti · Bayang",
+      "tags": "arrow right speed laju kanan offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M7 50H57V26L111 60L57 94V70H7L20 60Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(3 4)\"/><path d=\"M7 50H57V26L111 60L57 94V70H7L20 60Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-relay-stripe",
+      "name": "Relay arrow · Stripe / Anak panah berganti · Jalur",
+      "tags": "arrow right speed laju kanan stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M7 50H57V26L111 60L57 94V70H7L20 60Z\"/></clipPath></defs><path d=\"M7 50H57V26L111 60L57 94V70H7L20 60Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M-3 120l60 -120h14l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M11 120l60 -120h14l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h14l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-bend-keyline",
+      "name": "Return arrow · Keyline / Anak panah kembali · Kontur",
+      "tags": "arrow turn back pusing balik keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M109 103Q102 65 51 73V97L6 60L51 20V44Q115 40 109 103Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-bend-offset",
+      "name": "Return arrow · Offset / Anak panah kembali · Bayang",
+      "tags": "arrow turn back pusing balik offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M109 103Q102 65 51 73V97L6 60L51 20V44Q115 40 109 103Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M109 103Q102 65 51 73V97L6 60L51 20V44Q115 40 109 103Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-bend-stripe",
+      "name": "Return arrow · Stripe / Anak panah kembali · Jalur",
+      "tags": "arrow turn back pusing balik stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M109 103Q102 65 51 73V97L6 60L51 20V44Q115 40 109 103Z\"/></clipPath></defs><path d=\"M109 103Q102 65 51 73V97L6 60L51 20V44Q115 40 109 103Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M-3 120l60 -120h14l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M11 120l60 -120h14l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h14l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-surf-keyline",
+      "name": "Surf underline · Keyline / Garis bawah ombak · Kontur",
+      "tags": "wave underline gelombang bawah keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M5 63Q24 34 59 48T113 47Q96 82 58 69T5 63Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-surf-offset",
+      "name": "Surf underline · Offset / Garis bawah ombak · Bayang",
+      "tags": "wave underline gelombang bawah offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M5 63Q24 34 59 48T113 47Q96 82 58 69T5 63Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M5 63Q24 34 59 48T113 47Q96 82 58 69T5 63Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-surf-stripe",
+      "name": "Surf underline · Stripe / Garis bawah ombak · Jalur",
+      "tags": "wave underline gelombang bawah stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M5 63Q24 34 59 48T113 47Q96 82 58 69T5 63Z\"/></clipPath></defs><path d=\"M5 63Q24 34 59 48T113 47Q96 82 58 69T5 63Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M42 0h10v120h-10Z\" fill=\"#FF9B62\"/></g>"
+    },
+    {
+      "id": "studio-accents-kick-keyline",
+      "name": "Kick underline · Keyline / Garis bawah sentak · Kontur",
+      "tags": "underline stroke garis bawah keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M6 60L111 40L91 59L106 72L31 77L47 65Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-kick-offset",
+      "name": "Kick underline · Offset / Garis bawah sentak · Bayang",
+      "tags": "underline stroke garis bawah offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M6 60L111 40L91 59L106 72L31 77L47 65Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M6 60L111 40L91 59L106 72L31 77L47 65Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-1 -1)\"/>"
+    },
+    {
+      "id": "studio-accents-kick-stripe",
+      "name": "Kick underline · Stripe / Garis bawah sentak · Jalur",
+      "tags": "underline stroke garis bawah stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M6 60L111 40L91 59L106 72L31 77L47 65Z\"/></clipPath></defs><path d=\"M6 60L111 40L91 59L106 72L31 77L47 65Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M60 0h10v120h-10Z\" fill=\"#FF9B62\"/></g>"
+    },
+    {
+      "id": "studio-accents-zig-keyline",
+      "name": "Zigzag scribble · Keyline / Contengan zigzag · Kontur",
+      "tags": "scribble angular conteng sudut keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M6 70L35 24L39 59L70 19L73 57L105 38L87 95L83 71L54 97L53 63L21 98L23 68Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-zig-offset",
+      "name": "Zigzag scribble · Offset / Contengan zigzag · Bayang",
+      "tags": "scribble angular conteng sudut offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M6 70L35 24L39 59L70 19L73 57L105 38L87 95L83 71L54 97L53 63L21 98L23 68Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M6 70L35 24L39 59L70 19L73 57L105 38L87 95L83 71L54 97L53 63L21 98L23 68Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-1 -1)\"/>"
+    },
+    {
+      "id": "studio-accents-zig-stripe",
+      "name": "Zigzag scribble · Stripe / Contengan zigzag · Jalur",
+      "tags": "scribble angular conteng sudut stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M6 70L35 24L39 59L70 19L73 57L105 38L87 95L83 71L54 97L53 63L21 98L23 68Z\"/></clipPath></defs><path d=\"M6 70L35 24L39 59L70 19L73 57L105 38L87 95L83 71L54 97L53 63L21 98L23 68Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M50 0h10v120h-10Z\" fill=\"#FF9B62\"/></g>"
+    },
+    {
+      "id": "studio-accents-whirl-keyline",
+      "name": "Whirl scribble · Keyline / Contengan pusar · Kontur",
+      "tags": "scribble swirl conteng pusaran keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M105 85C75 130 3 106 7 55C10 1 101-13 108 49C112 94 38 103 34 61Q34 43 54 45Q45 61 66 65C101 62 83 15 44 33C1 54 48 117 105 85Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-whirl-offset",
+      "name": "Whirl scribble · Offset / Contengan pusar · Bayang",
+      "tags": "scribble swirl conteng pusaran offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M105 85C75 130 3 106 7 55C10 1 101-13 108 49C112 94 38 103 34 61Q34 43 54 45Q45 61 66 65C101 62 83 15 44 33C1 54 48 117 105 85Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M105 85C75 130 3 106 7 55C10 1 101-13 108 49C112 94 38 103 34 61Q34 43 54 45Q45 61 66 65C101 62 83 15 44 33C1 54 48 117 105 85Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-1 -1)\"/>"
+    },
+    {
+      "id": "studio-accents-whirl-stripe",
+      "name": "Whirl scribble · Stripe / Contengan pusar · Jalur",
+      "tags": "scribble swirl conteng pusaran stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M105 85C75 130 3 106 7 55C10 1 101-13 108 49C112 94 38 103 34 61Q34 43 54 45Q45 61 66 65C101 62 83 15 44 33C1 54 48 117 105 85Z\"/></clipPath></defs><path d=\"M105 85C75 130 3 106 7 55C10 1 101-13 108 49C112 94 38 103 34 61Q34 43 54 45Q45 61 66 65C101 62 83 15 44 33C1 54 48 117 105 85Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M5 120l60 -120h10l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M15 120l60 -120h10l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h10l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-glint-keyline",
+      "name": "Compass sparkle · Keyline / Kilau kompas · Kontur",
+      "tags": "sparkle shine kilauan cahaya keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60 5Q68 52 114 60Q68 68 60 114Q52 68 6 60Q52 52 60 5Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-glint-offset",
+      "name": "Compass sparkle · Offset / Kilau kompas · Bayang",
+      "tags": "sparkle shine kilauan cahaya offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60 5Q68 52 114 60Q68 68 60 114Q52 68 6 60Q52 52 60 5Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M60 5Q68 52 114 60Q68 68 60 114Q52 68 6 60Q52 52 60 5Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-glint-stripe",
+      "name": "Compass sparkle · Stripe / Kilau kompas · Jalur",
+      "tags": "sparkle shine kilauan cahaya stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M60 5Q68 52 114 60Q68 68 60 114Q52 68 6 60Q52 52 60 5Z\"/></clipPath></defs><path d=\"M60 5Q68 52 114 60Q68 68 60 114Q52 68 6 60Q52 52 60 5Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M-3 120l60 -120h14l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M11 120l60 -120h14l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h14l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-nova-keyline",
+      "name": "Nova sparkle · Keyline / Kilau nova · Kontur",
+      "tags": "sparkle light cahaya sinar keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 5.0 71.3 40.5 107.6 32.5 82.5 60.0 107.6 87.5 71.3 79.5 60.0 115.0 48.7 79.5 12.4 87.5 37.5 60.0 12.4 32.5 48.7 40.5Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-nova-offset",
+      "name": "Nova sparkle · Offset / Kilau nova · Bayang",
+      "tags": "sparkle light cahaya sinar offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 5.0 71.3 40.5 107.6 32.5 82.5 60.0 107.6 87.5 71.3 79.5 60.0 115.0 48.7 79.5 12.4 87.5 37.5 60.0 12.4 32.5 48.7 40.5Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(1 1)\"/><path d=\"M60.0 5.0 71.3 40.5 107.6 32.5 82.5 60.0 107.6 87.5 71.3 79.5 60.0 115.0 48.7 79.5 12.4 87.5 37.5 60.0 12.4 32.5 48.7 40.5Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-nova-stripe",
+      "name": "Nova sparkle · Stripe / Kilau nova · Jalur",
+      "tags": "sparkle light cahaya sinar stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M60.0 5.0 71.3 40.5 107.6 32.5 82.5 60.0 107.6 87.5 71.3 79.5 60.0 115.0 48.7 79.5 12.4 87.5 37.5 60.0 12.4 32.5 48.7 40.5Z\"/></clipPath></defs><path d=\"M60.0 5.0 71.3 40.5 107.6 32.5 82.5 60.0 107.6 87.5 71.3 79.5 60.0 115.0 48.7 79.5 12.4 87.5 37.5 60.0 12.4 32.5 48.7 40.5Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M-3 120l60 -120h14l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M11 120l60 -120h14l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h14l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-solar-keyline",
+      "name": "Solar starburst · Keyline / Pancaran suria · Kontur",
+      "tags": "starburst sun matahari bintang keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 5.0 69.3 28.3 89.7 13.7 84.9 38.4 110.0 37.2 92.7 55.3 114.4 67.8 90.0 73.7 101.6 96.0 77.8 87.8 75.5 112.8 60.0 93.0 44.5 112.8 42.2 87.8 18.4 96.0 30.0 73.7 5.6 67.8 27.3 55.3 10.0 37.2 35.1 38.4 30.3 13.7 50.7 28.3Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-solar-offset",
+      "name": "Solar starburst · Offset / Pancaran suria · Bayang",
+      "tags": "starburst sun matahari bintang offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 5.0 69.3 28.3 89.7 13.7 84.9 38.4 110.0 37.2 92.7 55.3 114.4 67.8 90.0 73.7 101.6 96.0 77.8 87.8 75.5 112.8 60.0 93.0 44.5 112.8 42.2 87.8 18.4 96.0 30.0 73.7 5.6 67.8 27.3 55.3 10.0 37.2 35.1 38.4 30.3 13.7 50.7 28.3Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-solar-stripe",
+      "name": "Solar starburst · Stripe / Pancaran suria · Jalur",
+      "tags": "starburst sun matahari bintang stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M60.0 5.0 69.3 28.3 89.7 13.7 84.9 38.4 110.0 37.2 92.7 55.3 114.4 67.8 90.0 73.7 101.6 96.0 77.8 87.8 75.5 112.8 60.0 93.0 44.5 112.8 42.2 87.8 18.4 96.0 30.0 73.7 5.6 67.8 27.3 55.3 10.0 37.2 35.1 38.4 30.3 13.7 50.7 28.3Z\"/></clipPath></defs><path d=\"M60.0 5.0 69.3 28.3 89.7 13.7 84.9 38.4 110.0 37.2 92.7 55.3 114.4 67.8 90.0 73.7 101.6 96.0 77.8 87.8 75.5 112.8 60.0 93.0 44.5 112.8 42.2 87.8 18.4 96.0 30.0 73.7 5.6 67.8 27.3 55.3 10.0 37.2 35.1 38.4 30.3 13.7 50.7 28.3Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M-3 120l60 -120h14l-60 120Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M11 120l60 -120h14l-60 120Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M25 120l60 -120h14l-60 120Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-price-keyline",
+      "name": "Price badge · Keyline / Lencana harga · Kontur",
+      "tags": "price burst deal discount harga diskaun keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 18.0 71.5 27.1 87.5 23.6 91.5 35.9 107.6 39.0 103.0 51.2 115.0 60.0 103.0 68.8 107.6 81.0 91.5 84.1 87.5 96.4 71.5 92.9 60.0 102.0 48.5 92.9 32.5 96.4 28.5 84.1 12.4 81.0 17.0 68.8 5.0 60.0 17.0 51.2 12.4 39.0 28.5 35.9 32.5 23.6 48.5 27.1Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-price-offset",
+      "name": "Price badge · Offset / Lencana harga · Bayang",
+      "tags": "price burst deal discount harga diskaun offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M60.0 18.0 71.5 27.1 87.5 23.6 91.5 35.9 107.6 39.0 103.0 51.2 115.0 60.0 103.0 68.8 107.6 81.0 91.5 84.1 87.5 96.4 71.5 92.9 60.0 102.0 48.5 92.9 32.5 96.4 28.5 84.1 12.4 81.0 17.0 68.8 5.0 60.0 17.0 51.2 12.4 39.0 28.5 35.9 32.5 23.6 48.5 27.1Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-price-stripe",
+      "name": "Price badge · Stripe / Lencana harga · Jalur",
+      "tags": "price burst deal discount harga diskaun stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M60.0 18.0 71.5 27.1 87.5 23.6 91.5 35.9 107.6 39.0 103.0 51.2 115.0 60.0 103.0 68.8 107.6 81.0 91.5 84.1 87.5 96.4 71.5 92.9 60.0 102.0 48.5 92.9 32.5 96.4 28.5 84.1 12.4 81.0 17.0 68.8 5.0 60.0 17.0 51.2 12.4 39.0 28.5 35.9 32.5 23.6 48.5 27.1Z\"/></clipPath></defs><path d=\"M60.0 18.0 71.5 27.1 87.5 23.6 91.5 35.9 107.6 39.0 103.0 51.2 115.0 60.0 103.0 68.8 107.6 81.0 91.5 84.1 87.5 96.4 71.5 92.9 60.0 102.0 48.5 92.9 32.5 96.4 28.5 84.1 12.4 81.0 17.0 68.8 5.0 60.0 17.0 51.2 12.4 39.0 28.5 35.9 32.5 23.6 48.5 27.1Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M0 36H120V42H0Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 42H120V48H0Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 48H120V54H0Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-chat-keyline",
+      "name": "Speech balloon · Keyline / Gelembung dialog · Kontur",
+      "tags": "speech bubble talk buih kata sembang keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M29 17H89Q112 17 112 40V65Q112 88 89 88H58L22 107L29 88Q7 88 7 65V40Q7 17 29 17Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-chat-offset",
+      "name": "Speech balloon · Offset / Gelembung dialog · Bayang",
+      "tags": "speech bubble talk buih kata sembang offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M29 17H89Q112 17 112 40V65Q112 88 89 88H58L22 107L29 88Q7 88 7 65V40Q7 17 29 17Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(3 4)\"/><path d=\"M29 17H89Q112 17 112 40V65Q112 88 89 88H58L22 107L29 88Q7 88 7 65V40Q7 17 29 17Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-chat-stripe",
+      "name": "Speech balloon · Stripe / Gelembung dialog · Jalur",
+      "tags": "speech bubble talk buih kata sembang stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M29 17H89Q112 17 112 40V65Q112 88 89 88H58L22 107L29 88Q7 88 7 65V40Q7 17 29 17Z\"/></clipPath></defs><path d=\"M29 17H89Q112 17 112 40V65Q112 88 89 88H58L22 107L29 88Q7 88 7 65V40Q7 17 29 17Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M0 28L120 10V18L0 36Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 36L120 18V26L0 44Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 44L120 26V34L0 52Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    },
+    {
+      "id": "studio-accents-note-keyline",
+      "name": "Speech flag · Keyline / Bendera dialog · Kontur",
+      "tags": "speech bubble message buih kata mesej keyline kontur",
+      "style": "Outline",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M7 30L110 13V79L92 82L98 106L65 86L7 94Z\" fill=\"none\" stroke=\"#222044\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"
+    },
+    {
+      "id": "studio-accents-note-offset",
+      "name": "Speech flag · Offset / Bendera dialog · Bayang",
+      "tags": "speech bubble message buih kata mesej offset bayang",
+      "style": "Retro",
+      "w": 120,
+      "h": 120,
+      "body": "<path d=\"M7 30L110 13V79L92 82L98 106L65 86L7 94Z\" fill=\"#222044\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" transform=\"translate(3 4)\"/><path d=\"M7 30L110 13V79L92 82L98 106L65 86L7 94Z\" fill=\"#FF754F\" stroke=\"#222044\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(-2 -2)\"/>"
+    },
+    {
+      "id": "studio-accents-note-stripe",
+      "name": "Speech flag · Stripe / Bendera dialog · Jalur",
+      "tags": "speech bubble message buih kata mesej stripe jalur",
+      "style": "Flat",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><clipPath id=\"cut\"><path d=\"M7 30L110 13V79L92 82L98 106L65 86L7 94Z\"/></clipPath></defs><path d=\"M7 30L110 13V79L92 82L98 106L65 86L7 94Z\" fill=\"#035462\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><g clip-path=\"url(#cut)\"><path d=\"M0 28L120 10V18L0 36Z\" fill=\"#40D4AB\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 36L120 18V26L0 44Z\" fill=\"#FFE079\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/><path d=\"M0 44L120 26V34L0 52Z\" fill=\"#FF7751\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\"/></g>"
+    }
+  ]
+}

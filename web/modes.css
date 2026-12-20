@@ -1,0 +1,24 @@
+#modes {display:flex; background:var(--cool);border-radius:var(--r);padding:2px;flex:none}
+#modes button {padding:0 10px; min-width:44px}
+#caption #makeSite{flex:none;min-width:48px;min-height:36px;padding:0 6px;color:var(--ink);background:var(--paper);margin-inline:auto 4px}
+#caption #boardtitle{min-width:44px;overflow:hidden}
+@media(pointer:coarse),(max-width:980px){#caption #makeSite{min-height:48px}}
+@media(max-width:810px){#modes{display:none}}
+#modes [aria-pressed=true],#sitePanel [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:1500px){header #commands {min-width:44px;width:44px;justify-content:center}#commands span,#commands kbd{display:none}}
+@media(max-width:1150px){header .logo,header .line {display:none}}
+body[data-mode=site] header :is(#preview,#inspect,#versions,#createDesign,#studioTools,#connectAI,#commands,#export,.line){display:none}
+body:not([data-mode=site]) #sitePanel{display:none}
+#sitePanel{position:fixed;inset:56px 0 0;z-index:50;display:flex;flex-direction:column;background:var(--board);color:var(--ink)}
+#siteTools,#siteActions{display:flex;align-items:center;padding:6px 12px;gap:4px;overflow-x:auto;background:var(--paper);border-top:1px solid var(--line);flex:none}
+#sitePanel button{min-height:44px;min-width:44px;flex:none}
+#siteCanvas{overflow:auto;flex:1;padding:20px 0}
+#siteCanvas iframe{display:block;border:0;margin:auto;box-shadow:var(--float);background:white}
+#siteActions{flex-wrap:wrap;max-height:30vh}
+#siteActions input{width:210px;min-height:44px}
+#siteActions label{display:flex;align-items:center;gap:6px}
+#siteTools strong{white-space:nowrap;margin-right:auto}
+#siteStatus{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:12px;z-index:1;pointer-events:none}
+#siteStatus:not(:empty){padding:8px 16px;box-shadow:var(--float)}
+@media(max-width:760px){body[data-mode=site] #modes [aria-pressed=true]{display:flex} #sitePanel button,#siteActions input{min-height:48px;min-width:48px}}
+@media(max-width:700px){#siteTools{flex-wrap:wrap;padding:4px}#siteTools strong{display:none}#siteCanvas{padding:0}#siteTools button{padding:0 6px}}

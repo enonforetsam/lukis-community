@@ -1,0 +1,251 @@
+{
+  "id": "my-warisan",
+  "name": "Malaysian motifs / Motif warisan",
+  "category": "Malaysia",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "Malaysia heritage tradisional kraftangan craft",
+  "items": [
+    {
+      "id": "my-warisan-eight-point-bloom",
+      "name": "Eight point bloom / Bunga pecah lapan",
+      "tags": "songket tenun woven star diamond bintang berlian flower floral pointed 8",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M50 3 62.2 20.4 83.2 16.8 79.6 37.8 97 50 79.6 62.2 83.2 83.2 62.2 79.6 50 97 37.8 79.6 16.8 83.2 20.4 62.2 3 50 20.4 37.8 16.8 16.8 37.8 20.4Z\"/><path fill=\"#F6B939\" d=\"M50 11 58 30.6 77.6 22.4 69.4 42 89 50 69.4 58 77.6 77.6 58 69.4 50 89 42 69.4 22.4 77.6 30.6 58 11 50 30.6 42 22.4 22.4 42 30.6Z\"/><path fill=\"#D93B42\" d=\"M50 25 54.6 38.9 67.7 32.3 61.1 45.4 75 50 61.1 54.6 67.7 67.7 54.6 61.1 50 75 45.4 61.1 32.3 67.7 38.9 54.6 25 50 38.9 45.4 32.3 32.3 45.4 38.9Z\"/><path fill=\"#FFF2CF\" d=\"M41 50l9 -9 9 9 -9 9Z\"/>"
+    },
+    {
+      "id": "my-warisan-clove-diamond",
+      "name": "Clove diamond / Bunga cengkih",
+      "tags": "songket tenun woven lozenge belah ketupat flower floral cengkeh",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M2 50l48 -48 48 48 -48 48Z\"/><path fill=\"#F6B939\" d=\"M40 27l10 -16 10 16 -10 16Z\"/><path fill=\"#D93B42\" d=\"M46 27l4 -7 4 7 -4 7Z\"/><g transform=\"rotate(90 50 50)\"><path fill=\"#F6B939\" d=\"M40 27l10 -16 10 16 -10 16Z\"/><path fill=\"#D93B42\" d=\"M46 27l4 -7 4 7 -4 7Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#F6B939\" d=\"M40 27l10 -16 10 16 -10 16Z\"/><path fill=\"#D93B42\" d=\"M46 27l4 -7 4 7 -4 7Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#F6B939\" d=\"M40 27l10 -16 10 16 -10 16Z\"/><path fill=\"#D93B42\" d=\"M46 27l4 -7 4 7 -4 7Z\"/></g><path fill=\"#FFF2CF\" d=\"M43 50l7 -7 7 7 -7 7Z\"/>"
+    },
+    {
+      "id": "my-warisan-stepped-cross",
+      "name": "Stepped cross / Silang tangga",
+      "tags": "songket tenun woven geometric tile petak geometri jubin",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M44 3H56V14H65V24H56V34H44V24H35V14H44Z\"/><path fill=\"#F6B939\" d=\"M65 26l9 -9 9 9 -9 9Z\"/><g transform=\"rotate(90 50 50)\"><path fill=\"#00877A\" d=\"M44 3H56V14H65V24H56V34H44V24H35V14H44Z\"/><path fill=\"#F6B939\" d=\"M65 26l9 -9 9 9 -9 9Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#00877A\" d=\"M44 3H56V14H65V24H56V34H44V24H35V14H44Z\"/><path fill=\"#F6B939\" d=\"M65 26l9 -9 9 9 -9 9Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#00877A\" d=\"M44 3H56V14H65V24H56V34H44V24H35V14H44Z\"/><path fill=\"#F6B939\" d=\"M65 26l9 -9 9 9 -9 9Z\"/></g><path fill=\"#143F48\" d=\"M50 26 57.1 42.9 74 50 57.1 57.1 50 74 42.9 57.1 26 50 42.9 42.9Z\"/><path fill=\"#FFF2CF\" d=\"M44 50l6 -6 6 6 -6 6Z\"/>"
+    },
+    {
+      "id": "my-warisan-bamboo-shoot",
+      "name": "Bamboo shoot / Pucuk rebung",
+      "tags": "songket tenun woven triangle segi tiga buluh segitiga",
+      "w": 60,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M4 96L30 4L56 96Z\"/><path fill=\"#F6B939\" d=\"M14 87L30 32L46 87Z\"/><path fill=\"#D93B42\" d=\"M22 72l8 -19 8 19 -8 19Z\"/><path fill=\"#FFF2CF\" d=\"M27 72l3 -8 3 8 -3 8Z\"/>"
+    },
+    {
+      "id": "my-warisan-bamboo-border",
+      "name": "Bamboo border / Jalur rebung",
+      "tags": "songket tenun woven edge trim sempadan pucuk buluh shoot tepi",
+      "w": 200,
+      "h": 74,
+      "body": "<path fill=\"#143F48\" d=\"M1 63L20 3L39 63Z\"/><path fill=\"#F6B939\" d=\"M10 57L20 25L30 57Z\"/><g transform=\"translate(40 0)\"><path fill=\"#143F48\" d=\"M1 63L20 3L39 63Z\"/><path fill=\"#F6B939\" d=\"M10 57L20 25L30 57Z\"/></g><g transform=\"translate(80 0)\"><path fill=\"#143F48\" d=\"M1 63L20 3L39 63Z\"/><path fill=\"#F6B939\" d=\"M10 57L20 25L30 57Z\"/></g><g transform=\"translate(120 0)\"><path fill=\"#143F48\" d=\"M1 63L20 3L39 63Z\"/><path fill=\"#F6B939\" d=\"M10 57L20 25L30 57Z\"/></g><g transform=\"translate(160 0)\"><path fill=\"#143F48\" d=\"M1 63L20 3L39 63Z\"/><path fill=\"#F6B939\" d=\"M10 57L20 25L30 57Z\"/></g><rect fill=\"#D93B42\" x=\"2\" y=\"67\" width=\"196\" height=\"5\" rx=\"0\"/>"
+    },
+    {
+      "id": "my-warisan-diamond-border",
+      "name": "Diamond border / Jalur belah ketupat",
+      "tags": "songket tenun woven trim edge sempadan belah ketupat tepi",
+      "w": 200,
+      "h": 52,
+      "body": "<path fill=\"#143F48\" d=\"M0 26l20 -20 20 20 -20 20Z\"/><path fill=\"#F6B939\" d=\"M7 26l13 -13 13 13 -13 13Z\"/><path fill=\"#D93B42\" d=\"M14 26l6 -6 6 6 -6 6Z\"/><g transform=\"translate(40 0)\"><path fill=\"#143F48\" d=\"M0 26l20 -20 20 20 -20 20Z\"/><path fill=\"#F6B939\" d=\"M7 26l13 -13 13 13 -13 13Z\"/><path fill=\"#D93B42\" d=\"M14 26l6 -6 6 6 -6 6Z\"/></g><g transform=\"translate(80 0)\"><path fill=\"#143F48\" d=\"M0 26l20 -20 20 20 -20 20Z\"/><path fill=\"#F6B939\" d=\"M7 26l13 -13 13 13 -13 13Z\"/><path fill=\"#D93B42\" d=\"M14 26l6 -6 6 6 -6 6Z\"/></g><g transform=\"translate(120 0)\"><path fill=\"#143F48\" d=\"M0 26l20 -20 20 20 -20 20Z\"/><path fill=\"#F6B939\" d=\"M7 26l13 -13 13 13 -13 13Z\"/><path fill=\"#D93B42\" d=\"M14 26l6 -6 6 6 -6 6Z\"/></g><g transform=\"translate(160 0)\"><path fill=\"#143F48\" d=\"M0 26l20 -20 20 20 -20 20Z\"/><path fill=\"#F6B939\" d=\"M7 26l13 -13 13 13 -13 13Z\"/><path fill=\"#D93B42\" d=\"M14 26l6 -6 6 6 -6 6Z\"/></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 3H198M2 49H198\"/>"
+    },
+    {
+      "id": "my-warisan-hook-border",
+      "name": "Hook border / Jalur kait",
+      "tags": "songket tenun woven edge trim sempadan tepi",
+      "w": 124,
+      "h": 40,
+      "body": "<path fill=\"#D93B42\" d=\"M0 30L24 6L40 22L28 34L20 26L24 22L28 26L32 22L24 14L4 34Z\"/><path fill=\"#F6B939\" d=\"M3 10l5 -5 5 5 -5 5Z\"/><g transform=\"translate(42 0)\"><path fill=\"#D93B42\" d=\"M0 30L24 6L40 22L28 34L20 26L24 22L28 26L32 22L24 14L4 34Z\"/><path fill=\"#F6B939\" d=\"M3 10l5 -5 5 5 -5 5Z\"/></g><g transform=\"translate(84 0)\"><path fill=\"#D93B42\" d=\"M0 30L24 6L40 22L28 34L20 26L24 22L28 26L32 22L24 14L4 34Z\"/><path fill=\"#F6B939\" d=\"M3 10l5 -5 5 5 -5 5Z\"/></g>"
+    },
+    {
+      "id": "my-warisan-petal-corner",
+      "name": "Petal corner / Sudut bunga",
+      "tags": "songket tenun woven frame bingkai penjuru flower floral kelopak",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"translate(0 0) scale(0.5)\"><path fill=\"#143F48\" d=\"M50 3 62.2 20.4 83.2 16.8 79.6 37.8 97 50 79.6 62.2 83.2 83.2 62.2 79.6 50 97 37.8 79.6 16.8 83.2 20.4 62.2 3 50 20.4 37.8 16.8 16.8 37.8 20.4Z\"/><path fill=\"#F6B939\" d=\"M50 11 58 30.6 77.6 22.4 69.4 42 89 50 69.4 58 77.6 77.6 58 69.4 50 89 42 69.4 22.4 77.6 30.6 58 11 50 30.6 42 22.4 22.4 42 30.6Z\"/><path fill=\"#D93B42\" d=\"M50 25 54.6 38.9 67.7 32.3 61.1 45.4 75 50 61.1 54.6 67.7 67.7 54.6 61.1 50 75 45.4 61.1 32.3 67.7 38.9 54.6 25 50 38.9 45.4 32.3 32.3 45.4 38.9Z\"/><path fill=\"#FFF2CF\" d=\"M41 50l9 -9 9 9 -9 9Z\"/></g><path fill=\"#143F48\" d=\"M7 46V96L17 86V46ZM46 7H96L86 17H46Z\"/><path fill=\"#D93B42\" d=\"M27 60l7 -14 7 14 -7 14Z\"/><path fill=\"#D93B42\" d=\"M46 34l14 -7 14 7 -14 7Z\"/>"
+    },
+    {
+      "id": "my-warisan-ladder-corner",
+      "name": "Ladder corner / Sudut tangga",
+      "tags": "songket tenun woven frame bingkai penjuru geometric geometri",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M3 3H97L88 12H12V88L3 97ZM19 19H70L61 28H28V61L19 70Z\"/><path fill=\"#F6B939\" d=\"M32 46l14 -14 14 14 -14 14Z\"/><path fill=\"#D93B42\" d=\"M39 46l7 -7 7 7 -7 7Z\"/>"
+    },
+    {
+      "id": "my-warisan-wax-hibiscus",
+      "name": "Wax hibiscus / Bunga raya",
+      "tags": "batik floral bunga malaysian flower kelopak national kebangsaan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/><g transform=\"rotate(72 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(144 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(216 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(288 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"7\" ry=\"7\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 50Q59 23 83 14\"/><ellipse fill=\"#F6B939\" cx=\"84\" cy=\"13\" rx=\"7\" ry=\"7\"/><ellipse fill=\"#F6B939\" cx=\"74\" cy=\"10\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#F6B939\" cx=\"86\" cy=\"23\" rx=\"4\" ry=\"4\"/>"
+    },
+    {
+      "id": "my-warisan-champaca",
+      "name": "Champaca / Cempaka",
+      "tags": "batik floral bunga magnolia fragrant wangi kuning flower",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M47 94Q6 89 4 57Q33 58 47 94M51 95Q65 52 96 50Q91 84 51 95\"/><path fill=\"#F37525\" d=\"M50 85Q19 65 15 22Q47 35 50 85\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#F37525\" d=\"M50 85Q19 65 15 22Q47 35 50 85\"/></g><path fill=\"#F6B939\" d=\"M50 84Q25 55 33 10Q56 33 50 84\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#F6B939\" d=\"M50 84Q25 55 33 10Q56 33 50 84\"/></g><path fill=\"#FFF2CF\" d=\"M50 76Q37 37 50 3Q63 37 50 76\"/><path fill=\"#F37525\" d=\"M50 76Q44 47 50 24Q56 47 50 76\"/>"
+    },
+    {
+      "id": "my-warisan-jasmine-wheel",
+      "name": "Jasmine wheel / Melur",
+      "tags": "batik floral bunga jasmine white flower pusaran melati putih",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/><g transform=\"rotate(60 50 50)\"><path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/></g><g transform=\"rotate(120 50 50)\"><path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/></g><g transform=\"rotate(240 50 50)\"><path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/></g><g transform=\"rotate(300 50 50)\"><path fill=\"#00877A\" d=\"M50 51Q17 14 50 4Q77 14 50 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 38Q38 18 50 12\"/></g><ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"12\" ry=\"12\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"50\" rx=\"7\" ry=\"7\"/>"
+    },
+    {
+      "id": "my-warisan-ixora",
+      "name": "Ixora / Siantan",
+      "tags": "batik floral bunga jungle geranium merah flower jejarum jarum",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M50 48Q17 17 50 4Q83 17 50 48Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"22\" rx=\"4\" ry=\"11\"/><g transform=\"rotate(90 50 50)\"><path fill=\"#D93B42\" d=\"M50 48Q17 17 50 4Q83 17 50 48Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"22\" rx=\"4\" ry=\"11\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#D93B42\" d=\"M50 48Q17 17 50 4Q83 17 50 48Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"22\" rx=\"4\" ry=\"11\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#D93B42\" d=\"M50 48Q17 17 50 4Q83 17 50 48Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"22\" rx=\"4\" ry=\"11\"/></g><path fill=\"#143F48\" d=\"M36 50l14 -14 14 14 -14 14Z\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"50\" rx=\"4\" ry=\"4\"/>"
+    },
+    {
+      "id": "my-warisan-lotus-fan",
+      "name": "Lotus fan / Teratai",
+      "tags": "batik floral bunga water lily air flower",
+      "w": 100,
+      "h": 78,
+      "body": "<path fill=\"#143F48\" d=\"M50 72Q14 76 3 39Q34 37 50 72Z\"/><path fill=\"#FA8576\" d=\"M50 70Q18 56 21 16Q46 24 50 70Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#143F48\" d=\"M50 72Q14 76 3 39Q34 37 50 72Z\"/><path fill=\"#FA8576\" d=\"M50 70Q18 56 21 16Q46 24 50 70Z\"/></g><path fill=\"#D93B42\" d=\"M50 71Q20 38 50 2Q80 38 50 71Z\"/><path fill=\"#F6B939\" d=\"M43 41l7 -19 7 19 -7 19Z\"/>"
+    },
+    {
+      "id": "my-warisan-split-leaf",
+      "name": "Split leaf / Daun serong",
+      "tags": "batik floral bunga foliage daun urat vein",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M8 92Q-4 18 92 8Q82 104 8 92Z\"/><path fill=\"#143F48\" d=\"M8 92L92 8Q82 104 8 92Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 91L77 23M33 67V43M48 52H71M52 48V31\"/>"
+    },
+    {
+      "id": "my-warisan-betel-leaf",
+      "name": "Betel leaf / Daun sirih",
+      "tags": "batik floral bunga sireh betel vine pinang",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M50 97C-38 30 24 0 50 26C76 0 138 30 50 97Z\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 50Q57 16 43 5\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 83V29M50 69L28 48M50 56L72 35M50 49L35 34M50 74L74 52\"/>"
+    },
+    {
+      "id": "my-warisan-fern-curl",
+      "name": "Fern curl / Pucuk paku",
+      "tags": "batik floral bunga frond fern daun sulur fiddlehead pakis",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 94Q17 2 67 11C110 20 70 68 55 42Q49 27 68 30\"/><path fill=\"#00877A\" d=\"M16 85Q46 53 78 67Q60 89 16 85M19 61Q0 46 9 24Q28 33 19 61\"/><ellipse fill=\"#F6B939\" cx=\"70\" cy=\"31\" rx=\"6\" ry=\"6\"/>"
+    },
+    {
+      "id": "my-warisan-flowering-sprig",
+      "name": "Flowering sprig / Ranting berbunga",
+      "tags": "batik floral bunga stem branch tangkai daun twig flower",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 93Q34 81 62 39\"/><path fill=\"#00877A\" d=\"M16 88Q0 52 21 30Q37 50 16 88M28 81Q56 53 91 68Q70 93 28 81\"/><g transform=\"translate(39 0) scale(0.6)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/><g transform=\"rotate(72 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(144 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(216 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><g transform=\"rotate(288 50 50)\"><path fill=\"#D93B42\" d=\"M50 52C29 43 17 6 41 10Q50 -2 59 10C83 6 71 43 50 52Z\"/><path fill=\"#F6B939\" d=\"M50 51Q35 33 40 27L50 33L60 27Q65 33 50 51Z\"/></g><ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"7\" ry=\"7\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 50Q57 26 78 18\"/><ellipse fill=\"#F6B939\" cx=\"79\" cy=\"17\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#F6B939\" cx=\"69\" cy=\"14\" rx=\"3\" ry=\"3\"/><ellipse fill=\"#F6B939\" cx=\"81\" cy=\"27\" rx=\"3\" ry=\"3\"/></g>"
+    },
+    {
+      "id": "my-warisan-moon-kite",
+      "name": "Moon kite / Wau bulan",
+      "tags": "traditional layang layang kelantan kite game permainan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M3 48Q50 -36 97 48Q70 37 50 61Q30 37 3 48M50 54Q50 97 11 62Q50 132 89 62Q50 97 50 54\"/><path fill=\"#F6B939\" d=\"M12 42Q32 14 48 14V51Q34 36 12 42\"/><path fill=\"#D93B42\" d=\"M27 33l9 -9 9 9 -9 9Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#F6B939\" d=\"M12 42Q32 14 48 14V51Q34 36 12 42\"/><path fill=\"#D93B42\" d=\"M27 33l9 -9 9 9 -9 9Z\"/></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 5V73\"/><path fill=\"#F6B939\" d=\"M43 81l7 -10 7 10 -7 10Z\"/>"
+    },
+    {
+      "id": "my-warisan-woven-rice-parcel",
+      "name": "Woven rice parcel / Ketupat nasi",
+      "tags": "palm leaf weave anyaman raya cake daun kelapa hari aidilfitri eid",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M42 26L38 2L49 9L50 20ZM52 24L59 4L66 3L58 29ZM46 75L43 99L31 93L41 73ZM54 76L67 94L55 98L50 80Z\"/><g transform=\"rotate(45 50 50)\"><rect fill=\"#00877A\" x=\"23\" y=\"23\" width=\"54\" height=\"54\" rx=\"0\"/><rect fill=\"#90C452\" x=\"23\" y=\"23\" width=\"18\" height=\"18\" rx=\"0\"/><rect fill=\"#90C452\" x=\"59\" y=\"23\" width=\"18\" height=\"18\" rx=\"0\"/><rect fill=\"#90C452\" x=\"41\" y=\"41\" width=\"18\" height=\"18\" rx=\"0\"/><rect fill=\"#90C452\" x=\"23\" y=\"59\" width=\"18\" height=\"18\" rx=\"0\"/><rect fill=\"#90C452\" x=\"59\" y=\"59\" width=\"18\" height=\"18\" rx=\"0\"/><path fill=\"#143F48\" d=\"M23 41H29V59H23ZM41 23H47V41H41ZM41 59H47V77H41ZM59 41H65V59H59Z\"/></g>"
+    },
+    {
+      "id": "my-warisan-stilt-house",
+      "name": "Stilt house / Rumah kampung",
+      "tags": "village timber wooden rumah kayu kampong traditional tradisional bertiang",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M16 43H84V94H77V77H23V94H16Z\"/><rect fill=\"#F6B939\" x=\"16\" y=\"42\" width=\"68\" height=\"29\" rx=\"0\"/><path fill=\"#D93B42\" d=\"M2 49L31 11H69L98 49Z\"/><path fill=\"#143F48\" d=\"M21 48L50 8L79 48Z\"/><path fill=\"#F6B939\" d=\"M42 31l8 -8 8 8 -8 8Z\"/><rect fill=\"#793D32\" x=\"42\" y=\"50\" width=\"16\" height=\"22\" rx=\"0\"/><rect fill=\"#143F48\" x=\"23\" y=\"53\" width=\"11\" height=\"12\" rx=\"0\"/><g transform=\"translate(100 0) scale(-1 1)\"><rect fill=\"#143F48\" x=\"23\" y=\"53\" width=\"11\" height=\"12\" rx=\"0\"/></g><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M42 76L35 94M58 76L65 94M40 82H60M38 89H62\"/>"
+    },
+    {
+      "id": "my-warisan-palm-tree",
+      "name": "Palm tree / Pokok kelapa",
+      "tags": "coconut beach pantai nyiur tropical tropika",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M30 96Q50 60 47 29H54Q59 60 48 96Z\"/><path fill=\"#00877A\" d=\"M50 30Q13 11 2 40L19 34L22 29L25 33ZM50 29Q13 32 22 61L35 45L34 40L39 42ZM50 29Q51 1 19 6Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#00877A\" d=\"M50 30Q13 11 2 40L19 34L22 29L25 33ZM50 29Q13 32 22 61L35 45L34 40L39 42ZM50 29Q51 1 19 6Z\"/></g><ellipse fill=\"#F6B939\" cx=\"44\" cy=\"33\" rx=\"7\" ry=\"7\"/><ellipse fill=\"#F37525\" cx=\"57\" cy=\"34\" rx=\"7\" ry=\"7\"/>"
+    },
+    {
+      "id": "my-warisan-rubber-sandals",
+      "name": "Rubber sandals / Selipar getah",
+      "tags": "flip flops footwear kasut pantai flipflops slippers jepun",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"rotate(-9 25 50)\"><rect fill=\"#00877A\" x=\"8\" y=\"7\" width=\"34\" height=\"84\" rx=\"17\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 46L25 26L37 46M25 26V18\"/></g><g transform=\"rotate(9 75 50)\"><rect fill=\"#D93B42\" x=\"58\" y=\"7\" width=\"34\" height=\"84\" rx=\"17\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M63 46L75 26L87 46M75 26V18\"/></g>"
+    },
+    {
+      "id": "my-warisan-five-stones",
+      "name": "Five stones / Batu seremban",
+      "tags": "traditional game permainan kain selambut lima",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"translate(33 1)\"><path fill=\"#D93B42\" d=\"M1 28L14 1L33 24L18 32Z\"/><path fill=\"#793D32\" d=\"M14 1L18 32L33 24Z\"/><ellipse fill=\"#FFF2CF\" cx=\"10\" cy=\"22\" rx=\"3\" ry=\"3\"/></g><g transform=\"translate(10 36)\"><path fill=\"#00877A\" d=\"M1 28L14 1L33 24L18 32Z\"/><path fill=\"#793D32\" d=\"M14 1L18 32L33 24Z\"/><ellipse fill=\"#FFF2CF\" cx=\"10\" cy=\"22\" rx=\"3\" ry=\"3\"/></g><g transform=\"translate(56 35)\"><path fill=\"#F6B939\" d=\"M1 28L14 1L33 24L18 32Z\"/><path fill=\"#793D32\" d=\"M14 1L18 32L33 24Z\"/><ellipse fill=\"#FFF2CF\" cx=\"10\" cy=\"22\" rx=\"3\" ry=\"3\"/></g><g transform=\"translate(34 65)\"><path fill=\"#F37525\" d=\"M1 28L14 1L33 24L18 32Z\"/><path fill=\"#793D32\" d=\"M14 1L18 32L33 24Z\"/><ellipse fill=\"#FFF2CF\" cx=\"10\" cy=\"22\" rx=\"3\" ry=\"3\"/></g><g transform=\"translate(65 65)\"><path fill=\"#00877A\" d=\"M1 28L14 1L33 24L18 32Z\"/><path fill=\"#793D32\" d=\"M14 1L18 32L33 24Z\"/><ellipse fill=\"#FFF2CF\" cx=\"10\" cy=\"22\" rx=\"3\" ry=\"3\"/></g>"
+    },
+    {
+      "id": "my-warisan-rambutan-fruit",
+      "name": "Rambutan fruit / Rambutan",
+      "tags": "fruit buah tropika tropical red merah hairy berbulu",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/><g transform=\"rotate(25.7143 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(51.4286 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(77.1429 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(102.857 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(128.571 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(154.286 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(205.714 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(231.429 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(257.143 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(282.857 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(308.571 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><g transform=\"rotate(334.286 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 20Q40 8 50 4\"/></g><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"50\" rx=\"36\" ry=\"36\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/><g transform=\"rotate(45 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(135 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(225 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><g transform=\"rotate(315 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 28Q56 22 53 18\"/></g><ellipse fill=\"#FA8576\" cx=\"39\" cy=\"40\" rx=\"9\" ry=\"6\"/>"
+    },
+    {
+      "id": "my-warisan-thorny-durian",
+      "name": "Thorny durian / Durian berduri",
+      "tags": "fruit buah tropika tropical king spiky raja duri",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 21L56 6\"/><path fill=\"#143F48\" d=\"M50 12 57 19.7 66.5 15.3 70 25.1 80.4 24.6 79.9 35 89.7 38.5 85.3 48 93 55 85.3 62 89.7 71.5 79.9 75 80.4 85.4 70 84.9 66.5 94.7 57 90.3 50 98 43 90.3 33.5 94.7 30 84.9 19.6 85.4 20.1 75 10.3 71.5 14.7 62 7 55 14.7 48 10.3 38.5 20.1 35 19.6 24.6 30 25.1 33.5 15.3 43 19.7Z\"/><path fill=\"#90C452\" d=\"M50 19 55.9 25.6 63.8 21.7 66.7 30.1 75.5 29.5 74.9 38.3 83.3 41.2 79.4 49.1 86 55 79.4 60.9 83.3 68.8 74.9 71.7 75.5 80.5 66.7 79.9 63.8 88.3 55.9 84.4 50 91 44.1 84.4 36.2 88.3 33.3 79.9 24.5 80.5 25.1 71.7 16.7 68.8 20.6 60.9 14 55 20.6 49.1 16.7 41.2 25.1 38.3 24.5 29.5 33.3 30.1 36.2 21.7 44.1 25.6Z\"/><path fill=\"#F6B939\" d=\"M50 25Q4 62 50 87Q96 62 50 25\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 39Q28 58 47 76\"/>"
+    },
+    {
+      "id": "my-warisan-mangosteen",
+      "name": "Mangosteen / Manggis",
+      "tags": "fruit buah tropika tropical purple ungu queen ratu",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#392440\" cx=\"50\" cy=\"57\" rx=\"40\" ry=\"40\"/><ellipse fill=\"#8156B1\" cx=\"34\" cy=\"54\" rx=\"10\" ry=\"14\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 26Q49 11 60 6\"/><path fill=\"#00877A\" d=\"M50 24Q22 8 12 34Q31 40 50 24M50 24Q28 24 31 46Q50 46 50 24\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#00877A\" d=\"M50 24Q22 8 12 34Q31 40 50 24M50 24Q28 24 31 46Q50 46 50 24\"/></g><ellipse fill=\"#90C452\" cx=\"50\" cy=\"24\" rx=\"7\" ry=\"7\"/>"
+    },
+    {
+      "id": "my-warisan-starfruit-slice",
+      "name": "Starfruit slice / Belimbing",
+      "tags": "fruit buah tropika tropical carambola hirisan star besi",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M50 1 66.5 27.3 96.6 34.9 76.6 58.7 78.8 89.6 50 78 21.2 89.6 23.4 58.7 3.4 34.9 33.5 27.3Z\"/><path fill=\"#F6B939\" d=\"M50 7 64.1 30.6 90.9 36.7 72.8 57.4 75.3 84.8 50 74 24.7 84.8 27.2 57.4 9.1 36.7 35.9 30.6Z\"/><path fill=\"#FFF2CF\" d=\"M50 23 57.6 39.5 75.7 41.7 62.4 54 65.9 71.8 50 63 34.1 71.8 37.6 54 24.3 41.7 42.4 39.5Z\"/><ellipse fill=\"#793D32\" cx=\"50\" cy=\"36\" rx=\"2\" ry=\"4\"/><g transform=\"rotate(72 50 50)\"><ellipse fill=\"#793D32\" cx=\"50\" cy=\"36\" rx=\"2\" ry=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse fill=\"#793D32\" cx=\"50\" cy=\"36\" rx=\"2\" ry=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse fill=\"#793D32\" cx=\"50\" cy=\"36\" rx=\"2\" ry=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse fill=\"#793D32\" cx=\"50\" cy=\"36\" rx=\"2\" ry=\"4\"/></g>"
+    },
+    {
+      "id": "my-warisan-pineapple",
+      "name": "Pineapple / Nanas",
+      "tags": "fruit buah tropika tropical pineapple madu nenas",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M50 46Q17 32 19 13Q39 14 50 46\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#143F48\" d=\"M50 46Q17 32 19 13Q39 14 50 46\"/></g><path fill=\"#00877A\" d=\"M40 22l10 -21 10 21 -10 21Z\"/><rect fill=\"#F6B939\" x=\"20\" y=\"32\" width=\"60\" height=\"65\" rx=\"29\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M25 51L62 88M38 41L75 78M27 72L44 89M57 41L75 59\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M25 51L62 88M38 41L75 78M27 72L44 89M57 41L75 59\"/></g>"
+    },
+    {
+      "id": "my-warisan-water-apple",
+      "name": "Water apple / Jambu air",
+      "tags": "fruit buah tropika tropical rose apple merah wax",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 28L56 6\"/><path fill=\"#00877A\" d=\"M54 14Q84 1 90 27Q66 35 54 14\"/><path fill=\"#D93B42\" d=\"M50 21C74 21 67 42 84 65Q101 98 50 91Q-1 98 16 65C33 42 26 21 50 21\"/><path fill=\"none\" stroke=\"#FA8576\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 37Q40 51 29 68\"/><path fill=\"#793D32\" d=\"M37 91L50 82L63 91Z\"/>"
+    }
+  ]
+}

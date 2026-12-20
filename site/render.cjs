@@ -18,6 +18,8 @@ const get = (sku) => products.find((p) => p.sku === sku);
 const scenes = {};
 const manifest = [];
 for (const t of templates) {
+  // Keep the curated homepage shelf independent of the editor-only bilingual library.
+  if (t.nameMs) continue;
   scenes[t.id] = t.build(
     request({ op: 'make', product: get('K01'), lang: 'en', size: 'portrait' }),
   );

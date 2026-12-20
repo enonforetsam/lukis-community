@@ -102,7 +102,7 @@ const { pathToFileURL } = require('node:url');
     await page.selectOption('#bind-date', 'brand');
     await page.selectOption('#bind-branch', 'origin');
     const html = await get(page, '#issueClient');
-    assert(!html.includes('github.com/enonforetsam/lukis'));
+    assert(!html.includes('github.com/enonforetsam/'));
     assert(html.includes('Lukis source ZIP'));
     for (const marker of ['FORBIDDEN-OTHER-PRODUCT', 'FORBIDDEN-HIDDEN-LAYER', 'PRIVATEORIGINAL'])
       assert.ok(!html.includes(marker), marker);

@@ -1,0 +1,33 @@
+#right .tabs {gap: 12px}
+#tasteStatus {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tasteOverlay {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#tasteOverlay canvas {width:100%;height:100%;background:#1207253d;filter:blur(5px)}
+#tasteOverlay > svg {width:100%;height:100%;display:block}
+#tasteOverlay > b {
+  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  background:#1532db;color:white;border:2px solid white;border-radius:50%;
+  width:28px;height:28px;box-shadow:0 1px 4px #0004;font:700 14px/1 'DM Sans',sans-serif;
+}
+#holder:has(.tasteDelta) #caption {visibility:hidden}
+#tasteOverlay:has(> .tasteDelta) {overflow:visible}
+#tasteOverlay > b.tasteDelta {
+  bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  width:max-content;white-space:nowrap;padding:0 12px;border-radius:16px;
+}
+#tasteOverlay div {position:absolute;outline:2px dashed var(--bad);outline-offset:3px}
+.taste {padding:16px;display:grid;gap:12px;overflow-wrap:anywhere}
+.taste :is(header,footer) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tasteScore {font-size:16px;font-weight:800;flex-shrink:0}
+.taste p,.taste ol {margin:0;color:var(--muted);line-height:1.5}
+.taste ol {padding-left:20px}
+.taste article {border-top:1px solid var(--line);padding:8px 0}
+.taste button {min-height:44px;min-width:44px;white-space:normal}
+.taste [data-mark] {padding:0;justify-content:start;text-align:left;color:var(--action);font-weight:bold}
+.taste button[aria-pressed=true] {background:#cdff24;color:#0e052f}
+.tastePair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.taste .tastePair button {display:block;width:100%;height:auto;padding:4px;overflow-wrap:anywhere}
+.taste .tastePair button[aria-pressed=true] {background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--action)}
+.tastePair svg {display:block;width:100%;height:auto;margin:8px 0}
+.tasteActions {display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.tasteActions button {height:auto}
+#tastePreview:empty {display:none}

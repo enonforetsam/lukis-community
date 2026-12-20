@@ -1,0 +1,154 @@
+/* Selected artboards, as in Figma: a solid edge with corner squares on every
+   selected board. The live page without a selection keeps a quieter edge in
+   the overview so "active" and "selected" never look the same. */
+#holder.picked,
+#neighbors .nearby.picked {
+  outline: 2px solid var(--action);
+  outline-offset: 0;
+}
+#holder.picked::after,
+#neighbors .nearby.picked::after {
+  --corner: linear-gradient(var(--action), var(--action));
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    var(--corner) left top / 7px 7px no-repeat,
+    var(--corner) right top / 7px 7px no-repeat,
+    var(--corner) left bottom / 7px 7px no-repeat,
+    var(--corner) right bottom / 7px 7px no-repeat;
+}
+.far #holder:not(.picked) {
+  outline: 1px solid color-mix(in srgb, var(--action) 55%, transparent);
+}
+.far #holder.picked {
+  outline-width: 2px;
+}
+#neighbors .nearby.picked:hover {
+  outline-width: 2px;
+}
+#caption #boardtitle[aria-pressed='true'] {
+  color: var(--action);
+  font-weight: 680;
+}
+#caption #boardtitle[aria-pressed='true'] .icon {
+  color: var(--action);
+}
+
+/* Locked layers: never movable, but visible on hover and findable by click.
+   They sit below the editable targets in the hit stack. */
+.lockTarget {
+  position: absolute;
+  cursor: default;
+  touch-action: none;
+}
+.lockTarget:hover:not(.peek) {
+  outline: 1px dashed color-mix(in srgb, var(--muted) 80%, transparent);
+}
+.lockTarget.peek {
+  outline: 2px dashed var(--action);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper) 70%, transparent);
+  z-index: 1;
+}
+.far .lockTarget {
+  display: none;
+}
+/* The page background photo: outlined while in view, but the page under it
+   still takes clicks. Only its Unlock badge is a target. */
+.lockTarget.backdrop {
+  pointer-events: none;
+}
+.lockTarget.backdrop .unlockBadge {
+  pointer-events: auto;
+  bottom: auto;
+  top: 8px;
+  left: 8px;
+}
+#viewport.moving .lockTarget {
+  pointer-events: none;
+}
+.unlockBadge {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--small);
+  font-weight: 640;
+  white-space: nowrap;
+  box-shadow: var(--elevated, var(--shadow));
+  cursor: pointer;
+}
+.unlockBadge .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--action);
+}
+.unlockBadge:hover {
+  background: var(--cool);
+}
+.unlockBadge:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+/* Touch: the badge is a full-size target. */
+@media (pointer: coarse) {
+  .unlockBadge {
+    min-height: 44px;
+    padding: 0 14px 0 12px;
+  }
+}
+/* A layer at the top edge has no room above it: put the badge inside. */
+.lockTarget.peek[style*='top: 0%'] .unlockBadge,
+.lockTarget.peek[style*='top: -'] .unlockBadge {
+  bottom: auto;
+  top: 8px;
+  left: 8px;
+}
+
+/* Layers: a locked row answers a click and shows which layer is in view. */
+#layerStack .ly-locked .item {
+  cursor: pointer;
+}
+#layerStack .ly-row.ly-peek {
+  background: var(--soft);
+  outline: 1px dashed var(--action);
+  outline-offset: -1px;
+}
+#layerStack .ly-row.ly-peek :is(.item, .item .icon) {
+  color: var(--ink);
+}
+
+/* Inspector headers for a locked layer and for several boards. */
+.lockedNote h3,
+.boardsHead h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.lockedNote h3 .icon,
+.boardsHead h3 .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--action);
+}
+.lockedNote .primary,
+.boardActions .danger {
+  width: 100%;
+}
+.lockedNote .grid,
+.boardActions .grid {
+  margin-top: var(--xs, 6px);
+}

@@ -27,7 +27,8 @@ async function readProjectFile(file, review = false) {
     throw Error('Choose a valid Lukis project or scene.');
   if (review || project.mcpSource || Array.isArray(project.mcpChanges))
     reviewProject(project, file.name);
-  else loadProject(project);
+  else loadProject(project, null, project.layers && Object.hasOwn(socialSizes, project.size)
+    ? file.name.replace(/\.(json|lukis)$/i, '') : '');
 }
 
 // Project handoffs are compared against the current canvas. Never use an

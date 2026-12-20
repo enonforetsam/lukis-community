@@ -1,0 +1,93 @@
+@media (max-width: 980px), (pointer: coarse) {
+  #right .tabs :is(button[id^='tab'], #closeRight),
+  #panel .taste button {
+    min-width: 48px;
+    min-height: 48px;
+    transform: none;
+  }
+  #right .tabs button:focus-visible,
+  #tasteBack:focus,
+  #panel .taste button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+  #panel .taste button {
+    height: auto;
+    scroll-margin-block: 8px;
+  }
+  #panel .taste :is(header, footer) {
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  #panel .taste footer button {
+    flex: none;
+  }
+  #panel .taste button[data-fix]:enabled {
+    border: 2px solid var(--action);
+    font-weight: 700;
+  }
+  #tastePreview button {width:100%}
+  #panel #tasteCancel { scroll-margin-bottom: 12px; }
+  .tasteActions {
+    grid-template-columns: 1fr;
+    padding-bottom: 12px;
+  }
+  .taste ol {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 12px;
+    padding:0;
+    list-style:none;
+  }
+  .taste li {display:flex;align-items:center;gap:4px;counter-increment:rank}
+  .taste li::before {
+    content:counter(rank);
+    background:#1532db;
+    color:white;
+    border-radius:50%;
+    flex:none;
+    width:20px;
+    text-align:center;
+    line-height:20px;
+    font-weight:bold;
+  }
+  #panel .taste {
+    gap: 8px;
+    padding-block: 8px calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 980px) {
+  main.right:has(#tabTaste.active) {
+    --check-sheet: min(52dvh, 580px);
+  }
+  main.right:has(#tabTaste.active) #right {
+    height: var(--check-sheet);
+  }
+  main.right:has(#tabTaste.active) #shade {
+    background: transparent;
+  }
+  main.right:has(#tabTaste.active) :is(#neighbors, #hit, #guides) {
+    visibility: hidden;
+  }
+  /* Fit the proof above the sheet without changing the saved camera or scaling badges. */
+  main.right:has(#tabTaste.active) #holder {
+    --proof-ratio: 0.8;
+    --label-room: 24px;
+    inset: var(--label-room) 0 var(--check-sheet);
+    margin: auto;
+    width: min(100% - 24px, (100dvh - 56px - var(--check-sheet) - 24px - var(--label-room)) * var(--proof-ratio)) !important;
+    height: auto !important;
+    aspect-ratio: var(--proof-ratio);
+    transform: none !important;
+    translate: none;
+  }
+  main.right:has(#tabTaste.active) #holder:has(#poster > svg[data-size='square']) {
+    --proof-ratio: 1;
+  }
+  main.right:has(#tabTaste.active) #holder:has(#poster > svg[data-size='story']) {
+    --proof-ratio: 0.5625;
+  }
+}

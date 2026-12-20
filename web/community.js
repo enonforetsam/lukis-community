@@ -10,10 +10,17 @@ function packDatabase(mode, operation) {
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
       const db = request.result;
-      const tx = db.transaction('packs', mode);
-      const result = operation(tx.objectStore('packs'));
-      tx.oncomplete = () => { db.close(); resolve(result.result); };
-      tx.onabort = () => { db.close(); reject(tx.error); };
+      let tx;
+      try {
+        tx = db.transaction('packs', mode);
+        tx.onabort = () => { db.close(); reject(tx.error); };
+        const result = operation(tx.objectStore('packs'));
+        tx.oncomplete = () => { db.close(); resolve(result.result); };
+      } catch (e) {
+        if (tx) tx.abort();
+        db.close();
+        reject(e);
+      }
     };
   });
 }
@@ -34,13 +41,15 @@ function checkSubmission(raw) {
   if (raw?.format !== 'lukis-pack-v1' || !text(raw.name, 64) || !text(raw.author, 80) ||
       !text(raw.source, 240) || !collectionStyles.includes(raw.style) ||
       !contributionLicences.includes(raw.license) || !collectionTypes.slice(0,-1).includes(raw.category) ||
-      !text(raw.notice, 50000) || !Array.isArray(raw.items) || !raw.items.length || raw.items.length > 100)
+      !text(raw.notice, 50000) || (raw.tags !== undefined &&
+        (typeof raw.tags !== 'string' || raw.tags.length > 800)) ||
+      !Array.isArray(raw.items) || !raw.items.length || raw.items.length > 100)
     throw Error('Choose a Lukis pack with author, source, licence and 1–100 SVGs.');
   const id = 'local-' + crypto.randomUUID();
   const pack = {
     id, community: true, format: raw.format, name: raw.name.trim(), author: raw.author.trim(),
     source: raw.source.trim(), category: raw.category, style: raw.style, license: raw.license,
-    notice: raw.notice, tags: '', items: [],
+    notice: raw.notice, tags: raw.tags || '', items: [],
   };
   const names = new Set();
   for (const item of raw.items) {
@@ -63,7 +72,7 @@ function checkSubmission(raw) {
 
 function packSubmission(pack) {
   return JSON.stringify({
-    format: 'lukis-pack-v1', name: pack.name, category: pack.category, style: pack.style,
+    format: 'lukis-pack-v1', name: pack.name, category: pack.category, style: pack.style, tags: pack.tags || '',
     author: pack.author, license: pack.license, notice: packNotice(pack), source: pack.source || 'Lukis',
     items: pack.items.map((item) => ({ name: item.name, tags: item.tags, style: item.style,
       svg: item.svg || elementSvg(item) })),
@@ -123,6 +132,7 @@ function showPackTools(list, pack) {
         for (const item of pack.items) state.byId.delete(item.id);
         closeDialog();
         changeCollectionPage('Packs');
+        $('options').querySelector('[data-view="Packs"]').focus({ preventScroll: true });
       } catch (e) { error(e); }
     });
   });
@@ -183,14 +193,16 @@ function importCommunityPack() {
 
 function reviewSubmission(pack, created) {
   dialog('Review collection',
-    '<div class="packForm"><strong>' + esc(pack.name) + ' · ' + pack.items.length + ' elements</strong>' +
+    '<div class="packForm"><strong>' + esc(pack.name) + ' · ' + pack.items.length +
+    (pack.items.length === 1 ? ' element</strong>' : ' elements</strong>') +
     '<div class="packReview"></div><p class="communityNote">' +
     esc([pack.author, pack.category, pack.style, pack.license, pack.source].join(' · ')) +
     '</p><details><summary>Copyright and licence notice</summary><pre>' + esc(pack.notice) + '</pre></details>' +
     '<label class="confirmPack"><input type="checkbox" id="confirmRights">' +
     (created ? 'I own these designs or have permission to distribute them under this licence.' :
       'I have checked the creator credit, source and licence. I have permission to use this artwork.') +
-    '</label><div class="assetButtons">' + button('installPack', 'Add to library', 'plus', 'primary') +
+    '</label><p class="danger" id="packInstallIssue" role="alert" hidden></p><div class="assetButtons">' +
+    button('installPack', 'Add to library', 'plus', 'primary') +
     button('submitPack', 'Save submission', 'download', 'border') +
     '</div><p class="communityNote">This checks file structure and declared credits. You review the rights. Nothing is uploaded.</p></div>');
   for (const item of pack.items) {
@@ -199,20 +211,50 @@ function reviewSubmission(pack, created) {
     img.src = thumbSvg(item.svg);
     $('dialogBody').querySelector('.packReview').append(img);
   }
-  const enable = () => { $('installPack').disabled = $('submitPack').disabled = !$('confirmRights').checked; };
+  let installing = false, duplicate = false;
+  const enable = () => {
+    $('installPack').disabled = installing || duplicate || !$('confirmRights').checked;
+    $('submitPack').disabled = !$('confirmRights').checked;
+  };
   enable();
   on('confirmRights', enable);
   act('submitPack', () => download(pack.id + '.lukis-pack.json', packSubmission(pack), 'application/json'));
   act('installPack', async () => {
+    if (installing || duplicate) return;
+    const install = $('installPack'), issue = $('packInstallIssue');
+    issue.hidden = true;
+    issue.textContent = '';
     try {
-      if (collectionState.sets.some((p) => p.name === pack.name && p.author === pack.author))
-        throw Error('This collection is already installed. Remove its previous copy before importing again.');
-      $('installPack').disabled = true;
+      const existing = collectionState.sets.find((p) => p.name === pack.name && p.author === pack.author);
+      if (existing) {
+        duplicate = true;
+        install.classList.remove('primary');
+        $('submitPack').classList.add('primary');
+        enable();
+        issue.textContent = existing.community
+          ? 'A collection with this name and creator is already installed. Choose Save submission to keep this version. To replace the installed collection, close this review, remove it in Packs, then import the saved file. / Koleksi dengan nama dan pencipta ini sudah dipasang. Pilih Save submission untuk menyimpan versi ini. Untuk menggantikan koleksi yang dipasang, tutup semakan ini, buang koleksi itu dalam Packs, kemudian import fail yang disimpan.'
+          : 'A built-in collection has this name and creator. This version cannot be added. Choose Save submission to keep it as a file. / Koleksi terbina dalam menggunakan nama dan pencipta ini. Versi ini tidak dapat ditambah. Pilih Save submission untuk menyimpannya sebagai fail.';
+        issue.hidden = false;
+        $('submitPack').focus({ preventScroll: true });
+        return;
+      }
+      installing = true;
+      enable();
       await packDatabase('readwrite', (s) => s.add(pack));
-      registerCollection(pack);
-      closeDialog();
-      changeCollectionPage('Browse', pack);
-      toast('Collection installed in this browser');
-    } catch (e) { error(e); }
+    } catch {
+      installing = false;
+      if (!issue.isConnected || !$('modal').open) return;
+      issue.textContent = 'Could not save this collection in this browser. Try again or choose Save submission to keep the pack file. / Koleksi ini tidak dapat disimpan dalam pelayar ini. Cuba lagi atau pilih Save submission untuk menyimpan fail koleksi.';
+      issue.hidden = false;
+      install.disabled = !$('confirmRights').checked;
+      install.focus({ preventScroll: true });
+      return;
+    }
+    registerCollection(pack);
+    if (!issue.isConnected || !$('modal').open) return;
+    closeDialog();
+    changeCollectionPage('Browse', pack);
+    $('clearScope').focus({ preventScroll: true });
+    toast('Collection installed in this browser');
   });
 }

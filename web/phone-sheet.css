@@ -23,6 +23,75 @@
   header #redo {
     min-width: 44px;
   }
+  /* Export is a pill inside the bar, not a block in its corner: the tap area
+     keeps its 48px, and the transparent border is the space around the pill. */
+  header #export {
+    border: 6px solid transparent;
+    background-clip: padding-box;
+    border-radius: 24px;
+    padding-inline: var(--m);
+    margin-left: var(--xs);
+  }
+  /* One quiet line, "✓ Saved", in the space between the menu and Undo. */
+  header #status,
+  header #status .statusSave {
+    flex-direction: row;
+    gap: var(--xs);
+  }
+  header #status {
+    color: var(--muted);
+  }
+
+  /* ---- Library: the categories are one row of chips that scrolls sideways */
+  #left #cats {
+    display: flex;
+    gap: var(--s);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #left #cats::-webkit-scrollbar {
+    display: none;
+  }
+  #left #cats button,
+  #left #options :is(.assetNav button, .assetFilters select, .assetFilters button) {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: var(--l);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    font-size: var(--small);
+    white-space: nowrap;
+  }
+  /* Elements: Browse, Saved, Recent, Packs and the two filters share that one
+     row too, so the first elements show under the search, not two rows lower. */
+  #left #catalog:has(.assetNav) #options {
+    display: flex;
+    gap: var(--s);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #left #catalog:has(.assetNav) #options::-webkit-scrollbar {
+    display: none;
+  }
+  #left #options :is(.assetNav, .assetFilters) {
+    flex: none;
+    gap: var(--s);
+    border: 0;
+  }
+  #left #options .assetFilters select {
+    padding-right: 28px;
+  }
+  #left #options .assetFilters #detailMode {
+    flex-basis: 44px;
+    padding: 0;
+  }
+  #left #options .assetNav button[aria-pressed='true'] {
+    border-color: currentColor;
+  }
   /* Studio tools, Connect AI and New design live in the Project menu. */
   header :is(#studioTools, #createDesign, #connectAI) {
     display: none;
@@ -303,7 +372,8 @@
 
   /* ---- Menus ------------------------------------------------------------- */
   .ctxMenu.sheet {
-    overflow-y: auto;
+    /* The shared sheet rule includes IDs and clips overflow on both axes. */
+    overflow-y: auto !important;
     padding-top: 0 !important;
     padding-inline: var(--s) !important;
     box-sizing: border-box;
@@ -322,6 +392,29 @@
     z-index: 2;
     margin: 0 calc(-1 * var(--s));
     background: var(--themeRail, var(--paper));
+  }
+  /* Rows line up with the heading and match the Project menu's rows. (The
+     shared sheet rule above zeroes this sheet's own side padding.) */
+  .ctxMenu.phoneSheet .sheetGrip,
+  .ctxMenu.phoneSheet .sheetBar {
+    margin-inline: 0;
+    background: inherit;
+  }
+  .ctxMenu.phoneSheet [role^='menuitem'] {
+    gap: var(--m);
+    min-height: 44px;
+    margin: 0 var(--s);
+    padding-inline: var(--s);
+    border-radius: var(--r);
+    font-size: var(--head);
+    font-weight: 560;
+  }
+  .ctxMenu.phoneSheet [role^='menuitem'] .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .ctxMenu.phoneSheet [role='separator'] {
+    margin: var(--xs) var(--l);
   }
 
   /* ---- Size and zoom sheet ----------------------------------------------- */
@@ -364,12 +457,78 @@
   .viewSheet .row.zoomRow {
     grid-template-columns: 1fr 1.4fr 1fr;
   }
+  /* ---- Project menu: one plain list, like the More menu -------------------
+     Rows are 44px with the icon and word at the left, no box around each;
+     thin rules split the groups (see phoneProjectTidy in phone-sheet.js). */
   .projectRows {
     display: grid;
-    gap: var(--xs);
-    padding-bottom: var(--s);
-    margin-bottom: var(--xs);
-    border-bottom: 1px solid var(--line);
+    gap: 0;
+    margin: 0 calc(-1 * var(--s)) var(--s);
+  }
+  :is(.projectRows, .projectMore) > button,
+  .projectMore > summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--m);
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 var(--s);
+    border: 0;
+    border-radius: var(--r);
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    font-size: var(--head);
+    font-weight: 560;
+    text-align: left;
+  }
+  :is(.projectRows, .projectMore) > button .icon,
+  .projectMore > summary .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--muted);
+  }
+  :is(.projectRows, .projectMore) > button:active,
+  .projectMore > summary:active {
+    background: var(--soft);
+  }
+  .projectSep {
+    display: block;
+    height: 1px;
+    margin: var(--xs) var(--s);
+    background: var(--line);
+  }
+  .projectName {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s);
+    padding-top: var(--s);
+    border-top: 1px solid var(--line);
+  }
+  .projectName > label {
+    margin: 0;
+  }
+  .projectName > #rename {
+    min-height: 44px;
+    margin: 0;
+    padding-inline: var(--l);
+  }
+  .projectMore {
+    margin: var(--s) calc(-1 * var(--s)) 0;
+  }
+  .projectMore > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .projectMore > summary::-webkit-details-marker {
+    display: none;
+  }
+  .projectMore[open] > summary {
+    color: var(--muted);
   }
 }
 @media (max-width: 540px) {
@@ -387,5 +546,25 @@
   .viewSheet .seg button small {
     color: inherit;
     opacity: 0.75;
+  }
+}
+
+/* A dialog opened as a phone sheet stays a non-modal dialog if the phone is
+   turned to landscape or the window widens, so keep it centred on screen
+   (a non-modal dialog otherwise sits at its place in the page, off screen). */
+@media (min-width: 541px) {
+  dialog.phoneSheet[open]:not(:modal) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: calc(100dvh - 16px);
+    z-index: 40;
+  }
+}
+@media (max-width: 540px) {
+  /* Site and Vid modes cover the editor with their own panel (z-index 50);
+     a dialog sheet opened over them (Project, Export) must stay on top. */
+  body dialog.phoneSheet[open]:not(#none) {
+    z-index: 60 !important;
   }
 }

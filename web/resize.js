@@ -2,6 +2,14 @@
 function designActions() {
   return [
     [
+      'brandOnce',
+      brandWords('Brand', 'Jenama'),
+      'brandKit',
+      brandWords('Review colours, fonts and logo by role.', 'Semak warna, fon dan logo mengikut peranan.'),
+      () => brandKit.show(),
+      'brand role paper ink accent logo jenama',
+    ],
+    [
       'resize',
       'Smart resize',
       'resizePage',
@@ -77,7 +85,7 @@ function wireContextTools() {
 // untouched. A user's custom content, colours, photos and stacking order win.
 function resizeReferences(scene, target) {
   const template = findTemplate(scene.template);
-  if (!template && scene.template) return;
+  if (template?.platform || (!template && scene.template)) return;
   const reference = (z) => {
     const base = make(row(), scene.lang, z);
     const s = template ? template.build(base) : base;
@@ -135,17 +143,34 @@ function resizedScene(scene, target, method) {
 }
 
 function resizeDialog() {
-  const source = design(),
+  const source = copyScene(design()),
     current = key(),
-    name = row()['name_' + lang];
+    name = row()['name_' + source.lang];
+  const ms = source.lang === 'ms';
+  const text = (en, malay) => ms ? malay : en;
+  const sizeName = z => ms ? ({ square: 'Petak', portrait: 'Potret', story: 'Cerita',
+    product: 'Produk', cover: 'Muka depan', event: 'Acara', post: 'Siaran',
+    banner: 'Sepanduk', header: 'Pengepala' }[z] || cap(z)) : cap(z);
+  const title = text('Smart resize', 'Ubah saiz pintar');
+  const showError = e => {
+    dialog(text('Check your changes', 'Semak perubahan anda'),
+      '<p id="resizeError" class="danger">' + esc(e.message || e) + '</p>' +
+      button('okay', text('Go back', 'Kembali'), '', 'border'), source.lang);
+    $('okay').onclick = closeDialog;
+    $('okay').setAttribute('aria-describedby', 'resizeError');
+    $('okay').focus();
+  };
   const targets = Object.keys(SIZES).filter((z) => z !== source.size);
   const selectedSizes = new Set([targets[0]]);
+  const social = targets.length === 3;
+  const formatName = social ? sizeName : z => uxText(cap(z), {square:'Segi empat sama', portrait:'Potret', story:'Cerita'}[z] || cap(z));
   const linked = source.brandBackground || source.layers.some((l) => l.brandLinks);
   const note = source.layers.some((l) => l.component)
-    ? 'Copies detach components and CSV fields.' + (linked ? ' Brand links stay.' : '')
+    ? text('Copies detach components and CSV fields.', 'Salinan tidak lagi dipautkan kepada komponen dan medan CSV.') +
+      (linked ? text(' Brand links stay.', ' Pautan jenama dikekalkan.') : '')
     : linked
-      ? 'Copies keep brand links. The original stays as it is.'
-      : 'Create editable copies and keep the original.';
+      ? text('Copies keep brand links. The original stays as it is.', 'Salinan mengekalkan pautan jenama. Reka bentuk asal tidak berubah.')
+      : text('Create editable copies and keep the original.', 'Cipta salinan yang boleh disunting tanpa mengubah reka bentuk asal.');
   let method = 'adapt';
   const copies = new Map(),
     urls = new Set();
@@ -158,51 +183,69 @@ function resizeDialog() {
       (z) => `
     <button class="resizeCard" id="resize-${z}" aria-pressed="false" type="button">
       <span class="resizeStage"><img alt="" id="resizeArt-${z}"></span>
-      <span class="resizeMeta"><span><b>${cap(z)}</b><small>1080 × ${SIZES[z]} px</small></span>
+      <span class="resizeMeta"><span><b>${formatName(z)}</b><small>1080 × ${SIZES[z]} px</small></span>
         <i>${icon('check')}</i></span>
     </button>`,
     )
     .join('');
   dialog(
-    'Smart resize',
+    title,
     `
-    <section id="resizeStudio">
-      <div class="resizeSource">${icon(size)}<b class="ellipsis">${esc(name)}</b>
-        <span>${cap(size)} · 1080 × ${SIZES[size]}</span></div>
-      <div id="resizeGrid" role="group" aria-label="Formats to create">${cards}</div>
+    <section id="resizeStudio" lang="${ms ? 'ms' : 'en'}">
+      <div id="resizeContent">
+      <div class="resizeSource">${icon(source.size)}<b class="ellipsis">${esc(name)}</b>
+        <span>${formatName(source.size)} · ${(socialSizes[source.size] || [1080, SIZES[source.size]]).join(' × ')}</span></div>
+      <div id="resizeGrid" role="group" aria-label="${text('Formats to create', 'Format untuk dicipta')}">${cards}</div>
       <div class="resizeHow">
-        <div class="seg" role="group" aria-label="Layout method">
-          <button type="button" id="adaptResize">${icon('resizePage')} Adapt</button>
-          <button type="button" id="fitResize">${icon('fit')} Fit</button>
+        <div class="seg" role="group" aria-label="${text('Layout method', 'Kaedah susun atur')}">
+          <button type="button" id="adaptResize">${icon('resizePage')} ${text('Adapt', 'Sesuaikan')}</button>
+          <button type="button" id="fitResize">${icon('fit')} ${text('Fit', 'Muatkan')}</button>
         </div>
         <p id="resizeHelp"></p>
       </div>
       <p id="resizeWarning" role="alert" class="danger" hidden></p>
+      <p id="resizeStatus" role="status"></p>
+      </div>
       <div class="resizeBottom">
-        <p id="resizeStatus" role="status"></p>
-        ${button('resizeCreate', 'Create copy', 'plus', 'primary')}
+        ${button('resizeCreate', text('Create copy', 'Cipta salinan'), 'plus', 'primary')}
       </div>
     </section>`,
+    source.lang,
   );
   $('modal').addEventListener('close', release, { once: true });
+  const revealFormat = target => {
+    const card = target?.closest('.resizeCard');
+    if (card && getComputedStyle($('resizeContent')).overflowY === 'auto')
+      card.querySelector('.resizeMeta').scrollIntoView({ block: 'nearest' });
+  };
+  $('resizeGrid').addEventListener('focusin', event => revealFormat(event.target));
+  revealFormat(document.activeElement);
   function update() {
     const count = selectedSizes.size,
       create = $('resizeCreate');
     for (const z of targets) {
       $('resize-' + z).setAttribute('aria-pressed', String(selectedSizes.has(z)));
     }
-    create.disabled = !count || copies.size !== targets.length;
-    create.innerHTML = icon('plus') + (count > 1 ? 'Create both copies' : 'Create copy');
-    $('resizeStatus').textContent = count ? note : 'Select a format to continue.';
+    create.disabled = !count || [...selectedSizes].some(z => !copies.has(z));
+    const copyLabel = ms
+      ? (count > 1 ? `Cipta ${count} salinan` : 'Cipta salinan')
+      : count > 2 ? `Create ${count} copies` : count === 2 ? 'Create both copies' : 'Create copy';
+    const compact = social || !count || matchMedia('(max-width: 980px)').matches;
+    create.innerHTML = icon('plus') + (compact ? copyLabel :
+      uxText('Create ', 'Cipta ') + targets.filter(z => selectedSizes.has(z)).map(formatName).join(' + '));
+    const scope = uxText(count === 1 ? '1 copy' : count + ' copies', count + ' salinan');
+    $('resizeStatus').textContent = count ? (social ? note : scope + ' · ' + note) : text('Select a format to continue.', 'Pilih format untuk meneruskan.');
     const warnings = [...selectedSizes].filter((z) => copies.get(z)?.overflow);
     $('resizeWarning').hidden = !warnings.length;
     $('resizeWarning').textContent = warnings.length
-      ? 'Check text fit in ' + warnings.join(' and ') + '. Try the other layout method.'
+      ? text('Check text fit in ' + warnings.join(' and ') + '. Try the other layout method.',
+        'Semak sama ada teks muat dalam ' + warnings.map(sizeName).join(' dan ') + '. Cuba kaedah susun atur yang lain.')
       : '';
   }
   function preview(next) {
     release();
     copies.clear();
+    update();
     method = next;
     for (const mode of ['adapt', 'fit']) {
       const b = $(mode + 'Resize');
@@ -211,8 +254,8 @@ function resizeDialog() {
     }
     $('resizeHelp').textContent =
       method === 'adapt'
-        ? 'Adjust spacing and type to use the new format.'
-        : 'Centre the whole design and keep its proportions.';
+        ? text('Adjust spacing and type to use the new format.', 'Laraskan jarak dan teks mengikut format baharu.')
+        : text('Centre the whole design and keep its proportions.', 'Letakkan seluruh reka bentuk di tengah tanpa mengubah nisbahnya.');
     try {
       for (const z of targets) {
         const scene = resizedScene(source, z, method);
@@ -225,7 +268,7 @@ function resizeDialog() {
       update();
     } catch (e) {
       release();
-      error(e);
+      showError(ms ? Error('Pratonton tidak dapat disediakan. Buka Ubah saiz pintar semula untuk mencuba lagi.') : e);
     }
   }
   for (const z of targets)
@@ -239,19 +282,22 @@ function resizeDialog() {
     if (!selectedSizes.size) return;
     try {
       if (current !== key() || !sameValues(design(), source))
-        throw Error('The design changed. Open Smart resize again to refresh the previews.');
+        throw Error(text('The design changed. Open Smart resize again to refresh the previews.',
+          'Reka bentuk telah berubah. Buka Ubah saiz pintar semula untuk mengemas kini pratonton.'));
       const pieces = targets
         .filter((z) => selectedSizes.has(z))
         .map((z) => {
-          const title = [...name].slice(0, 54).join('') + ' · ' + cap(z);
+          const title = [...name].slice(0, 54).join('') + ' · ' + sizeName(z);
           return independentCopy(copies.get(z).scene, title);
         });
       closeDialog();
       insertBoardSet(pieces);
       if (row() === pieces[0].product)
-        toast(pieces.length === 1 ? 'Created an editable copy' : 'Created two editable copies');
+        toast(ms
+          ? `${pieces.length} salinan yang boleh disunting telah dicipta`
+          : pieces.length === 1 ? 'Created an editable copy' : `Created ${pieces.length} editable copies`);
     } catch (e) {
-      error(e);
+      showError(e);
     }
   });
   preview('adapt');

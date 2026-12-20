@@ -1,0 +1,197 @@
+/* One colour picker on wide screens (see one-picker.js). */
+#phonePaint.onePick {
+  --dot: #f2a516;
+  padding: 0 14px 14px;
+}
+#phonePaint.onePick .dialogHead h2 {
+  font-size: 15px;
+}
+#onePad {
+  position: relative;
+  height: 124px;
+  border-radius: 9px;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  background:
+    linear-gradient(transparent, #000),
+    linear-gradient(90deg, white, transparent),
+    var(--hue);
+  box-shadow: inset 0 0 0 1px #07251f18;
+}
+#onePad span {
+  position: absolute;
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--chosen);
+  box-shadow: 0 0 0 1px #07251f40, 0 2px 5px #07251f65;
+}
+#oneHue {
+  --rainbow: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  display: block;
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 6px 0;
+  height: 28px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+#oneHue::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 20px;
+  background: var(--rainbow);
+  box-shadow: inset 0 0 0 1px #07251f10;
+}
+#oneHue::-moz-range-track {
+  height: 12px;
+  border-radius: 20px;
+  background: var(--rainbow);
+}
+#oneHue::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -3px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 0 0 1px #07251f35, 0 1px 4px #07251f55;
+}
+#oneHue::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--hue);
+}
+.oneValues {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.oneValues button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+#oneHex {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--cool);
+  border-color: transparent;
+  box-shadow: var(--inset);
+  font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+}
+#oneHex[aria-invalid=true] {
+  border-color: var(--bad);
+}
+.oneChip {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+}
+#oneError {
+  margin: 6px 0 0;
+  color: var(--bad);
+  font-size: 13px;
+}
+.oneRead {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+.oneRead.weak {
+  opacity: 1;
+}
+.oneRead.weak::before,
+.oneLegend::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+  vertical-align: 0;
+}
+#phonePaint.onePick h3 {
+  margin: 12px 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+#phonePaint.onePick .phoneSwatches {
+  gap: 4px;
+}
+#phonePaint.onePick .phoneSwatches button {
+  flex: 0 0 30px;
+  min-width: 0;
+  height: 30px;
+  border-radius: 50%;
+}
+#phonePaint.onePick .phoneSwatches button::before {
+  width: 26px;
+  height: 26px;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  opacity: 1;
+}
+#phonePaint.onePick .phoneSwatches button[aria-pressed=true]::before {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+/* A dot on the swatch itself, in place of dimming it. */
+#phonePaint.onePick .phoneSwatches .lowContrast::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  background: var(--dot);
+  color: transparent;
+  font-size: 0;
+}
+.oneLegend {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+}
+.oneAll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--rr);
+  background: var(--cool);
+  font-size: 13px;
+}
+.oneAll[hidden] {
+  display: none;
+}
+.oneAll button {
+  flex: none;
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+#oneNone {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 8px;
+}

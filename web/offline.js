@@ -120,11 +120,21 @@ if (appHosted) {
     chip.id = 'appUpdate';
     chip.setAttribute('role', 'status');
     chip.innerHTML = '<span>Lukis has been updated</span><button type="button">Restart</button>';
-    chip.querySelector('button').onclick = async () => {
+    const restart = chip.querySelector('button');
+    restart.onclick = async () => {
+      restart.disabled = true;
       try {
-        await flushAutosave();
-      } catch {}
-      location.reload();
+        if (await flushAutosave() && draftIsSaved()) {
+          versionCheckSave();
+          location.reload();
+          return;
+        }
+      } catch {
+        // A storage fault or a newer revision in another tab must not discard this canvas.
+      }
+      restart.disabled = false;
+      toast(uxText('Restart paused. Save a project file, then reload manually.',
+        'Mula semula dijeda. Simpan fail projek, kemudian muat semula secara manual.'));
     };
     document.body.append(chip);
   });

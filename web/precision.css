@@ -1,3 +1,94 @@
+#measure.snapTick::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin: 0 8px 1px 2px;
+  border: solid var(--guide);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+@media (pointer: coarse), (max-width: 670px) {
+  /* Grow outwards so even short lines of type retain a tappable centre. */
+  #hit .corner::before {
+    width: 48px;
+    height: 48px;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #hit .corner:is(.ne,.se)::before { margin-left: 12px; }
+  #hit .corner:is(.nw,.sw)::before { margin-left: -12px; }
+  #hit .corner:is(.nw,.ne)::before { margin-top: -12px; }
+  #hit .corner:is(.sw,.se)::before { margin-top: 12px; }
+  #hit .turn::before {
+    content: '';
+    position: absolute;
+    width: 48px;
+    height: 48px;
+  }
+}
+#modal:has(#shortcutFilter) {
+  width: min(560px, 93vw);
+}
+#shortcutFilter {
+  width: 100%;
+  min-height: 44px;
+}
+#shortcutGroups:not([hidden]), #shortcutGroups > div:not([hidden]) {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+#shortcutGroups h3 {
+  margin: 0 0 4px;
+  color: var(--action);
+  font-size: 14px;
+}
+.shortcutRow:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.shortcutRow span:last-child {
+  flex: none;
+  max-width: 55%;
+  text-align: right;
+  color: var(--muted);
+  line-height: 24px;
+}
+.shortcutRow kbd {
+  display: inline-block;
+  min-width: 23px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 19px;
+  text-align: center;
+}
+@media (min-width: 1200px) {
+  #modal:has(#shortcutFilter) {
+    width: 1040px;
+  }
+  #shortcutGroups:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
 /* Keep rulers in screen pixels as the artboard zoom changes. */
 .gapMeasure {
   position: absolute;
@@ -50,6 +141,41 @@
 .gapMeasure.equalGap span {
   background: #a3136f;
 }
+@media (min-width: 900px) {
+  #hit .target.alignmentKey {
+    outline: 3px double var(--guide);
+    outline-offset: 3px;
+  }
+  .alignment .gapHandle > span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  @media (pointer: coarse) {
+    .alignment .gapHandle > span { min-height: 44px; }
+  }
+  .alignment .gapHandle input { cursor: text; }
+  .alignment label + .seg, #tidyGrid + .grid { margin-top: 8px; }
+  #tidyGrid { width: 100%; }
+  .alignment .sub { margin-block: 8px; }
+  .equalGap { color: #aa126f; }
+  .gapMeasure.equalGap.across::before, .gapMeasure.equalGap.across::after { width: 2px; }
+  .gapMeasure.equalGap.down::before, .gapMeasure.equalGap.down::after { height: 2px; }
+  .hoverMeasure {
+    color: color-mix(in srgb, var(--guide) 80%, #801250);
+  }
+  .hoverMeasure span {
+    background: #a3136f;
+  }
+  .measureTarget {
+    position: absolute;
+    outline: 1px dashed currentColor;
+    pointer-events: none;
+  }
+}
 .gapMeasure.across span {
   left: 50%;
   bottom: 6px;
@@ -59,6 +185,14 @@
   top: 50%;
   left: 6px;
   transform: translateY(-50%);
+}
+.gapMeasure.across.oppositeGap span {
+  bottom: auto;
+  top: 6px;
+}
+.gapMeasure.down.oppositeGap span {
+  left: auto;
+  right: 6px;
 }
 .fontChoice {
   display: grid;
@@ -90,9 +224,18 @@ dialog:has(#fontStudio) {
   min-width: 0;
   contain: size;
 }
+/* Eight faces show at once and the rest scroll, keeping the preview and
+   weight controls in view. */
 .faceOptions {
   display: grid;
   gap: 4px;
+  max-height: clamp(206px, 46vh, 396px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 3px;
+  margin: -3px;
 }
 .faceOptions button {
   display: grid;
@@ -191,6 +334,9 @@ dialog:has(#fontStudio) {
     grid-area: auto;
     height: clamp(138px, 24vh, 230px);
     padding: 6px;
+  }
+  .faceOptions {
+    max-height: clamp(150px, 32vh, 300px);
   }
   .faceOptions button {
     min-height: 44px;

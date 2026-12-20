@@ -279,7 +279,9 @@ async function studioCampaign(master, products, ctx) {
       throw Error(
         'This batch would exceed 60 MB. Choose an illustration direction or fewer products.',
       );
-    for (const z of Object.keys(SIZES)) templates.set(z, resizedScene(master, z, 'adapt'));
+    // Stretching shorter compositions into Story puts the offer under the platform overlays.
+    for (const z of Object.keys(SIZES))
+      templates.set(z, resizedScene(master, z, z === 'story' ? 'fit' : 'adapt'));
   }
   const productSet = new Set([
     products[0],

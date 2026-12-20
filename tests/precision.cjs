@@ -35,7 +35,7 @@ const { pathToFileURL } = require('node:url');
     await p.keyboard.press('Escape');
     assert.deepEqual(await state(), original);
     await p.evaluate(() => fontDialog());
-    await p.click('[data-face="sans"]');
+    await p.click('[data-face="rounded"]');
     await p.keyboard.press('ArrowDown');
     assert.equal(await p.getAttribute('[data-face="serif"]', 'aria-checked'), 'true');
     await p.focus('#faceWeight');
@@ -58,6 +58,61 @@ const { pathToFileURL } = require('node:url');
     assert.equal(await p.locator('#poster [data-layer="title"]').innerHTML(), expected);
     await p.click('#undo');
     assert.deepEqual(await state(), original);
+    // The added faces preview and apply like the original five.
+    const added = ['geometric', 'rounded', 'fatface', 'inscription', 'slab', 'caps', 'retro',
+      'comic', 'tech', 'neon', 'script', 'brush', 'calligraphy'];
+    assert.deepEqual(
+      await p.evaluate(() => typefaces.map(([id]) => id).filter((id) =>
+        !['sans', 'serif', 'poster', 'condensed', 'mono'].includes(id))),
+      added,
+    );
+    const outlines = new Set([original[2]]);
+    for (const face of added) {
+      await p.evaluate(() => fontDialog());
+      await p.click(`[data-face="${face}"]`);
+      const shown = await preview();
+      await p.click('#faceApply');
+      const [applied, count, poster] = await state();
+      assert.equal(applied.font, face);
+      assert.equal(count, original[1] + 1);
+      assert.equal(await p.locator('#poster [data-layer="title"]').innerHTML(), shown);
+      outlines.add(poster);
+      await p.click('#undo');
+      assert.deepEqual(await state(), original);
+    }
+    assert.equal(outlines.size, added.length + 1);
+
+    // Eighteen faces scroll inside the dialog. A wheel scroll previews the
+    // face that moves under a still pointer, and leaving restores the choice.
+    await p.evaluate(() => fontDialog());
+    const list = p.locator('.faceOptions');
+    assert(await list.evaluate((el) => el.scrollHeight > el.clientHeight + 100));
+    assert(await p.evaluate(() => $('modal').scrollHeight <= $('modal').clientHeight + 1));
+    const checked = await p.locator('.faceOptions [aria-checked=true]').boundingBox();
+    const box = await list.boundingBox();
+    assert(checked.y >= box.y && checked.y + checked.height <= box.y + box.height + 1);
+    await list.evaluate((el) => (el.scrollTop = 0));
+    await p.hover('[data-face="geometric"]');
+    assert.equal(await p.textContent('#faceNote'), 'Outfit · Preview');
+    const outfit = await preview();
+    await p.mouse.wheel(0, 360);
+    await p.waitForFunction(() => !/^Outfit/.test($('faceNote').textContent));
+    const under = await p.evaluate(() => {
+      const list = document.querySelector('.faceOptions').getBoundingClientRect();
+      const rows = [...document.querySelectorAll('.faceOptions [data-face]')];
+      return rows.map((b) => [b.dataset.face, b.getBoundingClientRect()])
+        .filter(([, r]) => r.top >= list.top && r.bottom <= list.bottom)
+        .map(([face]) => face);
+    });
+    const name = (await p.textContent('#faceNote')).replace(' · Preview', '');
+    const shownFace = await p.evaluate((n) => typefaces.find(([, label]) => label === n)[0], name);
+    assert(under.includes(shownFace), shownFace + ' should be in view');
+    assert.notEqual(await preview(), outfit);
+    await p.mouse.move(5, 5);
+    assert.doesNotMatch(await p.textContent('#faceNote'), /Preview/);
+    await p.keyboard.press('Escape');
+    assert.deepEqual(await state(), original);
+
     await p.setViewportSize({ width: 390, height: 844 });
     await p.evaluate(() => {
       pick('cta');
@@ -96,12 +151,27 @@ const { pathToFileURL } = require('node:url');
     assert.equal(await p.evaluate(() => layer().x), 330);
     assert.equal(await p.locator('#guides > *').count(), 0);
     await p.click('#undo');
+    // Free movement is the default. Alt-drag copies only after opting in.
+    await p.keyboard.down('Alt');
+    await move('drag', -486, 0);
+    await p.mouse.up();
+    await p.keyboard.up('Alt');
+    assert.equal(await p.evaluate(() => design().layers.length), 3);
+    assert.notEqual(await p.evaluate(() => layer().x), 330);
+    await p.click('#undo');
+    await p.evaluate(() => manageGuides());
+    assert.equal(await p.isChecked('#altDuplicate'), false);
+    await p.check('#altDuplicate');
+    await p.click('#close');
     await p.keyboard.down('Alt');
     await move('drag', -486, 0);
     assert.equal(await p.locator('#guides > *').count(), 0);
     await p.mouse.up();
     await p.keyboard.up('Alt');
     assert.notEqual(await p.evaluate(() => layer().x), 330);
+    assert.equal(await p.evaluate(() => design().layers.length), 4);
+    await p.click('#undo');
+    assert.equal(await p.evaluate(() => design().layers.length), 3);
     await p.evaluate(() => {
       const scene = changeScene();
       for (const [i, l] of scene.layers.entries())

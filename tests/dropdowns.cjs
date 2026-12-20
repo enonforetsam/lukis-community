@@ -61,6 +61,55 @@ async function desktop(browser) {
   await page.click('#close');
 
   await page.click('#hit .target[data-id="title"]');
+  // Browsing the Typeface menu shows each face on the selected text itself.
+  // History and the document change only when a face is chosen, and closing
+  // the menu restores the exact original outlines.
+  const canvas = () => page.evaluate(() => [$('poster').innerHTML, undo.length, layer().font]);
+  const title = () => page.locator('#poster [data-layer="title"]').innerHTML();
+  const before = await canvas();
+  const originalTitle = await title();
+  const shown = () => page.evaluate(() => $('editorDropdown').getAttribute('aria-activedescendant'));
+  const shownFace = async () =>
+    page.evaluate((id) => $('font').options[Number(id.split('-').pop())].value, await shown());
+  await page.click('#font');
+  await list.waitFor();
+  assert.equal(await list.locator('[role=option]').count(), 18);
+  assert(await list.evaluate((el) => el.scrollHeight > el.clientHeight));
+  await option('Outfit').hover();
+  assert.equal(await shownFace(), 'geometric');
+  const outfit = await title();
+  assert.notEqual(outfit, originalTitle);
+  assert.deepEqual((await canvas()).slice(1), before.slice(1));
+  const outfitRow = await shown();
+  await page.mouse.wheel(0, 400);
+  await page.waitForFunction(() => $('editorDropdown').scrollTop > 0);
+  await page.waitForFunction(
+    (id) => $('editorDropdown').getAttribute('aria-activedescendant') !== id,
+    outfitRow,
+  );
+  const scrolled = await shownFace();
+  assert.notEqual(scrolled, 'geometric', 'a wheel scroll previews the row under the pointer');
+  const scrolledOutlines = await title();
+  assert.notEqual(scrolledOutlines, outfit);
+  await press('ArrowDown');
+  assert.notEqual(await shownFace(), scrolled);
+  assert.notEqual(await title(), scrolledOutlines);
+  await press('Escape');
+  assert(!(await list.isVisible()));
+  assert.deepEqual(await canvas(), before);
+
+  // Choosing the previewed face keeps exactly the outlines that were shown.
+  await page.click('#font');
+  await option('Bebas Neue').hover();
+  const bebas = await title();
+  await option('Bebas Neue').click();
+  assert.equal(await page.inputValue('#font'), 'caps');
+  assert.equal(await title(), bebas);
+  assert.equal(await page.evaluate(() => undo.length), before[1] + 1);
+  await page.click('#undo');
+  assert.deepEqual(await canvas(), before);
+
+  await page.click('#hit .target[data-id="title"]');
   await page.click('#font');
   await option('Playfair Display').click();
   assert.equal(await page.inputValue('#font'), 'serif');

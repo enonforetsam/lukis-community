@@ -138,6 +138,30 @@ const { chromium } = require('playwright');
       assert.equal(await p.locator('#guides .x').count(), 0);
       assert.deepEqual(await getState(), before);
     }
+    await p.evaluate(() => manageGuides());
+    assert.equal(await p.isChecked('#altDuplicate'), false);
+    await p.check('#altDuplicate');
+    await p.click('#close');
+    await p.keyboard.down('Alt');
+    for (const end of ['Escape', 'pointercancel', 'commit']) {
+      await p.evaluate(() => { pick('title'); pick('art', false, true); });
+      await begin(image, 44, 22);
+      assert.deepEqual(await getState(), before);
+      if (end === 'Escape') await p.keyboard.press('Escape');
+      if (end === 'pointercancel') await p.dispatchEvent(image, 'pointercancel');
+      await p.mouse.up();
+      if (end !== 'commit') assert.deepEqual(await getState(), before);
+    }
+    await p.keyboard.up('Alt');
+    const copied = await getState();
+    assert.deepEqual(copied.layers.slice(0, -2), before.layers);
+    assert.equal(copied.steps, before.steps + 1);
+    const copies = copied.layers.slice(-2);
+    const moved = expected.layers.filter(a => ['title', 'art'].includes(a.id));
+    assert.deepEqual(copies.map((a, i) => ({ ...a, id: moved[i].id })), moved);
+    assert.deepEqual(await p.evaluate(() => [...selection]), copies.map(a => a.id));
+    await p.click('#undo');
+    assert.deepEqual(await getState(), before);
     await p.evaluate(() => pick('art'));
     await begin('.handle', 24, 24);
     await p.mouse.up();

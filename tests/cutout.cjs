@@ -78,8 +78,16 @@ const offline = url.startsWith('file:');
       await click('cutErase');
       await click('cutCanvas');
     }
+    await ready();
+    const maskBytes = () => p.evaluate(() => $('cutCanvas').toDataURL());
+    const beforeRefine = await maskBytes();
     await click('cutRefine');
+    await ready();
+    assert.match(await p.innerText('#cutHint'), /Smoothed the edge/);
+    if (offline) assert.notEqual(await maskBytes() === beforeRefine, true);
     await click('cutUndo');
+    await ready();
+    assert(await maskBytes() === beforeRefine, 'Undo restores every preview pixel');
     await click('cutApply');
     await p.waitForFunction(() => !!layer()?.adjustments?.cutout && !!layer().original);
     await click('undo');

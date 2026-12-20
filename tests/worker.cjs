@@ -20,6 +20,86 @@ const { pathToFileURL } = require('node:url');
     page.on('download', () => downloads++);
     await page.goto(pathToFileURL(path.resolve(process.argv[2] || 'dist/Lukis.html')).href);
     await page.waitForSelector('#poster svg');
+    if (process.env.LUKIS_INJECT_WORKER)
+      await page.addScriptTag({ path: path.resolve('web/export-worker.js') });
+    const resultTransfers = await page.evaluate(async () => {
+      const checks = [];
+      for (const formats of [['json'], ['svg'], ['json', 'svg']]) {
+        const job = {
+          items: [{ name: 'transfer-check', scene: design() }],
+          formats,
+          density: 1,
+          alpha: false,
+          editableImage: true,
+        };
+        const source = `
+          const send = postMessage.bind(self);
+          self.postMessage = (data, transfer = []) => {
+            const result = data.result;
+            if (!result) return send(data, transfer);
+            const bytes = result instanceof Uint8Array;
+            const buffer = bytes ? result.buffer : null;
+            const guard = {
+              bytes,
+              blob: result instanceof Blob,
+              transferCount: transfer.length,
+              ownsBuffer: bytes && transfer[0] === buffer,
+              length: bytes ? result.byteLength : result.size,
+            };
+            send(data, transfer);
+            guard.detached = bytes && buffer.byteLength === 0;
+            send({ guard });
+          };
+        ` + exportWorkerSource();
+        const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+        const worker = new Worker(url);
+        try {
+          const { result, guard } = await new Promise((resolve, reject) => {
+            let result;
+            const timer = setTimeout(() => reject(Error('Worker transfer timed out')), 15000);
+            worker.onerror = (event) => {
+              clearTimeout(timer);
+              reject(Error(event.message));
+            };
+            worker.onmessage = ({ data }) => {
+              if (data.error || data.unavailable) {
+                clearTimeout(timer);
+                reject(Error(data.error || 'Worker unavailable'));
+              } else if (data.result) result = data.result;
+              else if (data.guard) {
+                clearTimeout(timer);
+                resolve({ result, guard: data.guard });
+              }
+            };
+            worker.postMessage({ job, module: wasmModule });
+          });
+          const expected = await renderBatch(job, encodeFrame, () => {});
+          const actualBytes = result instanceof Blob ? new Uint8Array(await result.arrayBuffer()) : result;
+          const expectedBytes = expected instanceof Blob ? new Uint8Array(await expected.arrayBuffer()) : expected;
+          checks.push({
+            formats,
+            ...guard,
+            unchanged: actualBytes.length === expectedBytes.length &&
+              actualBytes.every((value, index) => value === expectedBytes[index]),
+          });
+        } finally {
+          worker.terminate();
+          URL.revokeObjectURL(url);
+        }
+      }
+      return checks;
+    });
+    for (const check of resultTransfers) {
+      assert(check.length > 0, `${check.formats}: nonempty output`);
+      assert(check.unchanged, `${check.formats}: output unchanged after transfer`);
+      if (check.formats.length === 1) {
+        assert(check.bytes && check.ownsBuffer && check.detached, `${check.formats}: backing buffer transferred`);
+        assert.equal(check.transferCount, 1);
+      } else {
+        assert(check.blob, 'ZIP remains a Blob');
+        assert.equal(check.transferCount, 0, 'Blob ZIP needs no ArrayBuffer copy');
+      }
+    }
     await page.evaluate(() => {
       window.workerResults = 0;
       window.transfers = 0;
@@ -53,6 +133,9 @@ const { pathToFileURL } = require('node:url');
       await page.evaluate((blocked) => {
         window.rejectWorker = blocked;
         changeScene().bg = '#123456';
+        changeScene().layers.find((layer) => layer.id === 'brand').text = 'MANUAL BRAND';
+        doc.business ??= {};
+        doc.business.name = 'Snapshot Cafe';
       }, fallback);
       await page.click('#export');
       await page.selectOption('#scope', 'six');
@@ -63,6 +146,7 @@ const { pathToFileURL } = require('node:url');
       const promise = page.waitForEvent('download');
       await page.evaluate((minimize) => {
         $('go').click();
+        doc.business.name = 'Later Cafe';
         if (minimize) {
           $('outBackground').click();
           changeScene().bg = '#abcdef';
@@ -78,6 +162,10 @@ const { pathToFileURL } = require('node:url');
       assert(bytes.includes(Buffer.from('<metadata id="lukis-editable">')), 'SVG metadata');
       assert(bytes.includes(Buffer.from('"bg": "#123456"')), 'Original background');
       assert(!bytes.includes(Buffer.from('#abcdef')), 'Ignored a later edit');
+      const zip = bytes.toString('latin1');
+      assert.equal(zip.match(/"text": "MANUAL BRAND"/g)?.length, 1, 'Kept the edited brand');
+      assert.equal(zip.match(/"text": "SNAPSHOT CAFE"/g)?.length, 5, 'Named the other five designs');
+      assert.doesNotMatch(zip, /"text": "LATER CAFE"/, 'Ignored a later business rename');
       await download.delete();
       if (!fallback) {
         assert(await page.isVisible('#otherTask'));
@@ -123,7 +211,7 @@ const { pathToFileURL } = require('node:url');
     assert.equal(downloads, 3);
     assert.deepEqual(errors, []);
     console.log(
-      'Worker and fallback ZIPs identical. Editing, recovery, mobile and cancellation passed.',
+      'Single-file buffers transferred; ZIP Blobs and fallback bytes identical. Editing, recovery, mobile and cancellation passed.',
     );
   } finally {
     await browser.close();

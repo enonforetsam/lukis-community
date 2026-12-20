@@ -11,14 +11,14 @@
 /* On a dense stack of circles, let the cursor reach the next ring through
    the empty corners of the front one. Selected handles stay rectangular. */
 @media (min-width: 981px) and (hover: hover) and (pointer: fine) {
-  body:has(#layerPanel) #hit .ellipse-target:not(.selected) {
+  #hit.layers-open .ellipse-target:not(.selected) {
     border-radius: 50%;
   }
 }
 #hit .ly-outline.ly-oval {
   border-radius: 50%;
 }
-#hit:has(.ly-outline) .target:hover:not(.selected, :focus-visible) {
+#hit.tracing .target:hover:not(.selected, :focus-visible) {
   outline: none;
 }
 #layerStack .ly-row.ly-hover:not(:has(:focus-visible)) {

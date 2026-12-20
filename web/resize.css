@@ -45,8 +45,17 @@
 }
 #resizeStudio {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 16px;
   min-width: 0;
+}
+#resizeContent { display: contents; }
+#resizeContent > :not(#resizeStatus) { grid-column: 1 / -1; }
+#resizeStatus {
+  align-self: stretch;
+  align-content: center;
+  padding: 14px 10px 0 0;
+  border-top: 1px solid var(--line);
 }
 .resizeSource,
 .resizeMeta,
@@ -73,6 +82,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+#resizeGrid:has(> :nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#resizeGrid:has(> :nth-child(3)) .resizeMeta {
+  flex-wrap: wrap;
+}
+#resizeGrid:has(> :nth-child(3)) .resizeMeta > span {
+  min-width: 0;
+  white-space: normal;
 }
 #resizeStudio .resizeCard {
   position: relative;
@@ -276,4 +295,67 @@
   #onObject :is(#objComponent, #objKit, #objLock, #objDone) {
     display: none;
   }
+}
+@media (max-width: 540px), (max-width: 980px) and (max-height: 540px) {
+  #modal[open]:has(#resizeStudio) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px;
+  }
+  #modal:has(#resizeStudio) .dialogHead {
+    flex: none;
+  }
+  #modal:has(#resizeStudio) #dialogBody {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #resizeStudio {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 12px;
+  }
+  #resizeContent {
+    display: grid;
+    gap: 12px;
+    min-height: 0;
+    grid-auto-rows: max-content;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+  }
+  #resizeStatus {
+    padding: 0;
+    border: 0;
+  }
+  .resizeBottom { flex: none; }
+  .resizeSource { flex-wrap: wrap; }
+  .resizeSource span { white-space: normal; }
+  #resizeGrid:has(> :nth-child(3)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  }
+  .resizeMeta { grid-row: 1; }
+  .resizeMeta i { flex: none; }
+  #resizeStudio .resizeCard { align-content: start; }
+  #resizeStudio .resizeCard:focus-visible { outline: none; }
+  #resizeStudio .resizeCard:focus-visible .resizeMeta {
+    outline: 2px solid var(--action);
+    outline-offset: -3px;
+  }
+  #resizeStudio .resizeBottom button:focus-visible { outline-offset: -3px; }
+  .resizeMeta { scroll-margin-block: 4px; }
+}
+@media (min-width: 541px) and (max-width: 980px) and (max-height: 540px) {
+  .resizeBottom { justify-content: flex-end; }
+  .resizeHow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .resizeStage { height: 140px; }
+  .resizeStage img { padding: 10px; }
+  .resizeMeta { padding: 10px 8px; }
 }

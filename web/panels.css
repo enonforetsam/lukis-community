@@ -25,6 +25,12 @@
   min-height: var(--ui-control);
   padding: 0;
 }
+#templateCount {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--small);
+  margin-inline: var(--ui-2);
+}
 #right .tabs {
   padding-inline: var(--panel-inset) var(--ui-2);
 }
@@ -80,10 +86,19 @@
   border: 1px solid var(--line);
 }
 #cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ui-1);
+}
+@media (min-width: 981px) {
+  #cats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 68px), 1fr));
+  }
 }
 #cats button {
   flex: 1 0 auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-width: var(--panel-compact);
   min-height: var(--panel-compact);
   padding-inline: 0;
@@ -91,8 +106,17 @@
 #cats button:focus-visible {
   outline-offset: -2px;
 }
+#cats button[aria-pressed=true],
+.templateSizes button[aria-pressed=true] {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
 #cats button.active:focus-visible {
   outline-color: var(--paper);
+  outline-offset: -4px;
+}
+#clearFilters.primary:focus-visible {
+  outline-color: currentColor;
   outline-offset: -4px;
 }
 
@@ -309,8 +333,11 @@
   }
 }
 @media (max-width: 339px) {
+  #options:has(#cats) {
+    margin-inline: var(--ui-1);
+  }
   #cats {
-    gap: calc(var(--ui-1) / 2);
+    gap: 0;
   }
 }
 /* A tablet with both sidebars open can have less room than a phone sheet. */
@@ -341,5 +368,51 @@
   }
   #panel .seg.letters:not(#formats) {
     gap: 0;
+  }
+}
+
+#phoneReach {
+  display: none;
+}
+@media (max-width: 980px) {
+  #right:has(#tabDesign.active) #phoneReach {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(48px, 1fr) minmax(72px, 1fr) repeat(3, minmax(48px, 1fr));
+    gap: 4px;
+    padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+  #phoneReach button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-height: 48px;
+    padding: 0;
+    font-size: 11px;
+  }
+  #left .sideHead, #right .tabs, #quickSheet .qHead, #modal .dialogHead,
+  #colourPicker .pickHead, #phonePaint .dialogHead {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pinch-zoom;
+  }
+  /* The context sheet has no heading. Keep the pull area off its first action.
+     A phone sheet has its own grip and heading (phone-sheet.js). */
+  .ctxMenu.sheet:not(.phoneSheet)::before {
+    content: '';
+    display: block;
+    height: var(--ui-hit);
+    background: linear-gradient(var(--muted) 0 0) center / 36px 4px no-repeat;
+    opacity: 0.55;
+  }
+}
+/* Phones (540px and under) keep Undo, Redo, Export and Project in the top bar
+   above the half-height sheet, so the row would only repeat them there. */
+@media (max-width: 540px) {
+  #right:has(#tabDesign.active) #phoneReach {
+    display: none;
   }
 }

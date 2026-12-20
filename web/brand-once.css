@@ -1,0 +1,702 @@
+#modal:has(#brandOnce) {
+  width: min(1040px, 94vw);
+  max-height: 94dvh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+#modal[open]:has(#brandOnce) {
+  display: flex;
+  flex-direction: column;
+}
+#modal:has(#brandOnce) > :is(.dialogHead, .row) {
+  flex: 0 0 auto;
+  min-height: 44px;
+  gap: var(--m);
+  padding-bottom: var(--s);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+#modal:has(#brandOnce) #dialogTitle {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#modal:has(#brandOnce) #dialogBody {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block: var(--l) 120px;
+}
+#modal:has(#brandOnce) #close {
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+#brandOnce {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--l);
+  color: var(--ink);
+}
+#brandOnce .brandScroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: grid;
+  gap: var(--l);
+  padding: var(--xs);
+  scroll-padding-block: var(--s);
+}
+#brandOnce :is(p, label, summary, figcaption, li, .brandMapping) {
+  overflow-wrap: anywhere;
+}
+#brandOnce .brandIntro {
+  max-width: 76ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+#brandOnce .brandLayout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr);
+  gap: var(--xxl);
+  align-items: start;
+}
+#brandOnce.brandReviewed .brandLayout {
+  grid-template-columns: minmax(0, 1fr);
+}
+#brandOnce.brandReviewed #brandPreview {
+  grid-row: 1;
+}
+#brandOnce.brandReviewed #brandSettings {
+  padding: 0;
+  border: 0;
+}
+#brandOnce :is(#brandSettings, #brandPreview) {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--l);
+}
+#brandOnce #brandSettings {
+  padding-right: var(--xxl);
+  border-right: 1px solid var(--line);
+}
+#brandOnce #brandSettingsPanel {
+  min-width: 0;
+}
+#brandOnce #brandSettingsPanel > summary {
+  padding-top: 0;
+}
+#brandOnce fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s);
+}
+#brandOnce legend {
+  margin-bottom: var(--s);
+  font-weight: 650;
+}
+#brandOnce #brandLogoPreview {
+  max-width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+#brandOnce .brandBinding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s);
+  margin-top: var(--s);
+}
+#brandOnce :is(button, input, select, textarea, summary) {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+}
+#brandOnce button {
+  min-width: 44px;
+  padding: var(--s) var(--m);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+#brandOnce :is(input, select, textarea) {
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--paper);
+  color: var(--ink);
+  padding: var(--s);
+}
+#brandOnce :is(input[type='checkbox'], input[type='radio']) {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex: 0 0 20px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--action);
+}
+#brandOnce .brandChannels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xs) var(--l);
+}
+#brandOnce .brandChannels label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s);
+  min-height: 44px;
+  padding-block: var(--s);
+  cursor: pointer;
+}
+#brandOnce .brandChannels label:has(:focus-visible) {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+  border-radius: var(--r);
+}
+#brandOnce .brandSecondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s);
+}
+#brandOnce .brandSecondary button {
+  flex: 1 1 112px;
+}
+#brandOnce :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: -3px;
+}
+#brandOnce :is(.brandColourRow, .brandFontRow) {
+  display: grid;
+  gap: var(--s);
+  align-items: center;
+  min-width: 0;
+}
+#brandOnce .brandColourRow {
+  grid-template-columns: minmax(0, 1fr) 44px minmax(88px, 0.85fr);
+}
+#brandOnce .brandColourRow input[type='color'] {
+  width: 44px;
+  height: 44px;
+  padding: var(--xs);
+  cursor: pointer;
+}
+#brandOnce .brandColourRow input[type='text'] {
+  font-variant-numeric: tabular-nums;
+}
+#brandOnce .brandFontRow {
+  grid-template-columns: minmax(0, 1fr);
+}
+#brandOnce .brandTypeSamples {
+  display: grid;
+  gap: var(--m);
+}
+#brandOnce .brandTypeSamples figure {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--ink);
+  background: var(--cool);
+}
+#brandOnce .brandTypeSamples figcaption {
+  font-size: var(--small);
+  color: var(--muted);
+}
+#brandOnce .brandTypeSamples svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+}
+#brandOnce #brandPalette {
+  padding: var(--xs);
+  font-size: var(--small);
+}
+#brandOnce #brandPalette::file-selector-button {
+  min-height: 44px;
+  margin-right: var(--s);
+  padding: var(--s);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--cool);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+#brandOnce :is(#brandCandidates, #brandTabs) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s);
+  min-width: 0;
+}
+#brandOnce .brandCandidate {
+  display: flex;
+  flex: 1 1 112px;
+  gap: var(--xs);
+  border: 1px solid var(--edge);
+  background: var(--paper);
+}
+#brandOnce #brandCandidates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#brandOnce .brandCandidate {
+  padding-inline: var(--xs);
+}
+#brandOnce .brandChip {
+  display: block;
+  flex: 1 1 0;
+  min-width: 16px;
+  height: 28px;
+  border-radius: var(--r);
+  border: 1px solid var(--edge);
+}
+#brandOnce :is(.brandCandidate, #brandTabs button, .brandCompareNav button)[aria-pressed='true'],
+#brandOnce #brandTabs [aria-selected='true'] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+  color: var(--action);
+  background: var(--soft);
+}
+#brandOnce .brandCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--m);
+  min-width: 0;
+}
+#brandOnce .brandCompare figure {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--m);
+  margin: 0;
+  min-width: 0;
+  padding: var(--m);
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  background: var(--board);
+}
+#brandOnce .brandCompare img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 34dvh, 380px);
+  object-fit: contain;
+}
+#brandOnce .brandArtwork {
+  position: relative;
+  min-width: 0;
+}
+#brandOnce .brandArtwork svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+#brandOnce .brandArtwork rect {
+  fill: none;
+  stroke: #0082B4;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+#brandOnce .brandCompare figcaption {
+  color: var(--ink);
+  text-align: center;
+  font-weight: 650;
+}
+#brandOnce #brandOutlineNote {
+  margin-top: var(--s);
+}
+#brandOnce #brandStatus {
+  min-height: 1.5em;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#brandOnce.brandReviewed #brandStatus {
+  padding: var(--m);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--cool);
+  color: var(--ink);
+}
+#brandOnce #brandIssues {
+  margin: 0;
+  padding-left: var(--xl);
+  color: var(--ink);
+  line-height: 1.55;
+}
+#brandOnce #brandRecovery {
+  display: grid;
+  gap: var(--s);
+  padding: var(--m);
+  border: 2px solid var(--danger, #AC233B);
+  border-radius: var(--r);
+  background: var(--cool);
+  line-height: 1.5;
+}
+#brandOnce #brandRecovery p {
+  margin: 0;
+}
+#brandOnce #brandEditColours {
+  justify-self: start;
+}
+#brandOnce #brandIssues li + li {
+  margin-top: var(--s);
+}
+#brandOnce :is(#brandMappings, #brandAffected) {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: var(--xs);
+}
+#brandOnce summary {
+  padding: var(--m) var(--xs);
+  cursor: pointer;
+  font-weight: 650;
+}
+#brandOnce .brandMapping {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s);
+  padding-block: var(--m);
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+#brandOnce .brandMapping > :first-child {
+  grid-column: 1 / -1;
+}
+#brandOnce .brandMapping label {
+  display: grid;
+  gap: var(--xs);
+  min-width: 0;
+}
+#brandOnce .brandFooter {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s);
+  padding-block: var(--m) calc(var(--m) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+#brandOnce .brandFooter > label {
+  display: grid;
+  gap: var(--xs);
+  flex: 1 1 180px;
+  min-width: 0;
+}
+#brandOnce #brandScope {
+  width: auto;
+  flex: 1 1 180px;
+}
+#brandOnce .brandFooter label #brandScope {
+  width: 100%;
+}
+#brandOnce :is(#brandReview, #brandSave, #brandLegacy) {
+  border-color: var(--edge);
+  background: var(--paper);
+}
+#brandOnce #brandCommit {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--paper);
+}
+#brandOnce #brandCommit:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--hover);
+}
+#brandOnce #brandCommit:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -5px;
+}
+#brandOnce #brandPreview:focus-visible {
+  outline: none;
+}
+#brandOnce .brandCompareNav {
+  display: none;
+}
+#brandOnce #brandCompareContext {
+  display: none;
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 0;
+  margin: 0;
+  gap: var(--s);
+  align-items: baseline;
+  color: var(--muted);
+  line-height: 1.3;
+}
+#brandOnce #brandCompareContext > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 650;
+}
+#brandOnce #brandCompareContext > :last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+#brandOnce .brandCompareTools {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s);
+}
+#brandOnce #brandScopeSlot:empty {
+  display: none;
+}
+#brandOnce #brandScopeLink {
+  display: none;
+}
+#brandOnce #brandScopeSlot > label {
+  display: grid;
+  gap: var(--xs);
+}
+#modal:has(#brandOnce.brandEnlarged) {
+  width: min(1200px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: auto;
+}
+#brandOnce.brandEnlarged :is(.brandIntro, #brandSettingsPanel, #brandMappings, .brandFooter),
+#brandOnce.brandEnlarged #brandPreview > :not(.brandCompareTools, .brandCompare) {
+  display: none;
+}
+#brandOnce.brandEnlarged .brandScroll {
+  flex: 1;
+  display: block;
+}
+#brandOnce.brandEnlarged .brandLayout {
+  display: block;
+}
+#brandOnce.brandEnlarged .brandCompareTools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--xs);
+  background: var(--paper);
+}
+#brandOnce.brandEnlarged .brandCompare img {
+  height: auto;
+  max-height: max(220px, calc(100dvh - 200px));
+}
+#brandOnce .brandFooter {
+  align-items: end;
+}
+@media (max-width: 760px) {
+  #brandOnce .brandLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--l);
+  }
+  #brandOnce #brandSettings {
+    padding: 0;
+    border: 0;
+  }
+  #brandOnce #brandPreview {
+    grid-row: 1;
+  }
+}
+@media (max-width: 620px) {
+  #brandOnce :is(button, select, textarea, summary, input:not([type='checkbox']):not([type='radio'])),
+  #brandOnce .brandChannels label,
+  #brandOnce #brandPalette::file-selector-button {
+    min-height: 48px;
+  }
+  #brandOnce button {
+    min-width: 48px;
+  }
+  #modal:has(#brandOnce) #close {
+    flex-basis: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+  #brandOnce .brandColourRow {
+    grid-template-columns: minmax(0, 1fr) 48px minmax(88px, 0.85fr);
+  }
+  #brandOnce .brandColourRow input[type='color'] {
+    width: 48px;
+    height: 48px;
+  }
+  #modal:has(#brandOnce) {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    padding: var(--l);
+    border-radius: var(--rr) var(--rr) 0 0;
+  }
+  #modal:has(#brandOnce) #dialogBody {
+    scrollbar-gutter: auto;
+    scroll-padding-bottom: 240px;
+  }
+  #brandOnce .brandCompare {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--s);
+  }
+  #brandOnce .brandCompare figure {
+    scroll-snap-align: start;
+    padding: var(--xs);
+    gap: var(--xs);
+  }
+  #brandOnce .brandCompareNav {
+    display: flex;
+    gap: var(--s);
+    justify-content: center;
+  }
+  #brandOnce #brandCompareContext {
+    display: flex;
+  }
+  #brandOnce #brandPreview {
+    gap: var(--xs);
+  }
+  #brandOnce .brandCompareTools {
+    gap: var(--xs);
+  }
+  #brandOnce .brandCompare img {
+    height: clamp(200px, 36dvh, 320px);
+  }
+  #brandOnce .brandFooter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #brandOnce .brandFooter > :is(label, #brandScope) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  #brandOnce #brandCommit {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  #brandOnce .brandMapping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #brandOnce.brandEnlarged .brandCompare {
+    grid-auto-columns: calc(100% - 16px);
+  }
+}
+@media (max-height: 500px) {
+  #brandOnce #brandCompareContext {
+    display: none;
+  }
+  #modal:has(#brandOnce) {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: var(--s);
+  }
+  #modal:has(#brandOnce) #dialogBody {
+    padding-top: var(--xs);
+  }
+  #brandOnce {
+    gap: var(--xs);
+  }
+  #brandOnce .brandScroll {
+    flex: 1;
+  }
+  #brandOnce .brandLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #brandOnce #brandPreview {
+    grid-row: 1;
+  }
+  #brandOnce #brandSettings {
+    border: 0;
+    padding: 0;
+  }
+  #brandOnce #brandPreview {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--xs);
+  }
+  #brandOnce #brandPreview > * {
+    grid-column: 1 / -1;
+  }
+  #brandOnce #brandPreview > .brandCompareTools {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    flex-direction: column;
+  }
+  #brandOnce #brandPreview > .brandCompare {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  #brandOnce .brandFooter {
+    padding-block: var(--xs);
+    flex-wrap: nowrap;
+  }
+  #brandOnce .brandFooter button {
+    min-height: 48px;
+  }
+  #brandOnce :is(#brandEnlarge, #brandScopeLink) {
+    min-height: 48px;
+  }
+  #brandOnce #brandEnlarge {
+    white-space: nowrap;
+  }
+  #brandOnce #brandScopeLink {
+    max-width: 11em;
+    overflow-wrap: normal;
+  }
+  #brandOnce:not(.brandEnlarged) #brandScopeLink {
+    display: block;
+  }
+  #brandOnce #brandCommit {
+    margin-left: auto;
+  }
+  #brandOnce .brandCompare figure {
+    padding: var(--xs);
+    gap: var(--xs);
+  }
+  #brandOnce.brandEnlarged #brandPreview {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  #brandOnce.brandEnlarged #brandPreview > :is(.brandCompareTools, .brandCompare) {
+    grid-row: 1;
+  }
+  #brandOnce.brandEnlarged .brandCompare img {
+    height: max(220px, calc(100dvh - 140px));
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #brandOnce *,
+  #modal:has(#brandOnce) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #brandOnce button:active:not(:disabled) {
+    transform: none;
+  }
+}

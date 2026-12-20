@@ -1,0 +1,99 @@
+{
+  "id": "my-pantry",
+  "name": "Malaysian pantry / Bahan dapur Malaysia",
+  "category": "Malaysia",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "ingredients herbs spices roots bahan masakan herba rempah dapur",
+  "items": [
+    {
+      "id": "my-pantry-pandan",
+      "name": "Pandan leaf bundle / Ikatan daun pandan",
+      "tags": "food makanan ingredient bahan dapur herb herba pandan wangi leaves daun aroma kuih nasi lemak screwpine bundle ikatan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M43 87Q19 60 8 15Q31 32 50 80Z\"/><path fill=\"#90C452\" d=\"M47 88Q28 50 31 5Q49 30 54 84Z\"/><path fill=\"#00877A\" d=\"M49 89Q40 40 56 3Q63 39 56 87Z\"/><path fill=\"#90C452\" d=\"M51 87Q60 31 84 11Q80 53 60 89Z\"/><path fill=\"#00877A\" d=\"M54 87Q72 51 94 37Q86 69 61 91Z\"/><path fill=\"#90C452\" d=\"M43 80L60 81L57 96L47 95Z\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M36 27L49 75M75 31L58 76\"/><path fill=\"none\" stroke=\"#90C452\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M54 26L53 72M21 36L43 72\"/><path fill=\"#F6B939\" d=\"M39 77L65 79L63 91L41 89Z\"/><path fill=\"#793D32\" d=\"M41 86L64 88L63 91L41 89Z\"/><path fill=\"#FFF2CF\" d=\"M40 78L65 80L64 84L41 82Z\"/>"
+    },
+    {
+      "id": "my-pantry-lemongrass",
+      "name": "Lemongrass stalks / Batang serai",
+      "tags": "food makanan ingredient bahan dapur herb herba serai lemongrass stalk batang bulb pangkal aromatic aroma rendang tom yam",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M22 69Q14 30 17 5Q28 27 30 68Z\"/><path fill=\"#90C452\" d=\"M24 67Q28 33 41 13Q38 46 31 73Z\"/><path fill=\"#90C452\" d=\"M46 69Q37 26 47 3Q53 29 54 69Z\"/><path fill=\"#00877A\" d=\"M51 69Q57 26 72 8Q68 38 59 73Z\"/><path fill=\"#00877A\" d=\"M70 72Q67 37 78 16Q81 41 78 73Z\"/><path fill=\"#90C452\" d=\"M73 72Q82 42 94 32Q91 57 81 77Z\"/><path fill=\"#FFF2CF\" stroke=\"#00877A\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M20 53L31 52L34 72Q41 87 31 94Q20 97 19 84Q19 77 22 72Z\"/><path fill=\"#FFF2CF\" stroke=\"#00877A\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M44 51L56 52L59 72Q66 87 55 95Q44 98 43 84Q43 78 46 71Z\"/><path fill=\"#FFF2CF\" stroke=\"#00877A\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M71 57L81 59L80 77Q84 91 74 95Q65 96 67 83Q68 77 71 73Z\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M26 63L28 79Q31 87 28 90M50 63L52 80Q55 87 52 91M75 68L71 84L72 91\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M26 95H30M50 96H54M69 96H73\"/>"
+    },
+    {
+      "id": "my-pantry-torch-ginger",
+      "name": "Torch ginger flower / Bunga kantan",
+      "tags": "food makanan ingredient bahan dapur herb herba torch ginger bunga kantan pink flower merah jambu laksa asam laksa kerabu ulam etlingera elatior",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M44 56H55L59 96H48Z\"/><path fill=\"#90C452\" d=\"M48 62H52L56 94H52Z\"/><path fill=\"#D93B42\" d=\"M29 41Q26 22 37 13L43 21Q43 10 51 4Q60 12 60 23L68 17Q78 28 71 44Z\"/><path fill=\"#FA8576\" d=\"M46 32Q41 18 51 4Q55 19 53 32Z\"/><path fill=\"#FA8576\" d=\"M27 34Q30 23 37 17Q44 26 44 42Z\"/><path fill=\"#FA8576\" d=\"M57 41Q57 27 67 21Q72 32 69 43Z\"/><path fill=\"#D93B42\" d=\"M42 49Q39 29 50 20Q62 32 58 50Z\"/><path fill=\"#FA8576\" d=\"M46 44Q44 34 50 27Q55 35 54 44Z\"/><path fill=\"#FA8576\" d=\"M49 58Q27 62 14 42Q29 38 44 47Q34 36 36 27Q50 32 54 49Q66 37 85 41Q76 62 55 61Z\"/><path fill=\"#D93B42\" d=\"M49 61Q29 61 21 47Q38 49 48 57Q50 43 60 37Q64 49 56 59Q67 50 79 47Q73 64 55 66Z\"/><path fill=\"#FA8576\" d=\"M43 58Q43 49 51 42Q59 51 58 59L51 67Z\"/><path fill=\"#FFF2CF\" d=\"M48 59L51 50L54 59L51 63Z\"/>"
+    },
+    {
+      "id": "my-pantry-makrut-lime-leaves",
+      "name": "Makrut lime leaves / Daun limau purut",
+      "tags": "food makanan ingredient bahan dapur herb herba makrut kaffir lime leaves daun limau purut citrus double lobed berpasangan rendang tom yam kerabu aroma",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M42 95L45 82M47 95L68 80\"/><path fill=\"#00877A\" d=\"M43 86C23 85 15 66 30 52C12 49 10 25 29 6C54 15 61 37 42 50C59 59 61 76 43 86Z\"/><path fill=\"#90C452\" d=\"M43 86Q31 72 35 51Q27 27 29 6C54 15 61 37 42 50C59 59 61 76 43 86Z\"/><path fill=\"#00877A\" d=\"M64 85C49 73 51 57 67 52C55 38 67 18 88 17C98 38 90 55 76 58C85 74 78 85 64 85Z\"/><path fill=\"#90C452\" d=\"M64 85Q65 69 72 56Q79 33 88 17C98 38 90 55 76 58C85 74 78 85 64 85Z\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 79L35 51L30 18M34 42L23 34M35 51L46 35M39 70L30 64M39 70L47 60M66 79L73 56L85 28M78 44L71 36M71 63L78 65\"/>"
+    },
+    {
+      "id": "my-pantry-galangal",
+      "name": "Galangal / Lengkuas",
+      "tags": "food makanan ingredient bahan masakan spice rempah root akar rhizome rizom galangal lengkuas laos rendang tom yam",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M27 76L21 63L11 50L10 36L22 28L34 33L46 47L51 42L46 24L50 12L65 10L74 19L73 38L82 33L94 38L96 50L85 61L72 66L61 81L46 89L33 85Z\"/><path fill=\"#FFF2CF\" d=\"M32 73L27 60L16 47L16 39L23 34L30 38L44 55L58 45L53 23L56 17L63 16L68 22L67 46L83 39L89 42L90 48L81 56L68 60L57 76L45 83L37 80Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M17 49L29 41M25 60L38 50M52 28L69 26M55 39L70 37M76 44L83 56M40 70L54 78M47 59L62 68\"/><path fill=\"#793D32\" d=\"M10 78L23 69L40 80L28 93Q19 98 11 91Q6 85 10 78Z\"/><ellipse fill=\"#FA8576\" cx=\"26\" cy=\"76\" rx=\"15\" ry=\"11\" transform=\"rotate(28 26 76)\"/><ellipse fill=\"#FFF2CF\" cx=\"26\" cy=\"76\" rx=\"11\" ry=\"7\" transform=\"rotate(28 26 76)\"/>"
+    },
+    {
+      "id": "my-pantry-turmeric",
+      "name": "Turmeric roots / Kunyit hidup",
+      "tags": "food makanan ingredient bahan masakan spice rempah root akar rhizome rizom turmeric kunyit hidup fresh segar rendang gulai kuning",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M32 84C18 79 11 59 10 39C9 32 12 28 16 29C20 29 22 33 22 39C23 51 27 63 32 67C28 47 30 22 40 9C43 4 48 5 50 9C52 12 50 16 48 20C40 35 42 49 44 59C50 42 60 26 74 17C79 14 84 15 86 19C88 23 85 27 81 30C67 42 60 58 55 73C52 85 42 90 32 84Z\"/><path fill=\"#F37525\" d=\"M34 79C23 73 16 56 15 39Q14 34 17 35C18 51 24 67 36 76C32 52 34 25 44 12Q46 10 45 14C33 39 38 59 42 72C51 48 60 29 78 22Q82 19 81 22C61 38 56 59 50 74Q45 85 34 79Z\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M15 47L21 46M19 60L26 57M35 29L43 31M33 44L40 45M36 59L43 60M64 30L70 36M55 43L62 47M48 58L55 62\"/><path fill=\"#793D32\" d=\"M69 76L75 71L95 80L93 87Q89 96 77 92Q67 88 69 76Z\"/><ellipse fill=\"#F6B939\" cx=\"82\" cy=\"77\" rx=\"14\" ry=\"10\" transform=\"rotate(24 82 77)\"/><ellipse fill=\"#F37525\" cx=\"82\" cy=\"77\" rx=\"10\" ry=\"6\" transform=\"rotate(24 82 77)\"/>"
+    },
+    {
+      "id": "my-pantry-curry-leaves",
+      "name": "Curry leaf sprig / Tangkai daun kari",
+      "tags": "food makanan ingredient bahan masakan herb herba leaves daun kari curry leaf sprig tangkai rempah gulai mamak goreng",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M42 94Q50 55 61 19\"/><path fill=\"#00877A\" d=\"M46 77C24 79 16 68 12 53C32 52 44 59 46 77ZM50 59C29 59 23 48 22 34C40 36 49 45 50 59ZM55 40C38 38 34 27 36 14C51 19 57 27 55 40ZM61 23C52 15 57 6 69 3C74 16 70 23 61 23Z\"/><path fill=\"#90C452\" d=\"M46 77C61 58 76 57 90 60C85 77 69 83 46 77ZM50 59C63 41 78 40 91 44C84 60 72 65 50 59ZM55 40C66 25 78 22 91 27C84 41 72 46 55 40Z\"/><path fill=\"none\" stroke=\"#90C452\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M24 62L39 72M32 43L44 53M42 24L50 34\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M55 73L77 66M59 55L78 49M64 36L80 30\"/>"
+    },
+    {
+      "id": "my-pantry-palm-sugar",
+      "name": "Palm sugar / Gula Melaka",
+      "tags": "food makanan ingredient bahan masakan sweet manis palm sugar gula melaka nira cylinder silinder kuih cendol onde onde syrup sirap",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M45 20H92V49Q92 62 69 62Q45 62 45 49Z\"/><path fill=\"#392440\" d=\"M80 27L92 20V49Q92 60 72 62V54Q81 51 80 44Z\"/><ellipse fill=\"#F37525\" cx=\"68.5\" cy=\"20\" rx=\"23.5\" ry=\"12\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M56 19Q65 14 76 18M61 25L66 24\"/><path fill=\"#793D32\" d=\"M7 48H58V79Q58 93 33 93Q7 93 7 79Z\"/><path fill=\"#392440\" d=\"M46 52L58 48V79Q58 91 35 93V85Q47 82 46 74Z\"/><ellipse fill=\"#F37525\" cx=\"32.5\" cy=\"48\" rx=\"25.5\" ry=\"13\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M17 46Q27 40 39 44M25 53L32 51\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M16 66V77M55 36V44\"/><path fill=\"#793D32\" d=\"M62 77L80 66L97 75V88L76 97L62 88Z\"/><path fill=\"#F37525\" d=\"M62 77L80 66L97 75L77 85Z\"/><path fill=\"#392440\" d=\"M77 85L97 75V88L76 97Z\"/><path fill=\"#F6B939\" d=\"M68 76L80 69L87 73L76 72Z\"/>"
+    },
+    {
+      "id": "my-pantry-star-anise",
+      "name": "Star anise / Bunga lawang",
+      "tags": "spice spices rempah ratus bunga lawang star anise seed pod biji sup kurma kari rendang masakan cooking pantry dapur",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"rotate(0 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(45 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(135 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(225 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><g transform=\"rotate(315 50 50)\"><path fill=\"#793D32\" d=\"M50 51C37 40 39 23 50 6C61 23 63 40 50 51Z\"/><path fill=\"#F37525\" d=\"M50 43C41 37 45 23 50 15C55 23 59 37 50 43Z\"/></g><circle fill=\"#793D32\" cx=\"50\" cy=\"50\" r=\"8\"/>"
+    },
+    {
+      "id": "my-pantry-cinnamon",
+      "name": "Cinnamon sticks / Kulit kayu manis",
+      "tags": "spice spices rempah ratus cinnamon sticks bark kulit kayu manis cassia sup kari kurma rendang masakan cooking pantry dapur",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"translate(13 9) rotate(12 10 35)\"><path fill=\"#793D32\" d=\"M0 9Q10 1 20 9L19 66Q10 73 1 66Z\"/><path fill=\"#F37525\" d=\"M3 12Q8 15 12 13L11 66Q7 68 4 65Z\"/><path fill=\"#F6B939\" d=\"M5 20L8 19L7 57L5 61Z\"/><path fill=\"#F37525\" d=\"M16 14L18 12L17 61L14 65Z\"/><ellipse fill=\"#F6B939\" cx=\"10\" cy=\"9\" rx=\"10\" ry=\"8\"/><ellipse fill=\"#793D32\" cx=\"10\" cy=\"9\" rx=\"7\" ry=\"5\"/></g><g transform=\"translate(66 12) rotate(-12 10 35)\"><path fill=\"#793D32\" d=\"M0 9Q10 1 20 9L19 66Q10 73 1 66Z\"/><path fill=\"#F37525\" d=\"M3 12Q8 15 12 13L11 66Q7 68 4 65Z\"/><path fill=\"#F6B939\" d=\"M5 20L8 19L7 57L5 61Z\"/><path fill=\"#F37525\" d=\"M16 14L18 12L17 61L14 65Z\"/><ellipse fill=\"#F6B939\" cx=\"10\" cy=\"9\" rx=\"10\" ry=\"8\"/><ellipse fill=\"#793D32\" cx=\"10\" cy=\"9\" rx=\"7\" ry=\"5\"/></g><g transform=\"translate(40 25) rotate(2 10 35)\"><path fill=\"#793D32\" d=\"M0 9Q10 1 20 9L19 66Q10 73 1 66Z\"/><path fill=\"#F37525\" d=\"M3 12Q8 15 12 13L11 66Q7 68 4 65Z\"/><path fill=\"#F6B939\" d=\"M5 20L8 19L7 57L5 61Z\"/><path fill=\"#F37525\" d=\"M16 14L18 12L17 61L14 65Z\"/><ellipse fill=\"#F6B939\" cx=\"10\" cy=\"9\" rx=\"10\" ry=\"8\"/><ellipse fill=\"#793D32\" cx=\"10\" cy=\"9\" rx=\"7\" ry=\"5\"/></g>"
+    },
+    {
+      "id": "my-pantry-asam-keping",
+      "name": "Dried asam gelugur slices / Asam keping",
+      "tags": "asam keping asam gelugur asam gelugor garcinia atroviridis dried slices hirisan kering sour masam laksa singgang gulai rendang ingredient bahan masakan cooking pantry dapur",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M20 27Q27 20 39 21L51 18Q65 20 73 23Q86 22 91 31L95 36Q94 43 82 46L68 47Q57 51 44 46L30 47Q18 44 16 38L18 33Z\"/><path fill=\"#F37525\" d=\"M24 29Q30 25 40 26L52 23L69 27Q82 26 87 32L89 36Q85 41 75 41L66 43L52 42Q42 39 33 42Q23 40 22 35Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M30 31L39 30L45 33L53 31M60 29L69 33L77 32M46 37L55 39L64 37\"/><path fill=\"#793D32\" d=\"M9 51Q15 44 27 46L38 42Q51 43 60 48L75 47Q88 51 87 58L91 63Q88 71 74 74L60 74Q48 79 34 74L21 75Q8 72 6 65L9 59L6 55Z\"/><path fill=\"#F37525\" d=\"M15 53L26 51L38 47Q48 49 58 53L73 52Q81 54 81 60L84 63Q78 68 69 68L58 70L47 69Q37 66 25 70L16 66L12 62L15 58Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 56L30 51M43 54L42 48M50 57L60 52M35 60L23 62M45 62L43 69M53 61L67 65\"/><path fill=\"#F6B939\" d=\"M12 62Q19 72 34 74L21 75Q8 72 6 65L9 59Z\"/><path fill=\"#793D32\" d=\"M12 62Q17 68 24 71Q13 69 9 64Z\"/>"
+    }
+  ]
+}

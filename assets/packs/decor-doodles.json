@@ -1,0 +1,251 @@
+{
+  "id": "decor-doodles",
+  "name": "Hand-drawn marks / Coretan tangan",
+  "category": "Graphics",
+  "style": "Hand-drawn",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "doodle lukisan tangan sketch lakaran",
+  "items": [
+    {
+      "id": "decor-doodles-quick-underline",
+      "name": "Quick underline / Garis pantas",
+      "tags": "underline garis bawah straight lurus",
+      "w": 160,
+      "h": 25,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 19Q82 2 154 10\"/>"
+    },
+    {
+      "id": "decor-doodles-double-underline",
+      "name": "Double underline / Garis berkembar",
+      "tags": "underline garis bawah two lines dua",
+      "w": 160,
+      "h": 32,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 14Q65 2 155 8M22 26Q90 14 140 21\"/>"
+    },
+    {
+      "id": "decor-doodles-loop-underline",
+      "name": "Loop underline / Garis gelung",
+      "tags": "underline garis bawah swirl pusaran",
+      "w": 160,
+      "h": 44,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 30C53 29 97 49 96 18C95 -5 60 7 70 23Q77 36 154 26\"/>"
+    },
+    {
+      "id": "decor-doodles-wave-underline",
+      "name": "Wave underline / Garis ombak",
+      "tags": "underline garis bawah wavy alun",
+      "w": 160,
+      "h": 30,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 19Q18 0 31 15T56 15T81 15T106 15T131 15T154 11\"/>"
+    },
+    {
+      "id": "decor-doodles-lightning-line",
+      "name": "Lightning line / Garis kilat",
+      "tags": "underline garis bawah zigzag zig zag",
+      "w": 160,
+      "h": 30,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 22L33 6L47 23L75 7L92 24L116 5L130 21L154 6\"/>"
+    },
+    {
+      "id": "decor-doodles-dashed-trail",
+      "name": "Dashed trail / Garis putus-putus",
+      "tags": "underline garis bawah dash putus putus",
+      "w": 160,
+      "h": 20,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 14L18 12M32 11L46 10M60 9L76 8M91 8H108M122 8L133 9M147 10L154 11\"/>"
+    },
+    {
+      "id": "decor-doodles-loose-circle",
+      "name": "Loose circle / Bulatan bebas",
+      "tags": "circle ring bulat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M70 13C12 -11 -19 79 38 92C96 106 121 5 52 13\"/>"
+    },
+    {
+      "id": "decor-doodles-oval-loop",
+      "name": "Oval loop / Gelung bujur",
+      "tags": "circle ring bulatan",
+      "w": 160,
+      "h": 80,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M121 14C49 -9 -27 38 20 65C60 88 172 56 151 26Q141 12 90 12\"/>"
+    },
+    {
+      "id": "decor-doodles-double-loop",
+      "name": "Double loop / Gelung berganda",
+      "tags": "circle bulatan dua",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M65 9C3 -11 -21 95 49 94C109 94 110 15 54 18C10 20 11 81 48 80Q78 79 80 51\"/>"
+    },
+    {
+      "id": "decor-doodles-messy-box",
+      "name": "Messy box / Kotak lakaran",
+      "tags": "rectangle frame bingkai",
+      "w": 160,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 12L147 5L153 78L9 82L6 9L63 14\"/>"
+    },
+    {
+      "id": "decor-doodles-spiral",
+      "name": "Spiral / Pusaran",
+      "tags": "swirl lingkaran",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M52 51C33 31 24 65 49 68C89 73 86 15 43 19C-17 24 1 105 59 93C113 82 101 11 57 6\"/>"
+    },
+    {
+      "id": "decor-doodles-pencil-scribble",
+      "name": "Pencil scribble / Contengan pensel",
+      "tags": "shading lorek",
+      "w": 160,
+      "h": 66,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 37L44 6L17 59L76 7L48 60L108 5L84 59L136 10L121 59L154 32\"/>"
+    },
+    {
+      "id": "decor-doodles-loop-scribble",
+      "name": "Loop scribble / Contengan gelung",
+      "tags": "curly spring kerinting",
+      "w": 160,
+      "h": 53,
+      "body": "<g transform=\"translate(0 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 44C77 -17 40 1 35 26S73 51 87 23S67 5 74 32S132 36 128 15S95 47 154 38\"/></g>"
+    },
+    {
+      "id": "decor-doodles-marker-swipe",
+      "name": "Marker swipe / Sapuan penanda",
+      "tags": "highlight highlighter sorot serlah",
+      "w": 160,
+      "h": 50,
+      "body": "<path fill=\"#F37525\" d=\"M9 11L155 3L151 15L157 16L152 39L4 46L8 35L3 34Z\"/>"
+    },
+    {
+      "id": "decor-doodles-dry-brush",
+      "name": "Dry brush / Berus kering",
+      "tags": "paint stroke cat sapuan",
+      "w": 160,
+      "h": 50,
+      "body": "<path fill=\"#322D42\" d=\"M3 18L80 5L71 9L155 3L141 11L157 12L149 18L72 26L151 24L144 32L63 43L83 37L6 47L18 38L4 40L11 33L66 22L3 27L14 21Z\"/>"
+    },
+    {
+      "id": "decor-doodles-paint-swoosh",
+      "name": "Paint swoosh / Sapuan cat",
+      "tags": "brush stroke berus lengkung",
+      "w": 160,
+      "h": 58,
+      "body": "<path fill=\"#322D42\" d=\"M3 36Q67 -12 157 13Q77 7 16 53Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 51Q45 36 75 28\"/>"
+    },
+    {
+      "id": "decor-doodles-highlight-band",
+      "name": "Highlight band / Jalur sorotan",
+      "tags": "highlighter pen penanda tebal",
+      "w": 160,
+      "h": 52,
+      "body": "<path fill=\"none\" stroke=\"#00877A\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 23L147 13M15 38L145 32\"/>"
+    },
+    {
+      "id": "decor-doodles-sparkle",
+      "name": "Sparkle / Kilauan",
+      "tags": "twinkle sparkle bintang",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 6Q48 42 93 50Q53 54 53 94Q44 54 6 54Q46 45 48 6Z\"/>"
+    },
+    {
+      "id": "decor-doodles-spark-pair",
+      "name": "Spark pair / Kilau kembar",
+      "tags": "sparkle twinkle sinar",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 22Q38 54 68 59Q41 63 39 93Q33 65 6 61Q34 52 37 22ZM76 6Q77 22 94 25Q77 29 76 44Q71 28 58 26Q73 21 76 6Z\"/>"
+    },
+    {
+      "id": "decor-doodles-sun-rays",
+      "name": "Sun rays / Sinar mentari",
+      "tags": "shine sparkle cahaya",
+      "w": 100,
+      "h": 71,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 57L26 64M21 28L37 47M51 7L52 39M82 21L68 45M94 54L77 61\"/>"
+    },
+    {
+      "id": "decor-doodles-action-marks",
+      "name": "Action marks / Tanda seru",
+      "tags": "rays attention perhatian",
+      "w": 104,
+      "h": 64,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 9L36 44M45 6L52 37M88 10L68 42M96 50L79 57\"/>"
+    },
+    {
+      "id": "decor-doodles-loop-arrow",
+      "name": "Loop arrow / Panah bergelung",
+      "tags": "arrow right kanan anak panah",
+      "w": 160,
+      "h": 62,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 49C23 4 88 0 83 40C79 78 32 37 87 24Q120 16 152 34M131 10L153 34L126 44\"/>"
+    },
+    {
+      "id": "decor-doodles-uphill-arrow",
+      "name": "Uphill arrow / Panah mendaki",
+      "tags": "up arrow naik atas",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 86Q72 93 84 9M56 29L85 7L93 42\"/>"
+    },
+    {
+      "id": "decor-doodles-bent-arrow",
+      "name": "Bent arrow / Panah bengkok",
+      "tags": "left arrow kiri belok",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M93 92V47Q92 23 63 24L7 27M28 7L6 27L32 48\"/>"
+    },
+    {
+      "id": "decor-doodles-speed-arrow",
+      "name": "Speed arrow / Panah laju",
+      "tags": "right arrow kanan pantas",
+      "w": 160,
+      "h": 62,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 38Q68 27 151 31M121 6L154 31L119 56M28 18L73 15M52 51L98 46\"/>"
+    },
+    {
+      "id": "decor-doodles-curved-arrow",
+      "name": "Curved arrow / Panah melengkung",
+      "tags": "down arrow bawah",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 14Q85 -12 77 90M53 68L77 93L94 62\"/>"
+    },
+    {
+      "id": "decor-doodles-love-note",
+      "name": "Love note / Coretan hati",
+      "tags": "heart love cinta sayang",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 91C40 77 -16 36 16 16Q36 2 49 35C63 -5 109 9 89 47Q78 68 48 91Z\"/>"
+    },
+    {
+      "id": "decor-doodles-painted-heart",
+      "name": "Painted heart / Hati berwarna",
+      "tags": "love brush cinta sayang",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M46 94C-40 22 32 -22 48 32C83 -30 137 36 46 94Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 36Q18 25 27 24\"/>"
+    },
+    {
+      "id": "decor-doodles-sketch-star",
+      "name": "Sketch star / Bintang lakaran",
+      "tags": "star five lima bucu",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 7L62 35L94 37L68 58L77 91L49 72L20 91L31 57L6 34L39 35Z\"/>"
+    },
+    {
+      "id": "decor-doodles-shooting-star",
+      "name": "Shooting star / Bintang jatuh",
+      "tags": "comet tail komet ekor",
+      "w": 160,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M110 7L123 27L152 24L137 47L148 71L120 65L99 84L97 57L73 41L101 33ZM9 35L55 36M30 57L63 53M7 79L79 66\"/>"
+    }
+  ]
+}

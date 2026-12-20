@@ -15,6 +15,7 @@
    <use href="#lukisMark" width="100" height="100"/>
   </svg>
   <span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
+ <div id="modes" role="group" aria-label="Mode / Mod"><button data-mode="design" aria-pressed="true">Design</button><button data-mode="site" aria-pressed="false">Site</button><button id="vidMode" data-vid-launch aria-haspopup="dialog">Vid</button></div>
  <div id="status" role="status"></div>
  <i class="line wide"></i>
  <button id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" data-icon="undo"></button><button id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" data-icon="redo"></button>
@@ -28,8 +29,8 @@
  <button id="inspect" aria-label="Inspect designs" title="Inspect designs and review issues"><i data-icon="checkScan"></i><span>Inspect</span></button>
  <button id="preview" title="Preview (P)" aria-label="Preview" data-icon="play"></button>
  <button id="save" title="Save project to file (Ctrl/⌘ S)" aria-label="Save project"><i data-icon="save"></i><span>Save</span></button>
- <button id="connectAI" title="Connect AI" aria-label="Connect AI"><i data-icon="link"></i><span>Connect AI</span></button>
- <button class="primary" id="export"><i data-icon="download"></i>Export</button>
+ <button id="connectAI" title="Connect AI" aria-label="Connect AI"><i data-icon="link"></i><span>Connect AI</span><em class="phoneLabel" aria-hidden="true">AI</em></button>
+ <button class="primary" id="export" aria-label="Export"><i data-icon="download"></i>Export</button>
 </header>
 <main>
  <aside id="left" aria-label="Library">
@@ -40,23 +41,25 @@
    <div class="sideHead"><h2>Products <span id="count"></span></h2><div class="spacer"></div><button id="closeProducts" title="Collapse library" aria-label="Collapse library" data-icon="sidebar"></button><button id="newProduct" aria-label="Add product" title="Add product" data-icon="plus"></button></div>
    <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search products" placeholder="Search products"></div>
    <div id="products"></div>
-   <div class="import"><button id="import" class="border"><i data-icon="upload"></i>Import CSV</button></div></div>
+   <div class="import"><button id="import" class="border" aria-label="Update prices / Kemas kini harga"><i data-icon="upload"></i>Update prices</button></div></div>
  </div>
  </aside>
 
  <section id="desk" aria-label="Design workspace">
   <div id="viewport" aria-label="Infinite canvas">
     <div id="neighbors"></div>
-    <div id="holder"><div id="caption"></div><div id="poster"></div><div id="hit"></div><div id="guides"></div></div>
+    <div id="holder"><div id="caption"></div><div id="poster"></div><div id="hit"></div><div id="guides"></div><div id="tasteOverlay"></div></div>
   </div>
   <button id="restoreRight" data-icon="prev" aria-controls="right" aria-label="Show inspector" title="Show inspector"></button>
   <div id="canvasBar">
     <div id="mobileForms" class="mobile"></div>
+    <button id="phonePagesOpen" aria-haspopup="dialog"><i data-icon="grid"></i><span>Pages</span></button>
     <button id="overview" title="See all designs (Shift 1)" aria-label="Fit all artboards"><i data-icon="grid"></i><span>Overview</span></button>
     <div class="zoom"><button data-icon="minus" title="Zoom out" aria-label="Zoom out" id="less"></button><button id="fit" title="Fit current design (0)"></button><button data-icon="plus" aria-label="Zoom in" title="Zoom in" id="more"></button><button id="zoomMenu" aria-expanded="false" aria-controls="viewMenu" aria-label="Zoom and view options" title="View options" data-icon="down"></button></div>
     <button id="focusMode" title="Hide panels (Shift F)" aria-label="Toggle panels" data-icon="expand"></button>
   </div>
   <div class="tools" aria-label="Tools">
+   <button id="phoneBg" class="phonePaintTool" aria-haspopup="dialog"><i></i><span></span></button>
    <button id="openLeft" class="mobile" aria-label="Library"><i data-icon="library"></i><span>Assets</span></button>
    <button id="select" data-icon="pointer" aria-label="Select" title="Select (V)"></button><button id="pan" data-icon="hand" aria-label="Pan canvas" title="Pan (H or Space)"></button>
    <i class="line"></i>
@@ -67,19 +70,31 @@
    <button id="photo" aria-label="Upload images and SVGs" title="Upload one or more SVG, PNG, JPG or WebP files"><i data-icon="photo"></i><span>Upload</span></button>
    <i class="line"></i>
    <button id="snap" data-icon="magnet" aria-label="Snap to objects and guides" title="Snap (S) · Hold Alt to suspend"></button>
+   <button id="quickEdit" class="mobile" aria-label="Quick edit product, price and button text" aria-haspopup="dialog" aria-expanded="false"><i data-icon="pencil"></i><span>Edit</span></button>
    <button id="showLayers" data-icon="layers" aria-label="Show layers" title="Layers"></button>
    <button id="openRight" class="mobile" aria-label="Design properties"><i data-icon="options"></i><span>Design</span></button>
   </div>
   <div id="toolStrip" hidden role="toolbar" aria-label="Selection tools"><div class="stripRow"></div></div>
-  <div id="onObject" hidden role="group" aria-label="Selection actions"></div>
+  <div id="phoneRail">
+   <button id="phoneInk" class="phonePaintTool" aria-haspopup="dialog" hidden><i></i><span></span></button>
+   <div id="onObject" hidden role="group" aria-label="Selection actions"></div>
+  </div>
   <div id="viewMenu" hidden></div>
   <div id="formats" class="seg" role="group" aria-label="Artboard format"></div>
   <button class="mobile" id="touchHelp" aria-label="Keyboard shortcuts" data-icon="help"></button>
   <div id="measure" hidden></div>
  </section>
  <aside id="right" aria-label="Inspector">
-  <div class="tabs"><button id="tabDesign">Design</button><button id="tabLayers">Layers</button><button aria-label="Close inspector" class="mobile" data-icon="close" id="closeRight"></button><button id="toggleRight" class="wide" title="Collapse inspector" aria-label="Collapse inspector" data-icon="panel"></button></div>
+  <div class="tabs"><button id="tabDesign">Design</button><button id="tabLayers">Layers</button><button id="tabTaste">Check</button><button aria-label="Close inspector" class="mobile" data-icon="close" id="closeRight"></button><button id="toggleRight" class="wide" title="Collapse inspector" aria-label="Collapse inspector" data-icon="panel"></button></div>
+  <div id="tasteStatus" role="status" aria-atomic="true"></div>
   <div id="panel"></div>
+  <div id="phoneReach">
+   <button data-action="undo" disabled><i data-icon="undo"></i><span data-ms="Buat asal">Undo</span></button>
+   <button data-action="redo" disabled><i data-icon="redo"></i><span data-ms="Buat semula">Redo</span></button>
+   <button data-action="phonePagesOpen" aria-haspopup="dialog"><i data-icon="grid"></i><span data-ms="Halaman">Pages</span></button>
+   <button data-action="export" aria-haspopup="dialog"><i data-icon="download"></i><span data-ms="Eksport">Export</span></button>
+   <button data-action="project" aria-haspopup="dialog"><i data-icon="file"></i><span data-ms="Projek">Project</span></button>
+  </div>
  </aside>
  <div id="shade"></div>
 </main>
@@ -131,7 +146,10 @@
  </div>
  <div>Opening Lukis<span class="waitDots" aria-hidden="true"><i></i><i></i><i></i></span></div>
 </div>
+<script type="application/octet-stream" id="sitePack">__SITE_PACK__</script>
 __PHOTO_DATA__
-<script>const wasm64="__WASM__",sample=__SAMPLE__;
+__MODE_DATA__
+<script type="application/octet-stream" id="engine-data">__WASM__</script>
+<script>const wasm64=document.getElementById('engine-data').textContent,sample=__SAMPLE__;
 __SCRIPT__</script>
 </body></html>

@@ -37,6 +37,27 @@ async function checkScenes() {
   ];
   const prints = Prints.groups.flat().map(([id]) => Prints.fromId('print1-' + id + '-12345678'));
   const samples = [...TEMPLATES, ...prints].map((t) => t.build(base));
+  for (const template of TEMPLATES.filter((t) => t.nameMs)) {
+    for (const language of ['en', 'ms']) {
+      for (const format of ['square', 'portrait', 'story']) {
+        if (language === 'en' && format === 'portrait') continue;
+        samples.push(template.build(make(row(), language, format)));
+      }
+    }
+  }
+  // Carousels can place text on different panels on each slide.
+  for (const tpl of TEMPLATES.filter(t => t.slides > 1)) {
+    for (const language of ['en', 'ms'])
+      for (let slide = 1; slide < tpl.slides; slide++)
+        samples.push(tpl.build(make(row(), language, tpl.preferredSize), slide));
+  }
+  const custom = findTemplate('wa-flash-sale').build(base);
+  custom.layers.push({ ...custom.layers.at(-1), id: 'my-custom', fill: '#729836' });
+  custom.layers[0].locked = true;
+  const changed = recolourScene(custom, artworkPalettes.at(-1));
+  if (!versionEqual(custom.layers[0], changed.layers[0]) ||
+      !versionEqual(custom.layers.at(-1), changed.layers.at(-1)))
+    throw Error('Seller palette changed locked art or an added text layer');
   for (const palette of Object.keys(RestaurantKit.palettes)) {
     for (const kind of ['menu', 'logo', 'box']) {
       samples.push(RestaurantKit.build(base, { ...RestaurantKit.defaults, palette }, kind));
@@ -76,20 +97,20 @@ async function checkScenes() {
         const stock = palette.dark ? palette.ink : palette.paper;
         if (source.template !== 'restaurant-box' && next.bg !== stock)
           throw Error(palette.name + ' lost its background');
-        // Locked paint cannot follow a change of background.
-        if (
-          source.layers !== protectedLayers &&
-          inspectScene(next, null).some((issue) => issue.code === 'contrast')
-        )
-          throw Error(palette.name + ' has low contrast on sample ' + samples.indexOf(source));
       }
+      // The three fixed palettes and all seller colourways, including the
+      // Malaysian additions, must keep lettering readable on flat stock.
+      if ((palette.dark !== undefined || findTemplate(source.template)?.platform) &&
+          source.layers !== protectedLayers &&
+          inspectScene(next, null).some((issue) => issue.code === 'contrast'))
+        throw Error(palette.name + ' has low contrast on sample ' + samples.indexOf(source));
       if (!versionEqual(next, recolourScene(next, palette)))
         throw Error('Reapplying a palette drifted on sample ' + samples.indexOf(source));
       colours.add(exportFrame(next).svg);
       count++;
     }
-    if (colours.size !== 9)
-      throw Error('Expected nine distinct colourways for sample ' + samples.indexOf(source));
+    if (colours.size !== artworkPalettes.length)
+      throw Error('Expected one distinct colourway per palette for sample ' + samples.indexOf(source));
   }
   return count;
 }
@@ -131,12 +152,14 @@ async function checkScenes() {
       const before = await state(p);
       await press('#artworkPalettes');
       const labels = p.locator(choices);
-      assert.equal(await labels.count(), 9);
+      const artworkCount = await p.evaluate(() => artworkPalettes.length);
+      assert.equal(artworkCount, 12);
+      assert.equal(await labels.count(), artworkCount);
       assert.deepEqual((await labels.allInnerTexts()).slice(0, 3), ['Volt', 'Sorbet', 'Ember']);
       assert(await p.evaluate(() => $('modal').scrollHeight <= $('modal').clientHeight + 1));
       assert.equal(
         new Set((await labels.allInnerTexts()).map((s) => s.trim()).filter(Boolean)).size,
-        9,
+        artworkCount,
       );
       const preview = p.locator('#palettePreview img, img#palettePreview');
       const sources = new Set();

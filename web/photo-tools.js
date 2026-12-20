@@ -2,6 +2,7 @@
 // Both the CLI and browser renderer receive the same portable, edited PNG.
 async function openPhotoTools(direct = false) {
   const selectedImage = layer();
+  const project = doc, boardId = key();
   if (!selectedImage || selectedImage.kind !== 'image') return;
   const source = selectedImage.original ?? selectedImage.text;
   const cropRatios = ['original', '1:1', '4:5', '3:2', '16:9', '9:16'];
@@ -104,6 +105,23 @@ async function openPhotoTools(direct = false) {
     preview = ui('preview'),
     host = root.closest('dialog');
   const current = () => root.isConnected && host.open;
+  const status = document.createElement('div');
+  status.setAttribute('role', 'status');
+  status.id = 'photoStatus';
+  root.before(status);
+  function processing(busy) {
+    root.setAttribute('aria-busy', String(busy));
+    for (const control of root.querySelectorAll('.ptStage, .ptOptions, #photoReset, #photoApply'))
+      control.inert = busy;
+  }
+  processing(true);
+  status.textContent = uxText('Preparing image…', 'Menyediakan imej…');
+  function applyError(message) {
+    if (!current()) return;
+    processing(false);
+    status.textContent = message;
+    ui('apply').focus();
+  }
   const stop = () => {
     cancelAnimationFrame(frame);
     image?.close();
@@ -119,18 +137,25 @@ async function openPhotoTools(direct = false) {
     const prefix = 'data:image/png;base64,';
     if (typeof source !== 'string' || !source.startsWith(prefix) || source.length > 4000000)
       throw Error();
-    const raw = atob(source.slice(prefix.length));
-    if (raw.slice(0, 8) !== '\x89PNG\r\n\x1a\n' || raw.slice(12, 16) !== 'IHDR') throw Error();
-    const pixels = Uint8Array.from(raw, (c) => c.charCodeAt(0));
-    const header = new DataView(pixels.buffer);
-    const width = header.getUint32(16),
-      height = header.getUint32(20);
-    if (!width || !height || width > 4096 || height > 4096) throw Error();
-    image = await createImageBitmap(new Blob([pixels], { type: 'image/png' }), {
-      imageOrientation: 'none',
-    });
+    if (workingPhoto?.url === source && workingPhoto.img && Math.max(workingPhoto.width, workingPhoto.height) <= 1500) {
+      image = await createImageBitmap(workingPhoto.img);
+    } else {
+      const raw = atob(source.slice(prefix.length));
+      if (raw.slice(0, 8) !== '\x89PNG\r\n\x1a\n' || raw.slice(12, 16) !== 'IHDR') throw Error();
+      const pixels = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) pixels[i] = raw.charCodeAt(i);
+      const header = new DataView(pixels.buffer);
+      const width = header.getUint32(16),
+        height = header.getUint32(20);
+      if (!width || !height || width > 4096 || height > 4096) throw Error();
+      image = await createImageBitmap(new Blob([pixels], { type: 'image/png' }), {
+        imageOrientation: 'none',
+      });
+    }
+    if (!current()) return stop();
     if (saved?.cutout) {
       mask = await loadPhotoMask(saved.cutout, image);
+      if (!current()) return stop();
       masked = cutPhoto(image, mask);
     }
     if (!current()) {
@@ -138,9 +163,12 @@ async function openPhotoTools(direct = false) {
       return;
     }
   } catch {
-    if (current()) error('Cannot read this image. Reinsert a valid PNG, JPG or WebP file.');
+    stop();
+    if (current()) error('Cannot read this image. Reinsert a valid PNG, JPG or WebP file.', 'replaceImage');
     return;
   }
+  processing(false);
+  status.textContent = '';
 
   function bounds() {
     const sideways = state.rotation % 180 !== 0;
@@ -287,8 +315,11 @@ async function openPhotoTools(direct = false) {
     if (dy > 0.001) state.y = clamp(state.y + delta[1] * step, 0, 1);
     refresh();
   };
-  ui('apply').onclick = () => {
-    if (!image || layer()?.id !== selectedImage.id) return;
+  ui('apply').onclick = async () => {
+    if (!image || root.getAttribute('aria-busy') === 'true') return;
+    const unchanged = () => project === doc && key() === boardId && selectedImage === layer();
+    const changed = () => applyError(uxText('Image changed. Reopen the editor.', 'Imej berubah. Buka semula editor.'));
+    if (!unchanged()) return changed();
     const plain =
       !mask &&
       state.crop === 'original' &&
@@ -298,19 +329,33 @@ async function openPhotoTools(direct = false) {
       state.zoom === 100 &&
       !effects.some((k) => state[k]);
     const baked = document.createElement('canvas');
-    let data = source,
+    let maskData, data = source,
       ratio = image.width / image.height;
     if (!plain) {
-      for (const limit of mask ? [1500, 1320, 1100, 960, 820] : [1100, 960, 820]) {
-        paintPhoto(baked, limit);
-        data = baked.toDataURL('image/png');
-        if (data.length <= 4000000) break;
+      status.textContent = uxText('Applying changes…', 'Menggunakan perubahan…');
+      processing(true);
+      try {
+        for (const limit of mask ? [1500, 1320, 1100, 960, 820] : [1100, 960, 820]) {
+          paintPhoto(baked, limit);
+          data = await canvasPNG(baked);
+          if (!current()) return;
+          if (!unchanged()) return changed();
+          if (data.length <= 4000000) break;
+        }
+        if (mask) {
+          maskData = await canvasPNG(mask);
+          if (!current()) return;
+          if (!unchanged()) return changed();
+        }
+      } catch {
+        return applyError(uxText('Could not apply changes. Select a smaller area.', 'Perubahan tidak dapat digunakan. Pilih kawasan yang lebih kecil.'));
+      } finally {
+        processing(false);
       }
       ratio = baked.width / baked.height;
     }
     if (!data.startsWith('data:image/png;base64,') || data.length > 4000000) {
-      ui('hint').textContent = 'The image is too large. Try a tighter crop.';
-      return;
+      return applyError(uxText('The image is too large. Select a smaller area.', 'Imej terlalu besar. Pilih kawasan yang lebih kecil.'));
     }
     closeDialog();
     changeLayer((a) => {
@@ -323,7 +368,7 @@ async function openPhotoTools(direct = false) {
       } else {
         a.original = source;
         a.adjustments = { ...state };
-        if (mask) a.adjustments.cutout = mask.toDataURL('image/png');
+        if (mask) a.adjustments.cutout = maskData;
       }
       a.text = data;
       if (a.cover) {

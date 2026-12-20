@@ -23,6 +23,8 @@ async function open(browser, width, height, mobile = false) {
   await page.evaluate(() => document.fonts.ready);
   if (mobile) await page.tap('#openLeft');
   await page.click('#rail-elements');
+  // Thumbnails load as they scroll into view; a phone's half-height Library may need a scroll.
+  await page.locator('[data-element="star"]').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('[data-element="star"] img')?.naturalWidth);
   return page;
 }

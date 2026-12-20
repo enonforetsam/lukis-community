@@ -30,6 +30,7 @@ function studioActions(includeDesign = true) {
       'outlet',
       'Send an offline form and review returned edits.',
       () => clientMenu(),
+      'share send to client kongsi hantar kepada pelanggan',
     ],
     [
       'context',
@@ -74,6 +75,7 @@ function studioActions(includeDesign = true) {
   ];
 }
 function studioMenu() {
+  parkInline();
   dialog(
     'Studio tools',
     '<div id="studioList">' +
@@ -99,8 +101,11 @@ function studioMenu() {
       icon('next') +
       '</button></div>',
   );
-  for (const [id, , , , action] of studioActions()) act('tool-' + id, action);
-  act('tool-search', commandMenu);
+  for (const [id, , , , action] of studioActions()) act('tool-' + id, () => {
+    if (id !== 'brandOnce') stopInline();
+    action();
+  });
+  act('tool-search', () => { stopInline(); commandMenu(); });
 }
 function setupProduction() {
   act('studioTools', studioMenu);
@@ -233,7 +238,8 @@ function wireExportExtras(form, choices, update) {
       if (i % 6 === 0) await new Promise((r) => setTimeout(r, 0));
       if (!scan.isConnected || run !== generation || !$('modal').open) return;
       try {
-        const issues = inspectScene(design(b.p, b.lang, b.size), b.p);
+        const scene = design(b.p, b.lang, b.size);
+        const issues = inspectScene(scene, b.p, render(scene, true));
         if (issues.some((x) => x.level === 'error')) errors++;
         if (issues.some((x) => x.level !== 'info')) flagged.push(b.id);
       } catch {

@@ -154,6 +154,10 @@ dialog:has(.cpBody) {
     radial-gradient(var(--board-dot) 1px, transparent 1px) 0 0 / 12px 12px,
     var(--board);
 }
+@media (min-width: 541px) and (min-height: 820px) {
+  #flowPanel .cpPreview { --previewHeight: min(24vh, 240px); }
+}
+#flowFit { min-height: 44px; }
 #flowPreview {
   min-width: 1px;
   min-height: 1px;

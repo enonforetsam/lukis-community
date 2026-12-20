@@ -1,25 +1,29 @@
 // Reuse the renderer for all formats. Keep the native page byte-for-byte when
 // possible so the editor and CLI produce the same SVG. Only inspect the fixed
 // outer wrapper written by Rust, never the contents of imported artwork.
-function exportFrame(scene, layer = null, transparent = false) {
+function exportFrame(scene, layer = null, transparent = false, preview = false) {
   if (layer?.hidden) throw Error('Show this layer before exporting it.');
   const local = layer && { ...layer, x: 0, y: 0 };
   // Dither is an artboard finish. Standalone assets retain their original paint.
-  const raw = render(local ? { ...scene, dither: undefined, layers: [local] } : scene);
+  const raw = render(local ? { ...scene, dither: undefined, layers: [local] } : scene, preview);
   const head = /^(<svg\b[^>]*>(?:<g filter="url\(#lkD[\w-]+\)">)?)<rect\b[^>]*\/>/.exec(raw);
   if (!head) throw Error('Missing the rendered artboard.');
   if (head[1].includes('data-overflow="true"') && !local)
     throw Error('Check text fit in ' + key(scene, scene.lang, scene.size) + ' before exporting.');
-  if (!local)
-    return {
-      svg: transparent ? head[1] + raw.slice(head[0].length) : raw,
-      width: 1080,
-      height: SIZES[scene.size],
-    };
+  if (!local) {
+    let svg = transparent ? head[1] + raw.slice(head[0].length) : raw;
+    const [width, height] = socialSizes[scene.size] || [1080, SIZES[scene.size]];
+    if (socialSizes[scene.size])
+      svg = svg.replace('width="1080" height="' + SIZES[scene.size] + '"',
+        `width="${width}" height="${height}" preserveAspectRatio="none"`);
+    return { svg, width, height };
+  }
 
-  // A layer may lie partly or wholly beyond the page. Reframe its original
-  // box about the rotation centre, keeping any padding inside its viewBox.
-  const b = bounds(local);
+  // The renderer centres a 4px stroke on the shape edge before rotation.
+  const outlined = local.stroke && ['rect', 'button', 'ellipse'].includes(local.kind);
+  const b = bounds(
+    outlined ? { ...local, x: -2, y: -2, w: local.w + 4, h: local.h + 4 } : local,
+  );
   // Ignore floating point residue from right-angle rotations.
   const width = Math.ceil(b.w - 1e-7),
     height = Math.ceil(b.h - 1e-7),
@@ -53,7 +57,7 @@ function framePdf(frame, jpeg, w, h) {
   function append(part) {
     const bytes = typeof part === 'string' ? enc.encode(part) : part;
     chunks.push(bytes);
-    length += bytes.byteLength;
+    length += bytes.byteLength ?? bytes.size;
   }
   function object(...contents) {
     const id = offsets.length;
@@ -71,7 +75,7 @@ function framePdf(frame, jpeg, w, h) {
   );
   object(
     `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} ` +
-      `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
+      `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length ?? jpeg.size} >>\nstream\n`,
     jpeg,
     '\nendstream',
   );
@@ -80,6 +84,8 @@ function framePdf(frame, jpeg, w, h) {
   append(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
   for (const offset of offsets.slice(1)) append(String(offset).padStart(10, '0') + ' 00000 n \n');
   append(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`);
+  // Encoded JPEGs can stay in browser storage until the PDF is materialized.
+  if (jpeg instanceof Blob) return new Blob(chunks, { type: 'application/pdf' });
   const output = new Uint8Array(length);
   let offset = 0;
   for (const chunk of chunks) {
@@ -101,6 +107,10 @@ async function encodeFrame(frame, format, scale = 1) {
   // canvas for a large rotated layer or keeping a previous job's pixels.
   if (!(w > 0 && h > 0 && w <= 16384 && h <= 16384 && w * h <= 33554432))
     throw Error('This export is too large. Choose a lower scale or use SVG.');
+  // Keep one small repeat download. Callers can mutate or transfer the buffer.
+  const last = encodeFrame.last;
+  if (last && last.format === format && last.w === w && last.h === h && last.scale === scale &&
+      last.svg === frame.svg) return last.bytes.slice();
   const canvas = document.createElement('canvas');
   const image = new Image();
   // Set intrinsic dimensions before decoding so fine vector detail renders
@@ -130,8 +140,11 @@ async function encodeFrame(frame, format, scale = 1) {
       throw Error(
         'This browser cannot export ' + format.toUpperCase() + '. Choose another file type.',
       );
-    const bytes = new Uint8Array(await blob.arrayBuffer());
-    return format === 'pdf' ? framePdf(frame, bytes, w, h) : bytes;
+    const file = format === 'pdf' ? framePdf(frame, blob, w, h) : blob;
+    const result = new Uint8Array(await file.arrayBuffer());
+    if (frame.svg.length <= 1024 * 1024 && result.length <= 1024 * 1024)
+      encodeFrame.last = { format, w, h, scale, svg: frame.svg, bytes: result.slice() };
+    return result;
   } finally {
     canvas.width = canvas.height = 0;
     image.removeAttribute('src');

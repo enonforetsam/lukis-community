@@ -444,8 +444,19 @@ mod tests {
     #[test]
     fn all_cafe_illustrations_are_self_contained() {
         for kind in [
-            "cup", "cold", "fruit", "bake", "pastry", "pie", "cake", "cookie", "bao", "kopi",
-            "toast", "breakfast", "carton",
+            "cup",
+            "cold",
+            "fruit",
+            "bake",
+            "pastry",
+            "pie",
+            "cake",
+            "cookie",
+            "bao",
+            "kopi",
+            "toast",
+            "breakfast",
+            "carton",
         ] {
             let group = draw(kind, "#211", "#ff5733", "#fff8dd");
             assert!(group.starts_with("<g ") && group.ends_with("</g>"));

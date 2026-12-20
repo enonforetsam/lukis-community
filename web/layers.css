@@ -50,8 +50,47 @@
   height: 16px;
   stroke-width: 1.7;
 }
+#layerPanel .ly-search {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-2);
+  margin: var(--ui-2) var(--ui-3) 0;
+  padding: 0 4px 0 var(--ui-3);
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius);
+  color: var(--muted);
+  background: var(--paper);
+}
+#layerPanel .ly-search:focus-within {
+  outline: 2px solid var(--action);
+}
+#layerPanel #layerSearch {
+  flex: 1;
+  min-width: 0;
+  min-height: max(var(--ui-control), var(--ly-icon));
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+#layerSearch::-webkit-search-cancel-button {
+  display: none;
+}
+#layerStack.ly-filtered .ly-child {
+  margin-left: 0;
+}
+#layerStack.ly-filtered .ly-child::before {
+  display: none;
+}
+#layerStack.ly-filtered [data-action='grip']:enabled {
+  cursor: pointer;
+}
 #layerStack {
   overflow-y: auto;
+  /* Isolate scrolling from the artwork's large compositing tree. */
+  will-change: transform;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
@@ -70,6 +109,11 @@
 }
 #layerStack .ly-row:is(:hover, :focus-within) {
   background: var(--cool);
+}
+/* Folder connectors extend past their row, so must not be paint-contained. */
+#layerStack .ly-row:not(.ly-child) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: var(--ly-row);
 }
 #layerStack .ly-row.ly-selected {
   background: var(--soft);

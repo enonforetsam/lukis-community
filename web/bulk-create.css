@@ -1,0 +1,136 @@
+#modal.bulkDialog {
+  width: min(1120px, 96vw);
+  max-height: min(850px, 94dvh);
+  padding: 24px;
+  overflow: auto;
+  scroll-padding-block: 64px 112px;
+}
+.bulkDialog #dialogBody { gap: 16px; }
+.bulkDialog button, .bulkDialog input:not([type="checkbox"]), .bulkDialog select { min-height: 44px; }
+.bulkDialog button:focus-visible, .bulkDialog input:focus-visible, .bulkDialog select:focus-visible,
+.bulkDialog textarea:focus-visible, .bulkDialog summary:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.bulkTop, .bulkSourceActions, .bulkRowHead, .bulkRowTitle, .bulkPager, .bulkFooter,
+.bulkPreviewFormats, .bulkExportChoices, .bulkPackActions { display: flex; align-items: center; gap: 12px; }
+.bulkTop { justify-content: space-between; }
+.bulkLanguageGroup { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.bulkLanguageGroup > div { display: flex; gap: 4px; }
+.bulkLanguageGroup button { min-width: 48px; }
+.bulkLanguageGroup [aria-pressed="true"] { background: var(--action); color: var(--paper); }
+.bulkLanguageHelp { margin-top: -8px; }
+.bulkPlainRows { display: grid; gap: 12px; }
+.bulkPlainRows .bulkRow { overflow-wrap: anywhere; }
+#bulkColumnDetails summary { min-height: 48px; cursor: pointer; font-weight: 700; padding-block: 12px; }
+#bulkColumnDetails .bulkMap { margin-top: 12px; }
+#bulkMappingChanges { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+@media (min-width: 601px) {
+  .bulkPreviewPanel { grid-column: 1; grid-row: 1; }
+  .bulkSourcePanel { grid-column: 2; grid-row: 1; }
+}
+.bulkSteps { display: flex; list-style: none; gap: 20px; padding: 0; margin: 0; color: var(--muted); }
+.bulkSteps li { display: flex; align-items: center; gap: 8px; }
+.bulkSteps span { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--edge); border-radius: 50%; }
+.bulkSteps [aria-current="step"] { color: var(--action); font-weight: 750; }
+.bulkSteps [aria-current="step"] span { background: var(--action); border-color: var(--action); color: var(--paper); }
+.bulkLead { font-size: 16px; max-width: 760px; }
+.bulkPasteLabel { font-weight: 700; }
+#bulkInput { width: 100%; min-height: 220px; padding: 16px; resize: vertical; border: 1px solid var(--edge); border-radius: 7px; background: var(--paper); color: var(--ink); font: 13px/1.7 monospace; }
+.bulkColumns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; }
+.bulkColumns > section { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.bulkMap, .bulkCells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.bulkWideCell { grid-column: 1 / -1; }
+.bulkCells textarea { width: 100%; min-height: 88px; resize: vertical; padding: 8px; border: 1px solid var(--edge); border-radius: 7px; background: var(--paper); color: var(--ink); font: inherit; line-height: 1.5; }
+.bulkRowIssue { padding: 8px; border-left: 3px solid var(--bad); background: var(--cool); }
+.bulkRowIssue small { display: block; margin-top: 8px; overflow-wrap: anywhere; }
+.bulkPreviewInvalid figure, .bulkPreviewInvalid > div { border-color: var(--bad); }
+.bulkPreviewInvalid figcaption strong { display: block; margin-top: 4px; color: var(--bad); }
+.bulkDialog label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--muted); font-size: 12px; }
+.bulkDialog input, .bulkDialog select { width: 100%; min-width: 0; }
+.bulkOptions { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bulkOptions label, .bulkProductChoices label { flex-direction: row; align-items: center; min-height: 44px; gap: 8px; cursor: pointer; }
+.bulkDialog .bulkExclusionChoice { flex-direction: row; align-items: center; min-height: 48px; gap: 8px; cursor: pointer; }
+#bulkExclusions article + article { margin-top: 12px; }
+.bulkDialog input[type="checkbox"] { width: 20px; height: 20px; flex: 0 0 20px; }
+.bulkNotice { padding: 12px; background: var(--cool); border-left: 3px solid var(--edge); border-radius: 4px; }
+#bulkSaveState.danger { border-left-color: var(--bad); font-size: 14px; font-weight: 650; }
+#bulkSaveState button { margin-top: 12px; }
+.bulkRowHead { justify-content: space-between; margin-top: 8px; }
+#bulkRows { display: grid; gap: 12px; }
+.bulkRow { padding: 12px; border: 1px solid var(--line); border-radius: 7px; display: grid; gap: 8px; }
+.bulkInvalid { border-color: var(--bad); }
+.bulkRowTitle { justify-content: space-between; }
+.bulkRowTitle span, .bulkPager span { font-size: 12px; color: var(--muted); }
+.bulkPriceDiff { font-size: 16px; }
+.bulkChangeList article p { font-size: 16px; }
+.bulkPriceDiff strong { color: var(--ink); }
+.bulkPager { justify-content: space-between; }
+.bulkPager button { padding-inline: 8px; }
+.bulkPreviewPanel { align-self: start; position: sticky; top: 0; }
+.bulkPreviewFormats { gap: 4px; }
+.bulkPreviewFormats button { flex: 1; background: var(--cool); }
+.bulkPreviewFormats [aria-pressed="true"] { background: var(--action); color: var(--paper); }
+#bulkPreviews { display: grid; gap: 16px; }
+.bulkPreviewPair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bulkPreviewPair figure { margin: 0; min-width: 0; }
+.bulkPreviewPair figure > div { background: var(--desk); padding: 8px; border: 1px solid var(--line); }
+.bulkPreviewPair svg { display: block; width: 100%; height: auto; max-height: 310px; }
+.bulkPreviewPair figcaption { padding-top: 4px; color: var(--muted); font-size: 11px; text-align: center; }
+.bulkFooter { position: sticky; bottom: -24px; background: var(--paper); border-top: 1px solid var(--line); padding: 12px 0; z-index: 2; }
+.bulkFooter > :last-child { margin-left: auto; }
+.bulkReady { font-size: 12px; }
+#bulkStatus:empty { display: none; }
+#bulkStatus { overflow-wrap: anywhere; }
+.bulkScopeCounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.bulkScopeCounts > div { padding: 16px; border: 1px solid var(--line); border-radius: 7px; display: grid; gap: 4px; }
+.bulkScopeCounts strong { font-size: 28px; line-height: 1; }
+.bulkScopeCounts span { color: var(--muted); }
+.bulkChangeList { max-height: 260px; overflow: auto; border-block: 1px solid var(--line); }
+.bulkChangeList article { display: grid; grid-template-columns: 70px 110px 1fr auto; gap: 12px; padding: 12px 0; align-items: baseline; }
+.bulkChangeList article + article { border-top: 1px solid var(--line); }
+.bulkChangeList small { white-space: nowrap; color: var(--muted); }
+.bulkIssueList { max-height: 220px; overflow: auto; display: grid; gap: 8px; }
+.bulkPassed { color: var(--good); font-weight: 700; }
+.bulkImpact { font-size: 16px; }
+.bulkProductChoices summary { min-height: 44px; padding-block: 12px; cursor: pointer; }
+.bulkProductChoices > div { max-height: 220px; overflow: auto; }
+.bulkExportChoices { flex-wrap: wrap; align-items: end; }
+.bulkExportChoices > label { min-width: 200px; }
+.bulkPackActions { flex-wrap: wrap; margin-top: 12px; }
+#bulkParts:empty { display: none; }
+#bulkParts { display: grid; gap: 8px; }
+.bulkPartButtons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+#bulkPackResult > label { margin-top: 12px; }
+@media (max-width: 600px) {
+  .bulkDialog button, .bulkDialog input:not([type="checkbox"]), .bulkDialog select,
+  .bulkOptions label, .bulkProductChoices label, .bulkProductChoices summary { min-height: 48px; }
+  .bulkDialog button { min-width: 48px; }
+  #modal.bulkDialog { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 12px 12px 0 0; padding: 16px; }
+  .bulkDialog .dialogHead { position: sticky; top: -16px; background: var(--paper); z-index: 3; padding-bottom: 8px; }
+  .bulkDialog #close { min-width: 48px; min-height: 48px; }
+  .bulkTop { flex-wrap: wrap; gap: 8px; }
+  .bulkTop > button { margin-left: auto; }
+  .bulkSteps { width: 100%; justify-content: space-between; gap: 4px; font-size: 11px; }
+  .bulkSteps li { gap: 4px; }
+  .bulkSteps span { width: 20px; height: 20px; }
+  #bulkInput { min-height: 180px; font-size: 16px; }
+  .bulkColumns { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bulkPreviewPanel { position: static; }
+  .bulkFooter { bottom: -16px; flex-wrap: wrap; gap: 8px; }
+  .bulkFooter .bulkReady { order: -1; width: 100%; }
+.bulkFooter button { flex: 1; white-space: normal; }
+  .bulkScopeCounts { gap: 8px; }
+  .bulkScopeCounts > div { padding: 12px 8px; }
+  .bulkScopeCounts span { font-size: 11px; }
+  .bulkChangeList article { grid-template-columns: 64px 1fr auto; gap: 4px 8px; }
+  .bulkChangeList article p { grid-column: 1 / -1; grid-row: 2; }
+  .bulkMap, .bulkCells { gap: 8px; }
+  .bulkDialog select, .bulkDialog input:not([type="checkbox"]) { font-size: 16px; }
+  .bulkCells textarea { font-size: 16px; }
+  .bulkSourceActions { flex-wrap: wrap; }
+  .bulkSourceActions button { flex: 1; }
+  .bulkPager { gap: 4px; }
+  .bulkPager button { font-size: 11px; }
+  .bulkPackActions button { flex: 1 1 140px; }
+}

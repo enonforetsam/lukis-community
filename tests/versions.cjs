@@ -21,7 +21,10 @@ fs.mkdirSync(out, { recursive: true });
   const desk = async () => {
     if (await p.locator('#versions').isVisible()) await p.click('#versions');
     else {
-      await p.click('#studioTools');
+      if (p.viewportSize().width <= 540) {
+        await p.click('#project');
+        await p.click('#phStudio');
+      } else await p.click('#studioTools');
       await p.click('#tool-git');
     }
     await p.waitForSelector('#versionSave');

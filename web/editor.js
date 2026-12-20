@@ -76,6 +76,12 @@ const icons = {
   square: 'M4 4h16v16H4Z',
   portrait: 'M5 3h14v18H5Z',
   story: 'M6 2h12v20H6Z',
+  product: 'M4 4h16v16H4Z',
+  cover: 'M2 7.6h20v8.8H2Z',
+  event: 'M2 6.75h20v10.5H2Z',
+  post: 'M2 4.5h20v15H2Z',
+  banner: 'M2 7h20v10H2Z',
+  header: 'M2 8.65h20v6.7H2Z',
   check: 'M4 12l5 5L20 6',
   copy: 'M8 8h13v13H8ZM3 16V3h13',
   trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
@@ -111,27 +117,50 @@ let wasm,
   toastTimer;
 const SIZES = { square: 1080, portrait: 1350, story: 1920 },
   langs = ['en', 'ms'];
+for (const [id, [w, h]] of Object.entries(socialSizes))
+  Object.defineProperty(SIZES, id, { value: Math.round(1080 * h / w) });
 const row = () => doc.products.find((p) => p.sku === sku) ?? doc.boards?.find((p) => p.sku === sku),
   key = (p = row(), l = lang, s = size) => [p.sku, l, s].join('-');
-const make = (product, l = lang, s = size) => call({ op: 'make', product, lang: l, size: s });
-const render = (scene) =>
-  call({
+function make(product, l = lang, s = size, businessName = doc?.business?.name && doc.products.includes(product) ? doc.business.name : '') {
+  const scene = call({ op: 'make', product, lang: l, size: s });
+  if (businessName) {
+    scene.layers.find(a => a.id === 'brand').text = businessName.toUpperCase();
+  }
+  return scene;
+}
+const render = (scene, preview = false) => {
+  // Canvas-produced PNGs need not cross the JSON/Wasm boundary twice per
+  // frame. Only exact matches qualify; imported data still goes through Rust.
+  const cached = preview === true && workingPhoto?.url;
+  const stub = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+XwcoWQAAAABJRU5ErkJggg==';
+  const reuse = cached && scene.layers.some(l => l.kind === 'image' && l.text === cached) &&
+    !scene.layers.some(l => l.text === stub);
+  const svg = call({
     op: 'render',
     scene: {
       ...scene,
       layers: scene.layers.map((l) => {
+        if (reuse && l.kind === 'image' && l.text === cached) l = { ...l, text: stub };
         if (!l.original) return l;
         const { original, adjustments, ...visible } = l;
         return visible;
       }),
     },
   });
+  if (!reuse) return svg;
+  const href = workingPhoto.img?.src || cached;
+  return svg.replaceAll('xlink:href="' + stub + '"', 'xlink:href="' + href + '"');
+};
 const design = (p = row(), l = lang, s = size) => doc.scenes[key(p, l, s)] ?? make(p, l, s);
 const changeScene = () => (doc.scenes[key()] ??= make(row()));
 const layer = () => design().layers.find((x) => x.id === selected);
 const narrow = () => matchMedia('(max-width:980px)').matches;
 function call(req) {
-  const bytes = enc.encode(JSON.stringify(req));
+  const json = JSON.stringify(req);
+  // Scene objects can be edited in place. Compare serialized content, not identity.
+  const cacheable = req.op === 'render' && json.length <= 512 * 1024 && req.scene.layers.length > 1;
+  if (cacheable && call.last?.json === json) return call.last.svg;
+  const bytes = enc.encode(json);
   const ptr = wasm.allocate(bytes.length);
   new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
   const at = wasm.request(),
@@ -139,6 +168,7 @@ function call(req) {
   const raw = dec.decode(new Uint8Array(wasm.memory.buffer, at, len));
   const response = JSON.parse(raw);
   if ('Err' in response) throw Error(response.Err);
+  if (cacheable && response.Ok.length <= 1024 * 1024) call.last = { json, svg: response.Ok };
   return response.Ok;
 }
 // Reuse the same dots as #boot. Update only the text node as counts advance,
@@ -151,10 +181,16 @@ function busyText(el, text) {
 function toast(text) {
   clearTimeout(toastTimer);
   $('toast').textContent = text;
+  $('toast').removeAttribute('lang');
   $('toast').classList.add('on');
   toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3000);
 }
 function side(which = '') {
+  if (!which && narrow() && tab === 'taste' && main.classList.contains('right')) {
+    tab = 'design';
+    panel();
+    $('openRight').focus({preventScroll:true});
+  }
   if (narrow()) {
     if (which) main.classList.add('panelMotion');
     $('left').inert = which !== 'left';
@@ -167,20 +203,39 @@ function side(which = '') {
   keepInView();
   phoneSheet.panels(which);
 }
-function dialog(title, body) {
+function dialog(title, body, language = 'en', owner) {
+  $('modal').dispatchEvent(new CustomEvent('dialogreplace', { detail: owner }));
   $('modal').onkeydown = null;
+  $('modal').lang = language;
+  $('close').setAttribute('aria-label', language === 'ms' ? 'Tutup' : 'Close');
   $('dialogTitle').textContent = title;
+  $('dialogTitle').removeAttribute('lang');
+  $('close').removeAttribute('lang');
   $('dialogBody').innerHTML = body;
   if (!$('modal').open) $('modal').showModal();
 }
-function error(e) {
+function error(e, retry) {
+  const csv = retry === 'csv';
   dialog(
-    'Check your changes',
+    retry === 'open' ? uxText('Could not open project', 'Projek tidak dapat dibuka') :
+      csv ? uxText('Could not import CSV', 'CSV tidak dapat diimport') : 'Check your changes',
     '<p class="danger">' +
       esc(e.message || e) +
-      '</p><button id="okay" class="border">Go back</button>',
+      '</p>' + (csv ? '<p>' + uxText('Use these headers:', 'Gunakan tajuk lajur ini:') +
+        ' <code style="display:block;margin:8px 0;font-size:13px;overflow-wrap:anywhere">' + esc(sample.split(/\r?\n/)[0]) + '</code></p>' +
+        button('sampleCsv', uxText('Download sample CSV', 'Muat turun contoh CSV'), 'download', 'border') : '') +
+      button('okay', uxText('Go back', 'Kembali'), '', 'border') +
+      (retry ? button('retryFile', uxText('Choose another file', 'Pilih fail lain'), 'open', 'primary') : ''),
   );
   $('okay').onclick = closeDialog;
+  if (csv) act('sampleCsv', () => download('sample.csv', sample, 'text/csv'));
+  if (retry) {
+    act('retryFile', () => {
+      closeDialog();
+      $(retry).click();
+    });
+    $('retryFile').focus();
+  }
 }
 function closeDialog() {
   $('modal').close();
@@ -193,17 +248,27 @@ function download(name, bytes, type) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
+// Token IDs are local to a project. Keep clipboard identity out of saved data,
+// while retaining it through JSON-based undo and ordinary document copies.
+const projectSessions = new WeakMap();
+function projectSession(project = doc) {
+  if (!projectSessions.has(project)) projectSessions.set(project, {});
+  return projectSessions.get(project);
+}
 function fresh(products) {
-  return { version: 1, name: 'Kopi Club', products, scenes: {}, approved: {} };
+  const project = { version: 1, name: 'Kopi Club', products, scenes: {}, approved: {} };
+  projectSession(project);
+  return project;
 }
 // Never overwrite an unreadable autosave with the demo on startup.
 const rescueKey = 'lukis.unreadable.1';
 let rescueDraft = null, pauseAutosave = false;
 function snapshot() {
-  return { json: JSON.stringify(doc), sku, lang, size, historyRef: versionIdentity() };
+  return { json: JSON.stringify(doc), sku, lang, size, historyRef: versionIdentity(), session: projectSession() };
 }
 function restore(x) {
   doc = JSON.parse(x.json);
+  projectSessions.set(doc, x.session || {});
   setProjectChars(x.json.length);
   versionRecall(x.historyRef);
   sku = x.sku;
@@ -214,17 +279,20 @@ function restore(x) {
   invalidate();
   $('search').value = '';
   paint();
+  if (document.body.dataset.mode === 'site' && !doc.site) $('modes').firstElementChild.click();
+  else editorModes.sitePanel?.();
 }
 function edit(fn, what = 'all') {
   const before = snapshot();
   try {
     fn();
+    if (!projectSessions.has(doc)) projectSessions.set(doc, before.session);
     cleanOrphanComponents();
     render(design());
     const next = JSON.stringify(doc);
     if (next.length > 30000000 && enc.encode(next).length > 60 * 1024 * 1024 - 512)
       throw Error('This project would exceed 60 MB. Use a smaller image or start a second project.');
-    if (next === before.json && before.historyRef.project === versionRef.project &&
+    if (next === before.json && before.session === projectSession() && before.historyRef.project === versionRef.project &&
         before.historyRef.branch === versionRef.branch && before.sku === sku &&
         before.lang === lang && before.size === size) {
       draw();
@@ -242,12 +310,56 @@ function edit(fn, what = 'all') {
   }
 }
 function historyStep(src, dst) {
-  if (src.at(-1)?.pages) return pageHistory(src, dst);
+  if (src.at(-1)?.pages) {
+    pageHistory(src, dst);
+    editorModes.sitePanel?.();
+    return;
+  }
   if (src.length) {
     pushHistory(dst, snapshot());
-    restore(src.pop());
+    const step = src.pop();
+    if (!restoreGeometry(step)) restore(step);
     save();
   }
+}
+// Full checkpoints can represent one geometry edit. Only keep the surrounding UI
+// if no other project data or selection state would change on restore.
+function restoreGeometry(step) {
+  const id = key(), before = doc.scenes[id];
+  if (!before || selected || selection.size || tab !== 'design' || $('search').value ||
+      step.sku !== sku || step.lang !== lang || step.size !== size ||
+      step.historyRef?.project !== versionRef.project || step.historyRef?.branch !== versionRef.branch ||
+      hitDrag || inlineSession || !cam.auto || !standalone()) return false;
+  const next = JSON.parse(step.json), after = next.scenes[id];
+  if (!after || before.layers.length !== after.layers.length) return false;
+  const prior = { ...doc, scenes: { ...doc.scenes, [id]: { ...before, layers: after.layers } } };
+  if (!sameValues(prior, next)) return false;
+  const moved = [];
+  for (let i = 0; i < after.layers.length; i++) {
+    const a = after.layers[i], b = before.layers[i];
+    if (sameValues(a, b)) continue;
+    if (a.hidden || a.locked || !sameValues({ ...b, x: a.x, y: a.y, rotation: a.rotation },
+        { ...a, rotation: a.rotation })) return false;
+    moved.push(a);
+  }
+  if (!moved.length) return false;
+  const targets = new Map(Array.from($('hit').querySelectorAll('.target'), el => [el.dataset.id, el]));
+  if (moved.some(a => !targets.has(a.id))) return false;
+  const patch = patchRender(before, after);
+  // Keep product identities: rename controls and board records close over them.
+  doc.scenes[id] = after;
+  setProjectChars(step.json.length);
+  invalidateBoards(id);
+  updatePoster(after, patch);
+  for (const a of moved) {
+    const target = targets.get(a.id);
+    position(target, a);
+  }
+  if ($('warning')) $('warning').hidden = $('poster').firstElementChild.dataset.overflow !== 'true';
+  $('undo').disabled = !undo.length;
+  $('redo').disabled = !redo.length;
+  markTemplate();
+  return true;
 }
 const thumbCache = new Map();
 function thumbnail(p) {
@@ -392,12 +504,16 @@ function paint(what = 'all') {
   else if (what === 'linked') updateLinkedFields();
   draw();
   hit();
-  fit();
+  fitIndexedBoards();
   markTemplate();
-  if (section === 'pages') {
+  if (section === 'pages' || (section === 'templates' && $('tiles') && $('cats') &&
+    thumbnailRevision !== currentThumbnailRevision())) {
     const y = $('tiles').scrollTop;
+    const focusedTemplate = document.activeElement?.dataset.template;
     tiles();
     $('tiles').scrollTop = y;
+    if (focusedTemplate)
+      [...$('tiles').querySelectorAll('[data-template]')].find((el) => el.dataset.template === focusedTemplate)?.focus({ preventScroll: true });
   }
 }
 function updateLinkedFields() {
@@ -413,6 +529,21 @@ function updateLinkedFields() {
     if ($('price')) $('price').value = row().price_myr;
     if ($('prodName')) $('prodName').value = row()['name_' + lang];
     if ($('cta')) $('cta').value = row()['cta_' + lang];
+    syncQuickEdit();
+}
+// The panel and the phone Quick edit sheet share these. Edits go through
+// changeProduct, so every language and size updates exactly once.
+const linkedDesign = (s = design()) =>
+  s.layers.some((a) => ['title', 'price', 'cta'].includes(a.id));
+function commitCampaignField(k, v) {
+  let val = v.trim();
+  if (k === 'price_myr' && /^\d{1,6}(\.\d{1,2})?$/.test(val)) val = Number(val).toFixed(2);
+  changeProduct({ ...row(), [k]: val }, 'linked');
+}
+function wireCampaignFields(ids) {
+  on(ids.prodName, (v) => commitCampaignField('name_' + lang, v));
+  on(ids.price, (v) => commitCampaignField('price_myr', v));
+  on(ids.cta, (v) => commitCampaignField('cta_' + lang, v));
 }
 const field = (id, title, v, kind = 'text') =>
   '<label>' + title + '<input id="' + id + '" type="' + kind + '" value="' + esc(v) + '"></label>';
@@ -460,30 +591,63 @@ const opts = (id, title, arr, value) =>
   '</select></label>';
 const act = (id, fn) => ($(id).onclick = fn);
 const on = (id, fn) => ($(id).onchange = (e) => fn(e.target.value));
-function panel() {
+let inspectorSession;
+function panel(positionObjectActions = true) {
+  if (narrow()) {
+    for (const label of $('phoneReach').querySelectorAll('[data-ms]')) {
+      label.dataset.en ||= label.textContent;
+      const word = phoneWord(label.dataset.en, label.dataset.ms);
+      if (label.textContent !== word) label.textContent = word;
+    }
+  }
+  const inspector = $('panel');
+  const viewId = tab === 'layers' ? 'layers' : key() + '/' + selected + '/' + selection.size;
+  // Formatting and reopening All settings rebuild the inspector. Carry the
+  // current range through this repaint only, without stealing keyboard focus.
+  const session = projectSession();
+  const prior = inspectorSession === session && inspector.dataset.view === viewId && $('copyText');
+  const range = prior && prior.selectionEnd &&
+    [prior.selectionStart, prior.selectionEnd, prior.selectionDirection];
+  inspectorSession = session;
+  // Reset against the old layout, before replacing the inspector's contents.
+  if (inspector.dataset.view !== viewId) inspector.scrollTop = 0;
+  inspector.dataset.view = viewId;
   const formats = $('formats');
   if (!narrow() && formats.parentElement !== $('desk')) $('desk').append(formats);
   panelContent();
+  const copy = range && $('copyText');
+  if (copy && copy !== prior && !copy.selectionEnd && copy.value === prior.value)
+    copy.setSelectionRange(...range);
   placeFormats();
   decorateInspector();
-  positionActions();
+  if (positionObjectActions) positionActions();
   keepInView();
 }
 function panelContent() {
+  // A body-wide :has() invalidates unrelated controls on every SVG mutation.
+  $('hit').classList.toggle('layers-open', tab === 'layers');
   $('tabDesign').classList.toggle('active', tab === 'design');
   $('tabLayers').classList.toggle('active', tab === 'layers');
   const p = row(),
     s = design(),
     l = layer(),
     el = $('panel');
+  $('tabTaste').classList.toggle('active',tab==='taste');
+  for (const id of ['tabDesign','tabLayers','tabTaste'])
+    $(id).setAttribute('aria-pressed',String($(id).classList.contains('active')));
+  $('tabTaste').textContent=lang==='ms'?'Semak':'Check';
+  if (tab === 'taste') return taste.panelView(s);
+  $('tasteOverlay').replaceChildren();
   if (tab === 'layers') return drawLayers();
   if (selection.size > 1) return multiPanel();
   if (l) {
     layerPanel(l, s);
     return;
   }
+  if (lockedLayer()) return lockedPanel(lockedLayer());
+  if (boardIds().length > 1) return boardsPanel();
   if (standalone()) return studioPanel();
-  const linked = s.layers.some((a) => ['title', 'price', 'cta'].includes(a.id));
+  const linked = linkedDesign(s);
   el.innerHTML =
     artboardOptions(s, p) +
     '<section class="group linkedGroup"><button id="campaignToggle" class="sectionTitle" aria-expanded="' +
@@ -514,7 +678,7 @@ function panelContent() {
     '<div class="grid">' +
     button('variants', 'Compare 6', 'grid') +
     button('apply', 'Reuse layout', 'layers') +
-    '</div></div></section>' +
+    '</div>' + button('bulkCampaign', lang === 'ms' ? 'Kemas kini harga' : 'Update prices', 'upload', 'border') + '</div></section>' +
     '<section class="group review"><div class="row"><h3>Review</h3><span class="sub" id="reviewCount">' +
     Object.keys(doc.approved).length +
     ' / ' +
@@ -527,7 +691,9 @@ function panelContent() {
       doc.approved[key()] ? 'approved' : 'border',
     ) +
     button('reset', 'Reset design', 'reset', 'quiet') +
-    '</section>';
+    '</section>' +
+    artboardActions();
+  wireArtboardActions();
   $('campaignFields').hidden = !linked;
   act('campaignToggle', () => {
     foldCampaign = !foldCampaign;
@@ -535,6 +701,7 @@ function panelContent() {
     $('campaignToggle').setAttribute('aria-expanded', !foldCampaign);
   });
   act('variants', () => previewDesign(true));
+  act('bulkCampaign', openBulkCreate);
   wireBoard(s);
   langs.forEach((k) =>
     act(k, () => {
@@ -542,14 +709,7 @@ function panelContent() {
       paint();
     }),
   );
-  const update = (k, v) => {
-    let val = v.trim();
-    if (k === 'price_myr' && /^\d{1,6}(\.\d{1,2})?$/.test(val)) val = Number(val).toFixed(2);
-    changeProduct({ ...row(), [k]: val }, 'linked');
-  };
-  on('prodName', (v) => update('name_' + lang, v));
-  on('price', (v) => update('price_myr', v));
-  on('cta', (v) => update('cta_' + lang, v));
+  wireCampaignFields({ prodName: 'prodName', price: 'price', cta: 'cta' });
   act('approve', () =>
     edit(() => {
       if (doc.approved[key()]) delete doc.approved[key()];
@@ -752,7 +912,7 @@ function layerPanel(l, s) {
   $('panel').innerHTML = fields;
   wireExtra(l);
   $('panel').dataset.selected = l.id;
-  $('panel').scrollTop = previous;
+  if (previous) $('panel').scrollTop = previous;
   act('done', () => {
     pick();
     draw();
@@ -938,6 +1098,11 @@ function loadProject(d, historyRef = null, recoveredName = '') {
   let initial;
   if (d.layers) {
     render(d);
+    d = copyScene(d);
+    for (const object of [d, ...d.layers]) {
+      delete object.brandFields;
+      delete object.brandOverrides;
+    }
     const p = {
       sku: d.sku,
       price_myr: d.price,
@@ -948,6 +1113,18 @@ function loadProject(d, historyRef = null, recoveredName = '') {
     };
     initial = key(p, d.lang, d.size);
     const wrapper = fresh([p]);
+    if (Object.hasOwn(socialSizes, d.size)) {
+      recoveredName = recoveredName.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').trim()
+        .slice(0, 64).replace(/[\ud800-\udbff]$/, '');
+      const name = recoveredName || d.name;
+      // Projects require a campaign product, but these sizes belong only to
+      // independent boards. Keep the imported scene and its SKU unchanged.
+      wrapper.products = [{
+        ...p,
+        sku: p.sku.toLowerCase() === 'lukis-campaign' ? 'Lukis-campaign-2' : 'Lukis-campaign',
+      }];
+      wrapper.boards = [{ ...p, name_en: name, name_ms: name, independent: true, lang: d.lang, size: d.size }];
+    }
     if (recoveredName) wrapper.name = recoveredName.slice(0, 64);
     wrapper.scenes[initial] = d;
     wrapper.focus = initial;
@@ -956,6 +1133,7 @@ function loadProject(d, historyRef = null, recoveredName = '') {
   const next = validate(d);
   edit(() => {
     doc = next;
+    projectSessions.set(doc, {});
     versionRecall(historyRef);
     restoreFocus();
     tab = 'design';
@@ -964,6 +1142,7 @@ function loadProject(d, historyRef = null, recoveredName = '') {
     side();
   });
   if (!$('modal').open) paint();
+  if (document.body.dataset.mode === 'site') $('modes').firstElementChild.click();
 }
 function restoreFocus(id = doc.focus) {
   sku = doc.products[0].sku;
@@ -988,8 +1167,13 @@ function importProducts(products) {
     return;
   }
   let changed = 0;
+  edit(() => { changed = replaceProductCatalogue(products); });
+  if (!$('modal').open)
+    toast(changed + ' designs updated · ' + (products.length * 6 - changed) + ' unchanged');
+}
+function replaceProductCatalogue(products) {
+  let changed = 0;
   const changes = [];
-  edit(() => {
     const ids = new Set(products.map((p) => p.sku)),
       existing = new Map(doc.products.map((p) => [p.sku, p]));
     for (const p of products) {
@@ -1017,9 +1201,7 @@ function importProducts(products) {
     $('search').value = '';
     selected = '';
     tab = 'design';
-  });
-  if (!$('modal').open)
-    toast(changed + ' designs updated · ' + (products.length * 6 - changed) + ' unchanged');
+  return changed;
 }
 function fileRead(id, handler) {
   $(id).onchange = async (e) => {
@@ -1031,9 +1213,52 @@ function fileRead(id, handler) {
         throw Error('This file is over 60 MB. Reduce its size and try again.');
       await handler(file);
     } catch (e) {
-      error(e);
+      error(e, id);
     }
   };
+}
+// The local draft slot belongs to the next project after the switch. Keep
+// the previous one in Design Git, where it remains available after a reload.
+async function replaceDraft(source, label, replace) {
+  const owner = $(source);
+  const active = () => owner.isConnected && $('modal').open;
+  const current = serializeProject();
+  const sequence = draftSequence;
+  const changed = () => error(uxText('Your project changed. Open Project and try again.',
+    'Projek anda telah berubah. Buka Projek dan cuba lagi.'));
+  $('new').disabled = $('sample').disabled = true;
+  busyText(owner, uxText('Saving a copy', 'Menyimpan salinan'));
+  try {
+    await versionBackup(current, label);
+    if (!active()) return;
+    if (sequence !== draftSequence) return changed();
+    versionGuard(current);
+  } catch {
+    if (!active()) return;
+    const unchanged = () => sequence === draftSequence && serializeProject() === current;
+    if (!unchanged()) return changed();
+    dialog(
+      uxText('Keep a copy first?', 'Simpan salinan dahulu?'),
+      '<p>' + uxText('Design Git could not back up this project. Continuing will replace the current draft.',
+        'Design Git tidak dapat menyimpan salinan projek ini. Jika anda teruskan, draf semasa akan digantikan.') + '</p>' +
+      button('saveBeforeReplace', uxText('Download project', 'Muat turun projek'), 'download', 'primary') +
+      button('cancelReplace', uxText('Cancel', 'Batal'), 'close') +
+      button('replaceAnyway', uxText('Replace without backup', 'Ganti tanpa salinan'), '', 'border'),
+    );
+    act('saveBeforeReplace', () => $('save').click());
+    act('cancelReplace', closeDialog);
+    act('replaceAnyway', () => {
+      if (!unchanged()) return changed();
+      closeDialog();
+      replace();
+    });
+    return;
+  }
+  closeDialog();
+  replace();
+  if (!$('modal').open && !$('status').classList.contains('unsaved'))
+    toast(uxText('Previous project saved in Design Git',
+      'Projek sebelum ini disimpan dalam Design Git'));
 }
 function projectMenu() {
   dialog(
@@ -1041,6 +1266,8 @@ function projectMenu() {
     phoneProjectRows() +
       field('name', 'Project name', doc.name) +
       button('rename', 'Rename project', 'check') +
+      button('projectMode', document.body.dataset.mode === 'site' ? (lang === 'ms' ? 'Reka bentuk' : 'Design') : (lang === 'ms' ? 'Laman web' : 'Site'), 'pages') +
+      button('projectVid', lang === 'ms' ? 'Video' : 'Vid', 'play') +
       button('new', 'New blank project', 'plus') +
       button('read', 'Open .lukis or scene JSON', 'file') +
       button('reviewChanges', 'Review changes', 'pages') +
@@ -1071,14 +1298,18 @@ function projectMenu() {
   });
   if ($('installApp')) act('installApp', installApp);
   act('projectVersions', () => versionMenu());
+  act('projectMode', () => {
+    closeDialog();
+    document.querySelector('#modes [data-mode][aria-pressed=false]').click();
+  });
+  act('projectVid', () => { closeDialog(); $('vidMode').click(); });
   act('projectRecovery', () => {closeDialog(); $('recoverInput').click();});
   act('rename', () => {
     const v = $('name').value.trim();
     if (v) edit(() => (doc.name = v.slice(0, 64)));
     closeDialog();
   });
-  act('new', () => {
-    closeDialog();
+  act('new', () => replaceDraft('new', 'Before new project', () => {
     const d = fresh([
       {
         sku: 'P01',
@@ -1099,7 +1330,7 @@ function projectMenu() {
         d.scenes[key(p, l, z)] = s;
       }
     loadProject(d);
-  });
+  }));
   act('reviewChanges', () => {
     closeDialog();
     $('reviewFile').click();
@@ -1122,10 +1353,9 @@ function projectMenu() {
     );
     closeDialog();
   });
-  act('sample', () => {
-    closeDialog();
+  act('sample', () => replaceDraft('sample', 'Before restoring café example', () => {
     loadProject(fresh(call({ op: 'csv', input: sample })));
-  });
+  }));
 }
 function addProduct() {
   dialog(
@@ -1257,10 +1487,13 @@ async function decodeWasm(data) {
   return new Response(stream).arrayBuffer();
 }
 async function start() {
-  const binary = await decodeWasm(wasm64);
+  // Search remains synchronous once the editor is ready. Decode metadata
+  // alongside the engine, but leave each collection's geometry lazy.
+  const [binary] = await Promise.all([decodeWasm(wasm64), prepareCatalogue()]);
   const compiled = await WebAssembly.instantiate(binary, {});
   wasm = compiled.instance.exports;
   wasmModule = compiled.module;
+  loadThemeFaces();
   doc = fresh(call({ op: 'csv', input: sample }));
   try {
     rescueDraft = localStorage.getItem(rescueKey);
@@ -1312,14 +1545,25 @@ async function start() {
   );
   act('project', projectMenu);
   act('export', exportMenu);
+  for (const button of $('phoneReach').querySelectorAll('button')) {
+    const action = $(button.dataset.action);
+    button.onclick = () => {
+      if (button.hasAttribute('aria-haspopup')) side();
+      action.click();
+    };
+    // Autosave also updates history availability without repainting the inspector.
+    const sync = () => { button.disabled = action.disabled; };
+    new MutationObserver(sync).observe(action, { attributeFilter: ['disabled'] });
+    sync();
+  }
   act('newProduct', addProduct);
   act('import', () => {
-    side();
-    $('csv').click();
+    openBulkCreate();
   });
   $('search').oninput = productList;
+  act('tabTaste', () => { tab='taste'; panel(); });
   act('tabDesign', () => {
-    if (tab === 'layers') {
+    if (tab !== 'design') {
       tab = 'design';
       panel();
     } else pick();
@@ -1345,7 +1589,7 @@ async function start() {
   $('image').onchange = (e) => {
     const files = Array.from(e.target.files);
     e.target.value = '';
-    importArtwork(files);
+    importArtwork(files, undefined, undefined, true);
   };
   fileRead('reviewFile', (f) => readProjectFile(f, true));
   fileRead('open', (f) => readProjectFile(f));
@@ -1389,18 +1633,23 @@ async function start() {
     }
     const files = Array.from(e.dataTransfer.files);
     if (files.some(f => /\.lukis-changes$/i.test(f.name))) {
-      if (files.length !== 1) return error('Drop one client proposal at a time.');
-      try { await readClientProposal(files[0]); } catch(e) { error(e); }
+      if (files.length !== 1) return clientMenu(uxText(
+        'Choose one .lukis-changes file at a time.', 'Pilih satu fail .lukis-changes pada satu masa.',
+      ));
+      try { await readClientProposal(files[0]); } catch(e) { clientMenu(e.message || String(e)); }
       return;
     }
     if (files.some((f) => /\.(lukis|json)$/i.test(f.name))) {
-      if (files.length !== 1) return error('Drop one project or scene file by itself.');
+      if (files.length !== 1) return error(uxText(
+        'Choose one project or scene file (.lukis or .json). Add images separately.',
+        'Pilih satu fail projek atau adegan (.lukis atau .json). Tambah imej secara berasingan.',
+      ), 'open');
       const [f] = files;
       try {
         if (f.size > 60 * 1024 * 1024) throw Error('Choose a file under 60 MB.');
         await readProjectFile(f, /\.lukis$/i.test(f.name));
       } catch (err) {
-        error(err);
+        error(err, 'open');
       }
       return;
     }
@@ -1421,4 +1670,5 @@ async function start() {
   save();
   if (!unreadable && typeof launch === 'function') await launch();
   $('boot').remove();
+  performance.mark('lukis-ready');
 }

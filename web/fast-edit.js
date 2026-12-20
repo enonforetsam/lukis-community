@@ -85,13 +85,15 @@ function finishPages(step) {
     if (scene !== next) {
       length += pageChars(next) - pageChars(scene);
       length += (Number(!!next) - Number(!!scene)) * (id.length + 3);
-      if (scene)
+      if (scene) {
+        const layers = new Map(next?.layers.map(a => [a.id, a]));
         for (const l of scene.layers) {
-          const b = next?.layers.find((a) => a.id === l.id);
+          const b = layers.get(l.id);
           for (const k of ['original', 'text'])
             if (l[k] !== b?.[k] && l[k]?.startsWith('data:image/png;base64,'))
               step.cost += l[k].length;
         }
+      }
     }
     const value = (v) => (v === undefined ? 0 : id.length + 3 + JSON.stringify(v).length);
     length += value(doc.approved[id]) - value(approved);
@@ -136,13 +138,15 @@ function pageHistory(src, dst) {
   putPages(step);
   // The redo entry must operate on the edited pages even if focus moved elsewhere.
   for (const { id, scene } of inverse.pages) {
-    if (scene)
+    if (scene) {
+      const layers = new Map(doc.scenes[id]?.layers.map(a => [a.id, a]));
       for (const l of scene.layers) {
-        const restored = doc.scenes[id]?.layers.find((a) => a.id === l.id);
+        const restored = layers.get(l.id);
         for (const k of ['original', 'text'])
           if (l[k] !== restored?.[k] && l[k]?.startsWith('data:image/png;base64,'))
             inverse.cost += l[k].length;
       }
+    }
   }
   pushHistory(dst, inverse);
   const switched = ids.length > 1 || step.rows.length || step.csv || previous !== key() || ids[0] !== key();
@@ -179,7 +183,7 @@ function patchRender(before, after) {
       (l, i) => l.id !== after.layers[i].id || !!l.hidden !== !!after.layers[i].hidden,
     )
   )
-    return { svg: render(after) };
+    return { svg: render(after, true) };
   const changed = new Set(),
     transforms = new Set(),
     layers = [];
@@ -203,8 +207,40 @@ function patchRender(before, after) {
     }
     if (changed.has(l.id) || l.kind === 'text' || l.kind === 'button') layers.push(l);
   }
-  const svg = render({ ...after, layers });
+  const svg = render({ ...after, layers }, true);
   return { svg, changed, transforms };
+}
+function serializedTransformPatch(root, svg, pending) {
+  if (!paintedSvg || paintedSvg.length > 1024 * 1024) return;
+  const header = paintedSvg.slice(0, paintedSvg.indexOf('>') + 1),
+    nextHeader = svg.slice(0, svg.indexOf('>') + 1),
+    overflow = / data-overflow="(true|false)">$/;
+  if (!header.startsWith('<svg ') || !overflow.test(header) || !overflow.test(nextHeader) ||
+      header.replace(overflow, '>') !== nextHeader.replace(overflow, '>')) return;
+  const edits = [];
+  for (const [group, transform, prefix] of pending) {
+    const at = paintedSvg.indexOf(prefix),
+      incoming = svg.indexOf(prefix);
+    // Imported artwork may contain its own groups. Only a unique renderer
+    // prefix belonging to an outer layer can certify this serialized edit.
+    if (at < header.length || incoming < nextHeader.length ||
+        paintedSvg.indexOf(prefix, at + prefix.length) !== -1 ||
+        svg.indexOf(prefix, incoming + prefix.length) !== -1 ||
+        group.parentElement.closest('g[data-layer]') || !root.contains(group)) return;
+    const start = at + prefix.length,
+      end = paintedSvg.indexOf('"', start);
+    if (end < 0 || paintedSvg.slice(start, end) !== group.getAttribute('transform')) return;
+    edits.push([start, end, transform]);
+  }
+  edits.sort((a, b) => a[0] - b[0]);
+  let candidate = nextHeader, offset = header.length;
+  for (const [start, end, transform] of edits) {
+    if (start < offset) return;
+    candidate += paintedSvg.slice(offset, start) + transform;
+    offset = end;
+  }
+  candidate += paintedSvg.slice(offset);
+  if (candidate.length <= 1024 * 1024) return candidate;
 }
 function updatePoster(scene, patch) {
   const root = $('poster').firstElementChild;
@@ -228,14 +264,25 @@ function updatePoster(scene, patch) {
       const start = at + prefix.length,
         end = patch.svg.indexOf('"', start);
       if (end < 0) break;
-      pending.push([group, patch.svg.slice(start, end)]);
+      pending.push([group, patch.svg.slice(start, end), prefix]);
     }
     if (pending.length === patch.transforms.size) {
-      for (const [group, transform] of pending)
-        if (group.getAttribute('transform') !== transform)
-          group.setAttribute('transform', transform);
-      const overflow = patch.svg.includes('data-overflow="true"') ? 'true' : 'false';
-      if (root.dataset.overflow !== overflow) root.dataset.overflow = overflow;
+      if (posterChanges.takeRecords().length) paintedSvg = undefined;
+      const candidate = serializedTransformPatch(root, patch.svg, pending);
+      paintedSvg = undefined;
+      if (candidate) posterChanges.disconnect();
+      try {
+        for (const [group, transform] of pending)
+          if (group.getAttribute('transform') !== transform)
+            group.setAttribute('transform', transform);
+        const header = patch.svg.slice(0, patch.svg.indexOf('>') + 1),
+          overflow = header.includes('data-overflow="true"') ? 'true' : 'false';
+        if (root.dataset.overflow !== overflow) root.dataset.overflow = overflow;
+        paintedSvg = candidate;
+      } finally {
+        if (candidate)
+          posterChanges.observe($('poster'), { subtree:true, childList:true, attributes:true, characterData:true });
+      }
       return;
     }
   }
@@ -275,16 +322,33 @@ function refreshPortrait(id) {
   });
 }
 let actionFrame = 0;
+function sameGeometryContext(before, after, patch) {
+  if (patch.changed?.size !== 1 || !patch.changed.has(selected)) return false;
+  const old = before.layers.find(l => l.id === selected),
+    current = after.layers.find(l => l.id === selected);
+  if (!old || !current || current.hidden || current.locked) return false;
+  const previous = { ...old };
+  for (const k of ['x', 'y', 'w', 'h', 'rotation']) {
+    if (Object.hasOwn(current, k)) previous[k] = current[k];
+    else delete previous[k];
+  }
+  return sameValues(previous, current) && sameValues(
+    { ...before, layers: before.layers.map(l => l.id === selected ? current : l) }, after,
+  );
+}
 function refreshPage(before, after, what, patch = patchRender(before, after)) {
   updatePoster(after, patch);
+  taste.schedule();
   refreshPortrait(key());
   if (
-    what === 'move' &&
+    (what === 'move' || what === 'geometry') && sameGeometryContext(before, after, patch) &&
     patch.changed?.size === 1 &&
     selection.size === 1 &&
+    selection.has(selected) &&
     $('panel').dataset.selected === selected &&
     $('dimx') &&
-    $('hit').querySelector('.target.selected')?.dataset.id === selected
+    $('hit').querySelector('.target.selected')?.dataset.id === selected &&
+    canRetainHitGeometry(before)
   ) {
     const l = layer();
     for (const k of ['x', 'y', 'w', 'h']) {
@@ -296,7 +360,7 @@ function refreshPage(before, after, what, patch = patchRender(before, after)) {
       $('rotation').value = l.rotation || 0;
     const target = $('hit').querySelector('.target.selected');
     position(target, l);
-    target.onpointerdown = (e) => drag(e, target, l);
+    hitState.descriptor = hitDescriptor(after);
     // Settle the floating controls once before paint, after all pointer and
     // keyboard updates this frame. Canvas and inspector values are synchronous.
     if (!actionFrame)

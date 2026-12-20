@@ -94,6 +94,10 @@
 #inlineEditor.touchEdit #inlineText {
   touch-action: none;
 }
+#inlineEditor.touchEdit {
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #fff9, 0 0 0 7px #111a;
+}
 #inlineEditor.touchEdit #inlineText {
   font-size: 16px;
   -webkit-touch-callout: none;
@@ -103,6 +107,14 @@
 }
 #inlineHelp:empty {
   display: none;
+}
+#inlineHelp.touchEdit {
+  position: fixed;
+  z-index: 42;
+  box-sizing: border-box;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 #inlineBar {
   position: fixed;
@@ -167,9 +179,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 8px;
+  padding: 4px;
+  min-height: 58px;
   max-height: 40dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 4px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--rr);
@@ -177,12 +192,21 @@
   -webkit-user-select: none;
   user-select: none;
 }
+#inlinePop.singleRow {
+  flex-wrap: nowrap;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+#inlinePop.singleRow button {
+  flex: none;
+  white-space: nowrap;
+}
 #inlinePop[hidden] {
   display: none;
 }
 #inlinePop button {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 48px;
+  min-width: 48px;
   padding: 0 14px;
   gap: 6px;
   border: 1px solid var(--line);
@@ -197,7 +221,7 @@
   color: var(--action);
 }
 #inlinePop .swatch {
-  width: 44px;
+  width: 48px;
   padding: 0;
   border-radius: 50%;
   background: var(--paint);
@@ -209,7 +233,13 @@
 }
 /* The bottom bar sits under the keyboard. The text bar replaces it. */
 @media (max-width: 980px) {
-  body:has(#inlineBar) .tools {
+  body:has(#inlineBar) :is(.tools, #canvasBar, #caption) {
     visibility: hidden;
   }
+}
+@media (max-width: 380px) {
+  #inlineBar { padding-inline: 4px; gap: 4px; }
+  #inlineBar .inlineTools { gap: 0; }
+  #inlineBar .inlineTools button { min-width: 48px; flex-basis: 48px; padding-inline: 0; }
+  #inlineBar #inlineDone { min-width: 60px; padding-inline: 6px; }
 }

@@ -43,7 +43,7 @@ Design options
 • Café preset — name (restaurant, up to 20 Latin characters), preset (menu, logo or box), optional mascot (bao, kopi or toast) and palette (cherry, pandan, berry, ocean or plum). Menu dishes, prices and tagline are fixed examples. Use a custom layout for exact copy.
 • Custom layout — name (up to 70 bytes), size (portrait 1080×1350, square 1080×1080, story 1080×1920), bg, accent and layers (1–36 in drawing order, back to front). Each layer has kind, x, y, w, h in pixels from the top left, inside the page. Optional fill, rotation (degrees −360 to 360), opacity (1–100). All colours are #RRGGBB. No external files, scripts or SVG.
   rect, ellipse, checks — shapes.
-  text, button — set text (one line of Latin text up to 240 bytes), optional px (8–1600), font (sans, serif, poster, condensed, mono), align (left, center, right), weight (integer 100–1000), tracking (−20 to 80), italic (boolean). A button has pale lettering on its fill colour.
+  text, button — set text (one line of Latin text up to 240 bytes), optional px (8–1600), font (sans, geometric, rounded, serif, fatface, inscription, slab, poster, condensed, caps, retro, comic, tech, neon, script, brush, calligraphy, mono), align (left, center, right), weight (integer 100–1000), tracking (−20 to 80), italic (boolean). A button has pale lettering on its fill colour.
   motif — set text to burst, spark, flower, arch, wave or grid.
   art — set text to cup, cold, bake, fruit, pastry, pie, cookie, cake, bao, toast, kopi, breakfast or carton.
 Example

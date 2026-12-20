@@ -20,13 +20,48 @@ function toolButton(id, ic, title, pressed = false) {
     '</button>'
   );
 }
+let copiedStyle;
+const typeProperties = ['font', 'weight', 'px', 'italic', 'underline', 'tracking', 'leading', 'align'];
+const hasPaint = l => !['image', 'vector', 'motif'].includes(l.kind);
+function copyStyle() {
+  const source = layer();
+  if (!source || selection.size !== 1) {
+    return toast(copiedStyle
+      ? uxText('Select one layer to copy its style. Paste style still uses the previous style.',
+          'Pilih satu lapisan untuk menyalin gayanya. Tampal gaya masih menggunakan gaya sebelumnya.')
+      : uxText('Select one layer first.', 'Pilih satu lapisan dahulu.'));
+  }
+  copiedStyle = { opacity: source.opacity ?? 100 };
+  if (hasPaint(source)) copiedStyle.fill = source.fill;
+  if (['text', 'button'].includes(source.kind))
+    for (const k of typeProperties) copiedStyle[k] = source[k];
+  toast(uxText('Style copied', 'Gaya disalin'));
+}
+function pasteStyle() {
+  if (!copiedStyle) return toast(uxText('Copy a style first.', 'Salin gaya dahulu.'));
+  if (!selection.size) return toast(uxText('Select a layer first.', 'Pilih lapisan dahulu.'));
+  const changes = new Map();
+  for (const l of design().layers) {
+    if (!selection.has(l.id) || l.locked) continue;
+    const patch = {};
+    for (const [k, value] of Object.entries(copiedStyle)) {
+      if (k === 'fill' && !hasPaint(l)) continue;
+      if (typeProperties.includes(k) && !['text', 'button'].includes(l.kind)) continue;
+      if ((k === 'opacity' ? l.opacity ?? 100 : l[k]) !== value) patch[k] = value;
+    }
+    if (Object.keys(patch).length) changes.set(l.id, patch);
+  }
+  if (!changes.size) return toast(uxText('No style changes', 'Tiada perubahan gaya'));
+  changeLayer((_, scene) => {
+    for (const l of scene.layers) if (changes.has(l.id)) Object.assign(l, changes.get(l.id));
+  });
+}
+
 function typeUI(l) {
-  const normal = ['poster', 'condensed'].includes(l.font);
-  const weights = normal
-    ? [400, 700]
-    : l.font === 'serif'
-      ? [400, 500, 600, 700, 800, 900]
-      : Array.from({ length: l.font === 'mono' ? 8 : 10 }, (_, i) => (i + 1) * 100);
+  const axis = fontAxis(l.font);
+  const weights = axis
+    ? Array.from({ length: (axis[1] - axis[0]) / 100 + 1 }, (_, i) => axis[0] + i * 100)
+    : [400, 700];
   if (l.weight && !weights.includes(l.weight)) weights.push(l.weight);
   const choices = [
     ['0', 'Auto'],
@@ -157,6 +192,7 @@ function extraUI(l) {
 }
 function wireExtra(l) {
   wireAlign();
+  if (desktopTools.matches) sharedProperties([l]);
   on('rotation', (v) => changeLayer((a) => (a.rotation = +v % 360)));
   on('opacity', (v) => changeLayer((a) => (a.opacity = clamp(+v, 0, 100))));
   if (l.kind === 'icon')
@@ -191,6 +227,8 @@ function wireExtra(l) {
 fileRead('replaceImage', (file) => importArtwork([file], undefined, layer()));
 function multiPanel() {
   const layers = design().layers;
+  const picked = layers.filter((l) => selection.has(l.id));
+  const desktop = desktopTools.matches;
   const grouping = layerGroupAction(layers);
   const count = layers.filter((a) => selection.has(a.id) && !a.hidden).length;
   $('panel').innerHTML =
@@ -209,6 +247,7 @@ function multiPanel() {
         )
       : '') +
     (count < selection.size ? '<p class="sub">Hidden layers are excluded from export.</p>' : '') +
+    (desktop ? '' : numeric('multiOpacity', uxText('Opacity (%)', 'Kelegapan (%)'), '')) +
     alignUI() +
     (selection.size >= 3
       ? button('evenX', 'Space horizontally', 'middle') +
@@ -218,6 +257,12 @@ function multiPanel() {
     button('delete', 'Delete selection', 'trash', 'border danger') +
     '<p class="sub">Shift-click objects to add or remove them. Drag any selected object to move them together.</p></div>';
   wireAlign();
+  if (desktop) {
+    sharedProperties(picked);
+    layoutTools(picked);
+  } else {
+    wireMultiOpacity($('multiOpacity'), picked.filter((l) => !l.locked));
+  }
   act('done', () => pick());
   if (grouping) act('groupLayers', grouping === 'Ungroup' ? ungroupLayers : groupLayers);
   if (count) act('exportArtwork', () => exportMenu('layers'));
@@ -230,4 +275,115 @@ function multiPanel() {
     act('evenX', () => distribute('x'));
     act('evenY', () => distribute('y'));
   }
+}
+
+function wireMultiOpacity(input, editable) {
+  const opacity = new Set(editable.map(l => l.opacity ?? 100));
+  input.defaultValue = opacity.size === 1 ? [...opacity][0] : '';
+  input.min = 0;
+  input.max = 100;
+  input.disabled = !editable.length;
+  if (opacity.size > 1) input.placeholder = uxText('Mixed', 'Berbeza');
+  on(input.id, value => {
+    if (!value) {
+      input.value = input.defaultValue;
+      return;
+    }
+    const next = clamp(Number(value), 0, 100);
+    input.value = next;
+    if (editable.every(l => (l.opacity ?? 100) === next)) return;
+    changeLayer((_, scene) => {
+      for (const l of scene.layers)
+        if (selection.has(l.id) && !l.locked && (l.opacity ?? 100) !== next) l.opacity = next;
+    });
+  });
+}
+
+function sharedProperties(layers) {
+  const multi = layers.length > 1;
+  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  const mixed = tr('Mixed', 'Berbeza');
+  const text = (l) => ['text', 'button'].includes(l.kind);
+  const fields = [
+    ['fill', tr('Fill', 'Isian'), (l) => !['image', 'vector'].includes(l.kind)],
+    ['font', tr('Font', 'Fon'), text],
+    ['px', tr('Size (px)', 'Saiz (px)'), text, 12, 1600],
+    ['opacity', tr('Opacity (%)', 'Kelegapan (%)'), () => true, 0, 100],
+    ['radius', tr('Radius (px)', 'Jejari (px)'), (l) => ['rect', 'button'].includes(l.kind), 0, 4096],
+    ['stroke', tr('Stroke', 'Garis luar'), (l) => ['rect', 'button', 'ellipse'].includes(l.kind)],
+  ];
+  const grid = document.createElement('div');
+  grid.className = 'grid sharedProperties';
+  for (const [prop, title, accepts, min, max] of fields) {
+    if (!multi && !['radius', 'stroke'].includes(prop)) continue;
+    const targets = layers.filter((l) => !l.locked && accepts(l));
+    if (!targets.length && prop !== 'opacity') continue;
+    const paint = prop === 'fill' || prop === 'stroke';
+    const values = new Set(targets.map((l) => paint ? parsePaint(l[prop] || '') || '' : l[prop] ?? (prop === 'opacity' ? 100 :
+      prop === 'radius' ? (l.kind === 'button' ? l.h / 2 : 0) : '')));
+    const value = values.size === 1 ? [...values][0] : '';
+    const id = 'shared-' + prop;
+    const name = title + (targets.length < layers.length ? ' · ' + targets.length : '');
+    const chipId = id + 'Chip';
+    grid.insertAdjacentHTML('beforeend', paint ? color(chipId, name, value) : prop === 'font'
+      ? opts(id, name, [...(values.size > 1 ? [['', mixed]] : []), ...typefaces], value)
+      : field(id, name, value === '' ? '' : Number(value.toFixed(2)), 'number'));
+    const input = grid.querySelector('#' + (paint ? chipId + 'Hex' : id));
+    input.id = id;
+    input.disabled = !targets.length;
+    if (values.size > 1) input.setAttribute('aria-description', mixed);
+    if (paint) {
+      const chip = grid.querySelector('#' + chipId);
+      const none = 'linear-gradient(135deg, white 45%, #d23712 45% 55%, white 55%)';
+      const [a, b] = values;
+      const swatch = values.size > 1
+        ? `linear-gradient(135deg, ${a || 'transparent'} 50%, ${b || 'transparent'} 50%), ${none}`
+        : value || none;
+      chip.value = value;
+      chip.dataset.seed = a || b || '#000000';
+      let previous;
+      chip.style.setProperty('--paint', swatch);
+      chip.setAttribute('aria-description', values.size > 1 ? mixed : value || tr('None', 'Tiada'));
+      chip.oninput = () => {
+        const restore = chip.value === value;
+        input.value = (restore ? value : chip.value).toUpperCase();
+        chip.style.setProperty('--paint', restore ? swatch : chip.value);
+        const base = design();
+        const scene = restore ? base : { ...base, layers: base.layers.map((l) =>
+          selection.has(l.id) && !l.locked && accepts(l) ? { ...l, [prop]: chip.value } : l) };
+        updatePoster(scene, patchRender(previous || base, scene));
+        previous = restore ? null : scene;
+      };
+      chip.onchange = () => {
+        previous = null;
+        input.value = chip.value;
+        input.onchange();
+      };
+      input.placeholder = values.size > 1 ? mixed : tr('None', 'Tiada');
+      input.pattern = '#[0-9a-fA-F]{6}';
+      input.title = tr('Colour code, e.g. #1532DB', 'Kod warna, contohnya #1532DB');
+      input.required = prop === 'fill';
+    } else if (prop !== 'font') {
+      Object.assign(input, { min, max, step: 'any', placeholder: values.size > 1 ? mixed : '', required: true });
+    }
+    const apply = (next) => {
+      if (prop === 'opacity' && targets.every((l) => (l.opacity ?? 100) === next)) return;
+      changeLayer((_, scene) => {
+        for (const l of scene.layers) {
+          if (!selection.has(l.id) || l.locked || !accepts(l)) continue;
+          if (prop === 'font') setTypeface(l, next);
+          else if (prop === 'stroke' && !next) delete l.stroke;
+          else if (prop !== 'opacity' || (l.opacity ?? 100) !== next) l[prop] = next;
+        }
+      });
+    };
+    if (min !== undefined) inspectorNumber(input, apply);
+    else input.onchange = () => {
+      if (!input.reportValidity() || (prop === 'font' && !input.value)) return;
+      const focused = document.activeElement === input;
+      apply(input.value);
+      if (focused) $(id)?.focus({ preventScroll: true });
+    };
+  }
+  if (grid.children.length) $('panel').querySelector('.alignment').before(grid);
 }

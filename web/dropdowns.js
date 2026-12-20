@@ -16,6 +16,48 @@ function dropdownFace(font) {
   return dropdownFaces.get(font);
 }
 
+// While the Typeface menu is open, the selected text layer on the canvas
+// shows whichever face is highlighted. Only that layer's group is swapped in
+// the live SVG. Nothing reaches the document or history until a face is
+// chosen, and closing the menu puts the original outlines back.
+function liveFacePreview(select) {
+  if (select.id !== 'font' || selection.size !== 1) return null;
+  const original = layer();
+  if (!original || original.hidden || !['text', 'button'].includes(original.kind)) return null;
+  const node = $('poster').querySelector('[data-layer="' + CSS.escape(original.id) + '"]');
+  if (!node) return null;
+  const scene = design(),
+    drafts = new Map([[original.font, node]]),
+    template = document.createElement('template');
+  let shown = node;
+  function draft(font) {
+    if (!drafts.has(font)) {
+      const copy = { ...original };
+      setTypeface(copy, font);
+      try {
+        template.innerHTML = render({ ...scene, dither: undefined, layers: [copy] });
+        drafts.set(font, template.content.querySelector('[data-layer]') || node);
+      } catch {
+        drafts.set(font, node);
+      }
+    }
+    return drafts.get(font);
+  }
+  return {
+    show(font) {
+      // A redraw from elsewhere replaced the canvas: leave it alone.
+      if (!shown.isConnected) return;
+      const next = draft(font);
+      if (next === shown) return;
+      shown.replaceWith(next);
+      shown = next;
+    },
+    restore() {
+      this.show(original.font);
+    },
+  };
+}
+
 function optionPreview(select, option) {
   const { value } = option;
   if (select.id === 'iconfilter') {
@@ -58,6 +100,7 @@ function optionPreview(select, option) {
       symbols = {
         one: 'frame',
         layers: 'layers',
+        carousel: 'pages',
         visible: 'eye',
         six: 'box',
         boards: 'pages',
@@ -99,8 +142,9 @@ function setupDropdowns() {
   let current;
   function close(restore = false) {
     if (!current) return;
-    const { select, menu } = current;
+    const { select, menu, live } = current;
     current = null;
+    live?.restore();
     select.removeAttribute('aria-hidden');
     select.setAttribute('aria-expanded', 'false');
     select.removeAttribute('aria-activedescendant');
@@ -126,11 +170,13 @@ function setupDropdowns() {
       'aria-label',
       select.getAttribute('aria-label') || label?.firstChild?.textContent.trim() || 'Options',
     );
-    const choices = [];
+    const choices = [],
+      live = liveFacePreview(select);
     let group,
       active = -1,
       prefix = '',
-      lastKey = 0;
+      lastKey = 0,
+      pointer = null;
     for (const option of select.options) {
       const parent = option.closest('optgroup');
       if (option.hidden || parent?.hidden) continue;
@@ -163,9 +209,34 @@ function setupDropdowns() {
         row.setAttribute('aria-disabled', 'true');
       } else {
         if (option.selected) active = choices.length;
+        const index = choices.length;
         choices.push({ row, option });
         row.onclick = () => choose(option);
+        if (live)
+          row.onpointermove = (event) => {
+            if (event.pointerType === 'touch') return;
+            pointer = [event.clientX, event.clientY];
+            menu.classList.remove('keyboard');
+            if (index !== active) highlight(index, null);
+          };
       }
+    }
+    const chosen = active;
+    if (live) {
+      // A wheel scroll moves rows under a still pointer without a pointer
+      // event. Preview the row that arrives there.
+      menu.onscroll = () => {
+        if (!pointer || current?.menu !== menu) return;
+        const row = document.elementFromPoint(...pointer)?.closest('[role=option]');
+        const index = choices.findIndex((c) => c.row === row);
+        if (index >= 0 && index !== active) highlight(index, null);
+      };
+      // Leaving the list shows the current face again, like the font dialog.
+      menu.onpointerleave = (event) => {
+        if (event.pointerType === 'touch' || current?.menu !== menu) return;
+        pointer = null;
+        highlight(chosen, null);
+      };
     }
 
     function choose(option) {
@@ -194,11 +265,13 @@ function setupDropdowns() {
       row.classList.add('highlighted');
       select.setAttribute('aria-activedescendant', row.id);
       menu.setAttribute('aria-activedescendant', row.id);
-      row.scrollIntoView({ block });
+      if (block) row.scrollIntoView({ block });
+      live?.show(choices[active].option.value);
     }
 
     function navigate(event) {
       menu.classList.add('keyboard');
+      pointer = null;
       const key = event.key;
       if (key === 'Enter' || key === ' ') return choose(choices[active]?.option);
       if (key === 'Escape' || key === 'F4' || (event.altKey && key === 'ArrowUp'))
@@ -248,7 +321,7 @@ function setupDropdowns() {
     menu.style.left = clamp(rect.left, x + 8, right - width - 8) + 'px';
     if (above) menu.style.bottom = `calc(${innerHeight - fieldTop}px + var(--s))`;
     else menu.style.top = `calc(${rect.bottom}px + var(--s))`;
-    current = { select, menu, navigate };
+    current = { select, menu, navigate, live };
     select.setAttribute('aria-expanded', 'true');
     select.setAttribute('aria-controls', menu.id);
     menu.showPopover();
@@ -319,7 +392,7 @@ function setupDropdowns() {
   document.addEventListener(
     'scroll',
     (event) => {
-      if (current && event.target.contains(current.select)) close();
+      if (current && event.target.contains(current.select)) close(true);
     },
     true,
   );

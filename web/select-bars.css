@@ -1,0 +1,174 @@
+/* Canva-style selection bars: page background and text styling. */
+#holder.pageSelected {
+  outline: 2px solid var(--action);
+  outline-offset: 0;
+}
+#onObject.pageBar .pageTag {
+  font-size: var(--small);
+  font-weight: 640;
+  padding-inline: 8px 4px;
+  color: var(--muted, inherit);
+  white-space: nowrap;
+}
+#onObject.pageBar .objWord {
+  display: inline;
+}
+#onObject .pageSwatch i,
+#onObject .fmtColour i {
+  display: block;
+  border-radius: 50%;
+  background: var(--paint);
+  /* A ring in the bar's own text colour keeps dark paints visible on a dark bar. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 55%, transparent);
+}
+#onObject .pageSwatch i {
+  width: 18px;
+  height: 18px;
+}
+/* Text style group */
+#onObject .textFormat {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+#onObject.textBar #objEdit {
+  font-size: 0;
+  gap: 0;
+}
+#onObject.textBar #objFont {
+  display: none;
+}
+#onObject .fmtFont {
+  max-width: 150px;
+  gap: 4px;
+  padding-inline: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--rr) - 2px);
+  justify-content: space-between;
+}
+#onObject .fmtFont span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#onObject .fmtFont .icon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+#onObject .fmtSize {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--rr) - 2px);
+  margin-inline: 2px;
+}
+#onObject .fmtSize button {
+  min-width: 26px;
+  padding-inline: 4px;
+}
+#onObject .fmtSize input {
+  width: 44px;
+  min-height: 30px;
+  border: 0;
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  font-size: var(--small);
+  font-weight: 610;
+  background: transparent;
+  color: inherit;
+  -moz-appearance: textfield;
+}
+#onObject .fmtSize input::-webkit-inner-spin-button,
+#onObject .fmtSize input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#onObject .fmtSize input:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+#onObject .fmtColour {
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1;
+}
+#onObject .fmtColour b {
+  font-size: 15px;
+  font-weight: 750;
+}
+#onObject .fmtColour i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+#onObject .fmtFlag {
+  font-size: 15px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#onObject .fmtFlag b {
+  font-family: inherit;
+  font-weight: 800;
+}
+#onObject .fmtFlag[aria-pressed='true'],
+#onObject #fmtAlign:hover {
+  background: var(--soft);
+  color: var(--action);
+}
+/* Rotate below the box, as in Canva, so it never covers the line above. */
+.target .turn {
+  bottom: auto;
+  top: calc(100% + 12px);
+}
+/* The colour sheet as a popover under its button on wide screens. */
+#phonePaint.anchored {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: none;
+  padding: 0 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  box-shadow: var(--elevated);
+}
+#phonePaint.anchored .phoneSwatches {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+#phonePaint.anchored::backdrop {
+  background: transparent;
+}
+#phonePaint.anchored #phonePaintClose {
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 540px) {
+  #onObject .textFormat,
+  #onObject .fmtLine {
+    display: none;
+  }
+  #onObject.textBar #objFont {
+    display: flex;
+  }
+  #onObject.textBar #objEdit {
+    font-size: 0;
+  }
+  #onObject.pageBar .pageTag {
+    display: none;
+  }
+  #onObject.pageBar .objWord {
+    display: block;
+  }
+  #onObject .pageSwatch i {
+    width: 22px;
+    height: 22px;
+  }
+}
+/* The bar had to go below the object: the handle goes back above it. */
+#hit.turnAbove .target .turn {
+  top: auto;
+  bottom: calc(100% + 12px);
+}

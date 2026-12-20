@@ -88,6 +88,35 @@ const artworkPalettes = [
     deep: '#8C1732',
     light: '#FFF3D9',
   },
+  // Malaysian textiles and tiles: songket gold thread on maroon, Peranakan
+  // mint and nyonya pink, and indigo batik with soga brown.
+  {
+    name: 'Songket',
+    paper: '#F6CF6A',
+    ink: '#3B0A1D',
+    accent: '#AE1540',
+    spot: '#6E3A9E',
+    deep: '#860E33',
+    light: '#FFF5D8',
+  },
+  {
+    name: 'Peranakan',
+    paper: '#B8E6D6',
+    ink: '#13294D',
+    accent: '#DC4A83',
+    spot: '#F2B23C',
+    deep: '#1D5596',
+    light: '#FFF6E5',
+  },
+  {
+    name: 'Batik',
+    paper: '#F1DDBA',
+    ink: '#1D1838',
+    accent: '#3446A8',
+    spot: '#B4532A',
+    deep: '#2A3889',
+    light: '#FFF8EA',
+  },
 ];
 
 function recolourScene(scene, palette) {
@@ -104,10 +133,18 @@ function recolourScene(scene, palette) {
   const foreground = dark ? paper : ink;
   const editable = (l) => !l.locked && l.kind !== 'image' && l.kind !== 'vector';
   const fill = (l) => l.fill.toUpperCase();
-  const layers = scene.layers.filter(editable);
+  // Seller templates have a single native layout per slide. Keep their
+  // original paint identities so switching palettes never merges two inks
+  // permanently. Resolve by ID, independent of manual stacking and edits.
+  const slide = scene.slide ?? 0;
+  const seller = TEMPLATES.find(t => t.platform && t.id === scene.template &&
+    Number.isInteger(slide) && slide >= 0 && slide < t.slides);
+  const source = seller ? seller.build({ lang: scene.lang }, slide) : scene;
+  const reference = seller && new Map(source.layers.map(l => [l.id, l]));
+  const layers = source.layers.filter(editable);
   const text = layers.filter((l) => l.kind === 'text');
-  const oldBg = scene.bg.toUpperCase();
-  const oldAccent = scene.accent.toUpperCase();
+  const oldBg = source.bg.toUpperCase();
+  const oldAccent = source.accent.toUpperCase();
   // A shared paint stays shared. In particular the cutouts in Stereo Nights
   // and the reverse type in Stride Club need to follow the page background.
   const colours = new Map([[oldBg, bg]]);
@@ -134,13 +171,31 @@ function recolourScene(scene, palette) {
   // Native illustrations share the scene accent. Freeze it when even one
   // illustration is locked, since changing it would also repaint that layer.
   const lockedArt = scene.layers.some((l) => l.locked && l.kind === 'art');
-  return {
+  // A reversed panel can carry two light inks. Mapping the first string to
+  // foreground would collapse them into the panel when the stock changes.
+  let roles;
+  if (scene.stockRole) {
+    const reversed = scene.stockRole === 'ink' || scene.stockRole === 'accent';
+    const flip = reversed !== dark;
+    const shade = inspectionRatio(deep, paper) >= 4.5 ? deep : ink;
+    roles = {
+      paper: flip ? ink : paper,
+      ink: flip ? paper : ink,
+      spot: flip ? shade : light,
+      accent: flip ? light : shade,
+    };
+    roles[scene.stockRole] = bg;
+  }
+  const next = {
     ...scene,
     bg,
     accent: lockedArt ? scene.accent : displayAccent,
     layers: scene.layers.map((layer) => {
       if (!editable(layer)) return layer;
-      let paint = colours.get(fill(layer)) || layer.fill;
+      if (roles && Object.hasOwn(roles, layer.paletteRole)) return { ...layer, fill: roles[layer.paletteRole] };
+      const original = reference ? reference.get(layer.id) : layer;
+      if (!original || original.kind !== layer.kind) return layer;
+      let paint = colours.get(fill(original)) || original.fill;
       // The renderer uses fixed cream lettering and details for these layers.
       if (layer.kind === 'art' || layer.kind === 'button') {
         if (inspectionRatio(paint, '#FFF6DF') < 4.5) paint = buttonInk;
@@ -148,6 +203,21 @@ function recolourScene(scene, palette) {
       return { ...layer, fill: paint };
     }),
   };
+  // The same ink can appear both on the page and on an inset panel. Keep
+  // text legible on each flat background without touching custom artwork.
+  if (seller) {
+    for (const [i, layer] of next.layers.entries()) {
+      if (layer.kind !== 'text' || layer.hidden || layer.locked ||
+          reference.get(layer.id)?.kind !== 'text') continue;
+      const under = inspectionPaper(next.layers, i, bg);
+      if (!under) continue;
+      const passes = colour =>
+        inspectionRatio(colour, under, layer.opacity ?? 100) >= (layer.px < 24 ? 4.5 : 3);
+      if (!passes(layer.fill))
+        layer.fill = [ink, paper, deep, light, '#000000', '#FFFFFF'].find(passes) || layer.fill;
+    }
+  }
+  return next;
 }
 
 function showArtworkPalettes() {

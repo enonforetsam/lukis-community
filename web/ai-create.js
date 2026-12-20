@@ -66,7 +66,7 @@ function aiCreateDraft(args) {
       item.text = line(a.text, 240);
       item.font = choice(
         a.font === undefined ? 'sans' : a.font,
-        ['sans', 'poster', 'condensed', 'mono', 'serif'],
+        typefaces.map(([id]) => id),
         'typeface',
       );
       item.align = choice(

@@ -1,0 +1,203 @@
+{
+  "id": "my-words",
+  "name": "Malay lettering / Tulisan bahasa Melayu",
+  "category": "Malaysia",
+  "style": "Hand-drawn",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "huruf kata perkataan melayu bahasa malaysia words lettering script brush sign tanda tulisan tangan",
+  "items": [
+    {
+      "id": "my-words-jom",
+      "name": "Jom! / Let's go!",
+      "tags": "ajak mari invitation come join",
+      "w": 162,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 30C-1 52 28 44 24 27L23 6M9 8L30 5\"/></g></g><g transform=\"translate(33 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 18C2 15 -2 43 10 42C24 41 24 17 14 18\"/></g></g><g transform=\"translate(61 0)\"><g transform=\"rotate(2 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 18V41C6 16 21 5 20 41C23 15 37 5 36 41\"/></g></g><g transform=\"translate(108 0)\"><g transform=\"rotate(1 6 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5L5 29M4 41L4 42\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M142 17l7 -12M146 25l11 -5M146 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-sedap",
+      "name": "Sedap / Delicious",
+      "tags": "makan lazat enak tasty food",
+      "w": 170,
+      "h": 87,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 12C29 -2 2 5 5 17C7 25 30 21 26 34C23 45 3 45 2 36\"/></g></g><g transform=\"translate(35 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 32C33 28 17 6 7 23C-2 39 9 47 20 37\"/></g></g><g transform=\"translate(65 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C5 9 -4 44 10 42Q17 41 20 29M23 4L20 41\"/></g></g><g transform=\"translate(95 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(124 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 19L4 54M5 31C19 -1 34 42 5 41\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 76Q77 65 163 70Q77 72 9 83Z\"/>"
+    },
+    {
+      "id": "my-words-murah",
+      "name": "Murah / Affordable",
+      "tags": "harga murah cheap price sale diskaun",
+      "w": 177,
+      "h": 66,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 42L8 6L19 33L33 5L36 42\"/></g></g><g transform=\"translate(43 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g><g transform=\"translate(75 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41Q9 18 19 18\"/></g></g><g transform=\"translate(103 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(132 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 5L4 42Q9 17 17 18Q23 17 21 41\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 60Q80 52 167 56\"/>"
+    },
+    {
+      "id": "my-words-baru",
+      "name": "Baru / New",
+      "tags": "baharu new arrival stok fresh",
+      "w": 162,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 8L5 42M3 9C29 -5 37 14 11 23C37 14 37 43 6 42\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(65 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41Q9 18 19 18\"/></g></g><g transform=\"translate(93 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g></g><g transform=\"translate(138 7)\"><path fill=\"#F37525\" d=\"M10 0 12.8 7.2 20 10 12.8 12.8 10 20 7.2 12.8 0 10 7.2 7.2Z\"/><path fill=\"#D93B42\" d=\"M7 25 9.1 29.9 14 32 9.1 34.1 7 39 4.9 34.1 0 32 4.9 29.9Z\"/></g>"
+    },
+    {
+      "id": "my-words-laris",
+      "name": "Laris / Bestseller",
+      "tags": "popular hot selling jualan terlaris",
+      "w": 164,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 13 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6L4 42L25 39\"/></g></g><g transform=\"translate(31 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(60 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41Q9 18 19 18\"/></g></g><g transform=\"translate(88 0)\"><g transform=\"rotate(1 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20L4 41M6 5L6 7\"/></g></g><g transform=\"translate(102 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 21C11 12 -5 26 10 29S18 46 3 40\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M144 17l7 -12M148 25l11 -5M148 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-promosi",
+      "name": "Promosi / Promotion",
+      "tags": "sale tawaran diskaun discount",
+      "w": 223,
+      "h": 81,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 11L5 51M3 12C35 -8 34 36 6 33\"/></g></g><g transform=\"translate(34 0)\"><g transform=\"rotate(-3 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50Q9 22 19 22\"/></g></g><g transform=\"translate(62 0)\"><g transform=\"rotate(2 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 22C2 18 -2 52 10 51C24 50 24 21 14 22\"/></g></g><g transform=\"translate(90 0)\"><g transform=\"rotate(1 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 22V50C6 19 21 6 20 50C23 18 37 6 36 50\"/></g></g><g transform=\"translate(137 0)\"><g transform=\"rotate(0 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 22C2 18 -2 52 10 51C24 50 24 21 14 22\"/></g></g><g transform=\"translate(168 0)\"><g transform=\"rotate(-3 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 25C11 15 -5 31 10 35S18 56 3 48\"/></g></g><g transform=\"translate(193 0)\"><g transform=\"rotate(2 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L4 50M6 6L6 8\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 70Q103 59 216 64Q103 66 9 77Z\"/>"
+    },
+    {
+      "id": "my-words-terhad",
+      "name": "Terhad / Limited",
+      "tags": "stok terhad stock limit",
+      "w": 192,
+      "h": 75,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 10L30 6M16 10L14 51\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 39C33 34 17 7 7 28C-2 47 9 57 20 45\"/></g></g><g transform=\"translate(63 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50Q9 22 19 22\"/></g></g><g transform=\"translate(88 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6L4 51Q9 21 17 22Q23 21 21 50\"/></g></g><g transform=\"translate(117 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(146 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C5 11 -4 53 10 51Q17 50 20 35M23 5L20 50\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 69Q88 61 182 65\"/>"
+    },
+    {
+      "id": "my-words-percuma",
+      "name": "Percuma / Free",
+      "tags": "hadiah gift giveaway",
+      "w": 251,
+      "h": 78,
+      "body": "<g transform=\"translate(-2 0)\"><g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 14L5 65M3 16C35 -11 34 46 6 42\"/></g></g><g transform=\"translate(34 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 50C33 43 17 9 7 36C-2 60 9 73 20 57\"/></g></g><g transform=\"translate(61 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 29V64Q9 28 19 28\"/></g></g><g transform=\"translate(89 0)\"><g transform=\"rotate(1 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 34C9 11 -9 73 13 64L19 57\"/></g></g><g transform=\"translate(115 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 28C-2 85 17 68 21 28L20 64\"/></g></g><g transform=\"translate(147 0)\"><g transform=\"rotate(-3 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 28V64C6 25 21 8 20 64C23 23 37 8 36 64\"/></g></g><g transform=\"translate(191 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 33C7 14 -4 67 8 65Q15 67 20 43M21 28Q18 53 22 64\"/></g></g></g></g><g transform=\"translate(226 13)\"><path fill=\"#F37525\" d=\"M11 0 14.5 7.5 22 11 14.5 14.5 11 22 7.5 14.5 0 11 7.5 7.5Z\"/><path fill=\"#D93B42\" d=\"M9 29 11.8 35.2 18 38 11.8 40.8 9 47 6.2 40.8 0 38 6.2 35.2Z\"/></g>"
+    },
+    {
+      "id": "my-words-rangup",
+      "name": "Rangup / Crunchy",
+      "tags": "garing crispy snack snek",
+      "w": 226,
+      "h": 78,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 12L4 51M2 12C31 -7 36 30 7 30L28 50\"/></g></g><g transform=\"translate(35 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(64 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50C8 19 24 6 21 50\"/></g></g><g transform=\"translate(96 0)\"><g transform=\"rotate(1 13 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 25C9 7 -6 53 11 50Q21 47 22 23L20 56Q18 76 3 63\"/></g></g><g transform=\"translate(130 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 22C-2 67 17 53 21 22L20 50\"/></g></g><g transform=\"translate(159 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 23L4 65M5 38C19 -1 34 51 5 50\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M206 17l7 -12M210 25l11 -5M210 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-panas",
+      "name": "Panas / Hot",
+      "tags": "fresh baru masak makanan",
+      "w": 162,
+      "h": 72,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 9L5 42M3 10C35 -7 34 30 6 27\"/></g></g><g transform=\"translate(34 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(63 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41C8 16 24 5 21 41\"/></g></g><g transform=\"translate(92 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(121 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 21C11 12 -5 26 10 29S18 46 3 40\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 61Q73 50 155 55Q73 57 9 68Z\"/>"
+    },
+    {
+      "id": "my-words-pedas",
+      "name": "Pedas / Spicy",
+      "tags": "cili sambal chilli hot",
+      "w": 164,
+      "h": 66,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 9L5 42M3 10C35 -7 34 30 6 27\"/></g></g><g transform=\"translate(34 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 32C33 28 17 6 7 23C-2 39 9 47 20 37\"/></g></g><g transform=\"translate(64 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C5 9 -4 44 10 42Q17 41 20 29M23 4L20 41\"/></g></g><g transform=\"translate(94 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(123 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 21C11 12 -5 26 10 29S18 46 3 40\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 60Q74 52 154 56\"/>"
+    },
+    {
+      "id": "my-words-manis",
+      "name": "Manis / Sweet",
+      "tags": "dessert gula sugar pencuci mulut",
+      "w": 183,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 42L8 6L19 33L33 5L36 42\"/></g></g><g transform=\"translate(43 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(72 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41C8 16 24 5 21 41\"/></g></g><g transform=\"translate(104 0)\"><g transform=\"rotate(1 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20L4 41M6 5L6 7\"/></g></g><g transform=\"translate(118 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 21C11 12 -5 26 10 29S18 46 3 40\"/></g></g></g><g transform=\"translate(159 7)\"><path fill=\"#F37525\" d=\"M10 0 12.8 7.2 20 10 12.8 12.8 10 20 7.2 12.8 0 10 7.2 7.2Z\"/><path fill=\"#D93B42\" d=\"M7 25 9.1 29.9 14 32 9.1 34.1 7 39 4.9 34.1 0 32 4.9 29.9Z\"/></g>"
+    },
+    {
+      "id": "my-words-segar",
+      "name": "Segar / Fresh",
+      "tags": "buah sayur fruit produce pasar",
+      "w": 163,
+      "h": 87,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 12C29 -2 2 5 5 17C7 25 30 21 26 34C23 45 3 45 2 36\"/></g></g><g transform=\"translate(35 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 32C33 28 17 6 7 23C-2 39 9 47 20 37\"/></g></g><g transform=\"translate(62 0)\"><g transform=\"rotate(2 13 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 21C9 6 -6 44 11 41Q21 39 22 19L20 46Q18 63 3 52\"/></g></g><g transform=\"translate(93 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(122 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 19V41Q9 18 19 18\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 76Q73 65 156 70Q73 72 9 83Z\"/>"
+    },
+    {
+      "id": "my-words-padu",
+      "name": "Padu! / Awesome!",
+      "tags": "mantap hebat great best",
+      "w": 179,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 9L5 42M3 10C35 -7 34 30 6 27\"/></g></g><g transform=\"translate(34 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(63 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C5 9 -4 44 10 42Q17 41 20 29M23 4L20 41\"/></g></g><g transform=\"translate(93 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g><g transform=\"translate(125 0)\"><g transform=\"rotate(0 6 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5L5 29M4 41L4 42\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M159 17l7 -12M163 25l11 -5M163 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-lembut",
+      "name": "Lembut / Soft",
+      "tags": "fluffy gebu roti bread",
+      "w": 234,
+      "h": 62,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 13 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 7L4 51L25 47\"/></g></g><g transform=\"translate(31 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 39C33 34 17 7 7 28C-2 47 9 57 20 45\"/></g></g><g transform=\"translate(61 0)\"><g transform=\"rotate(2 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 22V50C6 19 21 6 20 50C23 18 37 6 36 50\"/></g></g><g transform=\"translate(108 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6L4 48M5 33C26 -1 29 53 6 50\"/></g></g><g transform=\"translate(137 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 22C-2 67 17 53 21 22L20 50\"/></g></g><g transform=\"translate(169 0)\"><g transform=\"rotate(-3 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 11Q3 63 17 47M0 27L20 24\"/></g></g></g><g transform=\"translate(210 7)\"><path fill=\"#F37525\" d=\"M10 0 12.8 7.2 20 10 12.8 12.8 10 20 7.2 12.8 0 10 7.2 7.2Z\"/><path fill=\"#D93B42\" d=\"M7 25 9.1 29.9 14 32 9.1 34.1 7 39 4.9 34.1 0 32 4.9 29.9Z\"/></g>"
+    },
+    {
+      "id": "my-words-buka",
+      "name": "Buka / Open",
+      "tags": "kedai waktu operasi shop hours",
+      "w": 141,
+      "h": 72,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 8L5 42M3 9C29 -5 37 14 11 23C37 14 37 43 6 42\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g><g transform=\"translate(65 0)\"><g transform=\"rotate(2 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 5L4 42M20 17L5 32M11 28L21 41\"/></g></g><g transform=\"translate(96 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 61Q62 50 134 55Q62 57 9 68Z\"/>"
+    },
+    {
+      "id": "my-words-tutup",
+      "name": "Tutup / Closed",
+      "tags": "kedai waktu rehat shop hours",
+      "w": 171,
+      "h": 81,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8L30 5M16 8L14 42\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g><g transform=\"translate(68 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 9Q3 52 17 39M0 22L20 20\"/></g></g><g transform=\"translate(96 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 18C-2 55 17 44 21 18L20 41\"/></g></g><g transform=\"translate(125 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 19L4 54M5 31C19 -1 34 42 5 41\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 75Q77 67 161 71\"/>"
+    },
+    {
+      "id": "my-words-tempah",
+      "name": "Tempah / Order",
+      "tags": "pesan sekarang order now book",
+      "w": 238,
+      "h": 78,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 10L30 6M16 10L14 51\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 39C33 34 17 7 7 28C-2 47 9 57 20 45\"/></g></g><g transform=\"translate(66 0)\"><g transform=\"rotate(2 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 22V50C6 19 21 6 20 50C23 18 37 6 36 50\"/></g></g><g transform=\"translate(113 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 23L4 65M5 38C19 -1 34 51 5 50\"/></g></g><g transform=\"translate(143 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(172 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6L4 51Q9 21 17 22Q23 21 21 50\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M218 17l7 -12M222 25l11 -5M222 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-beli",
+      "name": "Beli / Buy",
+      "tags": "shopping sekarang shop now",
+      "w": 109,
+      "h": 72,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 8L5 42M3 9C29 -5 37 14 11 23C37 14 37 43 6 42\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 32C33 28 17 6 7 23C-2 39 9 47 20 37\"/></g></g><g transform=\"translate(63 0)\"><g transform=\"rotate(2 5 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 5Q1 42 8 41\"/></g></g><g transform=\"translate(79 0)\"><g transform=\"rotate(1 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20L4 41M6 5L6 7\"/></g></g></g><path fill=\"#D93B42\" d=\"M6 61Q46 50 102 55Q46 57 9 68Z\"/>"
+    },
+    {
+      "id": "my-words-hantar",
+      "name": "Hantar / Deliver",
+      "tags": "penghantaran delivery courier kurier",
+      "w": 192,
+      "h": 75,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 7L4 51M27 6L25 51M5 31L26 28\"/></g></g><g transform=\"translate(36 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(65 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50C8 19 24 6 21 50\"/></g></g><g transform=\"translate(97 0)\"><g transform=\"rotate(1 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 11Q3 63 17 47M0 27L20 24\"/></g></g><g transform=\"translate(122 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(151 0)\"><g transform=\"rotate(-3 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50Q9 22 19 22\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 69Q88 61 182 65\"/>"
+    },
+    {
+      "id": "my-words-diskaun",
+      "name": "Diskaun / Discount",
+      "tags": "sale harga potongan promosi",
+      "w": 241,
+      "h": 62,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 16 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 12L5 51M2 12C37 -8 40 50 6 51\"/></g></g><g transform=\"translate(38 0)\"><g transform=\"rotate(-3 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L4 50M6 6L6 8\"/></g></g><g transform=\"translate(52 0)\"><g transform=\"rotate(2 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 25C11 15 -5 31 10 35S18 56 3 48\"/></g></g><g transform=\"translate(80 0)\"><g transform=\"rotate(1 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 6L4 51M20 21L5 39M11 34L21 50\"/></g></g><g transform=\"translate(111 0)\"><g transform=\"rotate(0 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(143 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 22C-2 67 17 53 21 22L20 50\"/></g></g><g transform=\"translate(172 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50C8 19 24 6 21 50\"/></g></g></g><g transform=\"translate(217 7)\"><path fill=\"#F37525\" d=\"M10 0 12.8 7.2 20 10 12.8 12.8 10 20 7.2 12.8 0 10 7.2 7.2Z\"/><path fill=\"#D93B42\" d=\"M7 25 9.1 29.9 14 32 9.1 34.1 7 39 4.9 34.1 0 32 4.9 29.9Z\"/></g>"
+    },
+    {
+      "id": "my-words-jimat",
+      "name": "Jimat / Save",
+      "tags": "savings penjimatan murah budget",
+      "w": 185,
+      "h": 53,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 14 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 30C-1 52 28 44 24 27L23 6M9 8L30 5\"/></g></g><g transform=\"translate(33 0)\"><g transform=\"rotate(-3 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20L4 41M6 5L6 7\"/></g></g><g transform=\"translate(50 0)\"><g transform=\"rotate(2 19 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 18V41C6 16 21 5 20 41C23 15 37 5 36 41\"/></g></g><g transform=\"translate(94 0)\"><g transform=\"rotate(1 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 21C7 9 -4 43 8 42Q15 43 20 28M21 18Q18 34 22 41\"/></g></g><g transform=\"translate(123 0)\"><g transform=\"rotate(0 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 9Q3 52 17 39M0 22L20 20\"/></g></g></g><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M165 17l7 -12M169 25l11 -5M169 33l10 3\"/>"
+    },
+    {
+      "id": "my-words-klasik",
+      "name": "Klasik / Classic",
+      "tags": "retro vintage tradisional",
+      "w": 169,
+      "h": 75,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 7L4 51M28 6L6 33M13 28L28 50\"/></g></g><g transform=\"translate(38 0)\"><g transform=\"rotate(-3 5 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6Q1 51 8 50\"/></g></g><g transform=\"translate(54 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(83 0)\"><g transform=\"rotate(1 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 25C11 15 -5 31 10 35S18 56 3 48\"/></g></g><g transform=\"translate(108 0)\"><g transform=\"rotate(0 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L4 50M6 6L6 8\"/></g></g><g transform=\"translate(125 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 6L4 51M20 21L5 39M11 34L21 50\"/></g></g></g><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 69Q76 61 159 65\"/>"
+    },
+    {
+      "id": "my-words-cantik",
+      "name": "Cantik / Beautiful",
+      "tags": "jelita indah lawa beauty",
+      "w": 209,
+      "h": 62,
+      "body": "<g transform=\"translate(16 4) skewX(-10)\"><g transform=\"translate(0 0)\"><g transform=\"rotate(0 15 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 17C25 -11 -4 18 6 44Q13 59 28 41\"/></g></g><g transform=\"translate(35 0)\"><g transform=\"rotate(-3 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 25C7 11 -4 52 8 51Q15 52 20 34M21 22Q18 41 22 50\"/></g></g><g transform=\"translate(64 0)\"><g transform=\"rotate(2 12 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 23V50C8 19 24 6 21 50\"/></g></g><g transform=\"translate(96 0)\"><g transform=\"rotate(1 10 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 11Q3 63 17 47M0 27L20 24\"/></g></g><g transform=\"translate(124 0)\"><g transform=\"rotate(0 4 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L4 50M6 6L6 8\"/></g></g><g transform=\"translate(141 0)\"><g transform=\"rotate(-3 11 30)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 6L4 51M20 21L5 39M11 34L21 50\"/></g></g></g><g transform=\"translate(185 7)\"><path fill=\"#F37525\" d=\"M10 0 12.8 7.2 20 10 12.8 12.8 10 20 7.2 12.8 0 10 7.2 7.2Z\"/><path fill=\"#D93B42\" d=\"M7 25 9.1 29.9 14 32 9.1 34.1 7 39 4.9 34.1 0 32 4.9 29.9Z\"/></g>"
+    }
+  ]
+}

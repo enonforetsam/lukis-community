@@ -58,7 +58,46 @@ const { spawnSync } = require('node:child_process');
       check(!/data-(sku|price|name|cta|lang|size)|<rect/.test(frame.svg), 'Extra layer content');
       const svg = await encodeFrame(frame, 'svg');
       check(new TextDecoder().decode(svg) === frame.svg, 'SVG encoding');
+      for (const kind of ['rect', 'button', 'ellipse']) {
+        const outlined = { ...shape, kind, text: 'Go', align: 'center', font: 'sans', px: 20, rotation: 0, stroke: '#123456' };
+        const asset = exportFrame(scene, outlined, true);
+        check(asset.width === 132 && asset.height === 68, kind + ' stroke bounds');
+        check(asset.svg.includes('viewBox="0 0 132 68"'), kind + ' stroke viewport');
+        check(asset.svg.includes('stroke="#123456" stroke-width="4"'), kind + ' SVG stroke');
+        const png = await encodeFrame(asset, 'png', 1);
+        const bitmap = await createImageBitmap(new Blob([png]));
+        check(bitmap.width === 132 && bitmap.height === 68, kind + ' PNG bounds');
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        bitmap.close();
+        for (let i = 0; i < 4; i++) {
+          for (const [x, y] of [[i, 34], [131 - i, 34], [66, i], [66, 67 - i]]) {
+            const [r, g, b, a] = ctx.getImageData(x, y, 1, 1).data;
+            check(
+              a > 220 && Math.abs(r - 18) < 32 && Math.abs(g - 52) < 12 && Math.abs(b - 86) < 16,
+              `${kind} stroke clipped at ${x},${y}: ${r},${g},${b},${a}`,
+            );
+          }
+        }
+        if (kind === 'rect') {
+          const diagonal = exportFrame(scene, { ...outlined, rotation: 45 }, true);
+          check(diagonal.width === 142 && diagonal.height === 142, 'Rotate padded rectangle');
+        }
+      }
       const pdfs = [];
+      for (const type of ['png', 'pdf']) {
+        const first = await encodeFrame(frame, type);
+        const expected = first.slice();
+        first.fill(0);
+        const repeat = await encodeFrame(frame, type);
+        const same = b => b.length === expected.length && b.every((v, i) => v === expected[i]);
+        check(same(repeat), type + ' bytes shared with caller');
+        structuredClone(repeat, { transfer: [repeat.buffer] });
+        check(same(await encodeFrame(frame, type)), type + ' transfer detached cache');
+        const changed = exportFrame(scene, { ...shape, fill: '#0000FF' }, true);
+        check(!same(await encodeFrame(changed, type)), type + ' stale after edit');
+        check(same(await encodeFrame(frame, type)), type + ' stale after restore');
+      }
       for (const [format, scale] of [
         ['png', 1],
         ['webp', 2],

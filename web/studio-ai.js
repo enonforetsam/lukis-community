@@ -18,7 +18,7 @@ function studioGuard() {
 
 async function studioItem(input, refine) {
   const checked = await studioProof(input.scene, { refine: !!refine });
-  return { ...input, ...checked, original: checked.fixes.length ? input.scene : undefined };
+  return { ...input, ...checked, taste: taste.check(checked.scene), original: checked.fixes.length ? input.scene : undefined };
 }
 
 function studioPlan(items, options) {

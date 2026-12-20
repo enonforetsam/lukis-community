@@ -64,7 +64,7 @@ header .project .icon,
 }
 kbd {
   font:
-    560 var(--micro) / 1.4 DM,
+    560 var(--micro) / 1.4 var(--ui-font, DM),
     system-ui,
     sans-serif;
   padding: 2px 5px;
@@ -273,24 +273,38 @@ input::placeholder {
 }
 #cats {
   display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
   align-items: center;
   justify-content: space-between;
   gap: 2px;
   padding: 0;
 }
 #cats button {
+  flex: none;
   padding: 0 6px;
   min-width: 0;
-  min-height: 28px;
+  min-height: 32px;
   font-size: 11.5px;
   letter-spacing: -0.014em;
   color: var(--muted);
   font-weight: 560;
   border-radius: 6px;
 }
+#cats button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
 #cats button.active {
   background: var(--ink);
   color: var(--paper);
+}
+@media (pointer: coarse) {
+  #cats button {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 #options {
   margin: 0 14px 12px;
@@ -317,6 +331,12 @@ input::placeholder {
   height: auto;
   border-radius: 6px;
   background: var(--cool);
+}
+#tiles .template img {
+  aspect-ratio: auto;
+}
+#tiles .wideTemplate {
+  grid-column: 1 / -1;
 }
 #tiles :is(.template, .photoCard) span {
   display: block;
@@ -393,7 +413,7 @@ input::placeholder {
     0 12px 36px #112b220d;
 }
 /* Keep the page edge visible when the artwork and workspace share a hue. */
-:root:is([data-theme="sorbet"],[data-theme="ember"],[data-theme="volt"]) #holder {
+:root:is([data-theme="sorbet"],[data-theme="ember"],[data-theme="volt"],[data-theme="billboard"]) #holder {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent),
     0 8px 24px -8px #1d061d42;
 }
@@ -963,11 +983,11 @@ dialog[open] {
 #pageFormats #formats:has(#singleFormat) {
   grid-template-columns: 1fr var(--tap);
 }
-#pageFormats #formats:has(#singleFormat) button {
+#pageFormats #formats :is(#singleFormat, #addAnother) {
   flex-direction: row;
   padding: 6px;
 }
-#pageFormats #formats:has(#singleFormat) svg {
+#pageFormats #formats :is(#singleFormat, #addAnother) svg {
   width: 18px;
   height: 18px;
 }

@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import base64
 import hashlib
 import subprocess
@@ -18,7 +18,9 @@ PUBLIC = OUT / "public"
 SOURCE = "Lukis-0.4-source.zip"
 EDITOR = "Lukis-0.4.html"
 # Keep working notes, QA captures, git history and deployment metadata out of downloads.
-sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.py", "fixtures/products.csv",
+sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.rs", "build.py", "fixtures/products.csv",
+           "tests/font-table-parity.rs", "tests/templates.cjs", "tests/template-export.cjs",
+           "docs/templates.md", "docs/social-templates.md", "docs/brand-once.md",
            "tools/serve-studio.mjs", "tests/ai-benchmark.cjs", "tests/ai-proof.cjs", "tests/directions.cjs", "tests/gallery.cjs",
            "tools/catalogue.py", "tests/catalogue.cjs", "tests/elements.cjs", "tools/icons.py", "tools/brand.cjs", "site/branding.py", "docs/MCP.md", "docs/studio.md", "docs/review.md",
            "fixtures/Stereo-Nights.lukis", "tests/components.cjs", "tests/precision.cjs",
@@ -49,8 +51,51 @@ connector_files.extend(['tools/connector/'+f for f in ['start.cjs','start.comman
 sources.extend(connector_files+['docs/director-web.md','tests/director-guest.cjs','tests/director-invite.mjs',
   'tests/director-engine.mjs','tests/director-ui.cjs','tests/director-codex.cjs','tests/director-image.cjs',
   'tests/director-claude.cjs','tests/director-edit.cjs','tests/director-server.cjs','tests/director-chat.cjs','tests/director-vector.cjs'])
+# build.py bundles the Mediabunny video muxer and its licence into the editor.
+sources.extend(['spikes/s3/vendor/mediabunny.min.mjs', 'spikes/s3/vendor/MEDIABUNNY-LICENSE-MPL-2.0.txt'])
 sources.extend(['site/brand-read.mjs','tests/brand-read.mjs','tests/mcp-director.mjs','tests/mcp-browser.cjs'])
-readme = Path('site/community.md').read_text()
+
+# The public repository repackages its own workflow on subsequent builds.
+PUBLIC_CI = '.github/workflows/verify.yml'
+CI_SOURCE = PUBLIC_CI
+
+
+def public_source(name, data):
+    """The bytes the public source ZIP carries for a tracked file, or None to leave it out."""
+    return data
+
+def source_entries():
+    """Public paths, contents and executable bits from tracked build inputs."""
+    files = subprocess.check_output(["git", "ls-files", "-z", "--", *sources, CI_SOURCE]).decode().split("\0")
+    if CI_SOURCE not in files:
+        raise SystemExit(f"Track {CI_SOURCE} before packaging")
+    for name in sorted(filter(bool, files), key=lambda path: PUBLIC_CI if path == CI_SOURCE else path):
+        path = Path(name)
+        if not path.is_file() or path.is_symlink() or path.resolve() != ROOT / name:
+            raise SystemExit(f"Unexpected source path {name}")
+        data = public_source(name, path.read_bytes())
+        if data is None:
+            continue
+        if name == CI_SOURCE:
+            yield PUBLIC_CI, data, False
+        else:
+            yield name, data, bool(path.stat().st_mode & 0o111)
+    for name, source in (("README.md", "site/community.md"), (".gitignore", "site/community.gitignore")):
+        if source not in files:
+            raise SystemExit(f"Track {source}")
+        yield name, Path(source).read_bytes(), False
+
+
+def write_source_archive(archive):
+    """Use one public archive for both the offline landing page and the hosted site."""
+    with ZipFile(archive, "w") as output:
+        for name, data, executable in source_entries():
+            # A fixed timestamp and explicit Unix modes keep the two builds reproducible.
+            info = ZipInfo("lukis/" + name)
+            info.create_system = 3
+            info.external_attr = (0o100755 if executable else 0o100644) << 16
+            output.writestr(info, data, compress_type=ZIP_DEFLATED)
+
 
 def main():
     # Use the same explicit public target as the Worker. Never inherit a developer's LUKIS_GITHUB.
@@ -66,20 +111,9 @@ def main():
     sys.path.insert(0, str(ROOT))
     from tools.cutout import package
     package(PUBLIC)
-    files = subprocess.check_output(["git", "ls-files", "-z", "--", *sources]).decode().split("\0")
     with TemporaryDirectory() as tmp:
         archive = Path(tmp) / SOURCE
-        with ZipFile(archive, "w", compression=ZIP_DEFLATED) as output:
-            for name in sorted(filter(bool,files)):
-                path = Path(name)
-                if not path.is_file() or path.is_symlink():
-                    raise SystemExit(f"Unexpected source path {name}")
-                output.write(path, "lukis/" + name)
-            output.writestr("lukis/README.md",readme)
-            # lukis-community mirrors this ZIP, so it carries the public .gitignore too.
-            if "site/community.gitignore" not in files:
-                raise SystemExit("Track site/community.gitignore")
-            output.write("site/community.gitignore", "lukis/.gitignore")
+        write_source_archive(archive)
         # Run in isolation to keep the private offline package intact.
         scratch = Path(tmp)/"out"
         scratch.mkdir()
@@ -91,10 +125,10 @@ def main():
                        env={**os.environ, "LUKIS_GITHUB": repo})
         page = (scratch/"index.html").read_text()
         (PUBLIC/SOURCE).write_bytes(archive.read_bytes())
-    with ZipFile(PUBLIC/CONNECTOR, "w", compression=ZIP_DEFLATED) as output:
+    with ZipFile(PUBLIC/SOURCE) as kit, ZipFile(PUBLIC/CONNECTOR, "w", compression=ZIP_DEFLATED) as output:
         for filename in connector_files:
             path=Path(filename)
-            if path.is_symlink() or not path.is_file() or filename not in files:
+            if path.is_symlink() or not path.is_file() or "lukis/" + filename not in kit.namelist():
                 raise SystemExit(f"Check connector source {filename}")
             name=filename.removeprefix('tools/connector/').replace('start.command','Start Lukis Connect.command')
             output.write(path, "Lukis Connect/"+name)

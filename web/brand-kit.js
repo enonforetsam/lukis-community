@@ -154,6 +154,7 @@ function validateKitItem(item, base) {
   }
 }
 function validateBrandKit(d) {
+  brandKit.validateProject(d);
   if (d.brandKit !== undefined) {
     if (!Array.isArray(d.brandKit) || d.brandKit.length > 128)
       throw Error('Keep up to 128 items in the Brand Kit.');
@@ -192,6 +193,9 @@ function validateBrandKit(d) {
 // A kit change owns one full checkpoint. Copy touched scenes first because
 // page-level history entries hold references to earlier layer arrays.
 function updateBrandKit(previous, entry, mode, targets) {
+  if (Object.values(doc.brandV2?.roles || {}).includes(entry.id) &&
+      mode !== 'unlink' && !(mode === 'save' && previous && sameValues(previous.value, entry.value)))
+    throw Error(brandWords('Use Brand roles to review this change.', 'Gunakan Peranan jenama untuk menyemak perubahan ini.'));
   const removing = mode === 'remove',
     unlink = mode === 'unlink';
   const valueChange = previous && !unlink && !sameValues(previous.value, entry.value);
@@ -256,8 +260,10 @@ function brandKitDialog(section = 'colour') {
         .map(([kind, title]) => `<button type="button" data-kit="${kind}">${title}</button>`)
         .join('')}
     </div>
+    <button id="bkRoles" type="button" class="border">${brandWords('Brand roles · Review and apply', 'Peranan jenama · Semak dan gunakan')}</button>
     <div id="bkPanel"><div id="bkLibrary"></div><div id="bkDetail"></div></div>`,
   );
+  $('bkRoles').onclick = () => brandKit.show();
   const tabs = $('bkTabs');
   tabs.onclick = (e) => {
     if (e.target.dataset.kit) open(e.target.dataset.kit);
@@ -575,6 +581,9 @@ function brandKitDialog(section = 'colour') {
       const item = ['remove', 'unlink'].includes(mode) ? existing : draft;
       try {
         read();
+        if (existing && Object.values(doc.brandV2?.roles || {}).includes(existing.id) &&
+            (mode === 'remove' || (mode !== 'unlink' && !sameValues(existing.value, item.value))))
+          throw Error(brandWords('This item has a brand role. Use Brand roles to review changes across designs.', 'Item ini mempunyai peranan jenama. Gunakan Peranan jenama untuk menyemak perubahan merentas reka bentuk.'));
         validateKitItem(item, original);
         if (creating && items.length >= 128)
           throw Error('Remove an item to keep the kit under 128 entries.');

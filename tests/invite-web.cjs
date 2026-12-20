@@ -50,6 +50,12 @@ const agent = async (p) => {
           quality: 90,
           mask: [p.locator('#chatPrompt,#guestCheck')],
         });
+      const connect = async () => {
+        if (mobile) {
+          await p.click('#project');
+          await p.click('#phConnect');
+        } else await p.click('#connectAI');
+      };
       const status = async (fn) => (await fn('status')).data.status;
       await p.goto(origin);
       await p.evaluate(() => document.fonts.ready);
@@ -96,7 +102,7 @@ const agent = async (p) => {
       assert.equal(await p.locator('.agentFrame').count(), 0);
       assert.equal((await a('idle')).data.activity, 'idle');
       assert.equal(await p.evaluate(() => serializeProject()), before);
-      await p.click('#connectAI');
+      await connect();
       await p.click('[data-invite="claude"]');
       await p.waitForSelector('#chatPrompt');
       const b = await agent(p);
@@ -123,7 +129,7 @@ const agent = async (p) => {
       });
       assert.equal(proposal.data.status, 'pending');
       assert.equal(await p.locator('.agentFrame').count(), 0);
-      await p.click('#connectAI');
+      await connect();
       await p.click('[data-guest=claude] [data-do=review]');
       await p.waitForSelector('#aiApply:enabled');
       await p.click('#aiDiscard');
@@ -154,14 +160,14 @@ const agent = async (p) => {
       assert.equal(await p.evaluate(() => doc.boards.length), 3);
       await p.waitForTimeout(370);
       await shot('added');
-      await p.click('#connectAI');
+      await connect();
       await shot('manage');
       await p.click('[data-guest=claude] [data-do=review]');
       await p.click('#addDraft');
       assert.equal(await p.evaluate(() => doc.boards.length), 4);
       await p.click('#undo');
       assert.equal(await p.evaluate(() => doc.boards.length), 3);
-      await p.click('#connectAI');
+      await connect();
       await p.click('[data-guest=codex] [data-do=share]');
       await p.click('#shareChatPage');
       assert((await a('read')).data.revision);

@@ -73,6 +73,19 @@ function gapPlan(moving, objects, axis, tolerance) {
   return { item, left, right, match };
 }
 
+function distanceMark(axis, start, gap, cross, equal = false) {
+  const x = axis === 'x', el = document.createElement('div');
+  el.className = 'gapMeasure ' + (x ? 'across' : 'down') + (equal ? ' equalGap' : '');
+  el.style.left = (x ? start : cross) / 10.8 + '%';
+  el.style.top = ((x ? cross : start) * 100) / SIZES[size] + '%';
+  el.style[x ? 'width' : 'height'] = (gap * 100) / (x ? 1080 : SIZES[size]) + '%';
+  const value = document.createElement('span');
+  value.textContent = Math.round(gap * 10) / 10 + ' px';
+  el.append(value);
+  $('guides').append(el);
+  return el;
+}
+
 function showDistances(axis, plan, shift) {
   const { item, left, right, match } = plan;
   const other = axis === 'x' ? 'y' : 'x';
@@ -80,19 +93,20 @@ function showDistances(axis, plan, shift) {
   item.end += shift[axis];
   item.near += shift[other];
   item.far += shift[other];
+  const desktop = desktopTools.matches;
+  let first;
   function mark(a, b, cross, equal) {
     const gap = b.start - a.end;
-    if (gap <= 0 || (!equal && (gap * cam.z < 9 || gap * cam.z > 128))) return;
-    const x = axis === 'x',
-      el = document.createElement('div');
-    el.className = 'gapMeasure ' + (x ? 'across' : 'down') + (equal ? ' equalGap' : '');
-    el.style.left = (x ? a.end : cross) / 10.8 + '%';
-    el.style.top = ((x ? cross : a.end) * 100) / SIZES[size] + '%';
-    el.style[x ? 'width' : 'height'] = (gap * 100) / (x ? 1080 : SIZES[size]) + '%';
-    const value = document.createElement('span');
-    value.textContent = Math.round(gap * 10) / 10 + ' px';
-    el.append(value);
-    $('guides').append(el);
+    if (gap <= 0 || (!equal && (gap * cam.z < 9 || (!desktop && gap * cam.z > 128)))) return;
+    const el = distanceMark(axis, a.end, gap, cross, equal);
+    if (!desktop) return;
+    // Reserve label space without a synchronous layout read on each pointer move.
+    const mid = a.end + gap / 2;
+    if (first && (mid - first.mid) * cam.z < (axis === 'x' ? 76 : 20)) {
+      const flip = axis === 'x' ? cross < first.cross : cross > first.cross;
+      (flip ? first.el : el).classList.add('oppositeGap');
+    }
+    first = { mid, cross, el };
   }
   if (match && Math.abs(match.delta - shift[axis]) < 0.001) {
     const { a, b, c } = match;
@@ -102,16 +116,94 @@ function showDistances(axis, plan, shift) {
     mark(a, b, (near + far) / 2, true);
     mark(b, c, (near + far) / 2, true);
   } else {
-    // Keep the canvas quiet. Show just the nearest neighbour on this axis.
     const before = left && (!right || item.start - left.end < right.start - item.end);
-    const adjacent = before ? left : right;
-    if (!adjacent) return;
-    const near = Math.max(item.near, adjacent.near),
-      far = Math.min(item.far, adjacent.far);
-    if (far <= near) return;
-    mark(before ? adjacent : item, before ? item : adjacent, (near + far) / 2, false);
+    if (left && (desktop || before)) adjacent(left, item);
+    if (right && (desktop || !before)) adjacent(item, right);
+  }
+  function adjacent(a, b) {
+    const near = Math.max(a.near, b.near), far = Math.min(a.far, b.far);
+    if (far > near) mark(a, b, (near + far) / 2, false);
   }
 }
+
+const desktopTools = matchMedia('(min-width: 900px)');
+desktopTools.addEventListener('change', () => {
+  if (tab === 'design' && selection.size) panel();
+});
+(() => {
+  let pointer, target, frame, focus;
+  function clear() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    focus?.removeAttribute('aria-description');
+    focus = null;
+    if (target) $('guides').querySelectorAll('.hoverMeasure').forEach((el) => el.remove());
+    target = null;
+  }
+  function measure(node) {
+    if ((!pointer && !node) || !desktopTools.matches || !selection.size || hitDrag || pull || cam.space ||
+        cam.mode === 'pan' || $('modal').open) return clear();
+    const other = node ? design().layers.find((l) => l.id === node.dataset.id && !selection.has(l.id))
+      : layersAt(pointer.clientX, pointer.clientY).find((l) => !selection.has(l.id));
+    if (other && other.id === target && focus === node && $('guides').querySelector('.hoverMeasure')) return;
+    clear();
+    if (!other) return;
+    const layers = design().layers.filter((l) => selection.has(l.id) && !l.hidden);
+    if (!layers.length) return;
+    target = other.id;
+    focus = node;
+    const distances = [];
+    const outline = document.createElement('div');
+    outline.className = 'hoverMeasure measureTarget';
+    position(outline, other);
+    $('guides').append(outline);
+    const [x, , right] = span(layers, 'x'), [y, , bottom] = span(layers, 'y');
+    for (const axis of ['x', 'y']) {
+      const a = gapAxis({ x, y, w: right - x, h: bottom - y }, axis);
+      const b = gapAxis(bounds(other), axis);
+      const near = Math.max(a.near, b.near), far = Math.min(a.far, b.far);
+      const cross = near <= far ? (near + far) / 2 : axis === 'x' ? clamp(b.near, a.near, a.far) : clamp(a.near, b.near, b.far);
+      const line = (p, q) => {
+        if (Math.abs(p - q) < 0.05) return;
+        const mark = distanceMark(axis, Math.min(p, q), Math.abs(p - q), cross);
+        mark.classList.add('hoverMeasure');
+        distances.push((axis === 'x' ? (lang === 'ms' ? 'Mendatar' : 'Horizontal') :
+          (lang === 'ms' ? 'Menegak' : 'Vertical')) + ': ' + mark.textContent);
+      };
+      if (a.end <= b.start) line(a.end, b.start);
+      else if (b.end <= a.start) line(b.end, a.start);
+      else if (near < far) {
+        line(a.start, b.start);
+        line(a.end, b.end);
+      }
+    }
+    const description = distances.join(', ') || (lang === 'ms' ? 'Tiada jarak' : 'No gap');
+    node?.setAttribute('aria-description', description);
+    outline.setAttribute('role', 'status');
+    outline.setAttribute('aria-label', label(other) + '. ' + description);
+  }
+  holder.addEventListener('pointermove', (e) => {
+    pointer = e.buttons || e.pointerType === 'touch' ? null : e;
+    if (!e.altKey || !pointer) return clear();
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      measure();
+    });
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Alt' && !e.repeat) measure(e.target.closest('#hit .target'));
+    else if (!e.repeat) clear();
+  });
+  window.addEventListener('keyup', (e) => { if (!e.altKey) clear(); });
+  function reset() {
+    pointer = null;
+    clear();
+  }
+  holder.addEventListener('pointerleave', reset);
+  holder.addEventListener('focusout', reset);
+  for (const event of ['pointerdown', 'pointercancel', 'blur', 'resize', 'wheel'])
+    window.addEventListener(event, reset, true);
+})();
 
 // Selected handles sit above the art. Traverse the real scene order, rotating
 // the pointer into each layer's local space instead of relying on DOM z-index.
@@ -119,18 +211,7 @@ function selectBehind(event) {
   const rect = holder.getBoundingClientRect();
   const x = ((event.clientX - rect.left) * 1080) / rect.width;
   const y = ((event.clientY - rect.top) * SIZES[size]) / rect.height;
-  const stack = design()
-    .layers.filter((l) => {
-      if (l.hidden || l.locked) return false;
-      const dx = x - l.x - l.w / 2,
-        dy = y - l.y - l.h / 2;
-      const a = ((l.rotation || 0) * Math.PI) / 180;
-      return (
-        Math.abs(dx * Math.cos(a) + dy * Math.sin(a)) <= l.w / 2 &&
-        Math.abs(dy * Math.cos(a) - dx * Math.sin(a)) <= l.h / 2
-      );
-    })
-    .reverse();
+  const stack = hitStack(design().layers, x, y);
   if (!stack.length) return;
   const current = Math.max(
     0,
@@ -140,10 +221,7 @@ function selectBehind(event) {
 }
 
 function fontAxis(font) {
-  if (font === 'poster' || font === 'condensed') return null;
-  if (font === 'serif') return [400, 900, 650];
-  if (font === 'mono') return [100, 800, 500];
-  return [100, 1000, 850];
+  return Object.hasOwn(faceAxes, font) ? faceAxes[font] : null;
 }
 function setTypeface(layer, font) {
   const axis = fontAxis(font);
@@ -349,21 +427,42 @@ function fontDialog() {
     showWeights();
     preview();
   }
+  const list = box.querySelector('.faceOptions');
+  let pointer = null,
+    hovered = null;
+  function hover(button) {
+    if (button === hovered) return;
+    hovered = button;
+    preview(button ? button.dataset.face : style.font);
+  }
   faces.forEach((button, i) => {
-    button.onpointerenter = (e) => {
-      if (e.pointerType === 'mouse') preview(button.dataset.face);
+    button.onpointermove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      pointer = [e.clientX, e.clientY];
+      hover(button);
     };
     button.onclick = () => choose(button);
     button.onkeydown = (e) => {
       const direction = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!direction) return;
       e.preventDefault();
+      pointer = hovered = null;
       const next = faces[(i + direction + faces.length) % faces.length];
       choose(next);
       next.focus();
     };
   });
-  box.querySelector('.faceOptions').onpointerleave = () => preview();
+  // The list scrolls. A wheel scroll moves faces under a still pointer, so
+  // preview the one that arrives there.
+  list.onscroll = () => {
+    if (!pointer) return;
+    const button = document.elementFromPoint(...pointer)?.closest('[data-face]');
+    if (button && list.contains(button)) hover(button);
+  };
+  list.onpointerleave = () => {
+    pointer = null;
+    hover(null);
+  };
   act('faceCancel', closeDialog);
   act('faceApply', () => {
     const draft = preview();
@@ -377,4 +476,7 @@ function fontDialog() {
   const current = faces.find((button) => button.dataset.face === style.font);
   choose(current);
   current.focus({ preventScroll: true });
+  // Centre the current face in the list without scrolling the dialog itself.
+  const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  list.scrollTop += offset - (list.clientHeight - current.offsetHeight) / 2;
 }

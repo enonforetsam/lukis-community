@@ -1,0 +1,99 @@
+/* Phone bottom-bar tools and sheets (see phone-bars.js). */
+#kindPop .kindClose {
+  display: none;
+}
+@media (max-width: 540px) {
+  /* Words set each button's width, so none is clipped; the bar scrolls instead. */
+  #phoneRail #onObject button {
+    flex: 1 0 auto;
+    padding-inline: 4px;
+  }
+  /* Icons take the colour dots' height, so every word sits on one line. */
+  #phoneRail button > .icon {
+    margin-block: 2.5px;
+  }
+  #phoneRail #onObject.moreRight {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  #phoneRail #onObject .kindDot i {
+    width: 22px;
+    height: 22px;
+    border: 1px solid white;
+    box-shadow: 0 0 0 1px #0006;
+  }
+  #kindPop {
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: min(64dvh, 100dvh - 150px);
+    border-radius: 18px 18px 0 0;
+    border-width: 1px 0 0;
+    padding: 26px 16px max(16px, env(safe-area-inset-bottom));
+  }
+  #kindPop::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  #kindPop .kindClose {
+    display: flex;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  #kindPop h3 {
+    margin: 4px 0 12px;
+    padding-right: 48px;
+    font-size: 15px;
+  }
+  .kindGrid.art button {
+    padding: 4px 2px 6px;
+    font-size: 11px;
+  }
+  .kindGrid.icons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-height: 36dvh;
+  }
+  .kindGrid.icons button {
+    height: 48px;
+  }
+  #kindIconFind {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .kindStyles button {
+    min-height: 44px;
+  }
+  .kindFade {
+    gap: 12px;
+  }
+  #kindFadeRange {
+    height: 44px;
+  }
+  #kindFadeValue {
+    width: 76px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  body:has(#kindPop:popover-open) #holder {
+    translate: 0 var(--paint-rise, 0px);
+    transition: none;
+  }
+  #phonePaint .phoneNone {
+    width: 100%;
+    height: 48px;
+    margin-top: 12px;
+  }
+}

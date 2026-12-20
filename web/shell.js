@@ -3,8 +3,8 @@ let foldCampaign = false;
 const palette = ['#FFD35C', '#FFBABA', '#9DE1CA', '#FFC08A', '#C8B7FF', '#A8D8F6'];
 function artboardOptions(s, p) {
   return (
-    '<section class="group pageControls"><div class="row"><h3>Format</h3><span class="sub">1080 × ' +
-    SIZES[size] +
+    '<section class="group pageControls"><div class="row"><h3>Format</h3><span class="sub">' +
+    (socialSizes[size] || [1080, SIZES[size]]).join(' × ') +
     ' px</span></div>' +
     '<div id="pageFormats"></div>' +
     button('smartResize', 'Smart resize', 'resizePage', 'border') +
@@ -70,18 +70,71 @@ function placeFormats() {
   const dest = narrow() ? $('mobileForms') : $('pageFormats') || $('desk');
   if ($('formats').parentElement !== dest) dest.append($('formats'));
 }
+function inspectorNumber(input, apply) {
+  const id = input.id, original = input.value;
+  const commit = (next) => {
+    if (!input.isConnected || input.value === original) return;
+    if (!input.reportValidity() || !Number.isFinite(input.valueAsNumber)) {
+      input.value = original;
+      return;
+    }
+    // Replacing the focused input fires blur synchronously during the redraw.
+    input.onblur = null;
+    apply(input.valueAsNumber);
+    // Applying a change rebuilds the inspector, including the destination of Tab.
+    if (next?.id && !next.isConnected) $(next.id)?.focus({ preventScroll: true });
+  };
+  input.onblur = (e) => commit(e.relatedTarget);
+  input.onkeydown = (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      commit(input);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      input.value = original;
+    } else if ((e.ctrlKey || e.metaKey) && input.value === original && ['z','y'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      const forward = e.shiftKey || e.key.toLowerCase() === 'y';
+      historyStep(...(forward ? [redo, undo] : [undo, redo]));
+      $(id)?.focus({ preventScroll: true });
+    }
+  };
+  return commit;
+}
+
 function decorateInspector() {
   const panel = $('panel');
-  const id = tab === 'layers' ? 'layers' : key() + '/' + selected + '/' + selection.size;
-  if (panel.dataset.view !== id) panel.scrollTop = 0;
-  panel.dataset.view = id;
   for (const el of panel.querySelectorAll('.colourChip')) {
     const hex = $(el.id + 'Hex');
     if (!hex) continue;
+    const warning = document.createElement('small');
+    warning.className = 'danger';
+    warning.id = hex.id + 'Error';
+    warning.setAttribute('role', 'alert');
+    warning.hidden = true;
+    hex.closest('.paintField').append(warning);
+    function validate() {
+      const invalid = !parsePaint(hex.value);
+      if (invalid === !warning.hidden) return !invalid;
+      warning.hidden = !invalid;
+      if (invalid) {
+        warning.textContent = uxText('Use a colour code like #FA0 or #FFAA00.', 'Gunakan kod warna seperti #FA0 atau #FFAA00.');
+        hex.setAttribute('aria-invalid', 'true');
+        hex.setAttribute('aria-describedby', warning.id);
+      } else {
+        warning.textContent = '';
+        hex.removeAttribute('aria-invalid');
+        hex.removeAttribute('aria-describedby');
+      }
+      return !invalid;
+    }
+    hex.oninput = () => { if (!warning.hidden) validate(); };
     hex.onchange = () => {
+      if (!validate()) return;
       const value = parsePaint(hex.value);
-      hex.value = (value || el.value).toUpperCase();
-      if (!value) return toast('Enter a 3 or 6 digit hex colour.');
+      hex.value = value.toUpperCase();
       if (value === el.value) return;
       el.value = value;
       el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -89,6 +142,7 @@ function decorateInspector() {
     // Preview on the artwork, then commit the final colour to history only once.
     el.oninput = () => {
       hex.value = el.value.toUpperCase();
+      validate();
       const scene = structuredClone(design());
       if (el.dataset.vectorColor) {
         const l = scene.layers.find((a) => a.id === selected);
@@ -96,6 +150,10 @@ function decorateInspector() {
       } else if (el.id === 'fill') {
         const l = scene.layers.find((a) => a.id === selected);
         if (l) l.fill = el.value;
+      } else if (el.dataset.boards) {
+        // Preview on the live page when it is one of the selected boards.
+        if (!boardPick.has(key())) return;
+        scene.bg = el.value;
       } else scene[el.id] = el.value;
       draw(scene);
     };
@@ -103,16 +161,27 @@ function decorateInspector() {
   panel.querySelectorAll('input').forEach((input) => {
     if (input.closest('#layerPanel')) return;
     input.onfocus = () => {
-      input.defaultValue = input.value;
+      if (!input.hasAttribute('aria-invalid')) input.defaultValue = input.value;
       input.select();
     };
+    if (input.onkeydown && input.type === 'number') return;
     input.onkeydown = (e) => {
+      if (e.isComposing) return;
       if (e.key === 'Enter') {
         e.preventDefault();
-        input.blur();
+        if (input.id.endsWith('Hex') && !parsePaint(input.value)) {
+          input.onchange();
+          input.select();
+          return;
+        }
+        if (input.closest('.gapHandle')) input.onchange();
+        else if (input.closest('.sharedProperties')) {
+          if (input.value !== input.defaultValue) input.onchange();
+        } else input.blur();
       } else if (e.key === 'Escape') {
         e.preventDefault();
         input.value = input.defaultValue;
+        if (input.hasAttribute('aria-invalid')) input.oninput();
         input.blur();
       }
     };
@@ -218,7 +287,7 @@ function lockCurrent() {
     selection.clear();
     selected = '';
   });
-  toast('Locked. Unlock from Layers.');
+  toast('Locked. Click it to find it again and unlock.');
 }
 function editCurrent() {
   const l = layer();
@@ -236,7 +305,11 @@ function editCurrent() {
 function showObjectActions() {
   const bar = $('onObject'),
     l = layer();
-  if (!l || l.hidden || l.locked || tab === 'layers') {
+  phoneTools(l);
+  if (pageIsSelected()) return showPageActions(bar);
+  bar.classList.remove('pageBar');
+  bar.removeAttribute('aria-label');
+  if (!l || l.hidden || l.locked || (tab === 'layers' && !matchMedia('(max-width: 540px)').matches)) {
     bar.hidden = true;
     bar.replaceChildren();
     closeBarColour();
@@ -283,8 +356,15 @@ function showObjectActions() {
   $('objMore').setAttribute('aria-expanded', 'false');
   act('objMore', toggleMoreMenu);
   act('objDone', () => pick());
-  barColourTool(bar, l, multi);
+  // The bar's colour tools come from select-bars.js and object-bars.js
+  // (one picker), so the older Colour chip in bar-colour.js is not added here.
   wordActions(bar, l, multi);
+  textBarTools(bar, l, multi);
+  if (!multi && l.kind === 'image') {
+    bar.insertAdjacentHTML('afterbegin', toolButton('objReplace', 'upload', phoneWord('Replace', 'Ganti')));
+    $('objReplace').insertAdjacentHTML('beforeend', `<span class="objWord">${phoneWord('Replace', 'Ganti')}</span>`);
+    act('objReplace', () => $('replaceImage').click());
+  }
   positionActions();
   // On phones the tools strip stands in for this bar (web/phone-tools.js).
   toolStripSync();
@@ -302,7 +382,6 @@ function wordActions(bar, l, multi) {
   const words = {
     objEdit: edit,
     objFont: 'Fonts',
-    objColour: 'Colour',
     objLayout: 'Layout',
     objComponent: 'Components',
     objKit: 'Brand kit',
@@ -317,7 +396,9 @@ function wordActions(bar, l, multi) {
     if (!b) continue;
     const span = document.createElement('span');
     span.className = 'objWord';
-    span.textContent = word;
+    const ms = {objEdit: multi ? 'Pilihan' : l.kind === 'image' ? 'Imej' : edit === 'Edit text' ? 'Teks' : 'Sunting',
+      objFont: 'Fon', objLayout: 'Susun', objCopy: 'Salin', objDelete: 'Padam', objMore: 'Lagi'};
+    span.textContent = phoneWord(word, ms[id] || word);
     b.append(span);
   }
 }
@@ -327,10 +408,11 @@ function positionActions() {
 }
 function placeActions() {
   const bar = $('onObject');
+  if (pageIsSelected()) return positionPageBar();
   if (
     !bar.firstChild ||
     !selected ||
-    tab === 'layers' ||
+    (tab === 'layers' && !matchMedia('(max-width: 540px)').matches) ||
     cam.mode !== 'select' ||
     cam.space ||
     cam.z < 0.14 ||
@@ -357,10 +439,41 @@ function placeActions() {
   bar.hidden = false;
   const toolbar = $('canvasBar');
   const firstRow = toolbar.offsetTop < r.height / 2 ? toolbar.offsetTop + toolbar.offsetHeight + 8 : 12;
-  let y = top - bar.offsetHeight - 49;
-  if (y < firstRow) y = bottom + 16;
-  if (y + bar.offsetHeight > r.height - 82) y = firstRow;
-  bar.style.left = clamp((left + right - bar.offsetWidth) / 2, 6, r.width - bar.offsetWidth - 6) + 'px';
+  const width = bar.offsetWidth, height = bar.offsetHeight;
+  let x = clamp((left + right - width) / 2, 6, r.width - width - 6);
+  const above = top - height - 14, below = bottom + 44;
+  const lastRow = r.height - 82 - height;
+  let y = above >= firstRow ? above : below;
+  if (y > lastRow) y = firstRow;
+  const board = $('holder').getBoundingClientRect();
+  const dx = board.left - r.left, dy = board.top - r.top;
+  const coversCopy = (row) => design().layers.some((l) =>
+    !l.hidden && (l.kind === 'text' || l.kind === 'button') && !selection.has(l.id) &&
+    dx + l.x * cam.z < x + width && dx + (l.x + l.w) * cam.z > x &&
+    dy + l.y * cam.z < row + height && dy + (l.y + l.h) * cam.z > row);
+  // A centred illustration often has a headline immediately above it.
+  if (y === above && below <= lastRow && coversCopy(above) && !coversCopy(below)) y = below;
+  if (!matchMedia('(max-width: 540px)').matches) {
+    const caption = $('caption').getBoundingClientRect();
+    const above = caption.top - r.top - height - 8;
+    const below = caption.bottom - r.top + 8;
+    if (caption.height && y > above && y < below) {
+      if (above >= firstRow) y = above;
+      else if (below + height + 8 <= top) y = below;
+      else if (bottom + 16 >= below && bottom + 16 <= lastRow) y = bottom + 16;
+      else y = below;
+      y = clamp(y, firstRow, Math.max(firstRow, lastRow));
+    }
+  }
+  // Still over copy, the selection or its rotate handle below it: use the
+  // free gap in the top tool row instead, like Canva's context bar.
+  const overSelection = y < bottom + 40 && y + height > top && x < right && x + width > left;
+  if (!matchMedia('(max-width: 540px)').matches && (coversCopy(y) || overSelection)) {
+    const spot = toolRowSpot((left + right) / 2, width, height);
+    if (spot) ({ x, y } = spot);
+  }
+  $('hit').classList.toggle('turnAbove', !matchMedia('(max-width: 540px)').matches && y >= bottom);
+  bar.style.left = x + 'px';
   bar.style.top = y + 'px';
 }
 function openSection(id) {
@@ -372,7 +485,7 @@ function hideViews(restoreFocus = false) {
   if ($('viewMenu').hidden) return;
   $('viewMenu').hidden = true;
   $('zoomMenu').setAttribute('aria-expanded', 'false');
-  if (restoreFocus) $('zoomMenu').focus({ preventScroll: true });
+  if (restoreFocus) ($('zoomMenu').offsetWidth ? $('zoomMenu') : $('project')).focus({ preventScroll: true });
 }
 function showViews() {
   const menu = $('viewMenu');
@@ -541,6 +654,8 @@ function setupShell() {
     if ($('modal').open) return;
     $('dialogBody').replaceChildren();
     $('modal').onkeydown = null;
+    $('modal').lang = 'en';
+    $('close').setAttribute('aria-label', 'Close');
   });
 }
 let tipTimer;
@@ -588,3 +703,58 @@ function keepInView() {
   }
   view.style.setProperty('--rise', Math.round(shift) + 'px');
 }
+
+// Only claim a gesture on the non-interactive header. In particular, a list
+// reaching its scroll limit mid-drag must never turn into a dismissal.
+document.addEventListener('touchstart', (start) => {
+  if (!narrow() || start.touches.length !== 1) return;
+  const target = start.target;
+  if (target.closest('button, input, select, textarea, label, a, [contenteditable], [role^="menuitem"], [role="slider"]')) return;
+  const selector = 'main.left #left, main.right #right, #quickSheet.on, .ctxMenu.sheet:popover-open, ' +
+    '#modal[open], #colourPicker[open], #phonePaint[open]';
+  const sheet = target.closest(selector);
+  const sticky = target.closest('#quickSheet .qHead, #phonePaint .dialogHead');
+  const scrolling = () => !sticky && sheet.scrollTop > 0;
+  if (!sheet || scrolling()) return;
+  const origin = start.touches[0];
+  const rect = sheet.getBoundingClientRect();
+  const y = origin.clientY - rect.top;
+  // A native dialog also receives touches on its backdrop.
+  if (origin.clientX < rect.left || origin.clientX > rect.right || y < 0 || y > rect.height) return;
+  if (!target.closest('#left .sideHead, #right > .tabs, #quickSheet .qHead, dialog > .dialogHead, .pickHead') &&
+      !(y <= 44 && target === sheet)) return;
+
+  const events = new AbortController();
+  const options = { signal: events.signal, passive: false };
+  const cancel = () => events.abort();
+  let dragging = false;
+  document.addEventListener('touchstart', cancel, options);
+  document.addEventListener('touchcancel', cancel, options);
+  window.addEventListener('blur', cancel, options);
+  document.addEventListener('touchmove', (e) => {
+    const point = e.touches[0];
+    const dx = Math.abs(point.clientX - origin.clientX), dy = point.clientY - origin.clientY;
+    if (!dragging && Math.max(dx, Math.abs(dy)) < 6) return;
+    if (!e.cancelable || dy <= dx * 1.5 || scrolling()) return cancel();
+    e.preventDefault();
+    dragging = true;
+  }, options);
+  document.addEventListener('touchend', (e) => {
+    cancel();
+    if (!dragging || e.touches.length) return;
+    if (e.cancelable) e.preventDefault(); // Don't click through to the newly exposed sheet.
+    const end = e.changedTouches[0];
+    const dy = end.clientY - origin.clientY;
+    if (dy < 72 || dy < 1.5 * Math.abs(end.clientX - origin.clientX) || !narrow() ||
+        scrolling() || target.closest(selector) !== sheet || !sheet.isConnected) return;
+    switch (sheet.id) {
+      case 'left':
+      case 'right': side(); break;
+      case 'quickSheet': closeQuickEdit(); break;
+      case 'modal': closeDialog(); break;
+      case 'colourPicker': $('pickCancel').click(); break;
+      case 'phonePaint': sheet.close(); break;
+      default: closeCanvasMenu(true);
+    }
+  }, options);
+}, { passive: true });

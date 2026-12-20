@@ -37,7 +37,7 @@
 #paletteChoices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
   gap: var(--s);
 }
 #paletteChoices label {
@@ -92,7 +92,7 @@
     gap: var(--m);
   }
   #palettePreview {
-    --preview-height: clamp(120px, min(34dvh, 92dvh - 430px), 300px);
+    --preview-height: clamp(120px, min(34dvh, 92dvh - 505px), 300px);
     height: var(--preview-height);
   }
   #palettePreview img {

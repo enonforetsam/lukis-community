@@ -74,6 +74,9 @@ function centerBoard() {
 }
 function fit() {
   indexBoards();
+  fitIndexedBoards();
+}
+function fitIndexedBoards() {
   if (cam.auto || cam.id !== key()) centerBoard();
   else camera();
 }
@@ -170,6 +173,7 @@ function refreshPagePreviews() {
 // Call before the next index/paint pass. Preserve unrelated loaded images
 // and button identities. Dropping stale nodes also invalidates queued loads.
 function invalidateBoards(ids) {
+  taste.invalidate();
   for (const id of typeof ids === 'string' ? [ids] : ids) {
     if (section === 'pages') dirtyPages.add(id);
     const item = pasteboard.get(id);
@@ -184,6 +188,7 @@ function invalidateBoards(ids) {
     pagePreviewFrame = requestAnimationFrame(refreshPagePreviews);
 }
 function invalidate() {
+  taste.invalidate();
   thumbCache.clear();
   cancelAnimationFrame(pagePreviewFrame);
   pagePreviewFrame = 0;
@@ -231,7 +236,9 @@ function camera() {
     'px ' +
     ((viewportH / 2 - cam.y * cam.z) % step) +
     'px';
-  $('fit').textContent = (cam.z < 0.1 ? (cam.z * 100).toFixed(1) : Math.round(cam.z * 100)) + '%';
+  const percent = (cam.z < 0.1 ? (cam.z * 100).toFixed(1) : Math.round(cam.z * 100)) + '%';
+  if ($('fit').firstChild?.nodeType === Node.TEXT_NODE) $('fit').firstChild.data = percent;
+  else $('fit').textContent = percent;
   $('fit').setAttribute('aria-label', 'Fit active artboard · ' + $('fit').textContent);
   view.classList.toggle('far', cam.z < 0.14);
   const name = boardTitle(b);
@@ -239,16 +246,24 @@ function camera() {
   if (cap.dataset.key !== name) {
     cap.dataset.key = name;
     cap.innerHTML =
-      '<button id="boardtitle" title="Drag to move this artboard">' +
+      '<button id="boardtitle" title="Click to select this artboard. Drag to move it.">' +
       icon('frame') +
       '<span class="ellipsis">' +
       esc(name) +
-      '</span></button><button id="addPage" title="Add artboard" aria-label="Add artboard">' +
+      '</span></button><button id="makeSite"></button><button id="addPage" title="Add artboard" aria-label="Add artboard">' +
       icon('plus') +
       '</button>';
     $('boardtitle').onpointerdown = moveBoard;
+    act('makeSite', () => {
+      editorModes.loadSite();
+      siteFromPoster();
+    });
     act('addPage', () => newBoardDialog());
   }
+  const makeSite = $('makeSite');
+  makeSite.title = lang === 'ms' ? 'Bina laman web daripada poster ini' : 'Make a website from this poster';
+  makeSite.setAttribute('aria-label',makeSite.title);
+  makeSite.textContent = lang === 'ms' ? 'Bina laman' : 'Make site';
   cap.hidden = cam.z < 0.14;
   positionActions();
   // At overview scale, keep artboard images stationary within a single moving layer.
@@ -284,8 +299,13 @@ function camera() {
       el.setAttribute('aria-label', boardTitle(tile) + ' ' + tile.size);
       el.title = boardTitle(tile) + ' · ' + tile.size;
       el.innerHTML = '<span class="ellipsis">' + esc(boardTitle(tile)) + '</span><img alt="">';
-      el.onclick = () => {
-        if (!cam.space && cam.mode !== 'pan') go(tile.id, true);
+      // A mouse click selects the board and a drag moves it (see boards.js).
+      // Touch taps and the keyboard open it, as before.
+      el.onpointerdown = (ev) => tilePress(ev, tile.id);
+      el.onclick = (ev) => {
+        if (cam.space || cam.mode === 'pan') return;
+        if (ev.detail && ev.pointerType !== 'touch' && matchMedia('(pointer: fine)').matches) return;
+        go(tile.id, true);
       };
       el.style.backgroundColor = doc.scenes[tile.id]?.bg || '#ffffff';
       sheet.append(el);
@@ -322,6 +342,7 @@ function camera() {
     }
   }
   if (guestFrames.size) syncGuestFrames(viewportW, viewportH);
+  markBoards();
   cameraQueue = queue.sort((a, b) => b.distance - a.distance);
   if (!cameraFrame && queue.length) cameraFrame = requestAnimationFrame(loadNearby);
 }
@@ -333,6 +354,8 @@ function go(id, focus = true) {
   size = b.size;
   selected = '';
   selection.clear();
+  boardPick.clear();
+  peekId = '';
   tab = 'design';
   side();
   tool('select');
@@ -340,30 +363,246 @@ function go(id, focus = true) {
   else cam.id = id;
   paint();
 }
+$('phonePagesOpen').onclick = () => openPhonePages();
+// options.select reopens the sheet choosing pages, with these pages ticked.
+function openPhonePages(options = {}) {
+  const word = phoneWord, count = doc.boards?.length || 0;
+  // Choosing pages to delete: a tap ticks a page. A campaign page ticks its
+  // whole product, the 6 designs that are deleted together.
+  let picking = Array.isArray(options.select) ? new Set(options.select.filter((id) => boardMap.has(id))) : null;
+  const formats = {
+    portrait: word('Portrait', 'Potret'), square: word('Square', 'Segi empat sama'), story: word('Story', 'Cerita'),
+    product: word('Product', 'Produk'), cover: word('Cover', 'Muka depan'), event: word('Event', 'Acara'),
+    post: word('Post', 'Siaran'), banner: word('Banner', 'Sepanduk'), header: word('Header', 'Pengepala'),
+  };
+  side();
+  dialog(word('Pages', 'Halaman') + ' · ' + boardMap.size,
+    `<div id="phonePages">
+      <div id="phonePageStrip" aria-describedby="phonePageHint"></div>
+      <div id="phonePageHint" role="status">${count > 1 ? `<div id="phonePageMove">
+        <span>${word('Hold and drag to reorder.', 'Tekan lama dan seret untuk menyusun.')}</span>
+        <span>${word('Use Alt + ← → to reorder.', 'Guna Alt + ← → untuk menyusun.')}</span>
+      </div>` : ''}${boardMap.size > count ? word('Campaign order is fixed.', 'Susunan kempen tetap.') : ''}</div>
+      <div id="phonePagePickHint" role="status" hidden></div>
+      <div class="phonePageActions" id="phonePageTools">${button('phonePageAdd', word('Add page', 'Tambah halaman'), 'plus', 'primary')}
+      ${button('phonePageCopy', word('Duplicate', 'Gandakan'), 'copy')}
+      ${button('phonePageSelect', word('Select', 'Pilih'), 'layerSelect')}</div>
+      <div class="phonePageActions" id="phonePagePick" hidden>${button('phonePageDrop', '<span></span>', 'trash', 'danger border')}
+      ${button('phonePagePickDone', word('Cancel', 'Batal'), 'close')}</div>
+    </div>`);
+  const strip = $('phonePageStrip'), modal = $('modal');
+  const moveHint = $('phonePageMove'), instructions = moveHint?.innerHTML;
+  strip.addEventListener('focusin', e => {
+    if (e.target.matches('[aria-keyshortcuts]:focus-visible') && moveHint.querySelector('bdi')) {
+      moveHint.innerHTML = instructions;
+    }
+  });
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected || !modal.open) continue;
+      const b = boardMap.get(target.dataset.key);
+      if (b) target.src = mini(b);
+      observer.unobserve(target);
+    }
+  }, { root: strip, rootMargin: '0px 100px' });
+  function populate(focusId) {
+    observer.disconnect();
+    const pages = [...boardMap.values()].sort((a, b) => Number(!!b.p.independent) - Number(!!a.p.independent));
+    strip.innerHTML = pages.map((b, i) =>
+      `<button type="button" class="phonePage" data-key="${esc(b.id)}" data-index="${i}"
+        ${b.id === key() ? 'aria-current="page"' : ''}
+        ${picking ? `aria-pressed="${picking.has(b.id)}"` : ''}
+        ${!picking && i < count && count > 1 ? 'aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"' : ''}>
+        <img alt="" draggable="false" data-key="${esc(b.id)}">
+        <span class="ellipsis">${esc(boardTitle(b))}</span><small>${i + 1} · ${esc(Object.hasOwn(formats, b.size) ? formats[b.size] : b.size || word('Custom', 'Tersuai'))}</small>
+      </button>`).join('');
+    const active = strip.children[pages.findIndex(b => b.id === focusId)] || strip.firstElementChild;
+    active.focus({ preventScroll: true });
+    active.scrollIntoView({ inline: 'center', block: 'nearest' });
+    strip.querySelectorAll('img').forEach(img => observer.observe(img));
+    pickState();
+  }
+  // The hint and the bottom row follow the mode: reorder and add, or delete.
+  function pickState() {
+    $('phonePages').classList.toggle('picking', !!picking);
+    $('phonePageTools').hidden = $('phonePageHint').hidden = !!picking;
+    $('phonePagePick').hidden = $('phonePagePickHint').hidden = !picking;
+    if (!picking) return;
+    const n = picking.size, drop = $('phonePageDrop');
+    $('phonePagePickHint').textContent = n
+      ? word(n === 1 ? '1 page selected.' : n + ' pages selected.', n + ' halaman dipilih.')
+      : word('Tap pages to select them.', 'Ketik halaman untuk memilihnya.');
+    drop.disabled = !n;
+    drop.querySelector('span').textContent = n
+      ? word(n === 1 ? 'Delete 1 page' : 'Delete ' + n + ' pages', 'Padam ' + n + ' halaman')
+      : word('Delete', 'Padam');
+  }
+  function tick(card) {
+    const id = card.dataset.key, set = campaignSet(id), on = !picking.has(id);
+    for (const page of set) {
+      if (on) picking.add(page);
+      else picking.delete(page);
+    }
+    for (const page of strip.children)
+      if (set.includes(page.dataset.key)) page.setAttribute('aria-pressed', String(on));
+    pickState();
+  }
+  function choosePages(ids) {
+    picking = ids ? new Set(ids) : null;
+    populate(document.activeElement?.closest?.('.phonePage')?.dataset.key || key());
+  }
+  function move(from, to) {
+    if (from === to || from >= count || to < 0 || to >= count) return;
+    const id = strip.children[from].dataset.key;
+    edit(() => {
+      doc.boards.splice(to, 0, doc.boards.splice(from, 1)[0]);
+    });
+    if (!strip.isConnected) return;
+    populate(id);
+    const title = boardTitle(boardMap.get(id));
+    moveHint.innerHTML = `<bdi class="ellipsis">${esc(title)}</bdi> ${word('moved to position', 'dialih ke kedudukan')} ${to + 1}.`;
+  }
+  let drag, held = false;
+  function reset() {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    cancelAnimationFrame(drag.frame);
+    drag.card.classList.remove('held');
+    strip.children[drag.to].classList.remove('drop');
+    drag = null;
+  }
+  function track() {
+    if (!drag.moved) return;
+    const rect = strip.getBoundingClientRect();
+    const { x, card, from } = drag;
+    const edge = x < rect.left + 28 ? -1 : x > rect.right - 28 ? 1 : 0;
+    if (edge && (edge < 0 || drag.to < count - 1)) strip.scrollLeft += edge * 6;
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    strip.children[drag.to].classList.remove('drop');
+    drag.to = clamp(from + Math.round((x - card.getBoundingClientRect().left - card.offsetWidth / 2) / step), 0, count - 1);
+    strip.children[drag.to].classList.add('drop');
+    drag.frame = requestAnimationFrame(track);
+  }
+  strip.onpointerdown = e => {
+    if (!e.isPrimary) return;
+    reset();
+    held = false;
+    const card = e.target.closest('.phonePage');
+    if (!card || e.button !== 0 || count < 2 || picking) return;
+    const from = Number(card.dataset.index);
+    if (from >= count) return;
+    card.setPointerCapture(e.pointerId);
+    drag = { card, from, to: from, x: e.clientX, y: e.clientY, pointer: e.pointerId };
+    drag.timer = setTimeout(() => {
+      held = true;
+      card.classList.add('held');
+    }, 500);
+  };
+  // Preserve native momentum scrolling until a stationary press claims the gesture.
+  strip.addEventListener('touchmove', e => {
+    if (held && drag && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  strip.oncontextmenu = e => e.preventDefault();
+  strip.onpointermove = e => {
+    if (e.pointerId !== drag?.pointer) return;
+    if (held) {
+      if (!drag.moved && Math.abs(e.clientX - drag.x) <= 8) return;
+      drag.x = e.clientX;
+      if (!drag.moved) {
+        drag.moved = true;
+        drag.frame = requestAnimationFrame(track);
+      }
+    } else if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+      held = true;
+      reset();
+    }
+  };
+  strip.onpointercancel = strip.onlostpointercapture = e => {
+    if (e.pointerId === drag?.pointer) reset();
+  };
+  strip.onpointerup = e => {
+    if (e.pointerId !== drag?.pointer) return;
+    if (held) {
+      cancelAnimationFrame(drag.frame);
+      drag.x = e.clientX;
+      track();
+    }
+    const { from, to } = drag;
+    reset();
+    if (held) move(from, to);
+  };
+  strip.onclick = e => {
+    const card = e.target.closest('.phonePage');
+    if (!card || (held && e.detail)) return;
+    if (picking) return tick(card);
+    closeDialog();
+    go(card.dataset.key);
+  };
+  strip.onkeydown = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    reset();
+    const from = Number(e.target.dataset.index), to = from + (e.key === 'ArrowLeft' ? -1 : 1);
+    if (e.altKey && !picking) move(from, to);
+    else strip.children[to]?.focus();
+  };
+  window.addEventListener('blur', reset);
+  modal.addEventListener('close', () => {
+    window.removeEventListener('blur', reset);
+    reset();
+    observer.disconnect();
+  }, { once: true });
+  act('phonePageAdd', () => {
+    closeDialog();
+    newBoardDialog();
+  });
+  act('phonePageSelect', () => choosePages([]));
+  act('phonePagePickDone', () => choosePages(null));
+  act('phonePageDrop', () => {
+    const ids = [...picking];
+    if (!ids.length) return;
+    closeDialog();
+    // Free pages go at once, with Undo. Campaign pages ask first; Cancel
+    // comes back here with the same pages ticked.
+    deleteBoards(ids, { cancel: () => openPhonePages({ select: ids }) });
+  });
+  act('phonePageCopy', () => {
+    closeDialog();
+    const title = boardTitle(board()).replace(/^(?:Copy (?:\d+ )?of |Salinan (?:\d+ · )?)+/, '');
+    const names = new Set((doc.boards || []).map(p => p.name_en));
+    let name, n = 1;
+    do {
+      const prefix = n === 1 ? word('Copy of ', 'Salinan ') : word(`Copy ${n} of `, `Salinan ${n} · `);
+      name = (prefix + title).slice(0, 70).replace(/[\uD800-\uDBFF]$/, '').trimEnd();
+      n++;
+    } while (names.has(name));
+    addBoard('copy', name, size);
+  });
+  populate(picking?.size ? [...picking][0] : key());
+}
+// Drag the title to move the board (and any other selected boards). A click
+// without a drag selects the whole board.
 function moveBoard(e) {
-  if (e.button !== 0 || cam.space || cam.mode === 'pan') return;
-  const b = board(),
-    src = { x: b.x, y: b.y },
+  if (contextClick(e) || e.button !== 0 || cam.space || cam.mode === 'pan') return;
+  const id = key(),
+    mover = boardMover(id),
     t = e.currentTarget;
   t.setPointerCapture(e.pointerId);
   e.preventDefault();
+  let moved = false;
   t.onpointermove = (m) => {
-    cam.auto = false;
-    b.x = Math.round(src.x + (m.clientX - e.clientX) / cam.z);
-    b.y = Math.round(src.y + (m.clientY - e.clientY) / cam.z);
-    camera();
+    if (!moved && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 3) return;
+    moved = true;
+    mover.move((m.clientX - e.clientX) / cam.z, (m.clientY - e.clientY) / cam.z);
   };
-  t.onpointerup = () => {
-    t.onpointermove = null;
-    if (b.x !== src.x || b.y !== src.y)
-      edit(() => {
-        (doc.layout ??= {})[b.id] = { x: b.x, y: b.y };
-      });
+  t.onpointerup = (u) => {
+    t.onpointermove = t.onpointerup = t.onpointercancel = null;
+    if (!moved || !mover.commit()) selectBoard(id, u.shiftKey);
   };
   t.onpointercancel = () => {
-    t.onpointermove = null;
-    Object.assign(b, src);
-    camera();
+    t.onpointermove = t.onpointerup = t.onpointercancel = null;
+    mover.cancel();
   };
 }
 function newBoardDialog(tpl) {
@@ -380,12 +619,14 @@ function newBoardDialog(tpl) {
       opts(
         'boardContent',
         'Start with',
-        [['blank', 'Blank'], ['copy', 'Copy current layout'], ...TEMPLATES.map((t) => [t.id, t.name])],
+        [['blank', 'Blank'], ['copy', 'Copy current layout'], ...TEMPLATES.filter(t => !t.platform).map((t) => [t.id, t.name])],
         tpl?.id || 'blank',
       ) +
-      button('createBoard', 'Add artboard', 'plus', 'primary'),
+      button('createBoard', 'Add artboard', 'plus', 'primary') +
+      (narrow() ? button('bulkNewDesign', lang === 'ms' ? 'Tampal jadual harga' : 'Paste price table', 'upload', 'border') : ''),
   );
   decorateNewBoard();
+  if (narrow()) act('bulkNewDesign', openBulkCreate);
   act('createBoard', () => {
     const z = $('boardSize').value,
       n = $('boardName').value.trim().slice(0, 70) || title,
@@ -429,9 +670,9 @@ function addRestaurantKit(pieces) {
   insertBoardSet(pieces);
 }
 
-function independentCopy(scene, name) {
+function independentCopy(scene, name, base = row()) {
   const product = {
-    ...row(),
+    ...base,
     sku: 'L' + uid(),
     name_en: name,
     name_ms: name,
@@ -453,11 +694,11 @@ function independentCopy(scene, name) {
   return { product, scene };
 }
 
-function addBoard(content, name, z) {
+function addBoard(content, name, z, language = lang) {
   if (doc.boards?.length >= 1000)
     return error('This project has reached its limit of 1,000 extra artboards.');
   const current = board(),
-    ref = make(row(), lang, z);
+    ref = make(row(), language, z);
   let p, s;
   try {
     const art =
@@ -484,6 +725,7 @@ function addBoard(content, name, z) {
   edit(() => {
     (doc.boards ??= []).push(p);
     sku = p.sku;
+    lang = p.lang;
     size = z;
     selected = '';
     selection.clear();
@@ -494,21 +736,10 @@ function addBoard(content, name, z) {
   });
   side();
 }
+// The active artboard's Delete button. Campaign boards go through deleteBoards.
 function dropBoard() {
   if (!standalone()) return;
-  edit(() => {
-    const id = key();
-    doc.boards = doc.boards.filter((p) => p.sku !== sku);
-    delete doc.scenes[id];
-    if (doc.layout) delete doc.layout[id];
-    if (doc.guides) delete doc.guides[id];
-    delete doc.approved[id];
-    sku = doc.products[0].sku;
-    lang = 'en';
-    size = 'portrait';
-    selected = '';
-    tab = 'design';
-  });
+  dropBoards([board()], []);
 }
 function tool(mode) {
   cam.mode = mode;
@@ -561,7 +792,11 @@ function initCamera() {
   );
   const pinch = () => {
     const [a, b] = [...contacts.values()];
-    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) };
+    return {
+      x: (a.x + b.x) / 2, y: (a.y + b.y) / 2,
+      d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+      angle: Math.atan2(b.y - a.y, b.x - a.x),
+    };
   };
   view.addEventListener(
     'pointerdown',
@@ -570,32 +805,58 @@ function initCamera() {
       if (e.target.closest('textarea,input,[contenteditable]')) return;
       // Secondary presses belong to the context menu.
       if (contextClick(e)) return;
-      if (e.pointerType === 'touch') contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const grab = cam.space || cam.mode === 'pan' || e.button === 1;
+      if (e.pointerType === 'touch') {
+        // Record eligibility before drag() can select a previously unselected layer.
+        contacts.set(e.pointerId, {
+          x: e.clientX, y: e.clientY,
+          target: !grab && selection.size === 1 && e.target.closest('#hit .target.selected'),
+        });
+      }
       if (contacts.size >= 2) {
         e.stopPropagation();
+        if (contacts.size > 2) return;
+        const first = contacts.values().next().value;
+        const transform = first.target && first.target === hitDrag && !grab;
         cancelDrag();
         pull = { pinch: pinch() };
+        if (transform) pull.object = objectPinch(first, pull.pinch);
         for (const k of contacts.keys()) view.setPointerCapture(k);
         return;
       }
       if (!grab && e.target.closest('button')) return;
-      if (
-        !grab &&
-        e.button === 0 &&
-        e.pointerType === 'mouse' &&
-        cam.z >= 0.14 &&
-        (e.target.id === 'hit' || (e.target === view && e.shiftKey))
-      ) {
-        startMarquee(e);
+      // Empty page and locked layers behave alike: a drag selects or pans, and
+      // a click selects the page background or shows the locked layer.
+      const lock = e.target.closest('.lockTarget'),
+        page = e.target.id === 'hit' || !!lock;
+      if (!grab && e.button === 0 && e.target === view && e.shiftKey && e.pointerType !== 'touch') {
+        startBoardMarquee(e);
         return;
       }
-      if (!grab && (e.target.id === 'hit' || e.target === view)) pick();
-      if (grab || e.target === view || e.target.id === 'hit') {
+      if (!grab && e.button === 0 && e.pointerType === 'mouse' && cam.z >= 0.14 && page) {
+        startMarquee(e, lock?.dataset.lock);
+        return;
+      }
+      if (!grab && e.target === view) pick();
+      else if (!grab && page && !e.shiftKey) pick();
+      if (grab || e.target === view || page) {
         e.preventDefault();
         e.stopPropagation();
         view.setPointerCapture(e.pointerId);
-        pull = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        // A press that never moves is a tap. In the overview it selects the
+        // live board (touch opens it, like the other boards). Zoomed in it
+        // shows the locked layer under it, or selects the page background.
+        const tap =
+          grab || !page || e.button !== 0
+            ? null
+            : cam.z < 0.14
+              ? e.pointerType === 'touch'
+                ? () => centerBoard()
+                : (shift) => selectBoard(key(), shift)
+              : lock
+                ? () => peekLocked(lock.dataset.lock)
+                : () => selectPage();
+        pull = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, tap, shift: e.shiftKey };
         view.classList.add('grabbing');
       }
     },
@@ -604,9 +865,12 @@ function initCamera() {
   view.addEventListener(
     'pointermove',
     (e) => {
-      if (contacts.has(e.pointerId)) contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const contact = contacts.get(e.pointerId);
+      if (contact) Object.assign(contact, { x: e.clientX, y: e.clientY });
       if (!pull) return;
       if (pull.pinch && contacts.size >= 2) {
+        if (!contact) return;
+        if (pull.object) return pull.object.move(pinch());
         const old = pull.pinch,
           n = pinch(),
           r = view.getBoundingClientRect();
@@ -626,10 +890,20 @@ function initCamera() {
     true,
   );
   function end(e) {
+    if (pull?.pinch && !contacts.has(e.pointerId)) return;
+    const extra = contacts.size > 2 && ![...contacts.keys()].slice(0, 2).includes(e.pointerId);
     contacts.delete(e.pointerId);
+    if (extra) return;
     if (pull?.pinch || pull?.id === e.pointerId) {
+      const { object, tap, shift, sx, sy } = pull;
+      const tapped = !pull.pinch && tap && e.type === 'pointerup' &&
+        Math.hypot(e.clientX - sx, e.clientY - sy) < 8;
       pull = null;
       view.classList.remove('grabbing');
+      if (tapped && !object) return tap(shift);
+      object?.finish(e.type === 'pointerup');
+      // The action bar has no measurable dimensions while grabbing.
+      positionActions();
     }
   }
   window.addEventListener('pointerup', end, true);
@@ -644,13 +918,15 @@ function initCamera() {
     cam.space = false;
     tool(cam.mode);
     contacts.clear();
-    pull = null;
     cancelDrag();
+    pull = null;
   });
 }
 
-// Desktop marquee. Keep pan on the pasteboard, with Space, or on touch.
-function startMarquee(e) {
+// Desktop marquee. Keep pan on the pasteboard, with Space, or on touch. A
+// click without a drag selects the page background, or shows the locked layer
+// under it.
+function startMarquee(e, lockId = '') {
   e.preventDefault();
   e.stopPropagation();
   const box = document.createElement('div'),
@@ -706,9 +982,19 @@ function startMarquee(e) {
     box.remove();
     endMeasure();
     if (view.hasPointerCapture(e.pointerId)) view.releasePointerCapture(e.pointerId);
+    // A click without a drag: the locked layer under it, or the page
+    // background (select-bars.js). Shift-click adds or removes the board.
+    if (commit && !active && lockId && !e.shiftKey) return peekLocked(lockId);
+    if (commit && !active && !e.shiftKey && e.target.id === 'hit') {
+      hit();
+      return selectPage();
+    }
+    if (commit && !active && e.shiftKey && !selection.size) return selectBoard(key(), true);
     if (commit) {
       selection = current;
       selected = [...current].pop() || '';
+      boardPick.clear();
+      peekId = '';
       tab = 'design';
       panel();
     }

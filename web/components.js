@@ -512,12 +512,12 @@ function componentsDialog() {
       '"></label><button class="primary">' +
       icon('plus') +
       'Create</button></form>';
-    hint =
-      'Use these ' +
-      chosen.length +
-      ' layer' +
-      (chosen.length === 1 ? '' : 's') +
-      ' as the original. Edits here update linked copies on every board.';
+    hint = (chosen.length === 1
+      ? uxText('Use this layer as the original.', 'Gunakan lapisan ini sebagai lapisan asal.')
+      : uxText('Use these ' + chosen.length + ' layers as the original.',
+          'Gunakan ' + chosen.length + ' lapisan ini sebagai lapisan asal.')) +
+      uxText(' Edits here update linked copies on every board.',
+        ' Suntingan di sini mengemas kini salinan terpaut pada setiap papan seni.');
   }
   const cards = [...library.values()];
   if (source) cards.sort((a, b) => Number(b === source) - Number(a === source));
@@ -704,6 +704,7 @@ function autoLayoutDialog() {
       '<div class="row"><p id="flowInfo" aria-live="polite"></p>' +
       button('flowReverse', 'Reverse', 'reset') +
       '</div>' +
+      '<button type="button" id="flowFit" hidden></button>' +
       options(
         'flowAxis',
         'Direction',
@@ -739,6 +740,7 @@ function autoLayoutDialog() {
   );
   const form = $('flowPanel');
   let reversed = false;
+  let fitted = false;
   function proposal() {
     const axis = form.elements.flowAxis.value,
       align = form.elements.flowAlign.value;
@@ -750,10 +752,27 @@ function autoLayoutDialog() {
     if (reversed) items.reverse();
     items.forEach((l, order) => (l.flow = { id, axis, align, gap, pad, order }));
     flowPlace(items, frame);
+    if (fitted) {
+      const [x, y, scale] = fit(items);
+      for (const item of items) {
+        item.flow.gap *= scale;
+        item.flow.pad *= scale;
+        item.w = Math.max(1, item.w * scale);
+        item.h = Math.max(1, item.h * scale);
+        if (item.px && !item.brandLinks?.type) item.px = Math.max(1, item.px * scale);
+      }
+      flowPlace(items, { x, y });
+    }
     return items;
+  }
+  function fit(items) {
+    const box = flowFrame(items.filter(l => !l.hidden), items[0].flow.pad);
+    return call({ op: 'flowfit', size, frame: [box.x, box.y, box.w, box.h] });
   }
   function preview() {
     const info = $('flowInfo');
+    const fitButton = $('flowFit');
+    fitButton.hidden = true;
     if (!form.checkValidity()) {
       info.textContent = 'Enter 0 to 2,000 px.';
       info.classList.add('alert');
@@ -769,12 +788,23 @@ function autoLayoutDialog() {
       box.x < -0.01 ||
       box.y < -0.01;
     info.classList.toggle('alert', outside);
+    $('flowApply').disabled = fitted && outside;
+    const excess = (start, length, limit) => Math.ceil(Math.max(0, -start) + Math.max(0, start + length - limit) - 0.01);
+    const dx = excess(box.x, box.w, 1080), dy = excess(box.y, box.h, SIZES[size]);
+    const overflow = [dx && dx + ' px ' + uxText('horizontally', 'mendatar'),
+      dy && dy + ' px ' + uxText('vertically', 'menegak')].filter(Boolean).join(', ');
+    if (shown.length && (outside || fitted)) {
+      fitButton.hidden = false;
+      fitButton.textContent = fitted ? uxText('Restore original size and position', 'Pulihkan saiz dan kedudukan asal')
+        : uxText('Fit to board', 'Muatkan pada papan seni') + ' · ' + Math.round(fit(draft)[2] * 100) + '%';
+    }
     info.textContent =
       Math.round(box.w) +
       ' × ' +
       Math.round(box.h) +
       ' px' +
-      (outside ? ' · Outside board' : ' · ' + shown.length + ' visible');
+      (outside ? uxText(' · Outside board: ', ' · Di luar papan seni: ') + overflow
+        : ' · ' + shown.length + uxText(' visible', ' kelihatan'));
     const holder = $('flowPreview');
     holder.style.aspectRatio = box.w + ' / ' + box.h;
     holder.style.width = 'min(100%, calc(var(--previewHeight) * ' + box.w / box.h + '))';
@@ -785,7 +815,8 @@ function autoLayoutDialog() {
       info.textContent = 'Reduce the gap or padding to fit this layout.';
     }
   }
-  form.oninput = preview;
+  form.oninput = () => { fitted = false; preview(); };
+  act('flowFit', () => { fitted = !fitted; preview(); });
   act('flowReverse', () => {
     reversed = !reversed;
     preview();
@@ -805,6 +836,7 @@ function autoLayoutDialog() {
   }
   form.onsubmit = (e) => {
     e.preventDefault();
+    if ($('flowApply').disabled) return;
     apply(proposal());
   };
   if (flow) act('flowRemove', () => apply(chosen.map(({ flow, ...layer }) => layer)));

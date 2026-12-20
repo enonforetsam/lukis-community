@@ -1,0 +1,13 @@
+#tasteIntent {border:0;padding:0;margin:0;min-width:0}
+#tasteIntent legend {padding:0;margin-bottom:8px;font-weight:700}
+#tasteIntent > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#tasteIntent label {
+  display:flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:4px 8px;
+  border:1px solid var(--line);border-radius:7px;color:var(--ink);cursor:pointer;
+  font-size:13px;line-height:1.25;
+}
+#tasteIntent input {
+  all:revert;flex:none;width:16px;height:16px;margin:0;accent-color:var(--action);cursor:pointer;
+}
+#tasteIntent label:has(:checked) {border-color:var(--action);font-weight:700}
+#tasteIntent label:has(:focus-visible) {outline:2px solid var(--action);outline-offset:-3px}

@@ -1,0 +1,467 @@
+{
+  "id": "my-makan",
+  "name": "Shops & food / Kedai & makanan",
+  "category": "Malaysia",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "local retail penjaja gerai jualan makan",
+  "items": [
+    {
+      "id": "my-makan-coconut-rice",
+      "name": "Nasi lemak",
+      "tags": "food makanan menu breakfast rice sambal telur bilis sarapan coconut",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#FFF2CF\" cx=\"41\" cy=\"48\" rx=\"27\" ry=\"27\"/><ellipse fill=\"#D93B42\" cx=\"57\" cy=\"68\" rx=\"17\" ry=\"13\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 67L55 62M56 75L65 68\"/><ellipse fill=\"#FFF2CF\" cx=\"64\" cy=\"37\" rx=\"19\" ry=\"17\"/><ellipse fill=\"#F6B939\" cx=\"65\" cy=\"38\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#90C452\" cx=\"23\" cy=\"64\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#00877A\" cx=\"23\" cy=\"64\" rx=\"5\" ry=\"5\"/><ellipse fill=\"#90C452\" cx=\"31\" cy=\"75\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#00877A\" cx=\"31\" cy=\"75\" rx=\"5\" ry=\"5\"/><ellipse fill=\"#90C452\" cx=\"44\" cy=\"81\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#00877A\" cx=\"44\" cy=\"81\" rx=\"5\" ry=\"5\"/>"
+    },
+    {
+      "id": "my-makan-flatbread",
+      "name": "Roti canai",
+      "tags": "food makanan menu curry bread kari dhal mamak flatbread",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#793D32\" cx=\"44\" cy=\"52\" rx=\"34\" ry=\"34\"/><ellipse fill=\"#F6B939\" cx=\"43\" cy=\"47\" rx=\"33\" ry=\"33\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 50Q26 19 58 27M34 38L50 34M29 59L55 44M34 67L47 62\"/><ellipse fill=\"#FFF2CF\" cx=\"72\" cy=\"69\" rx=\"20\" ry=\"20\"/><ellipse fill=\"#D93B42\" cx=\"72\" cy=\"69\" rx=\"16\" ry=\"16\"/><ellipse fill=\"#F6B939\" cx=\"67\" cy=\"65\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#F37525\" cx=\"78\" cy=\"73\" rx=\"5\" ry=\"5\"/>"
+    },
+    {
+      "id": "my-makan-grilled-satay",
+      "name": "Chicken satay / Sate ayam",
+      "tags": "food makanan menu skewer grill cucuk bakar grilled",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"rotate(-22 50 112)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M50 2V96\"/><g transform=\"translate(0 4)\"><path fill=\"#F37525\" d=\"M41 8Q45 2 52 5C56 7 61 5 60 13Q59 22 50 21C45 19 36 21 41 8Z\"/><path fill=\"#793D32\" d=\"M41 15Q48 18 54 12L51 18Q58 16 60 11Q61 24 48 21Q39 21 41 15Z\"/></g><g transform=\"translate(0 24)\"><path fill=\"#F37525\" d=\"M40 11Q41 5 47 6C52 7 56 0 59 8Q64 18 54 20C48 21 46 24 42 19Q38 16 40 11Z\"/><path fill=\"#793D32\" d=\"M40 14Q44 18 51 13L48 18Q57 16 60 11Q62 19 54 21Q40 26 40 14Z\"/></g><g transform=\"translate(0 44)\"><path fill=\"#F37525\" d=\"M42 6Q48 2 54 7C62 8 63 16 56 20Q51 23 46 20C38 20 37 11 42 6Z\"/><path fill=\"#793D32\" d=\"M39 13Q43 18 48 16L54 12L51 18Q57 17 60 13Q60 23 49 22Q39 21 39 13Z\"/></g></g><g transform=\"rotate(22 50 112)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M50 2V96\"/><g transform=\"translate(0 4)\"><path fill=\"#F37525\" d=\"M40 11Q41 5 47 6C52 7 56 0 59 8Q64 18 54 20C48 21 46 24 42 19Q38 16 40 11Z\"/><path fill=\"#793D32\" d=\"M40 14Q44 18 51 13L48 18Q57 16 60 11Q62 19 54 21Q40 26 40 14Z\"/></g><g transform=\"translate(0 24)\"><path fill=\"#F37525\" d=\"M42 6Q48 2 54 7C62 8 63 16 56 20Q51 23 46 20C38 20 37 11 42 6Z\"/><path fill=\"#793D32\" d=\"M39 13Q43 18 48 16L54 12L51 18Q57 17 60 13Q60 23 49 22Q39 21 39 13Z\"/></g><g transform=\"translate(0 44)\"><path fill=\"#F37525\" d=\"M41 8Q45 2 52 5C56 7 61 5 60 13Q59 22 50 21C45 19 36 21 41 8Z\"/><path fill=\"#793D32\" d=\"M41 15Q48 18 54 12L51 18Q58 16 60 11Q61 24 48 21Q39 21 41 15Z\"/></g></g><g transform=\"rotate(0 50 112)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M50 2V96\"/><g transform=\"translate(0 1)\"><path fill=\"#F37525\" d=\"M42 6Q48 2 54 7C62 8 63 16 56 20Q51 23 46 20C38 20 37 11 42 6Z\"/><path fill=\"#793D32\" d=\"M39 13Q43 18 48 16L54 12L51 18Q57 17 60 13Q60 23 49 22Q39 21 39 13Z\"/></g><g transform=\"translate(0 21)\"><path fill=\"#F37525\" d=\"M41 8Q45 2 52 5C56 7 61 5 60 13Q59 22 50 21C45 19 36 21 41 8Z\"/><path fill=\"#793D32\" d=\"M41 15Q48 18 54 12L51 18Q58 16 60 11Q61 24 48 21Q39 21 41 15Z\"/></g><g transform=\"translate(0 41)\"><path fill=\"#F37525\" d=\"M40 11Q41 5 47 6C52 7 56 0 59 8Q64 18 54 20C48 21 46 24 42 19Q38 16 40 11Z\"/><path fill=\"#793D32\" d=\"M40 14Q44 18 51 13L48 18Q57 16 60 11Q62 19 54 21Q40 26 40 14Z\"/></g></g><g transform=\"translate(0 13) scale(.83)\"><ellipse fill=\"#00877A\" cx=\"14\" cy=\"72\" rx=\"12\" ry=\"12\"/><ellipse fill=\"#90C452\" cx=\"14\" cy=\"72\" rx=\"9\" ry=\"9\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M14 67V69M9 75L11 74M17 74L19 75\"/><path fill=\"#FA8576\" d=\"M10 93Q12 78 29 71Q38 81 32 90Q24 99 10 93Z\"/><path fill=\"#FFF2CF\" d=\"M10 93Q12 78 29 71Q33 90 10 93Z\"/></g><path fill=\"#00877A\" d=\"M62 76H98Q96 97 80 97Q64 97 62 76Z\"/><ellipse fill=\"#FFF2CF\" cx=\"80\" cy=\"76\" rx=\"18\" ry=\"10\"/><ellipse fill=\"#793D32\" cx=\"80\" cy=\"77\" rx=\"15\" ry=\"7\"/><path fill=\"#F37525\" d=\"M68 77Q76 69 89 75Q82 74 79 79Q75 82 68 77Z\"/>"
+    },
+    {
+      "id": "my-makan-shaved-ice",
+      "name": "Cendol",
+      "tags": "food makanan menu dessert coconut palm sugar ais gula melaka shaved ice",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M7 32L21 86Q50 99 79 86L93 32Z\"/><path fill=\"#F6B939\" d=\"M9 39H91L87 55H13Z\"/><ellipse fill=\"#793D32\" cx=\"50\" cy=\"30\" rx=\"43\" ry=\"22\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"27\" rx=\"37\" ry=\"19\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 27Q31 10 36 24T47 20M46 14Q58 27 69 18M49 36Q60 23 75 31\"/><ellipse fill=\"#D93B42\" cx=\"29\" cy=\"36\" rx=\"6\" ry=\"4\"/><ellipse fill=\"#D93B42\" cx=\"63\" cy=\"36\" rx=\"6\" ry=\"4\"/><path fill=\"#FFF2CF\" d=\"M41 71l9 -9 9 9 -9 9Z\"/>"
+    },
+    {
+      "id": "my-makan-curry-noodles",
+      "name": "Curry mee / Mi kari",
+      "tags": "food makanan menu laksa soup sup pedas noodles",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M54 36L77 4M64 36L91 10\"/><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"40\" rx=\"44\" ry=\"21\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 31Q23 24 30 32T45 30T60 32M24 39Q35 31 50 40\"/><ellipse fill=\"#FFF2CF\" cx=\"64\" cy=\"37\" rx=\"19\" ry=\"17\"/><ellipse fill=\"#F6B939\" cx=\"65\" cy=\"38\" rx=\"10\" ry=\"10\"/><path fill=\"#143F48\" d=\"M3 41H97Q89 89 50 89Q11 89 3 41Z\"/><rect fill=\"#00877A\" x=\"31\" y=\"84\" width=\"38\" height=\"9\" rx=\"4\"/><rect fill=\"#00877A\" x=\"2\" y=\"39\" width=\"96\" height=\"9\" rx=\"4\"/><path fill=\"#FFF2CF\" d=\"M34 54H66L50 72Z\"/>"
+    },
+    {
+      "id": "my-makan-fried-rice",
+      "name": "Nasi goreng",
+      "tags": "food makanan menu wok rice egg telur fried",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#F37525\" cx=\"50\" cy=\"50\" rx=\"37\" ry=\"37\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 38L31 34M42 43L48 39M24 58L34 63M55 76L65 71M69 60L74 56\"/><ellipse fill=\"#90C452\" cx=\"38\" cy=\"28\" rx=\"5\" ry=\"5\"/><ellipse fill=\"#90C452\" cx=\"46\" cy=\"67\" rx=\"5\" ry=\"5\"/><ellipse fill=\"#D93B42\" cx=\"33\" cy=\"50\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#FFF2CF\" cx=\"64\" cy=\"37\" rx=\"19\" ry=\"17\"/><ellipse fill=\"#F6B939\" cx=\"65\" cy=\"38\" rx=\"10\" ry=\"10\"/>"
+    },
+    {
+      "id": "my-makan-layer-cake",
+      "name": "Kek lapis",
+      "tags": "food makanan menu sarawak layer cake kuih layered manis",
+      "w": 100,
+      "h": 75,
+      "body": "<rect fill=\"#793D32\" x=\"6\" y=\"7\" width=\"88\" height=\"63\" rx=\"5\"/><rect fill=\"#F6B939\" x=\"6\" y=\"19\" width=\"88\" height=\"6\" rx=\"0\"/><rect fill=\"#F6B939\" x=\"6\" y=\"34\" width=\"88\" height=\"6\" rx=\"0\"/><rect fill=\"#F6B939\" x=\"6\" y=\"49\" width=\"88\" height=\"6\" rx=\"0\"/><rect fill=\"#F6B939\" x=\"6\" y=\"64\" width=\"88\" height=\"6\" rx=\"0\"/><rect fill=\"#F37525\" x=\"6\" y=\"4\" width=\"88\" height=\"12\" rx=\"5\"/><path fill=\"#793D32\" d=\"M14 10l7 -4 7 4 -7 4Z\"/><g transform=\"translate(19 0)\"><path fill=\"#793D32\" d=\"M14 10l7 -4 7 4 -7 4Z\"/></g><g transform=\"translate(38 0)\"><path fill=\"#793D32\" d=\"M14 10l7 -4 7 4 -7 4Z\"/></g><g transform=\"translate(57 0)\"><path fill=\"#793D32\" d=\"M14 10l7 -4 7 4 -7 4Z\"/></g>"
+    },
+    {
+      "id": "my-makan-pandan-slice",
+      "name": "Kuih seri muka",
+      "tags": "food makanan menu custard glutinous rice pulut pandan slice",
+      "w": 100,
+      "h": 75,
+      "body": "<rect fill=\"#FFF2CF\" x=\"7\" y=\"15\" width=\"86\" height=\"52\" rx=\"5\"/><rect fill=\"#00877A\" x=\"7\" y=\"5\" width=\"86\" height=\"32\" rx=\"6\"/><rect fill=\"#90C452\" x=\"7\" y=\"4\" width=\"86\" height=\"13\" rx=\"5\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 49H25M36 57H40M54 48H58M71 55H75\"/>"
+    },
+    {
+      "id": "my-makan-coconut-balls",
+      "name": "Onde-onde",
+      "tags": "food makanan menu kuih gula melaka buah coconut balls",
+      "w": 100,
+      "h": 96,
+      "body": "<path fill=\"#143F48\" d=\"M2 71Q33 30 98 63Q64 113 2 71Z\"/><g transform=\"translate(27 4)\"><ellipse fill=\"#00877A\" cx=\"23\" cy=\"23\" rx=\"23\" ry=\"23\"/><ellipse fill=\"#90C452\" cx=\"20\" cy=\"20\" rx=\"19\" ry=\"19\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 17L15 14M23 9L27 12M20 23L14 25M31 32L36 26\"/></g><g transform=\"translate(5 38)\"><ellipse fill=\"#00877A\" cx=\"23\" cy=\"23\" rx=\"23\" ry=\"23\"/><ellipse fill=\"#90C452\" cx=\"20\" cy=\"20\" rx=\"19\" ry=\"19\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 17L15 14M23 9L27 12M20 23L14 25M31 32L36 26\"/></g><g transform=\"translate(49 38)\"><ellipse fill=\"#00877A\" cx=\"23\" cy=\"23\" rx=\"23\" ry=\"23\"/><ellipse fill=\"#90C452\" cx=\"20\" cy=\"20\" rx=\"19\" ry=\"19\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 17L15 14M23 9L27 12M20 23L14 25M31 32L36 26\"/></g>"
+    },
+    {
+      "id": "my-makan-curry-puff",
+      "name": "Karipap",
+      "tags": "food makanan menu kuih pastry kentang potato curry puff",
+      "w": 100,
+      "h": 66,
+      "body": "<path fill=\"#F6B939\" d=\"M7 52C8 -7 92 -7 93 52Q50 65 7 52Z\"/><g transform=\"rotate(-90 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(-72 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(-54 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(-36 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(-18 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(0 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(18 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(36 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(54 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(72 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><g transform=\"rotate(90 50 51)\"><ellipse fill=\"#F37525\" cx=\"50\" cy=\"10\" rx=\"9\" ry=\"6\"/></g><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 42L25 38M38 28L42 24M58 33L62 29M70 43L75 41\"/>"
+    },
+    {
+      "id": "my-makan-chocolate-slice",
+      "name": "Chocolate cake / Kek coklat",
+      "tags": "food makanan menu birthday hari jadi strawberry strawberi slice",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#793D32\" x=\"7\" y=\"36\" width=\"86\" height=\"58\" rx=\"5\"/><path fill=\"#F6B939\" d=\"M7 60H93V66H7ZM7 77H93V83H7Z\"/><path fill=\"#FA8576\" d=\"M7 42Q7 32 17 32H83Q93 32 93 42V53Q83 47 75 56T54 54T30 54T7 52Z\"/><ellipse fill=\"#D93B42\" cx=\"49\" cy=\"19\" rx=\"15\" ry=\"15\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 15Q51 6 63 4\"/><ellipse fill=\"#FFF2CF\" cx=\"43\" cy=\"17\" rx=\"4\" ry=\"4\"/>"
+    },
+    {
+      "id": "my-makan-cheeseburger",
+      "name": "Street burger / Burger jalanan",
+      "tags": "food makanan menu beef patty daging cheeseburger keju",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#F37525\" x=\"11\" y=\"67\" width=\"78\" height=\"25\" rx=\"12\"/><rect fill=\"#793D32\" x=\"4\" y=\"52\" width=\"92\" height=\"23\" rx=\"11\"/><path fill=\"#F6B939\" d=\"M12 52H88L65 70L42 56H12Z\"/><ellipse fill=\"#00877A\" cx=\"16\" cy=\"48\" rx=\"12\" ry=\"9\"/><g transform=\"translate(17 0)\"><ellipse fill=\"#00877A\" cx=\"16\" cy=\"48\" rx=\"12\" ry=\"9\"/></g><g transform=\"translate(34 0)\"><ellipse fill=\"#00877A\" cx=\"16\" cy=\"48\" rx=\"12\" ry=\"9\"/></g><g transform=\"translate(51 0)\"><ellipse fill=\"#00877A\" cx=\"16\" cy=\"48\" rx=\"12\" ry=\"9\"/></g><g transform=\"translate(68 0)\"><ellipse fill=\"#00877A\" cx=\"16\" cy=\"48\" rx=\"12\" ry=\"9\"/></g><path fill=\"#F6B939\" d=\"M6 44Q8 6 50 6Q92 6 94 44Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M27 28L31 25M46 17L51 19M66 26L70 29M49 33H52\"/>"
+    },
+    {
+      "id": "my-makan-pulled-tea",
+      "name": "Teh tarik",
+      "tags": "drink minuman air foam mamak milk tea susu panas pulled",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M31 23C43 15 19 13 31 5M50 23C62 15 38 13 50 5\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M65 38C102 26 103 75 65 72\"/><rect fill=\"#F37525\" x=\"9\" y=\"30\" width=\"64\" height=\"65\" rx=\"8\"/><rect fill=\"#F6B939\" x=\"9\" y=\"66\" width=\"64\" height=\"16\" rx=\"0\"/><rect fill=\"#FFF2CF\" x=\"9\" y=\"28\" width=\"64\" height=\"16\" rx=\"7\"/><path fill=\"none\" stroke=\"#FA8576\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 51V83M32 51V83\"/><ellipse fill=\"#F6B939\" cx=\"28\" cy=\"36\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#F6B939\" cx=\"43\" cy=\"38\" rx=\"3\" ry=\"3\"/>"
+    },
+    {
+      "id": "my-makan-black-coffee",
+      "name": "Kopi O",
+      "tags": "drink minuman air cup hot panas cawan black coffee",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M30 27C42 18 18 15 31 5M50 27C62 18 38 15 51 5\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M68 42C101 30 101 76 68 72\"/><ellipse fill=\"#143F48\" cx=\"47\" cy=\"88\" rx=\"43\" ry=\"8\"/><path fill=\"#00877A\" d=\"M10 41H77Q78 84 45 88Q10 84 10 41\"/><ellipse fill=\"#FFF2CF\" cx=\"44\" cy=\"40\" rx=\"34\" ry=\"11\"/><ellipse fill=\"#793D32\" cx=\"44\" cy=\"41\" rx=\"29\" ry=\"7\"/><path fill=\"#FFF2CF\" d=\"M25 56Q29 74 44 78Q24 78 21 56Z\"/>"
+    },
+    {
+      "id": "my-makan-bubble-tea",
+      "name": "Bubble tea / Teh boba",
+      "tags": "drink minuman air pearl milk mutiara susu",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M15 24H85L76 94Q50 99 24 94Z\"/><rect fill=\"#00877A\" x=\"10\" y=\"21\" width=\"80\" height=\"10\" rx=\"5\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M54 23L64 5\"/><ellipse fill=\"#392440\" cx=\"35\" cy=\"81\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"50\" cy=\"82\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"65\" cy=\"81\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"42\" cy=\"68\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"58\" cy=\"68\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"33\" cy=\"53\" rx=\"6\" ry=\"6\"/><ellipse fill=\"#392440\" cx=\"67\" cy=\"48\" rx=\"6\" ry=\"6\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M30 38H49\"/>"
+    },
+    {
+      "id": "my-makan-rose-milk",
+      "name": "Sirap bandung",
+      "tags": "drink minuman air ais susu pink iced rose milk",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M18 20H82L74 95H26Z\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M60 31L71 5\"/><path fill=\"#D93B42\" d=\"M22 62Q42 50 78 65L74 95H26Z\"/><g transform=\"rotate(20 40 43)\"><rect fill=\"#FFF2CF\" x=\"30\" y=\"34\" width=\"17\" height=\"17\" rx=\"4\"/></g><g transform=\"rotate(-15 62 46)\"><rect fill=\"#FFF2CF\" x=\"54\" y=\"38\" width=\"16\" height=\"16\" rx=\"4\"/></g><rect fill=\"#D93B42\" x=\"16\" y=\"20\" width=\"68\" height=\"7\" rx=\"3\"/>"
+    },
+    {
+      "id": "my-makan-iced-lime-juice",
+      "name": "Limau ais",
+      "tags": "drink minuman air juice jus fruit iced lime limau nipis",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#F6B939\" x=\"19\" y=\"17\" width=\"62\" height=\"79\" rx=\"8\"/><rect fill=\"#00877A\" x=\"18\" y=\"83\" width=\"64\" height=\"13\" rx=\"6\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 47L30 4\"/><ellipse fill=\"#00877A\" cx=\"62\" cy=\"34\" rx=\"25\" ry=\"25\"/><ellipse fill=\"#90C452\" cx=\"62\" cy=\"34\" rx=\"19\" ry=\"19\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M62 17V51M45 34H79M50 22L74 46M50 46L74 22\"/><rect fill=\"#FFF2CF\" x=\"31\" y=\"51\" width=\"13\" height=\"13\" rx=\"4\"/>"
+    },
+    {
+      "id": "my-makan-takeaway-coffee",
+      "name": "Kopi bungkus",
+      "tags": "drink minuman air plastic bag ikat tepi iced ais takeaway coffee",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"5\" stroke-linejoin=\"round\" d=\"M30 31C27 15 35 4 46 5C65 7 53 24 30 31Z\"/><path fill=\"#FFF2CF\" stroke=\"#143F48\" stroke-width=\"3.5\" stroke-linejoin=\"round\" d=\"M29 32L14 25L17 19L30 30Q53 36 79 26L76 38Q90 65 87 96L69 91Q48 96 30 91L11 96Q10 62 29 32Z\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" d=\"M61 53L84 8\"/><path fill=\"#793D32\" d=\"M26 48Q48 53 75 46Q83 67 83 90L69 87Q48 92 30 87L15 90Q16 67 26 48Z\"/><path fill=\"#392440\" d=\"M15 90L30 79Q54 87 72 76L83 90L69 87Q48 92 30 87Z\"/><path fill=\"#F6B939\" d=\"M30 49L43 45L48 60L34 64ZM56 53L70 56L67 70L53 67Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M36 58L34 52L40 50M58 64L59 58L65 59M24 67L22 78M77 72L75 62\"/><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M25 36L34 27\"/>"
+    },
+    {
+      "id": "my-makan-delivery-scooter",
+      "name": "Delivery scooter / Skuter penghantaran",
+      "tags": "shop kedai business perniagaan motorbike rider hantar motosikal",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"20\" cy=\"76\" rx=\"16\" ry=\"16\"/><ellipse fill=\"#FFF2CF\" cx=\"20\" cy=\"76\" rx=\"7\" ry=\"7\"/><g transform=\"translate(100 0) scale(-1 1)\"><ellipse fill=\"#143F48\" cx=\"20\" cy=\"76\" rx=\"16\" ry=\"16\"/><ellipse fill=\"#FFF2CF\" cx=\"20\" cy=\"76\" rx=\"7\" ry=\"7\"/></g><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M80 75L68 24H57\"/><path fill=\"#D93B42\" d=\"M2 70Q5 43 34 43L46 62H59L68 31Q89 37 95 59Q72 53 66 70Z\"/><rect fill=\"#F6B939\" x=\"5\" y=\"10\" width=\"38\" height=\"31\" rx=\"5\"/><rect fill=\"#793D32\" x=\"20\" y=\"10\" width=\"8\" height=\"14\" rx=\"0\"/><rect fill=\"#143F48\" x=\"4\" y=\"40\" width=\"46\" height=\"9\" rx=\"4\"/><ellipse fill=\"#F6B939\" cx=\"77\" cy=\"24\" rx=\"7\" ry=\"7\"/>"
+    },
+    {
+      "id": "my-makan-shopping-bag",
+      "name": "Shopping bag / Beg beli-belah",
+      "tags": "shop kedai business perniagaan paper kertas belanja",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M31 38V23C31 -1 69 -1 69 23V38\"/><path fill=\"#D93B42\" d=\"M14 29H86L94 95H6Z\"/><path fill=\"#793D32\" d=\"M14 29L22 95H6Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35 48Q50 70 70 48\"/>"
+    },
+    {
+      "id": "my-makan-price-tag",
+      "name": "Price tag / Tanda harga",
+      "tags": "shop kedai business perniagaan label discount sale promosi diskaun",
+      "w": 100,
+      "h": 64,
+      "body": "<path fill=\"#F37525\" d=\"M2 32L28 3H98V61H28Z\"/><ellipse fill=\"#793D32\" cx=\"24\" cy=\"32\" rx=\"8\" ry=\"8\"/><ellipse fill=\"#FFF2CF\" cx=\"24\" cy=\"32\" rx=\"4\" ry=\"4\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M42 44V20H51C61 20 61 32 51 32H42M50 32L59 44M68 44V20L78 34L88 20V44\"/>"
+    },
+    {
+      "id": "my-makan-open-sign",
+      "name": "Open sign / Papan buka",
+      "tags": "shop kedai business perniagaan hanging hours waktu operasi gantung",
+      "w": 100,
+      "h": 85,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 38L50 6L85 38\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"7\" rx=\"5\" ry=\"5\"/><rect fill=\"#00877A\" x=\"3\" y=\"28\" width=\"94\" height=\"53\" rx=\"7\"/><ellipse fill=\"#FFF2CF\" cx=\"14\" cy=\"39\" rx=\"3\" ry=\"3\"/><g transform=\"translate(100 0) scale(-1 1)\"><ellipse fill=\"#FFF2CF\" cx=\"14\" cy=\"39\" rx=\"3\" ry=\"3\"/></g><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M32 55L45 66L69 42\"/>"
+    },
+    {
+      "id": "my-makan-closed-sign",
+      "name": "Closed sign / Papan tutup",
+      "tags": "shop kedai business perniagaan hours waktu rehat gantung",
+      "w": 100,
+      "h": 80,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 8V33M78 8V33\"/><rect fill=\"#D93B42\" x=\"3\" y=\"23\" width=\"94\" height=\"52\" rx=\"6\"/><ellipse fill=\"#FFF2CF\" cx=\"22\" cy=\"34\" rx=\"3\" ry=\"3\"/><g transform=\"translate(100 0) scale(-1 1)\"><ellipse fill=\"#FFF2CF\" cx=\"22\" cy=\"34\" rx=\"3\" ry=\"3\"/></g><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M25 45L41 61M41 45L25 61\"/><ellipse fill=\"#FFF2CF\" cx=\"69\" cy=\"52\" rx=\"15\" ry=\"15\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M69 43V52L76 56\"/>"
+    },
+    {
+      "id": "my-makan-market-stall",
+      "name": "Market stall / Gerai pasar",
+      "tags": "shop kedai business perniagaan bazaar canopy malam niaga",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#793D32\" x=\"11\" y=\"26\" width=\"6\" height=\"68\" rx=\"0\"/><g transform=\"translate(100 0) scale(-1 1)\"><rect fill=\"#793D32\" x=\"11\" y=\"26\" width=\"6\" height=\"68\" rx=\"0\"/></g><rect fill=\"#F6B939\" x=\"5\" y=\"58\" width=\"90\" height=\"12\" rx=\"5\"/><rect fill=\"#00877A\" x=\"11\" y=\"70\" width=\"78\" height=\"24\" rx=\"0\"/><g transform=\"translate(0 0)\"><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"29\" rx=\"8\"/><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"16\" rx=\"0\"/></g><g transform=\"translate(18 0)\"><rect fill=\"#F6B939\" x=\"5\" y=\"8\" width=\"18\" height=\"29\" rx=\"8\"/><rect fill=\"#F6B939\" x=\"5\" y=\"8\" width=\"18\" height=\"16\" rx=\"0\"/></g><g transform=\"translate(36 0)\"><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"29\" rx=\"8\"/><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"16\" rx=\"0\"/></g><g transform=\"translate(54 0)\"><rect fill=\"#F6B939\" x=\"5\" y=\"8\" width=\"18\" height=\"29\" rx=\"8\"/><rect fill=\"#F6B939\" x=\"5\" y=\"8\" width=\"18\" height=\"16\" rx=\"0\"/></g><g transform=\"translate(72 0)\"><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"29\" rx=\"8\"/><rect fill=\"#D93B42\" x=\"5\" y=\"8\" width=\"18\" height=\"16\" rx=\"0\"/></g>"
+    },
+    {
+      "id": "my-makan-parcel",
+      "name": "Parcel / Bungkusan",
+      "tags": "shop kedai business perniagaan box postage shipping pos kotak",
+      "w": 100,
+      "h": 88,
+      "body": "<rect fill=\"#793D32\" x=\"6\" y=\"9\" width=\"88\" height=\"72\" rx=\"5\"/><rect fill=\"#F6B939\" x=\"6\" y=\"9\" width=\"88\" height=\"62\" rx=\"5\"/><path fill=\"#F37525\" d=\"M6 9H94L84 26H16Z\"/><path fill=\"#793D32\" d=\"M41 9H59V50L50 44L41 50Z\"/><rect fill=\"#FFF2CF\" x=\"65\" y=\"51\" width=\"20\" height=\"12\" rx=\"3\"/>"
+    },
+    {
+      "id": "my-makan-shopping-basket",
+      "name": "Shopping basket / Bakul beli-belah",
+      "tags": "shop kedai business perniagaan groceries runcit pasar",
+      "w": 100,
+      "h": 90,
+      "body": "<path fill=\"#00877A\" d=\"M6 35H94L80 85H20Z\"/><rect fill=\"#143F48\" x=\"2\" y=\"29\" width=\"96\" height=\"12\" rx=\"5\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 33L38 6\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 33L38 6\"/></g><rect fill=\"#FFF2CF\" x=\"31\" y=\"49\" width=\"8\" height=\"25\" rx=\"4\"/><g transform=\"translate(15 0)\"><rect fill=\"#FFF2CF\" x=\"31\" y=\"49\" width=\"8\" height=\"25\" rx=\"4\"/></g><g transform=\"translate(30 0)\"><rect fill=\"#FFF2CF\" x=\"31\" y=\"49\" width=\"8\" height=\"25\" rx=\"4\"/></g>"
+    },
+    {
+      "id": "my-makan-cash-register",
+      "name": "Cash register / Mesin tunai",
+      "tags": "shop kedai business perniagaan checkout counter kaunter juruwang",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#00877A\" x=\"16\" y=\"5\" width=\"68\" height=\"29\" rx=\"5\"/><rect fill=\"#90C452\" x=\"23\" y=\"11\" width=\"54\" height=\"14\" rx=\"2\"/><path fill=\"#00877A\" d=\"M16 34H84L95 72H5Z\"/><rect fill=\"#143F48\" x=\"5\" y=\"69\" width=\"90\" height=\"26\" rx=\"5\"/><rect fill=\"#F6B939\" x=\"38\" y=\"78\" width=\"24\" height=\"7\" rx=\"3\"/><rect fill=\"#FFF2CF\" x=\"24\" y=\"43\" width=\"10\" height=\"7\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"24\" y=\"55\" width=\"10\" height=\"7\" rx=\"2\"/><g transform=\"translate(14 0)\"><rect fill=\"#FFF2CF\" x=\"24\" y=\"43\" width=\"10\" height=\"7\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"24\" y=\"55\" width=\"10\" height=\"7\" rx=\"2\"/></g><g transform=\"translate(28 0)\"><rect fill=\"#FFF2CF\" x=\"24\" y=\"43\" width=\"10\" height=\"7\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"24\" y=\"55\" width=\"10\" height=\"7\" rx=\"2\"/></g><g transform=\"translate(42 0)\"><rect fill=\"#FFF2CF\" x=\"24\" y=\"43\" width=\"10\" height=\"7\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"24\" y=\"55\" width=\"10\" height=\"7\" rx=\"2\"/></g>"
+    },
+    {
+      "id": "my-makan-menu-board",
+      "name": "Menu board / Papan menu",
+      "tags": "shop kedai business perniagaan chalkboard cafe hitam kafe",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 94L20 7M88 94L80 7\"/><rect fill=\"#143F48\" x=\"10\" y=\"13\" width=\"80\" height=\"69\" rx=\"4\"/><ellipse fill=\"#F6B939\" cx=\"18\" cy=\"21\" rx=\"3\" ry=\"3\"/><g transform=\"translate(100 0) scale(-1 1)\"><ellipse fill=\"#F6B939\" cx=\"18\" cy=\"21\" rx=\"3\" ry=\"3\"/></g><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M60 32H66Q72 32 70 37Q69 42 60 42\"/><path fill=\"#FFF2CF\" d=\"M34 30H62V37Q62 47 48 47Q34 47 34 37Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 24V21M49 24V20M57 24V21M26 56H53M26 68H46\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M67 56H74M67 68H74\"/>"
+    },
+    {
+      "id": "my-makan-service-bell",
+      "name": "Service bell / Loceng kaunter",
+      "tags": "shop kedai business perniagaan counter call hotel pesanan",
+      "w": 100,
+      "h": 74,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8V27M42 7H58\"/><path fill=\"#F6B939\" d=\"M9 58Q11 20 50 20Q89 20 91 58Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 48Q25 36 37 32\"/><rect fill=\"#143F48\" x=\"3\" y=\"57\" width=\"94\" height=\"12\" rx=\"5\"/>"
+    },
+    {
+      "id": "my-makan-gift-box",
+      "name": "Gift box / Kotak hadiah",
+      "tags": "shop kedai business perniagaan present ribbon hamper reben",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 33C-9 25 37 -26 50 33\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 33C-9 25 37 -26 50 33\"/></g><rect fill=\"#D93B42\" x=\"11\" y=\"36\" width=\"78\" height=\"59\" rx=\"6\"/><rect fill=\"#F6B939\" x=\"4\" y=\"31\" width=\"92\" height=\"19\" rx=\"5\"/><rect fill=\"#00877A\" x=\"43\" y=\"31\" width=\"14\" height=\"64\" rx=\"0\"/>"
+    },
+    {
+      "id": "my-makan-abc",
+      "name": "ABC / Ais kacang",
+      "tags": "menu makanan food shaved ice syrup merah sirap jagung",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M7 59Q18 43 33 14C39 -1 61 -1 67 14Q85 46 93 59Z\"/><path fill=\"#F6B939\" d=\"M33 14Q43 5 50 5Q36 40 32 62H14Z\"/><path fill=\"#00877A\" d=\"M54 5Q69 8 74 29L84 62H66Z\"/><path fill=\"#D93B42\" d=\"M43 14Q49 8 55 14L59 59H37Z\"/><ellipse fill=\"#F6B939\" cx=\"49\" cy=\"15\" rx=\"14\" ry=\"12\"/><ellipse fill=\"#D93B42\" cx=\"57\" cy=\"6\" rx=\"5\" ry=\"5\"/><rect fill=\"#143F48\" x=\"4\" y=\"55\" width=\"92\" height=\"10\" rx=\"5\"/><path fill=\"#00877A\" d=\"M10 65H90L66 91H34Z\"/><rect fill=\"#143F48\" x=\"28\" y=\"89\" width=\"44\" height=\"7\" rx=\"3\"/><ellipse fill=\"#793D32\" cx=\"21\" cy=\"49\" rx=\"5\" ry=\"5\"/><g transform=\"translate(14 0)\"><ellipse fill=\"#793D32\" cx=\"21\" cy=\"49\" rx=\"5\" ry=\"5\"/></g><g transform=\"translate(28 0)\"><ellipse fill=\"#793D32\" cx=\"21\" cy=\"49\" rx=\"5\" ry=\"5\"/></g><ellipse fill=\"#F6B939\" cx=\"73\" cy=\"46\" rx=\"6\" ry=\"6\"/>"
+    },
+    {
+      "id": "my-makan-kuih-platter",
+      "name": "Kuih platter / Dulang kuih",
+      "tags": "menu makanan food dessert tradisional assorted kueh talam",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"52\" rx=\"48\" ry=\"43\"/><rect fill=\"#D93B42\" x=\"21\" y=\"23\" width=\"17\" height=\"20\" rx=\"4\"/><rect fill=\"#FFF2CF\" x=\"21\" y=\"31\" width=\"17\" height=\"4\" rx=\"0\"/><g transform=\"translate(20 0)\"><rect fill=\"#D93B42\" x=\"21\" y=\"23\" width=\"17\" height=\"20\" rx=\"4\"/><rect fill=\"#FFF2CF\" x=\"21\" y=\"31\" width=\"17\" height=\"4\" rx=\"0\"/></g><g transform=\"translate(40 0)\"><rect fill=\"#D93B42\" x=\"21\" y=\"23\" width=\"17\" height=\"20\" rx=\"4\"/><rect fill=\"#FFF2CF\" x=\"21\" y=\"31\" width=\"17\" height=\"4\" rx=\"0\"/></g><rect fill=\"#FFF2CF\" x=\"19\" y=\"51\" width=\"19\" height=\"25\" rx=\"4\"/><rect fill=\"#90C452\" x=\"19\" y=\"51\" width=\"19\" height=\"14\" rx=\"3\"/><g transform=\"translate(23 0)\"><rect fill=\"#FFF2CF\" x=\"19\" y=\"51\" width=\"19\" height=\"25\" rx=\"4\"/><rect fill=\"#90C452\" x=\"19\" y=\"51\" width=\"19\" height=\"14\" rx=\"3\"/></g><ellipse fill=\"#F6B939\" cx=\"73\" cy=\"58\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#FA8576\" cx=\"69\" cy=\"76\" rx=\"9\" ry=\"9\"/>"
+    },
+    {
+      "id": "my-makan-nasi-kandar",
+      "name": "Nasi kandar",
+      "tags": "menu makanan food curry rice tray dulang campur lauk kuah",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#00877A\" x=\"3\" y=\"12\" width=\"94\" height=\"77\" rx=\"10\"/><ellipse fill=\"#FFF2CF\" cx=\"32\" cy=\"50\" rx=\"26\" ry=\"26\"/><ellipse fill=\"#F37525\" cx=\"32\" cy=\"48\" rx=\"16\" ry=\"16\"/><path fill=\"#793D32\" d=\"M17 60Q22 21 48 41L40 56Z\"/><ellipse fill=\"#90C452\" cx=\"22\" cy=\"71\" rx=\"7\" ry=\"7\"/><g transform=\"translate(16 0)\"><ellipse fill=\"#90C452\" cx=\"22\" cy=\"71\" rx=\"7\" ry=\"7\"/></g><rect fill=\"#D93B42\" x=\"62\" y=\"19\" width=\"28\" height=\"28\" rx=\"6\"/><ellipse fill=\"#F6B939\" cx=\"77\" cy=\"32\" rx=\"8\" ry=\"8\"/><rect fill=\"#F6B939\" x=\"62\" y=\"53\" width=\"28\" height=\"28\" rx=\"6\"/><ellipse fill=\"#793D32\" cx=\"74\" cy=\"67\" rx=\"7\" ry=\"7\"/>"
+    },
+    {
+      "id": "my-makan-roti-john",
+      "name": "Roti john",
+      "tags": "menu makanan food sandwich bread egg daging telur bawang sos",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"translate(1 0) scale(.98 1)\"><g transform=\"rotate(-34 50 50)\"><path fill=\"#F37525\" d=\"M-2 46Q-2 25 19 24L80 24Q101 24 102 43V56Q102 74 82 75H18Q-2 74 -2 55Z\"/><path fill=\"#F6B939\" d=\"M0 42Q1 25 20 24H80Q96 24 100 37Q93 34 82 35L19 37Q7 37 0 42Z\"/><path fill=\"#FFF2CF\" d=\"M17 24Q26 24 29 34Q21 33 17 24M39 24Q48 24 51 34Q43 33 39 24M61 24Q70 24 73 34Q65 33 61 24\"/><path fill=\"#FFF2CF\" d=\"M-2 48Q0 38 16 38L86 37Q101 37 102 50Q102 66 85 67H16Q0 67 -2 48Z\"/><path fill=\"#793D32\" d=\"M1 48Q1 38 15 38L87 37Q100 37 100 48Q100 60 85 61H17Q2 61 1 48Z\"/><path fill=\"#F6B939\" d=\"M1 49L10 42L21 44L30 39L41 43L55 40L64 42L75 38L83 41L94 40L101 49L96 54Q97 62 86 59L78 64L67 59Q61 66 52 60L43 64L33 59Q26 65 19 60L10 62Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 52Q16 64 23 53M39 53Q44 65 51 53M68 52Q73 64 80 53\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 54L31 52M58 55L61 53M88 51L91 52\"/><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 43L20 36L31 44L44 35L56 44L69 35L81 43L93 36\"/></g></g>"
+    },
+    {
+      "id": "my-makan-mamak-table",
+      "name": "Mamak table / Meja mamak",
+      "tags": "menu makanan food restaurant stall lepak warung kedai teh",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 46L79 93M80 46L21 93\"/><rect fill=\"#00877A\" x=\"3\" y=\"38\" width=\"94\" height=\"13\" rx=\"6\"/><rect fill=\"#F37525\" x=\"54\" y=\"14\" width=\"21\" height=\"24\" rx=\"4\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M65 23L75 5\"/><rect fill=\"#D93B42\" x=\"27\" y=\"18\" width=\"14\" height=\"20\" rx=\"3\"/><rect fill=\"#F6B939\" x=\"30\" y=\"9\" width=\"8\" height=\"10\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"22\" y=\"32\" width=\"28\" height=\"6\" rx=\"3\"/>"
+    },
+    {
+      "id": "my-makan-tiffin-carrier",
+      "name": "Tiffin carrier / Mangkuk tingkat",
+      "tags": "menu makanan food lunch box bekas bekal",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35 20V13Q35 5 43 5H57Q65 5 65 13V20\"/><rect fill=\"#00877A\" x=\"17\" y=\"23\" width=\"66\" height=\"23\" rx=\"7\"/><rect fill=\"#F6B939\" x=\"17\" y=\"48\" width=\"66\" height=\"23\" rx=\"7\"/><rect fill=\"#D93B42\" x=\"17\" y=\"73\" width=\"66\" height=\"23\" rx=\"7\"/><rect fill=\"#143F48\" x=\"13\" y=\"17\" width=\"74\" height=\"9\" rx=\"4\"/><rect fill=\"#793D32\" x=\"13\" y=\"26\" width=\"8\" height=\"60\" rx=\"4\"/><g transform=\"translate(100 0) scale(-1 1)\"><rect fill=\"#793D32\" x=\"13\" y=\"26\" width=\"8\" height=\"60\" rx=\"4\"/></g><rect fill=\"#FFF2CF\" x=\"43\" y=\"52\" width=\"14\" height=\"14\" rx=\"3\"/>"
+    },
+    {
+      "id": "my-makan-kopitiam-cup",
+      "name": "Kopitiam cup / Cawan kopitiam",
+      "tags": "coffee saucer kopi piring minuman drink",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"78\" rx=\"47\" ry=\"16\"/><ellipse fill=\"#143F48\" cx=\"50\" cy=\"75\" rx=\"37\" ry=\"10\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M70 33C102 19 101 65 70 60\"/><path fill=\"#FFF2CF\" d=\"M10 27H78L68 75Q44 85 20 75Z\"/><ellipse fill=\"#00877A\" cx=\"44\" cy=\"27\" rx=\"34\" ry=\"11\"/><ellipse fill=\"#793D32\" cx=\"44\" cy=\"27\" rx=\"29\" ry=\"7\"/><path fill=\"#00877A\" d=\"M20 54l7 -11 7 11 -7 11Z\"/><g transform=\"translate(17 0)\"><path fill=\"#00877A\" d=\"M20 54l7 -11 7 11 -7 11Z\"/></g><g transform=\"translate(34 0)\"><path fill=\"#00877A\" d=\"M20 54l7 -11 7 11 -7 11Z\"/></g><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M32 14L28 5M49 12L50 4\"/>"
+    },
+    {
+      "id": "my-makan-durian",
+      "name": "Durian",
+      "tags": "menu makanan food fruit buah isi spiky king",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M46 22L55 5\"/><path fill=\"#00877A\" d=\"M50 9 57.5 17.8 67.9 12.8 71.2 23.9 82.7 23.6 81.2 35 91.8 39.4 85.8 49.2 93.8 57.6 84.2 64.1 88.1 75 76.8 77.1 75.9 88.6 64.6 85.9 59.1 96 50 89 40.9 96 35.4 85.9 24.1 88.6 23.2 77.1 11.9 75 15.8 64.1 6.2 57.6 14.2 49.2 8.2 39.4 18.8 35 17.3 23.6 28.8 23.9 32.1 12.8 42.5 17.8Z\"/><path fill=\"#FFF2CF\" d=\"M50 21C8 43 23 85 50 84C86 78 87 43 50 21Z\"/><path fill=\"#F6B939\" d=\"M44 32C26 39 20 76 41 73Q50 71 44 60C37 47 57 31 44 32M55 36C67 30 84 67 60 75Q49 80 51 66Q59 55 55 36Z\"/>"
+    },
+    {
+      "id": "my-makan-rambutan",
+      "name": "Rambutan",
+      "tags": "menu makanan food fruit buah peeled kupas",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/><g transform=\"rotate(30 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(60 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(90 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(120 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(150 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(180 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(210 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(240 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(270 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(300 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><g transform=\"rotate(330 39 38)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 14Q31 9 37 3\"/></g><ellipse fill=\"#D93B42\" cx=\"39\" cy=\"38\" rx=\"30\" ry=\"30\"/><ellipse fill=\"#FA8576\" cx=\"30\" cy=\"30\" rx=\"10\" ry=\"7\"/><ellipse fill=\"#793D32\" cx=\"65\" cy=\"68\" rx=\"28\" ry=\"28\"/><ellipse fill=\"#FFF2CF\" cx=\"65\" cy=\"66\" rx=\"22\" ry=\"22\"/><path fill=\"#D93B42\" d=\"M36 64Q65 88 94 64Q89 97 64 97Q40 97 36 64\"/>"
+    },
+    {
+      "id": "my-makan-mangosteen",
+      "name": "Mangosteen / Manggis",
+      "tags": "menu makanan food fruit buah cut belah purple ungu",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#392440\" cx=\"50\" cy=\"57\" rx=\"41\" ry=\"41\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 23L57 6\"/><path fill=\"#00877A\" d=\"M50 24Q19 4 9 31Q30 40 50 24\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#00877A\" d=\"M50 24Q19 4 9 31Q30 40 50 24\"/></g><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/><g transform=\"rotate(60 50 57)\"><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/></g><g transform=\"rotate(120 50 57)\"><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/></g><g transform=\"rotate(180 50 57)\"><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/></g><g transform=\"rotate(240 50 57)\"><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/></g><g transform=\"rotate(300 50 57)\"><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"42\" rx=\"10\" ry=\"16\"/></g><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"57\" rx=\"6\" ry=\"6\"/>"
+    },
+    {
+      "id": "my-makan-loyalty-card",
+      "name": "Loyalty card / Kad kesetiaan",
+      "tags": "shop kedai business perniagaan stamp reward points gift member customer cop ganjaran mata hadiah ahli pelanggan setia",
+      "w": 100,
+      "h": 64,
+      "body": "<rect fill=\"#00877A\" x=\"2\" y=\"3\" width=\"96\" height=\"58\" rx=\"8\"/><path fill=\"#FFF2CF\" d=\"M2 22H98V53Q98 61 90 61H10Q2 61 2 53Z\"/><path fill=\"#F6B939\" d=\"M2 19H98V23H2Z\"/><path fill=\"#FFF2CF\" d=\"M16 17C2 9 13 4 16 10C19 4 30 9 16 17Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 12H54M81 12H89\"/><path fill=\"#D93B42\" d=\"M17 25l3 5 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1Z\"/><path fill=\"#D93B42\" d=\"M17 43l3 5 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1Z\"/><path fill=\"#D93B42\" d=\"M44 25l3 5 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1Z\"/><ellipse fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" cx=\"44\" cy=\"51\" rx=\"6\" ry=\"6\"/><path fill=\"#D93B42\" d=\"M80 36Q65 35 70 28Q74 24 80 33Q86 24 90 28Q95 35 80 36Z\"/><rect fill=\"#D93B42\" x=\"70\" y=\"39\" width=\"20\" height=\"16\" rx=\"2\"/><rect fill=\"#F6B939\" x=\"68\" y=\"36\" width=\"24\" height=\"6\" rx=\"2\"/><rect fill=\"#00877A\" x=\"77\" y=\"36\" width=\"6\" height=\"19\" rx=\"0\"/>"
+    },
+    {
+      "id": "my-makan-chat-order",
+      "name": "Chat order / Tempahan melalui mesej",
+      "tags": "shop kedai business perniagaan smartphone phone telefon bimbit chat sembang message pesanan order tempah online dalam talian confirm sahkan",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#143F48\" x=\"21\" y=\"3\" width=\"58\" height=\"94\" rx=\"11\"/><rect fill=\"#FFF2CF\" x=\"26\" y=\"8\" width=\"48\" height=\"80\" rx=\"7\"/><rect fill=\"#143F48\" x=\"41\" y=\"11\" width=\"18\" height=\"4\" rx=\"2\"/><rect fill=\"#FFF2CF\" x=\"42\" y=\"91\" width=\"16\" height=\"3\" rx=\"1.5\"/><path fill=\"#D93B42\" d=\"M17 20H47Q60 20 60 33Q60 46 47 46H28L14 54L16 46Q4 45 4 33Q4 20 17 20Z\"/><ellipse fill=\"#FFF2CF\" cx=\"19\" cy=\"33\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"32\" cy=\"33\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"45\" cy=\"33\" rx=\"4\" ry=\"4\"/><path fill=\"#00877A\" d=\"M54 51H82Q96 51 96 65Q96 78 84 79L86 87L72 79H54Q40 79 40 65Q40 51 54 51Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M58 65L65 71L78 59\"/>"
+    },
+    {
+      "id": "my-makan-pickup-counter",
+      "name": "Order pickup counter / Kaunter pengambilan pesanan",
+      "tags": "shop kedai business perniagaan food makanan takeaway bungkus collect collection self pickup ambil sendiri bawa pulang paper bag beg kertas bell loceng",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 24V16C24 2 44 2 44 16V24\"/><path fill=\"#F37525\" d=\"M15 19H56L59 63H11Z\"/><path fill=\"#793D32\" d=\"M50 63L56 49L59 63Z\"/><path fill=\"#F6B939\" d=\"M15 19H49L50 63H11Z\"/><ellipse fill=\"#D93B42\" cx=\"33\" cy=\"41\" rx=\"14\" ry=\"14\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M26 41L31 46L40 36\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M80 45V38M77 38H83\"/><path fill=\"#F6B939\" d=\"M68 57Q69 44 80 44Q91 44 92 57Z\"/><rect fill=\"#143F48\" x=\"66\" y=\"56\" width=\"28\" height=\"6\" rx=\"3\"/><rect fill=\"#00877A\" x=\"9\" y=\"66\" width=\"82\" height=\"31\" rx=\"4\"/><rect fill=\"#143F48\" x=\"3\" y=\"61\" width=\"94\" height=\"11\" rx=\"4\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M34 84H66M60 78L66 84L60 90\"/>"
+    },
+    {
+      "id": "my-makan-preorder",
+      "name": "Preorder calendar / Kalendar pratempahan",
+      "tags": "shop kedai business perniagaan pre-order pre order tempahan awal pra tempahan booking reservation date tarikh schedule jadual confirmed disahkan checkmark tick tanda semak advance ahead slot pesanan tempah food makanan",
+      "w": 100,
+      "h": 100,
+      "body": "<rect fill=\"#143F48\" x=\"4\" y=\"14\" width=\"82\" height=\"74\" rx=\"9\"/><rect fill=\"#F6B939\" x=\"7\" y=\"17\" width=\"76\" height=\"67\" rx=\"6\"/><rect fill=\"#FFF2CF\" x=\"7\" y=\"17\" width=\"76\" height=\"63\" rx=\"6\"/><path fill=\"#D93B42\" d=\"M4 35V22Q4 13 13 13H77Q86 13 86 22V35Z\"/><ellipse fill=\"#FFF2CF\" cx=\"23\" cy=\"23\" rx=\"6\" ry=\"6\"/><rect fill=\"#143F48\" x=\"19\" y=\"4\" width=\"8\" height=\"23\" rx=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"67\" cy=\"23\" rx=\"6\" ry=\"6\"/><rect fill=\"#143F48\" x=\"63\" y=\"4\" width=\"8\" height=\"23\" rx=\"4\"/><rect fill=\"#F6B939\" x=\"14\" y=\"42\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#143F48\" x=\"31\" y=\"42\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#143F48\" x=\"48\" y=\"42\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#143F48\" x=\"65\" y=\"42\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#F6B939\" x=\"14\" y=\"55\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#143F48\" x=\"31\" y=\"55\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#F6B939\" x=\"14\" y=\"68\" width=\"11\" height=\"7\" rx=\"2\"/><rect fill=\"#143F48\" x=\"31\" y=\"68\" width=\"11\" height=\"7\" rx=\"2\"/><ellipse fill=\"#FFF2CF\" cx=\"73\" cy=\"73\" rx=\"25\" ry=\"25\"/><ellipse fill=\"#00877A\" cx=\"73\" cy=\"73\" rx=\"22\" ry=\"22\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M61 73L69 81L85 64\"/>"
+    },
+    {
+      "id": "my-makan-last-order",
+      "name": "Last order clock / Waktu pesanan terakhir",
+      "tags": "shop kedai business perniagaan food makanan restaurant restoran closing time cutoff cut off order deadline waktu tutup had masa tempahan akhir receipt resit bill bil call orders close kitchen closes dapur ditutup",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"40\" cy=\"46\" rx=\"37\" ry=\"37\"/><ellipse fill=\"#00877A\" cx=\"40\" cy=\"42\" rx=\"37\" ry=\"37\"/><ellipse fill=\"#FFF2CF\" cx=\"40\" cy=\"42\" rx=\"30\" ry=\"30\"/><path fill=\"#F6B939\" d=\"M40 12V42L19 21Q28 12 40 12Z\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M40 17V20M15 42H18M40 64V67M62 42H65\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M40 42L50 32\"/><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M24 26L40 42\"/><ellipse fill=\"#D93B42\" cx=\"40\" cy=\"42\" rx=\"5\" ry=\"5\"/><path fill=\"#F37525\" d=\"M53 49H88Q97 49 97 59V64H53Z\"/><path fill=\"#FFF2CF\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M88 49Q81 49 81 57V93L75 89L69 93L63 89L57 93L51 89L45 93V57Q45 49 53 49Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M53 60H63M71 60H73M53 67H60M71 67H73\"/><rect fill=\"#D93B42\" x=\"52\" y=\"74\" width=\"22\" height=\"7\" rx=\"3\"/>"
+    },
+    {
+      "id": "my-makan-apam-balik",
+      "name": "Apam balik / Peanut pancake",
+      "tags": "food makanan menu snack snek penjaja folded sweet corn peanuts martabak manis terang bulan kacang tanah jagung lempeng pasar malam",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M4 68Q18 35 93 51Q78 95 4 88Z\"/><path fill=\"#90C452\" d=\"M4 88L93 51Q78 95 4 88Z\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 79L46 82M51 69L68 72\"/><path fill=\"#F37525\" d=\"M6 56Q7 79 16 82L96 56Q96 42 87 33Z\"/><path fill=\"#FFF2CF\" d=\"M8 56L14 76L94 50L87 33Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 66L89 42\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 63L21 66M40 60L43 58M65 48L67 51M81 44L83 44\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M30 62L31 60M53 55L55 56M74 48L75 47\"/><path fill=\"#F37525\" d=\"M5 60C-2 5 67 -8 91 36L91 42L7 68Z\"/><path fill=\"#F6B939\" d=\"M5 60C-2 5 67 -8 91 36Z\"/><path fill=\"#F37525\" d=\"M12 52C12 24 47 6 72 31Q56 24 44 32Q20 33 12 52Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 47L26 45M40 39L42 39M55 24L57 25M64 36L68 35\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 35Q17 24 28 20\"/>"
+    },
+    {
+      "id": "my-makan-pisang-goreng",
+      "name": "Pisang goreng / Banana fritters",
+      "tags": "food makanan menu snack snek penjaja fried bananas crispy batter goreng pisang rangup tepung minum petang street food",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M7 45L49 22L94 45L51 95Z\"/><path fill=\"#F37525\" d=\"M36 68Q24 38 38 13L43 12Q48 0 57 6L60 12L58 19L61 23Q55 37 61 63Z\"/><path fill=\"#F6B939\" d=\"M40 58Q29 35 40 15L45 14Q50 3 56 10L54 20L57 24Q49 39 57 58Z\"/><path fill=\"#F37525\" d=\"M37 70Q14 58 7 29L10 24Q5 12 16 11Q23 10 26 22L32 24Q36 40 54 50L54 69Z\"/><path fill=\"#F6B939\" d=\"M39 62Q15 48 11 29L14 25Q9 14 17 15L23 25L28 27Q32 42 51 53L49 65Z\"/><path fill=\"#F37525\" d=\"M42 59Q65 47 71 26L77 24Q82 10 92 18L94 26L91 32L93 36Q83 61 56 73Z\"/><path fill=\"#F6B939\" d=\"M46 58Q67 46 74 28L80 27Q83 16 90 21L87 32L89 35Q79 53 54 66Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 31Q19 37 26 43M43 23L41 32M79 34L73 43\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 35L31 38M49 17L50 16M48 39L49 43M83 39L81 42M65 53L62 55\"/><path fill=\"#90C452\" d=\"M7 45L71 68L55 96L35 93Z\"/><path fill=\"#00877A\" d=\"M94 45L65 93L55 96L28 73Z\"/><path fill=\"#FFF2CF\" d=\"M63 73Q55 69 48 78Q58 83 63 73Z\"/>"
+    },
+    {
+      "id": "my-makan-keropok-lekor",
+      "name": "Keropok lekor / Fish crackers",
+      "tags": "food makanan menu snack snek penjaja Terengganu fish sausage fried sticks chilli dip ikan goreng batang sos cili pencicah pantai timur",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M4 43Q35 16 96 37L86 78Q46 96 10 78Z\"/><path fill=\"#90C452\" d=\"M7 45Q44 26 93 39L83 72Q46 87 13 73Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 45Q29 38 36 24M22 60Q44 44 57 18M32 72Q58 53 75 23M51 74Q73 57 87 36\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 42Q24 37 35 22M21 57Q45 39 55 17M31 69Q54 52 73 22M50 71Q70 55 85 35\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 38L25 34M32 47L37 42M46 32L51 25M48 54L55 46M62 36L65 32M69 52L76 44\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 28L32 31M41 34L45 36M57 40L61 42M77 38L81 40\"/><ellipse fill=\"#FFF2CF\" cx=\"15\" cy=\"46\" rx=\"5\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"23\" cy=\"61\" rx=\"5\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"33\" cy=\"73\" rx=\"5\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"51\" cy=\"75\" rx=\"5\" ry=\"4\"/><path fill=\"#00877A\" d=\"M55 66Q57 90 76 90Q94 90 97 66Z\"/><ellipse fill=\"#FFF2CF\" cx=\"76\" cy=\"66\" rx=\"21\" ry=\"14\"/><ellipse fill=\"#D93B42\" cx=\"76\" cy=\"67\" rx=\"17\" ry=\"10\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M65 65Q70 60 78 61\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M72 70L73 70M84 65L85 66\"/>"
+    },
+    {
+      "id": "my-makan-beef-rendang",
+      "name": "Beef rendang / Rendang daging",
+      "tags": "food makanan menu spicy coconut stew kerisik santan pedas lauk raya serai kunyit",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><path fill=\"#90C452\" d=\"M7 55Q8 8 88 26Q85 94 21 83Z\"/><path fill=\"#143F48\" d=\"M11 57Q48 55 88 26Q75 66 19 78Z\"/><path fill=\"#392440\" d=\"M13 45L23 30L40 29L45 42L41 53L29 58L15 54ZM51 27L65 21L81 32L79 47L67 52L52 45ZM21 63L37 60L48 55L54 73L45 82L26 76ZM57 56L73 55L86 49L84 68L66 77L59 70Z\"/><path fill=\"#793D32\" d=\"M13 45L23 30L39 27L44 41L31 52L16 49ZM51 26L65 20L81 32L76 43L56 40ZM21 62L37 59L47 55L51 69L43 76L26 70ZM57 55L73 54L86 49L81 63L66 71Z\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 43L28 36L35 35M59 29L65 28L72 34M31 65L40 68M67 61L75 59\"/><path fill=\"#90C452\" d=\"M41 48Q36 30 21 24Q40 22 46 44Q44 25 55 17Q55 36 47 49Z\"/><path fill=\"#D93B42\" d=\"M37 49Q62 51 76 33Q70 56 44 57Q34 57 37 49Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M42 52L50 52\"/>"
+    },
+    {
+      "id": "my-makan-nasi-kerabu",
+      "name": "Blue rice / Nasi kerabu",
+      "tags": "food makanan menu Kelantan butterfly pea bunga telang nasi biru ulam salted egg telur masin sambal kelapa",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#90C452\" cx=\"33\" cy=\"31\" rx=\"19\" ry=\"15\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 36L32 22M27 42L42 24M35 44L48 32\"/><ellipse fill=\"#793D32\" cx=\"64\" cy=\"66\" rx=\"21\" ry=\"16\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M67 60L76 64M60 68L68 73M55 76L58 78\"/><ellipse fill=\"#D93B42\" cx=\"73\" cy=\"42\" rx=\"16\" ry=\"13\"/><ellipse fill=\"#254998\" cx=\"43\" cy=\"53\" rx=\"28\" ry=\"26\"/><ellipse fill=\"#418DE4\" cx=\"42\" cy=\"48\" rx=\"26\" ry=\"22\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 43L31 40M42 35L46 36M54 43L57 46M41 47L38 50M27 55L30 57M47 60L51 58M37 66L40 67\"/><ellipse fill=\"#392440\" cx=\"68\" cy=\"25\" rx=\"16\" ry=\"14\"/><ellipse fill=\"#FFF2CF\" cx=\"68\" cy=\"24\" rx=\"14\" ry=\"12\"/><ellipse fill=\"#F37525\" cx=\"69\" cy=\"25\" rx=\"8\" ry=\"8\"/><ellipse fill=\"#392440\" cx=\"29\" cy=\"74\" rx=\"17\" ry=\"11\"/><path fill=\"#90C452\" d=\"M11 69Q22 86 49 72Q44 95 18 82Z\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 74L26 81M31 78L35 84\"/>"
+    },
+    {
+      "id": "my-makan-asam-laksa",
+      "name": "Tamarind fish laksa / Asam laksa",
+      "tags": "food makanan menu Penang assam laksa Pulau Pinang sour fish noodle soup ikan kembung mi kuah nanas bunga kantan",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"50\" rx=\"43\" ry=\"43\"/><ellipse fill=\"#B83C2B\" cx=\"50\" cy=\"50\" rx=\"39\" ry=\"39\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 46Q29 20 58 29Q77 33 79 45M23 61Q32 34 62 40Q76 42 78 55M32 71Q42 58 65 70M42 79Q51 71 60 79\"/><path fill=\"#F6B939\" d=\"M18 36L33 21L42 36L28 46Z\"/><path fill=\"#90C452\" d=\"M52 42Q33 32 40 13Q60 19 52 42ZM54 42Q53 18 77 22Q75 39 54 42Z\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M45 23L51 35M60 35L69 28\"/><path fill=\"#392440\" d=\"M28 59Q43 38 68 53L81 43L79 68L68 61Q47 78 28 59Z\"/><path fill=\"#FA8576\" d=\"M31 58Q44 42 67 54L77 49L76 63L67 58Q47 72 31 58Z\"/><ellipse fill=\"#392440\" cx=\"41\" cy=\"56\" rx=\"3\" ry=\"3\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M51 52L55 56L52 61M60 54L62 56L60 59\"/>"
+    },
+    {
+      "id": "my-makan-mee-goreng-mamak",
+      "name": "Mamak fried noodles / Mee goreng mamak",
+      "tags": "food makanan menu mi goreng mamak stir fried yellow noodles mi kuning tauhu limau nipis telur mata",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#00877A\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#793D32\" cx=\"50\" cy=\"50\" rx=\"40\" ry=\"40\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 48Q23 21 45 25Q66 29 78 41M18 59Q34 22 58 41Q80 59 83 46M25 70Q37 44 55 53Q74 65 81 57M34 78Q40 56 60 68Q77 79 77 67M43 82Q52 69 63 81\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 42Q34 52 49 37M22 63Q30 71 45 56Q57 45 70 55M40 75Q52 63 58 70\"/><path fill=\"#FFF2CF\" d=\"M44 25Q42 15 53 15Q61 10 67 19Q79 21 73 31Q73 40 62 38Q55 44 48 37Q38 35 44 25Z\"/><ellipse fill=\"#F6B939\" cx=\"58\" cy=\"27\" rx=\"8\" ry=\"8\"/><path fill=\"#90C452\" d=\"M61 61Q72 47 90 54Q79 84 61 61Z\"/><path fill=\"#FFF2CF\" d=\"M65 61Q75 51 86 56Q78 76 65 61Z\"/><path fill=\"none\" stroke=\"#90C452\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M75 55L73 65M77 55L81 62\"/><path fill=\"#F6B939\" d=\"M16 39L25 26L38 35L29 48Z\"/><path fill=\"#D93B42\" d=\"M15 62L26 55L34 69L20 72Z\"/>"
+    },
+    {
+      "id": "my-makan-otak-otak",
+      "name": "Grilled fish cake / Otak-otak",
+      "tags": "food makanan menu bazaar bazar ramadan pasar malam otak otak otah otah spicy fish paste ikan bakar berempah daun nipah palm leaf muar johor",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M3 41L67 5L76 15L10 55Z\"/><path fill=\"#00877A\" d=\"M3 41L67 5L68 15L12 48Z\"/><path fill=\"#90C452\" d=\"M12 48L68 15L74 14L10 52Z\"/><path fill=\"#793D32\" d=\"M15 37L22 33L30 39L22 42ZM44 19L57 12L54 20L50 22Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 40L15 50M62 9L69 17\"/><path fill=\"#143F48\" d=\"M2 59Q38 32 81 15L99 53Q64 78 20 96Z\"/><path fill=\"#00877A\" d=\"M2 59Q38 32 81 15L88 37L14 81Z\"/><path fill=\"#90C452\" d=\"M12 78L89 33L98 50Q62 75 20 93Z\"/><path fill=\"#00877A\" d=\"M25 90L27 81L31 80L29 89ZM43 83L46 73L49 72L46 81ZM69 69L73 59L76 58L74 66ZM86 58L89 48L93 47L90 55Z\"/><path fill=\"#793D32\" d=\"M11 66Q8 59 13 56L71 23Q78 20 82 27L91 44Q93 49 87 54L32 84Q24 89 20 83Z\"/><path fill=\"#D93B42\" d=\"M13 69L81 29L88 44Q90 49 85 52L30 82Q24 86 20 81Z\"/><path fill=\"#F37525\" d=\"M11 66Q8 59 14 55L32 44L38 42Q52 31 71 23Q78 20 81 26L87 39Q89 45 83 48L63 58L59 62L27 79Q19 82 17 77Z\"/><path fill=\"#F6B939\" d=\"M14 67Q11 60 17 56L28 50L27 54L18 60L17 66ZM38 44L46 40L44 44L37 48ZM56 34L70 26L69 30L56 37ZM26 73L30 69L31 73L26 76ZM60 54L63 50L67 53L62 57Z\"/><path fill=\"#793D32\" d=\"M17 54L22 51L29 57L31 62L26 62ZM41 71L34 66L36 61L46 68ZM33 44L39 41L48 50L46 54L41 52ZM58 63L51 56L53 53L62 59ZM50 34L55 31L64 38L64 43L60 42ZM75 51L67 46L70 40L81 49ZM68 24L73 23L79 30L75 31Z\"/><path fill=\"#D93B42\" d=\"M19 69L22 65L25 68L22 72ZM34 55L36 52L39 55L36 58ZM44 61L47 58L50 61L47 63ZM51 45L54 42L57 45L54 48ZM67 34L71 31L72 35L70 37ZM79 40L81 35L84 40L81 43Z\"/>"
+    },
+    {
+      "id": "my-makan-putu-bambu",
+      "name": "Steamed bamboo rice cakes / Putu bambu",
+      "tags": "food makanan menu bazaar bazar ramadan pasar malam kuih putu buluh kukus tepung beras pandan gula melaka kelapa parut rice flour coconut palm sugar snack",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M3 65Q23 43 58 46L96 59L96 72Q67 95 33 95L4 78Z\"/><path fill=\"#00877A\" d=\"M3 65Q26 41 62 45L97 59L96 68Q66 91 33 91L4 74Z\"/><path fill=\"none\" stroke=\"#90C452\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L34 84M27 82L89 62M59 80L76 75\"/><ellipse fill=\"#143F48\" cx=\"65\" cy=\"60\" rx=\"23\" ry=\"10\"/><path fill=\"#00877A\" d=\"M44 21H86V57Q86 69 65 69Q44 69 44 57Z\"/><path fill=\"#90C452\" d=\"M44 21H78V56Q78 67 57 67Q44 65 44 57Z\"/><ellipse fill=\"#FFF2CF\" cx=\"65\" cy=\"21\" rx=\"22\" ry=\"11\"/><ellipse fill=\"#F6B939\" cx=\"65\" cy=\"21\" rx=\"11\" ry=\"6\"/><ellipse fill=\"#793D32\" cx=\"65\" cy=\"21\" rx=\"9\" ry=\"5\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M51 35L54 33\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M59 40L62 38\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M70 35L73 33\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 51L53 49\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M67 55L70 53\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 25L51 23\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M76 13L79 11\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M55 13L58 11\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M57 58L59 55M69 45L72 47\"/><ellipse fill=\"#143F48\" cx=\"34\" cy=\"75\" rx=\"23\" ry=\"10\"/><path fill=\"#00877A\" d=\"M13 36H55V72Q55 84 34 84Q13 84 13 72Z\"/><path fill=\"#90C452\" d=\"M13 36H47V71Q47 82 26 82Q13 80 13 72Z\"/><ellipse fill=\"#FFF2CF\" cx=\"34\" cy=\"36\" rx=\"22\" ry=\"11\"/><ellipse fill=\"#F6B939\" cx=\"34\" cy=\"36\" rx=\"11\" ry=\"6\"/><ellipse fill=\"#793D32\" cx=\"34\" cy=\"36\" rx=\"9\" ry=\"5\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 50L23 48\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 55L31 53\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M39 50L42 48\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 66L22 64\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M36 70L39 68\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17 40L20 38\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M45 28L48 26\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M24 28L27 26\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M26 73L28 70M38 60L41 62\"/><path fill=\"#FFF2CF\" d=\"M60 73L65 67L70 69L75 64L78 68L86 67L84 73L75 76L68 75Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M56 81L60 79M82 58L85 55M72 81L76 80\"/>"
+    },
+    {
+      "id": "my-makan-ketupat-badge",
+      "name": "Hari Raya ketupat badge / Lencana ketupat Hari Raya",
+      "tags": "aidilfitri selamat hari raya eid al fitr festive festival celebration perayaan lebaran open house rumah terbuka woven palm leaves daun kelapa anyaman nasi rice dumpling food makanan tradisional traditional sticker pelekat",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"50\" cy=\"52\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"49\" rx=\"47\" ry=\"47\"/><ellipse fill=\"#00877A\" cx=\"50\" cy=\"49\" rx=\"42\" ry=\"42\"/><path fill=\"#90C452\" d=\"M46 63L43 77L33 85L33 77L25 77L36 69L40 60Z\"/><path fill=\"#F6B939\" d=\"M54 63L57 77L67 85L67 77L75 77L64 69L60 60Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 22Q48 11 38 11M52 22Q54 12 62 10\"/><path fill=\"#143F48\" d=\"M50 14L82 46L50 78L18 46Z\"/><path fill=\"#90C452\" d=\"M50 18L78 46L50 74L22 46Z\"/><path fill=\"#FFF2CF\" d=\"M50 18L57 25L50 32L43 25ZM50 32L57 39L50 46L43 39ZM50 46L57 53L50 60L43 53ZM50 60L57 67L50 74L43 67Z\"/><path fill=\"#00877A\" d=\"M36 32L43 39L36 46L29 39ZM36 46L43 53L36 60L29 53ZM64 32L71 39L64 46L57 39ZM64 46L71 53L64 60L57 53Z\"/><path fill=\"#F6B939\" d=\"M23 22L25 28L31 30L25 32L23 38L21 32L15 30L21 28ZM81 51L83 57L89 59L83 61L81 67L79 61L73 59L79 57Z\"/>"
+    },
+    {
+      "id": "my-makan-delivery-badge",
+      "name": "Food delivery badge / Lencana penghantaran makanan",
+      "tags": "restaurant restoran kedai shop hantar pesanan order cepat fast express ekspres rider penghantar service servis penghantaran ke rumah home delivery meal tray dulang saji tudung saji wheels roda sticker pelekat",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"51\" cy=\"52\" rx=\"46\" ry=\"46\"/><ellipse fill=\"#F37525\" cx=\"51\" cy=\"49\" rx=\"46\" ry=\"46\"/><ellipse fill=\"#FFF2CF\" cx=\"51\" cy=\"49\" rx=\"40\" ry=\"40\"/><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 37H29M4 47H22M11 57H20\"/><ellipse fill=\"#143F48\" cx=\"56\" cy=\"25\" rx=\"6\" ry=\"6\"/><path fill=\"#143F48\" d=\"M25 55Q27 28 56 27Q84 28 87 55Z\"/><path fill=\"#F6B939\" d=\"M30 55Q33 32 56 32Q80 33 82 55Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M40 46Q43 40 50 39\"/><ellipse fill=\"#143F48\" cx=\"38\" cy=\"69\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#143F48\" cx=\"74\" cy=\"69\" rx=\"10\" ry=\"10\"/><ellipse fill=\"#FFF2CF\" cx=\"38\" cy=\"69\" rx=\"4\" ry=\"4\"/><ellipse fill=\"#FFF2CF\" cx=\"74\" cy=\"69\" rx=\"4\" ry=\"4\"/><path fill=\"#143F48\" d=\"M21 53H91L84 65H28Z\"/><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 59H83\"/>"
+    },
+    {
+      "id": "my-makan-qr-payment-stand",
+      "name": "QR payment stand placeholder / Contoh papan bayaran QR",
+      "tags": "cashless pay payment counter shop kedai bayar tanpa tunai kaunter scan to pay imbas untuk bayar kod contoh code placeholder nonfunctional not scannable tidak boleh diimbas digital ewallet e-wallet dompet elektronik ringgit malaysia rm",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M69 6Q79 6 81 15L96 87H61Z\"/><path fill=\"#F6B939\" d=\"M78 23L90 82H78Z\"/><rect fill=\"#143F48\" x=\"10\" y=\"5\" width=\"70\" height=\"87\" rx=\"7\"/><rect fill=\"#FFF2CF\" x=\"14\" y=\"9\" width=\"62\" height=\"78\" rx=\"4\"/><rect fill=\"#00877A\" x=\"14\" y=\"9\" width=\"62\" height=\"14\" rx=\"4\"/><rect fill=\"#FFF2CF\" x=\"33\" y=\"14\" width=\"24\" height=\"4\" rx=\"2\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 41V31H32M58 31H68V41M22 64V74H32M58 74H68V64\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M30 60V45H36Q44 45 40 52Q39 54 30 54M35 54L41 60M48 60V45L54 54L60 45V60\"/><rect fill=\"#143F48\" x=\"4\" y=\"85\" width=\"83\" height=\"11\" rx=\"4\"/><rect fill=\"#F37525\" x=\"9\" y=\"88\" width=\"73\" height=\"4\" rx=\"2\"/>"
+    }
+  ]
+}

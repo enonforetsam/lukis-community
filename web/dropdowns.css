@@ -55,7 +55,7 @@
   background: var(--themeRail, var(--paper));
   color: var(--ink);
   font:
-    550 var(--body) / 1.4 DM,
+    550 var(--body) / 1.4 var(--ui-font, DM),
     system-ui,
     sans-serif;
   border: 1px solid var(--line);

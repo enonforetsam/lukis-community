@@ -1,3 +1,15 @@
+const templateCategoriesMs = { All: 'Semua', Food: 'Makanan', Events: 'Acara', Brand: 'Jenama', Social: 'Sosial', Shop: 'Kedai', Services: 'Servis', Notices: 'Notis' };
+function templateCategory(category, language) {
+  if (language === 'ms') return templateCategoriesMs[category] || category;
+  return category === 'TikTok Cover' ? 'TikTok cover' : category;
+}
+Object.assign(templateCategoriesMs, {
+  'WhatsApp catalogue': 'Katalog WhatsApp', 'Instagram carousel': 'Slaid Instagram',
+  'WhatsApp Status': 'Status WhatsApp', 'TikTok Cover': 'Muka depan TikTok',
+});
+const templateSearchTerms = (t) => [t.name, t.nameMs, t.ms, t.category, t.preferredSize,
+  templateCategory(t.category, 'en'), templateCategory(t.category, 'ms'),
+  t.category === 'Services' ? 'Perkhidmatan' : ''].join(' ');
 const rail = [
   ['templates', 'Templates', 'library'],
   ['elements', 'Elements', 'shapes'],
@@ -11,13 +23,42 @@ let section = 'templates',
   filterBy = 'All',
   styleName = 'regular',
   q = '';
+// Grouped as sans, serif, display, script and mono. Keep in step with
+// TYPEFACES in src/outline.rs, which holds the outlines.
 const typefaces = [
   ['sans', 'DM Sans'],
+  ['geometric', 'Outfit'],
+  ['rounded', 'Fredoka'],
   ['serif', 'Playfair Display'],
+  ['fatface', 'Abril Fatface'],
+  ['inscription', 'Cinzel'],
+  ['slab', 'Alfa Slab One'],
   ['poster', 'Lilita One'],
   ['condensed', 'Anton'],
+  ['caps', 'Bebas Neue'],
+  ['retro', 'Righteous'],
+  ['comic', 'Bangers'],
+  ['tech', 'Orbitron'],
+  ['neon', 'Monoton'],
+  ['script', 'Pacifico'],
+  ['brush', 'Kaushan Script'],
+  ['calligraphy', 'Great Vibes'],
   ['mono', 'JetBrains Mono'],
 ];
+// Variable weight axes as [lowest, highest, automatic].
+const faceAxes = {
+  sans: [100, 1000, 850],
+  geometric: [100, 900, 700],
+  rounded: [300, 700, 600],
+  serif: [400, 900, 650],
+  inscription: [400, 900, 700],
+  tech: [400, 900, 800],
+  mono: [100, 800, 500],
+};
+// Single-weight display faces. Bold uses a measured synthetic stroke.
+const fixedFaces = typefaces.map(([id]) => id).filter((id) => !faceAxes[id]);
+// Outline units per em, for faces not drawn on a 1000-unit grid.
+const faceUnits = { condensed: 2048, retro: 2048, neon: 2048 };
 const tint = (bg) => {
   const rgb = bg.match(/[a-f0-9]{2}/gi).map((a) => parseInt(a, 16));
   return rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 > 145 ? '#231F29' : '#FFFFFF';
@@ -59,7 +100,7 @@ function appRail() {
   for (const id of ['legal', 'help']) {
     $(id).ariaLabel = $(id).title = id === 'legal' ? 'Asset credits' : 'Keyboard shortcuts';
   }
-  showLibrary('templates');
+  showLibrary('templates', true);
 }
 // Use the same artwork in the filters as in the grid.
 function libraryGlyph(name, style = 'regular') {
@@ -123,7 +164,7 @@ function iconCategoryFilter(options) {
 }
 
 
-function showLibrary(id) {
+function showLibrary(id, initial = false) {
   setFold('foldLeft', false);
   $('tiles')?.io?.disconnect();
   collectionState.observer?.disconnect();
@@ -131,54 +172,97 @@ function showLibrary(id) {
   section = id;
   filterBy = 'All';
   q = '';
-  for (const [k] of rail) $('rail-' + k).classList.toggle('active', id === k);
+  for (const [k] of rail) {
+    // aria-current names the open panel where its heading is hidden (phone sheets).
+    $('rail-' + k).classList.toggle('active', id === k);
+    if (id === k) $('rail-' + k).setAttribute('aria-current', 'true');
+    else $('rail-' + k).removeAttribute('aria-current');
+  }
   $('productPanel').hidden = id !== 'products';
   $('catalog').hidden = id === 'products';
   if (id === 'products') {
     productList();
     return;
   }
-  const title = rail.find((item) => item[0] === id)[1];
+  const templateMalay = id === 'templates' && lang === 'ms';
+  const title = templateMalay ? 'Templat' : rail.find((item) => item[0] === id)[1];
+  const searchLabel = templateMalay ? 'Cari templat' : 'Search ' + id;
   $('catalog').innerHTML =
     '<div class="sideHead"><h2>' +
     title +
-    '</h2><button id="closeLib" title="Collapse library" aria-label="Collapse library">' +
+    '</h2>' + (id === 'templates' ? '<span id="templateCount" role="status" aria-atomic="true"></span>' : '') +
+    '<button id="closeLib" title="Collapse library" aria-label="Collapse library">' +
     icon('sidebar') +
     '</button></div>' +
     (['templates', 'elements', 'icons', 'photos', 'pages'].includes(id)
       ? '<div class="search">' +
         icon('search') +
-        '<input id="query" type="search" placeholder="Search ' +
-        id +
-        '" aria-label="Search ' +
-        id +
+        '<input id="query" type="search" placeholder="' +
+        searchLabel +
+        '" aria-label="' +
+        searchLabel +
         '"></div>'
       : '') +
     '<div id="options"></div><div id="tiles"></div>';
   act('closeLib', foldLibrary);
+  let indexing = id === 'elements' && !collectionState.sets;
+  if (id === 'templates') {
+    $('catalog').querySelector('h2').lang = lang;
+    $('query').lang = lang;
+  }
   if ($('query'))
     $('query').oninput = (e) => {
       q = e.target.value.toLowerCase().trim();
-      tiles();
+      if (indexing) return;
+      if (section !== 'templates') return tiles();
+      cancelAnimationFrame(templateQueryFrame);
+      templateQueryFrame = requestAnimationFrame(tiles);
     };
   const options = $('options');
+  if (indexing) {
+    // A first visit indexes all bundled sets. Show the search field first.
+    const initialize = () => {
+      if (!options.isConnected) return;
+      elementOptions(options);
+      indexing = false;
+      tiles();
+    };
+    requestAnimationFrame(() => requestAnimationFrame(initialize));
+    return;
+  }
   if (id === 'elements') elementOptions(options);
   if (id === 'icons') iconFilters(options);
   if (id === 'templates') {
     options.innerHTML =
-      '<div id="cats">' +
+      '<div id="cats" role="group">' +
       ['All', ...new Set(TEMPLATES.map((t) => t.category))]
-        .map((k) => button('c-' + k, k, '', k === filterBy ? 'active' : ''))
+        .map((k) => {
+          return button('c-' + k, templateCategory(k, lang), '', k === filterBy ? 'active' : '');
+        })
         .join('') +
       '</div>';
-    options.querySelectorAll('button').forEach(
-      (b) =>
-        (b.onclick = () => {
-          filterBy = b.textContent;
-          options.querySelectorAll('button').forEach((a) => a.classList.toggle('active', a === b));
-          tiles();
-        }),
-    );
+    const filters = [...options.querySelectorAll('button')];
+    $('cats').onkeydown = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const i = filters.indexOf(event.target);
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: filters.length - 1 }[event.key];
+      if (i < 0 || !Number.isInteger(next)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      filters[(next + filters.length) % filters.length].focus();
+    };
+    for (const b of filters) {
+      b.lang = lang === 'ms' && templateCategoriesMs[b.id.slice(2)] ? 'ms' : 'en';
+      b.setAttribute('aria-pressed', String(b.id === 'c-' + filterBy));
+      b.onclick = () => {
+        filterBy = b.id.slice(2);
+        for (const a of filters) {
+          a.classList.toggle('active', a === b);
+          a.setAttribute('aria-pressed', String(a === b));
+        }
+        tiles();
+      };
+    }
   }
   if (id === 'photos') {
     options.innerHTML =
@@ -190,12 +274,58 @@ function showLibrary(id) {
     options.innerHTML = button('createPage', 'Add artboard', 'plus', 'border full');
     act('createPage', () => newBoardDialog());
   }
+  if (initial && deferPhoneTemplates()) return;
   tiles();
 }
-const thumbSvg = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-function tiles() {
+function deferPhoneTemplates() {
+  const phone = matchMedia('(max-width: 540px)');
+  if (!phone.matches || main.classList.contains('left')) return false;
+  // side('left') reopens the current section without calling showLibrary.
   const list = $('tiles');
-  if (!list) return;
+  // A repaint can invalidate the thumbnail revision before Assets opens.
+  // Keep this list deferred and render the latest language and product on reveal.
+  list.dataset.deferred = 'true';
+  const observer = new MutationObserver(reveal);
+  function reveal() {
+    if (list.isConnected && phone.matches && !main.classList.contains('left')) return;
+    observer.disconnect();
+    phone.removeEventListener('change', reveal);
+    delete list.dataset.deferred;
+    if (list.isConnected && section === 'templates' && !list.childElementCount) tiles();
+  }
+  observer.observe(main, { attributes: true, attributeFilter: ['class'] });
+  phone.addEventListener('change', reveal);
+  return true;
+}
+const thumbSvg = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+let templateObserver, templateQueryFrame;
+const templatePreviews = new Map();
+const templatePreviewLimit = 2 * 1024 * 1024;
+let templatePreviewGeneration = '', templatePreviewBytes = 0;
+let thumbnailRevision = '';
+const currentThumbnailRevision = () => JSON.stringify([doc.products[0], lang, 'portrait']);
+function templatePreview(t, ref, cacheable) {
+  if (templatePreviews.has(t)) return templatePreviews.get(t);
+  const url = thumbSvg(render(t.build(structuredClone(ref))));
+  // Count UTF-16 storage conservatively, including the full invalidation key.
+  const bytes = url.length * 2;
+  if (cacheable && bytes + templatePreviewGeneration.length * 2 <= templatePreviewLimit) {
+    while (templatePreviews.size &&
+      (templatePreviewBytes + bytes > templatePreviewLimit || templatePreviews.size >= TEMPLATES.length)) {
+      const oldest = templatePreviews.keys().next().value;
+      templatePreviewBytes -= templatePreviews.get(oldest).length * 2;
+      templatePreviews.delete(oldest);
+    }
+    templatePreviews.set(t, url);
+    templatePreviewBytes += bytes;
+  }
+  return url;
+}
+function tiles() {
+  cancelAnimationFrame(templateQueryFrame);
+  templateObserver?.disconnect();
+  const list = $('tiles');
+  if (!list || list.dataset.deferred) return;
   list.replaceChildren();
   list.className = section;
   list.scrollTop = 0;
@@ -228,19 +358,55 @@ function tiles() {
     list.append(h);
   }
   if (section === 'templates') {
-    const ref = make(doc.products[0], 'en', 'portrait');
+    list.lang = lang;
+    $('cats').setAttribute('aria-label', lang === 'ms' ? 'Kategori templat' : 'Template categories');
+    const heading = $('catalog').querySelector('h2');
+    heading.textContent = lang === 'ms' ? 'Templat' : 'Templates';
+    heading.lang = lang;
+    const search = $('query');
+    search.lang = lang;
+    search.placeholder = lang === 'ms' ? 'Cari templat' : 'Search templates';
+    search.setAttribute('aria-label', search.placeholder);
+    for (const b of $('cats').querySelectorAll('button')) {
+      const category = b.id.slice(2);
+      b.textContent = templateCategory(category, lang);
+      b.lang = lang === 'ms' && templateCategoriesMs[category] ? 'ms' : 'en';
+    }
+    const ref = make(doc.products[0], lang, 'portrait');
+    thumbnailRevision = currentThumbnailRevision();
+    const generation = JSON.stringify(ref);
+    if (generation !== templatePreviewGeneration) {
+      templatePreviews.clear();
+      templatePreviewGeneration = generation.length * 2 <= templatePreviewLimit ? generation : '';
+      templatePreviewBytes = templatePreviewGeneration.length * 2;
+    }
+    templateObserver = new IntersectionObserver((entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        observer.unobserve(target);
+        const t = findTemplate(target.dataset.template);
+        target.firstChild.src = templatePreview(t, ref, generation === templatePreviewGeneration);
+      }
+    }, { root: list, rootMargin: '200px 0px' });
     for (const t of TEMPLATES) {
-      if (!match(t.name + ' ' + t.category, t.category)) continue;
-      const scene = t.build(structuredClone(ref));
+      if (!match(templateSearchTerms(t), t.category)) continue;
+      const label = lang === 'ms' ? t.nameMs || t.ms || t.name : t.name;
       const b = card(
-        t.name,
-        '<img alt="" decoding="async"><span class="ellipsis">' + esc(t.name) + '</span>',
+        label,
+        '<img alt="" width="' + (t.width || 1080) + '" height="' + (t.height || 1350) + '" decoding="async"><span class="ellipsis">' + esc(label) + '</span>',
         () => applyTemplate(t),
         'template',
       );
       b.dataset.template = t.id;
-      b.firstChild.src = thumbSvg(render(scene));
+      b.classList.toggle('wideTemplate', t.width > t.height);
+      b.lang = lang === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
+      templateObserver.observe(b);
     }
+    const count = $('templateCount');
+    const total = list.children.length;
+    const message = lang === 'ms' ? total + ' templat' : total + (total === 1 ? ' template' : ' templates');
+    count.lang = lang;
+    if (count.textContent !== message) count.textContent = message;
   } else if (section === 'icons') {
     for (const [k, tag] of Object.entries(ICON_NAMES)) {
       if (!match(k + ' ' + k.replaceAll('-', ' ') + ' ' + tag, tag)) continue;
@@ -282,15 +448,19 @@ function tiles() {
         '<img alt="" decoding="async" width="224" height="224"><span class="ellipsis">' +
           esc(photo.name) + '</span>',
         async (point) => {
-          const before = design().layers.length;
-          await placePhoto(photo, point);
-          if (design().layers.length > before) rememberAsset('recent', recentAssets, 'photo-' + photo.id);
+          if (await placePhoto(photo, point)) rememberAsset('recent', recentAssets, 'photo-' + photo.id);
         },
         'photoCard',
       );
       b.firstChild.dataset.preview = photo.id;
       b.dataset.photo = photo.id;
+      b.onpointerenter = b.onfocus = () => warmPhoto(b, photo);
+      b.onpointerleave = b.onblur = () => {
+        if (candidate === b && list.childElementCount !== 1 && !b.matches(':hover, :focus')) candidate = null;
+      };
     }
+    if (q && list.childElementCount === 1)
+      warmPhoto(list.firstElementChild, PHOTOS.find(p => p.id === list.firstElementChild.dataset.photo));
   } else if (section === 'pages') {
     const arr = [...boardMap.values()].sort(
       (a, b) => Number(!!b.p.independent) - Number(!!a.p.independent),
@@ -335,9 +505,20 @@ function tiles() {
     $('iconCount').textContent = count + (count === 1 ? ' icon' : ' icons');
   }
   if (!list.children.length) {
+    const ms = section === 'templates' && lang === 'ms';
     list.innerHTML =
-      '<div class="noResults"><h3>No results</h3><p>Try a different name or category.</p><button id="clearFilters" class="border">Clear filters</button></div>';
-    act('clearFilters', () => showLibrary(section));
+      '<div class="noResults"><h3>' + (ms ? 'Tiada hasil' : 'No results') + '</h3><p>' +
+      (ms ? 'Cuba nama atau kategori lain.' : 'Try a different name or category.') +
+      '</p><button id="clearFilters" class="border">' + (ms ? 'Kosongkan penapis' : 'Clear filters') + '</button></div>';
+    if (section === 'templates') {
+      $('clearFilters').className = 'primary';
+      list.firstElementChild.lang = lang;
+    }
+    act('clearFilters', () => {
+      const templates = section === 'templates';
+      showLibrary(section);
+      if (templates) $('query').focus();
+    });
   }
   markTemplate();
 }
@@ -373,6 +554,7 @@ function element(kind, text, point) {
   side();
 }
 function applyTemplate(t) {
+  if (t.platform) return socialPreview(t);
   dialog(
     t.name,
     '<div class="templatePreview"><img alt="Template preview"></div><p>' +
@@ -384,36 +566,102 @@ function applyTemplate(t) {
       button('useTemplate', 'Replace current layout', 'library'),
   );
   const empty = !design().layers.length;
+  const previews = new Map();
   function fitTemplate() {
-    const current = nextSize === size;
+    const current = nextSize === size && nextLang === lang;
+    for (const z of Object.keys(SIZES)) {
+      const control = $('try-' + z);
+      if (t.nameMs && control.lang !== nextLang) {
+        control.lang = nextLang;
+        const names = { square: 'Petak', portrait: 'Potret', story: 'Cerita' };
+        control.lastChild.textContent = nextLang === 'ms' ? names[z] : cap(z);
+      }
+      control.setAttribute('aria-pressed', String(z === nextSize));
+      control.classList.toggle('active', z === nextSize);
+    }
+    const variant = nextLang + '-' + nextSize;
+    if (!previews.has(variant)) previews.set(variant, thumbSvg(render(t.build(make(row(), nextLang, nextSize)))));
+    if (img.getAttribute('src') !== previews.get(variant)) {
+      img.src = previews.get(variant);
+      img.parentElement.scrollTop = 0;
+    }
+    if (t.nameMs) {
+      const ms = nextLang === 'ms';
+      choices.lang = nextLang;
+      choices.setAttribute('aria-label', ms ? 'Format templat' : 'Template format');
+      const languages = $('try-en').parentElement;
+      languages.lang = nextLang;
+      languages.setAttribute('aria-label', ms ? 'Bahasa templat' : 'Template language');
+      $('dialogTitle').textContent = ms ? t.nameMs : t.name;
+      $('dialogTitle').lang = nextLang;
+      $('close').lang = nextLang;
+      $('close').setAttribute('aria-label', ms ? 'Tutup' : 'Close');
+      img.lang = nextLang;
+      img.alt = $('dialogTitle').textContent;
+      img.parentElement.lang = nextLang;
+      img.parentElement.setAttribute('aria-label', ms ? 'Pratonton templat' : 'Template preview');
+      const note = $('dialogBody').querySelector('p');
+      note.lang = nextLang;
+      note.textContent = ms ? 'Anda boleh sunting semua elemen. Teks contoh tidak dipautkan kepada kempen anda.'
+        : 'You can edit everything. Sample text isn’t linked to your campaign.';
+      $('newFromTemplate').innerHTML = icon('plus') + (ms ? 'Tambah papan seni baharu' : 'Add as new artboard');
+      $('useTemplate').innerHTML = icon('library') + (ms ? 'Ganti susun atur semasa' : 'Replace current layout');
+      for (const id of ['newFromTemplate', 'useTemplate']) $(id).lang = nextLang;
+      for (const l of ['en', 'ms']) {
+        const b = $('try-' + l);
+        b.classList.toggle('active', l === nextLang);
+        b.setAttribute('aria-pressed', String(l === nextLang));
+      }
+    }
     $('useTemplate').hidden = !current;
     if (empty) {
-      $('useTemplate').innerHTML = icon('check') + 'Use on this page';
+      $('useTemplate').innerHTML = icon('check') + (t.nameMs && nextLang === 'ms' ? 'Guna pada halaman ini' : 'Use on this page');
       $('useTemplate').className = 'primary';
       $('newFromTemplate').className = current ? 'border' : 'primary';
       $('newFromTemplate').before($('useTemplate'));
     }
   }
   const img = $('dialogBody').querySelector('img');
-  let nextSize = t.preferredSize || size;
-  img.src = thumbSvg(render(t.build(make(row(), lang, nextSize))));
+  let nextSize = t.preferredSize || (Object.hasOwn(socialSizes, size) ? 'square' : size), nextLang = lang;
   const choices = document.createElement('div');
   choices.className = 'templateSizes seg lang';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Template format');
   choices.innerHTML = Object.keys(SIZES)
     .map((z) => button('try-' + z, cap(z), z, z === nextSize ? 'active' : ''))
     .join('');
-  img.parentElement.after(choices);
+  if (t.nameMs) img.parentElement.before(choices);
+  else img.parentElement.after(choices);
+  if (t.nameMs) {
+    img.parentElement.tabIndex = 0;
+    img.parentElement.setAttribute('role', 'region');
+    img.after($('dialogBody').querySelector('p'));
+    const languages = document.createElement('div');
+    languages.className = choices.className;
+    languages.setAttribute('role', 'group');
+    languages.innerHTML = button('try-en', 'English', '') + button('try-ms', 'Bahasa Melayu', '');
+    choices.after(languages);
+    const choiceScroll = document.createElement('div');
+    choiceScroll.className = 'templateChoicesScroll';
+    choices.before(choiceScroll);
+    choiceScroll.append(choices, languages);
+    $('try-en').lang = 'en';
+    $('try-ms').lang = 'ms';
+    for (const l of ['en', 'ms']) act('try-' + l, () => {
+      nextLang = l;
+      fitTemplate();
+    });
+  }
   fitTemplate();
+  if (t.nameMs) $('try-' + nextSize).focus({ preventScroll: true });
   for (const z of Object.keys(SIZES))
     act('try-' + z, () => {
       nextSize = z;
-      img.src = thumbSvg(render(t.build(make(row(), lang, z))));
-      for (const name of Object.keys(SIZES)) $('try-' + name).classList.toggle('active', name === z);
       fitTemplate();
     });
   act('newFromTemplate', () => {
     closeDialog();
-    addBoard(t.id, t.name, nextSize);
+    addBoard(t.id, nextLang === 'ms' && t.nameMs ? t.nameMs : t.name, nextSize, nextLang);
   });
   act('useTemplate', () => {
     closeDialog();
@@ -430,21 +678,139 @@ function applyTemplate(t) {
     });
     side();
     centerBoard();
-    toast('Layout applied · Undo to revert');
+    const ms = t.nameMs && nextLang === 'ms';
+    toast(ms ? 'Susun atur digunakan · Buat asal untuk kembali' : 'Layout applied · Undo to revert');
+    $('toast').lang = ms ? 'ms' : 'en';
   });
 }
-async function placePhoto(item, point) {
-  try {
-    const target = key(),
-      img = new Image();
+// Keep only the last candidate. Canvas PNG encoding can run while the user
+// considers the result, without tying up the main thread on every keystroke.
+let preparedPhoto, workingPhoto, candidate, warmTimer;
+function warmPhoto(tile, item) {
+  if (candidate === tile) return;
+  clearTimeout(warmTimer);
+  candidate = tile;
+  warmTimer = setTimeout(async () => {
+    if (preparedPhoto) await preparedPhoto.ready.catch(() => {});
+    if (candidate === tile && tile.isConnected) preparePhoto(item, tile).catch(() => {
+      if (candidate === tile) candidate = null;
+    });
+  }, 110);
+}
+function preparePhoto(item, tile = null) {
+  if (!tile) {
+    clearTimeout(warmTimer);
+    candidate = null;
+  }
+  if (preparedPhoto?.item === item) {
+    if (!tile) preparedPhoto.explicit = true;
+    return preparedPhoto.ready;
+  }
+  const entry = { item, explicit: !tile };
+  const ready = (async () => {
+    const img = new Image();
+    entry.img = img;
     img.src = item.src;
     await img.decode();
-    const url = flatten(img, img.naturalWidth, img.naturalHeight);
-    if (key() !== target) return;
-    insert('image', url, img.naturalWidth / img.naturalHeight, null, item.id, point);
+    if (!entry.explicit && (candidate !== tile || !tile.isConnected)) {
+      if (preparedPhoto === entry) preparedPhoto = null;
+      return;
+    }
+    const width = img.naturalWidth, height = img.naturalHeight;
+    const url = await encodePhoto(img, width, height);
+    return { url, width, height, img };
+  })();
+  entry.ready = ready;
+  preparedPhoto = entry;
+  ready.catch(() => { if (preparedPhoto?.ready === ready) preparedPhoto = null; });
+  return ready;
+}
+function canvasPNG(canvas, limit = Infinity) {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (!blob) return reject(Error(uxText('Try a smaller image.', 'Cuba imej lebih kecil.')));
+    if (22 + 4 * Math.ceil(blob.size / 3) >= limit) return resolve(null);
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  }, 'image/png'));
+}
+async function encodePhoto(image, width, height) {
+  const canvas = document.createElement('canvas');
+  let previous = 0;
+  for (let limit = 1500; limit >= 600; limit -= 180) {
+    const scale = Math.min(1, limit / Math.max(width, height));
+    if (previous === scale) continue;
+    previous = scale;
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    const url = await canvasPNG(canvas, 3950000);
+    if (url) return url;
+  }
+  throw Error(uxText('Try a smaller PNG or JPEG.', 'Cuba PNG atau JPEG lebih kecil.'));
+}
+const photoQueues = new WeakMap();
+async function placePhoto(item, point) {
+  const target = key(), project = doc;
+  const current = () => key() === target && project === doc;
+  // Start decoding immediately, but commit to this board in click order, not codec completion order.
+  const queues = photoQueues.get(project) || new Map();
+  photoQueues.set(project, queues);
+  const previous = queues.get(target);
+  let release;
+  const slot = new Promise(resolve => { release = resolve; });
+  queues.set(target, slot);
+  let preview, detach;
+  try {
+    const ready = preparePhoto(item);
+    const image = preparedPhoto?.img;
+    // Show only decoded catalogue pixels while the portable PNG is encoded.
+    // A board redraw replaces the poster contents, never persisting the draft.
+    if (image && preparedPhoto.item === item) {
+      const show = () => {
+        if (!current() || !image.naturalWidth) return;
+        const aspect = image.naturalWidth / image.naturalHeight;
+        const h = Math.min(750, 660 / aspect), w = h * aspect;
+        preview = image.cloneNode();
+        preview.className = 'pendingPhoto';
+        preview.alt = uxText('Adding photo…', 'Menambah foto…');
+        preview.style.cssText = 'position:absolute;pointer-events:none';
+        position(preview, { ...dropLocation(w, h, point), w, h });
+        $('poster').append(preview);
+      };
+      if (image.complete) show();
+      else {
+        image.addEventListener('load', show, { once: true });
+        detach = () => image.removeEventListener('load', show);
+      }
+    }
+    const [, photo] = await Promise.all([previous, ready]);
+    if (!current()) return;
+    workingPhoto = photo;
+    const before = design().layers.length;
+    insert('image', photo.url, photo.width / photo.height, null, item.id, point);
     side();
+    return design().layers.length > before && layer()?.photoId === item.id;
   } catch (e) {
-    error(e);
+    if (!current() || $('modal').open) return;
+    dialog(uxText('Could not add photo', 'Foto tidak dapat ditambah'),
+      '<p>' + esc(item.name) + '</p><p class="danger">' + esc(e.message || e) + '</p>' +
+      button('okay', uxText('Go back', 'Kembali'), '', 'border') +
+      button('retryPhoto', uxText('Try again', 'Cuba lagi'), 'reset', 'primary'));
+    act('okay', closeDialog);
+    act('retryPhoto', async () => {
+      closeDialog();
+      if (current() && await placePhoto(item, point)) rememberAsset('recent', recentAssets, 'photo-' + item.id);
+    });
+    $('retryPhoto').focus();
+  } finally {
+    detach?.();
+    preview?.remove();
+    // A failed decode may settle before its predecessor. Later placements must still wait.
+    if (previous) await previous;
+    if (queues.get(target) === slot) queues.delete(target);
+    release();
   }
 }
 function flatten(image, w, h) {

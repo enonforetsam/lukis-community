@@ -38,13 +38,15 @@ Open [Stereo Nights](../fixtures/Stereo-Nights.lukis) from the project menu. In 
 ## Choose colours and dither
 
 - **Tools → Editor themes** changes the workspace immediately. On desktop, **Themes** in the left rail opens the same picker. This browser remembers the choice when storage is available. Project files and exports keep their own colours.
-- **Design → Colours → Palettes** previews the current design in six palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
+- **Design → Colours → Palettes** previews the current design in nine palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
 - **Tools → Editor themes → Dithered desk** toggles the texture around the artwork. It starts on and stays local to this browser.
 - **Design → Colours → Dither** applies an ordered pixel pattern to the current artboard. Click off any selected layers or search for **Dither** in Quick actions. Choose Colour, Mono or Duotone, set Pixel size and Strength, and use **Original** to compare. Duotone lets you choose the ink and paper colours. **Apply** or **Remove** counts as one edit. The layers stay editable.
 
 Full-design exports include the effect. Individual layer exports keep the original colours. Use the Dither dialog to check the print at a reduced size. At low zoom, small dots on the live canvas can appear uneven. Inspect measures the original flat colours, so check lettering in the finished design.
 
 Palettes change the background, accent and editable layer fills. The editor preserves light and dark layouts and maps repeated paints together. It keeps locked fills, imported photos and SVGs, and any extra decorative colours beyond the first two. A locked illustration also keeps its shared accent. Check the preview for type over photos or custom shapes. **Reset** beside Colours restores the background and accent only.
+
+Elements inserted as SVG vectors keep their colours too. Select one and use **SVG colours** to change its fills, strokes and gradient stops; use **Ungroup** to edit its parts. Lettering elements are vector paths, not fonts or editable text.
 
 ## Try the campaign review
 

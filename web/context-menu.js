@@ -69,18 +69,7 @@ function designPoint(x, y) {
 // rotated frame. Locked layers are included so they can be unlocked here.
 function layersAt(x, y) {
   const p = designPoint(x, y);
-  return design()
-    .layers.filter((l) => {
-      if (l.hidden) return false;
-      const dx = p.x - l.x - l.w / 2,
-        dy = p.y - l.y - l.h / 2;
-      const a = ((l.rotation || 0) * Math.PI) / 180;
-      return (
-        Math.abs(dx * Math.cos(a) + dy * Math.sin(a)) <= l.w / 2 &&
-        Math.abs(dy * Math.cos(a) - dx * Math.sin(a)) <= l.h / 2
-      );
-    })
-    .reverse();
+  return hitStack(design().layers, p.x, p.y, true);
 }
 
 // Paint order, front to back. Moving one step passes a neighbouring folder as
@@ -251,7 +240,40 @@ function showInLayers() {
   $('layerStack')?.querySelector('.ly-selected')?.scrollIntoView({ block: 'nearest' });
 }
 
-function objectMenuItems(at) {
+function selectSameActions(keyboard = false) {
+  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  if (!desktopTools.matches || !selected || !selection.has(selected)) return [];
+  const source = layer();
+  if (!source || source.hidden || source.locked) return [];
+  const fields = [
+    [tr('Fill', 'Isian'), tr('Select same fill', 'Pilih isian yang sama'),
+      (l) => !['image', 'vector'].includes(l.kind) && l.fill?.toLowerCase()],
+    [tr('Font', 'Fon'), tr('Select same font', 'Pilih fon yang sama'),
+      (l) => ['text', 'button'].includes(l.kind) && l.font],
+    [tr('Stroke', 'Garis luar'), tr('Select same stroke', 'Pilih garis luar yang sama'),
+      (l) => ['rect', 'button', 'ellipse'].includes(l.kind) && l.stroke?.toLowerCase()],
+    [tr('Type', 'Jenis'), tr('Select same type', 'Pilih jenis yang sama'), (l) => l.kind],
+  ];
+  const available = design().layers.filter((l) => !l.hidden && !l.locked);
+  return fields.filter(([, , value]) => value(source)).map(([label, title, value]) => {
+    const target = value(source);
+    const ids = available.filter((l) => value(l) === target).map((l) => l.id);
+    const count = ' · ' + ids.length;
+    function run() {
+      const focus = keyboard || document.activeElement?.closest('#hit .target');
+      selection = new Set(ids);
+      selected = source.id;
+      tab = 'design';
+      panel();
+      hit();
+      if (focus) $('hit').querySelector('[data-id="' + CSS.escape(source.id) + '"]')?.focus({preventScroll:true});
+      toast(selection.size + tr(' selected', ' dipilih'));
+    }
+    return { label: label + count, title: title + count, icon: 'layerSelect', disabled: ids.length < 2, run };
+  });
+}
+
+function objectMenuItems(at, keyboard = false) {
   const s = design();
   const picked = s.layers.filter((l) => selection.has(l.id));
   const one = picked.length === 1 && picked[0];
@@ -260,6 +282,7 @@ function objectMenuItems(at) {
   const choices = under.filter((l) => !l.locked);
   const locked = under.filter((l) => l.locked).slice(0, 2);
   const grouping = layerGroupAction();
+  const same = selectSameActions(keyboard);
   const align = [
     ['Left', 'leftedge', 0],
     ['Centre', 'middle', 1],
@@ -297,6 +320,12 @@ function objectMenuItems(at) {
           },
         },
     '-',
+    ...(matchMedia('(max-width: 540px)').matches ? [
+      { label: phoneWord('Design','Reka'), icon: 'options', run: () => $('openRight').click() },
+      { label: phoneWord('Assets','Aset'), icon: 'library', run: () => $('openLeft').click() },
+      { label: phoneWord('Deselect','Nyahpilih'), icon: 'close', run: () => pick() },
+      '-',
+    ] : []),
     { label: 'Cut', icon: 'cut', keys: 'Mod X', run: cutLayers },
     { label: 'Copy', icon: 'copy', keys: 'Mod C', run: copyLayers },
     { label: 'Paste', icon: 'paste', keys: 'Mod V', run: pasteLayers, disabled: !clip.length },
@@ -333,6 +362,8 @@ function objectMenuItems(at) {
           },
         ]
       : []),
+    ...(same.length ? [{ label: lang === 'ms' ? 'Pilih yang sama' : 'Select same', icon: 'layerSelect',
+      submenu: same, disabled: same.every(item => item.disabled) }] : []),
     { label: one ? 'Align to page' : 'Align', icon: 'middle', submenu: align },
     ...(grouping
       ? [
@@ -407,6 +438,8 @@ function pageMenuItems(at) {
       run: () => unlockLayer(l.id),
     })),
     '-',
+    { label: 'Artboard', icon: 'frame', submenu: boardMenuItems([key()]) },
+    '-',
     ...viewMenuItems(),
   ];
 }
@@ -461,7 +494,6 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
     focus,
     opener,
     by,
-    hold,
     openedAt: performance.now(),
     timer: 0,
     sub: null,
@@ -726,6 +758,21 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
   wire(root);
   if (hold) listen(document, 'pointerup', () => (state.lift ||= performance.now()), true);
 
+  if (hold) {
+    // A rebuilt target can receive a synthetic click even without a touchend.
+    const suppressLift = (e) => {
+      if (!e.detail && !e.target.closest('#hit')) return;
+      e.stopImmediatePropagation();
+      if (e.cancelable) e.preventDefault();
+    };
+    document.addEventListener('click', suppressLift, {
+      capture: true, passive: false, once: true, signal: state.events.signal,
+    });
+    const clearLift = () => document.removeEventListener('click', suppressLift, true);
+    listen(document, 'touchcancel', clearLift, true);
+    listen(document, 'pointerdown', clearLift, true);
+  }
+
   const inside = (node) => node instanceof Node && node.closest?.('.ctxMenu');
   listen(document, 'pointerdown', (e) => {
     if (inside(e.target) || (opener && opener.contains(e.target))) return;
@@ -751,7 +798,7 @@ function openCanvasMenu(items, at, { by = 'mouse', label = 'Actions', opener = n
 
 function openObjectMenu(at, by, opener = null) {
   const count = selection.size;
-  return openCanvasMenu(objectMenuItems(at.rect ? selectionCentre() : at), at, {
+  return openCanvasMenu(objectMenuItems(at.rect ? selectionCentre() : at, by === 'keyboard'), at, {
     by,
     opener,
     hold: by === 'touch' && !at.rect,
@@ -833,24 +880,31 @@ function setupCanvasMenu() {
         }
         return;
       }
-      if (t.closest('#caption')) return;
+      if (t.closest('#caption') && !t.closest('#boardtitle')) return;
       e.preventDefault();
       // Long-presses are handled by holdForMenu on objects. Keep the native
       // touch menu off the canvas without opening a second one.
       if (performance.now() - touchedAt < 1500) return;
-      if (keyboard) return openSelectionMenu();
+      if (keyboard) return boardIds().length && !selection.size ? openBoardMenu(boardIds()[0], centreOfBoards(), 'keyboard') : openSelectionMenu();
       cancelDrag();
       const at = { x: e.clientX, y: e.clientY };
       const by = e.buttons & 2 ? 'press' : 'mouse';
+      // Whole boards: a title, a snapshot tile, or the live page in the overview.
+      const tile = t.closest('#neighbors .nearby');
+      const r = holder.getBoundingClientRect();
+      const inside = at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom;
+      if (tile) return openBoardMenu(tile.dataset.scene, at, by);
+      if (t.closest('#boardtitle') || (inside && cam.z < 0.14)) return openBoardMenu(key(), at, by);
       const target = t.closest('#hit .target');
       if (target && selectForMenu(target.dataset.id)) return openObjectMenu(at, by);
-      const r = holder.getBoundingClientRect();
-      const onPage =
-        cam.z >= 0.14 && at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom;
+      const onPage = cam.z >= 0.14 && inside;
       if (onPage) {
         // Within the selection's frame, keep it. Elsewhere on the page, clear it.
         if (!selection.size || !layersAt(at.x, at.y).some((l) => selection.has(l.id))) pick();
         else return openObjectMenu(at, by);
+        // A locked layer shows where it is, and the menu offers Unlock.
+        const lock = t.closest('#hit .lockTarget');
+        if (lock) peekLocked(lock.dataset.lock);
         return openCanvasMenu(pageMenuItems(at), at, { by, label: 'Canvas' });
       }
       openCanvasMenu(deskMenuItems(), at, { by, label: 'Canvas' });

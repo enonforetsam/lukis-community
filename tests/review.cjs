@@ -102,6 +102,8 @@ function file(project) {
     assert.deepEqual(await inspect(), before);
 
     await p.click('#project');
+    // On phones the file and history actions are folded under one row.
+    if (await p.locator('.projectMore:not([open]) > summary').isVisible()) await p.click('.projectMore > summary');
     const [picker] = await Promise.all([p.waitForEvent('filechooser'), p.click('#reviewChanges')]);
     await picker.setFiles(file(changed));
     await visible();

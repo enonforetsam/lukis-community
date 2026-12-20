@@ -1,11 +1,22 @@
 //! Lukis' portable scene, CSV import and poster layout.
 mod art;
+pub mod brand;
+pub mod brand_logo;
+pub mod bulk;
+#[cfg(any(target_arch = "wasm32", test))]
+mod cutout;
 pub mod dither;
 mod motif;
+pub mod motion;
 mod outline;
 pub mod resize;
+#[cfg(feature = "site-layout")]
+pub mod site;
 mod symbols;
+pub mod taste;
 pub mod vector;
+#[cfg(any(test, target_arch = "wasm32"))]
+mod vid_gif;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt::Write;
@@ -91,7 +102,7 @@ pub fn load_csv(input: &str) -> Result<Vec<Product>, String> {
     }
     Ok(products)
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Layer {
     pub id: String,
     pub kind: String,
@@ -120,6 +131,10 @@ pub struct Layer {
     pub rotation: f32,
     #[serde(default = "opaque")]
     pub opacity: f32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub radius: Option<f32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stroke: Option<String>,
 }
 fn opaque() -> f32 {
     100.
@@ -137,11 +152,57 @@ pub struct Scene {
     pub accent: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dither: Option<dither::Dither>,
+    /// Explicit surface size. Absent in every legacy scene: `size` then selects a preset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
     pub layers: Vec<Layer>,
+}
+/// Pixel size of a board. The three presets are 1080 wide.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Surface {
+    pub w: u32,
+    pub h: u32,
+}
+impl Surface {
+    pub fn preset(size: &str) -> Option<Self> {
+        match height(size) {
+            0 => None,
+            h => Some(Surface { w: 1080, h }),
+        }
+    }
+    pub fn custom(w: u32, h: u32) -> Result<Self, String> {
+        if !(1..=8192).contains(&w)
+            || !(1..=8192).contains(&h)
+            || u64::from(w) * u64::from(h) > 32_000_000
+        {
+            return Err("Surface must be 1 to 8192 px per side and at most 32 megapixels.".into());
+        }
+        Ok(Surface { w, h })
+    }
+}
+impl Scene {
+    pub fn surface(&self) -> Result<Surface, String> {
+        match (self.width, self.height) {
+            (None, None) => Surface::preset(&self.size).ok_or_else(|| "Unknown size.".to_string()),
+            (Some(w), Some(h))
+                if self.size == "custom" || Surface::preset(&self.size).is_some() =>
+            {
+                Surface::custom(w, h)
+            }
+            _ => Err("A scene needs both width and height, and size custom or a preset.".into()),
+        }
+    }
 }
 pub fn height(size: &str) -> u32 {
     match size {
-        "square" => 1080,
+        "square" | "product" => 1080,
+        "cover" => 474,
+        "event" => 565,
+        "post" => 810,
+        "banner" => 540,
+        "header" => 360,
         "portrait" => 1350,
         "story" => 1920,
         _ => 0,
@@ -178,6 +239,8 @@ fn layer(
         leading: 0.,
         rotation: 0.,
         opacity: opaque(),
+        radius: None,
+        stroke: None,
     }
 }
 const INK: &str = "#271913";
@@ -215,6 +278,7 @@ pub fn make_scene(p: &Product, lang: &str, size: &str) -> Scene {
         _ => (140., 291., 244., 446., 886., 1116., 146.),
     };
     let h = height(size) as f32;
+    let sw = 1080_f32; // preset boards are 1080 wide; custom surfaces come from resize
     let top = if size == "story" { 102. } else { 48. };
     let mut layers = vec![
         layer(
@@ -251,7 +315,7 @@ pub fn make_scene(p: &Product, lang: &str, size: &str) -> Scene {
             "art",
             "art",
             kind,
-            [(1080. - aw) / 2., ay, aw, aw * 0.7],
+            [(sw - aw) / 2., ay, aw, aw * 0.7],
             INK,
             "poster",
             "center",
@@ -281,7 +345,7 @@ pub fn make_scene(p: &Product, lang: &str, size: &str) -> Scene {
             "trim",
             "checks",
             "",
-            [0., h - 54., 1080., 54.],
+            [0., h - 54., sw, 54.],
             INK,
             "sans",
             "center",
@@ -311,6 +375,8 @@ pub fn make_scene(p: &Product, lang: &str, size: &str) -> Scene {
         bg: bg.into(),
         accent: accent.into(),
         dither: None,
+        width: None,
+        height: None,
         layers,
     }
 }
@@ -340,23 +406,85 @@ fn photo(src: &str) -> bool {
             .chunks_exact(4)
             .all(|a| (1..=4096).contains(&u32::from_be_bytes(a.try_into().unwrap())))
 }
+const MAX_LAYERS: usize = if cfg!(feature = "perf-boards") {
+    1500
+} else {
+    100
+};
+
 pub fn render(s: &Scene) -> Result<String, String> {
-    let height = height(&s.size);
+    render_scene(s, true, None)
+}
+
+pub(crate) fn validate_scene(s: &Scene) -> Result<(), String> {
+    render_scene(s, false, None).map(|_| ())
+}
+
+#[cfg(any(target_arch = "wasm32", test))]
+fn render_preview(s: &Scene) -> Result<String, String> {
+    render_scene(s, true, Some(&mut outline::Compact::default()))
+}
+
+struct RenderOutput {
+    svg: String,
+    emit: bool,
+}
+
+impl RenderOutput {
+    fn push_str(&mut self, text: &str) {
+        if self.emit {
+            self.svg.push_str(text);
+        }
+    }
+}
+
+impl std::fmt::Write for RenderOutput {
+    fn write_str(&mut self, text: &str) -> std::fmt::Result {
+        self.push_str(text);
+        Ok(())
+    }
+
+    fn write_fmt(&mut self, args: std::fmt::Arguments<'_>) -> std::fmt::Result {
+        if self.emit {
+            self.svg.write_fmt(args)
+        } else {
+            Ok(())
+        }
+    }
+}
+
+fn render_scene(
+    s: &Scene,
+    emit: bool,
+    mut compact: Option<&mut outline::Compact>,
+) -> Result<String, String> {
+    let (width, height) = s.surface().map(|v| (v.w, v.h)).unwrap_or((0, 0));
     if s.version != 1
         || !sku_ok(&s.sku)
         || !matches!(s.lang.as_str(), "ms" | "en")
         || height == 0
+        || width == 0
         || !price_ok(&s.price)
         || !color(&s.bg)
         || !color(&s.accent)
-        || s.layers.len() > 100
+        || s.layers.len() > MAX_LAYERS
         || [&s.name, &s.cta]
             .iter()
             .any(|t| t.len() > 512 || t.contains(char::is_control))
     {
         return Err("Invalid Lukis document or colour.".into());
     }
-    let mut out = String::new();
+    let mut out = RenderOutput {
+        svg: String::new(),
+        emit,
+    };
+    write!(
+        out,
+        r#"<rect width="{width}" height="{height}" fill="{}"/>"#,
+        s.bg
+    )
+    .unwrap();
+    let body_start = out.svg.len();
     let mut ids = BTreeSet::new();
     let mut overflow = false;
     for l in &s.layers {
@@ -375,11 +503,15 @@ pub fn render(s: &Scene) -> Result<String, String> {
             || !(l.leading == 0. || (0.4..=5.0).contains(&l.leading))
             || !(-36000.0..=36000.0).contains(&l.rotation)
             || !(0.0..=100.0).contains(&l.opacity)
+            || l.radius.is_some_and(|r| !(0.0..=4096.0).contains(&r))
+            || l.stroke.as_ref().is_some_and(|s| !color(s))
             || (!matches!(l.kind.as_str(), "image" | "vector") && l.text.len() > 512)
         {
             return Err("Invalid layer, position or colour.".into());
         }
-        let vector = (l.kind == "vector").then(|| vector::render(l)).transpose()?;
+        let vector = (l.kind == "vector")
+            .then(|| vector::render(l))
+            .transpose()?;
         if l.hidden {
             continue;
         }
@@ -400,17 +532,37 @@ pub fn render(s: &Scene) -> Result<String, String> {
             write!(out, r#"" opacity="{}"#, l.opacity / 100.).unwrap();
         }
         write!(out, r#"" fill="{fill}">"#).unwrap();
+        let stroke = l
+            .stroke
+            .as_ref()
+            .map(|s| format!(r#" stroke="{s}" stroke-width="4""#))
+            .unwrap_or_default();
+        if matches!(l.kind.as_str(), "rect" | "button") {
+            write!(out, r#"<rect width="{w}" height="{h}""#).unwrap();
+            if let Some(r) = l.radius {
+                write!(out, r#" rx="{}""#, r.min(w.min(h) / 2.)).unwrap();
+            } else if l.kind == "button" {
+                write!(out, r#" rx="{}""#, h / 2.).unwrap();
+            }
+            write!(out, "{stroke}/>").unwrap();
+        }
         match l.kind.as_str(){
             "text" | "button" => {
                 let button = l.kind == "button";
-                if button {
-                    write!(out, r#"<rect width="{w}" height="{h}" rx="{}"/>"#, h/2.).unwrap()
-                }
-                let ok=outline::typeset(&mut out,l,if button {PAPER} else {fill},button)?;
-                overflow|= !ok || x<0. || y<0. || x+w>1080.01 || y+h>height as f32+0.01;
+                let ok = if emit {
+                    if let Some(compact) = compact.as_deref_mut() {
+                        outline::typeset_compact(&mut out.svg,l,if button {PAPER} else {fill},button,compact)?
+                    } else {
+                        outline::typeset(&mut out.svg,l,if button {PAPER} else {fill},button)?
+                    }
+                } else {
+                    outline::validate(l)?;
+                    true
+                };
+                overflow|= !ok || x<0. || y<0. || x+w>width as f32+0.01 || y+h>height as f32+0.01;
             }
-            "rect"=>write!(out,r#"<rect width="{w}" height="{h}"/>"#).unwrap(),
-            "ellipse"=>write!(out,r#"<ellipse cx="{0}" cy="{1}" rx="{0}" ry="{1}"/>"#,w/2.,h/2.).unwrap(),
+            "rect"=>{},
+            "ellipse"=>write!(out,r#"<ellipse cx="{0}" cy="{1}" rx="{0}" ry="{1}"{stroke}/>"#,w/2.,h/2.).unwrap(),
             "art"=>{
                 if !matches!(l.text.as_str(),"cup"|"cold"|"bake"|"fruit"|"pastry"|"pie"|"cookie"|"cake"|"bao"|"toast"|"kopi"|"breakfast"|"carton") {
                     return Err("Unknown illustration.".into())
@@ -427,33 +579,70 @@ pub fn render(s: &Scene) -> Result<String, String> {
             _=>return Err("Unknown layer or invalid image. Use an embedded PNG up to 3 MB.".into())
         }
         out.push_str("</g>");
+        if s.layers.len() > 100 && out.svg.len() - body_start > 32 * 1024 * 1024 {
+            return Err("Rendered artwork is too large.".into());
+        }
     }
-    let art = format!(
-        r#"<rect width="1080" height="{height}" fill="{}"/>{out}"#, s.bg
-    );
+    if !emit {
+        if let Some(effect) = &s.dither {
+            effect.wrap("", width, height)?;
+        }
+        return Ok(String::new());
+    }
+    if let Some(compact) = compact {
+        compact.append_defs(&mut out.svg);
+    }
+    let out = out.svg;
     let art = match &s.dither {
-        Some(effect) => effect.wrap(&art, height)?,
-        None => art,
+        Some(effect) => effect.wrap(&out, width, height)?,
+        None => out,
     };
-    Ok(format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="{height}" viewBox="0 0 1080 {height}" data-sku="{}" data-size="{}" data-lang="{}" data-name="{}" data-price="{}" data-cta="{}" data-overflow="{overflow}">{art}</svg>"#,
+    let mut svg = format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" data-sku="{}" data-size="{}" data-lang="{}" data-name="{}" data-price="{}" data-cta="{}" data-overflow="{overflow}">"#,
         s.sku,
         s.size,
         s.lang,
         esc(&s.name),
         s.price,
         esc(&s.cta)
-    ))
+    );
+    svg.reserve(art.len() + "</svg>".len());
+    svg.push_str(&art);
+    svg.push_str("</svg>");
+    Ok(svg)
 }
 
 // The WebAssembly boundary owns input/output slices. No network or JS runtime required.
+#[cfg(any(test, target_arch = "wasm32"))]
+mod hit;
+#[cfg(any(test, target_arch = "wasm32"))]
+mod tidy;
 #[cfg(target_arch = "wasm32")]
 mod web {
     use super::*;
     #[derive(Deserialize)]
     #[serde(tag = "op", rename_all = "lowercase")]
     enum Request {
-        Vector { input: String },
+        Taste {
+            scene: taste::Board,
+            #[serde(default)]
+            incremental: bool,
+        },
+        Grid {
+            rects: Vec<[f32; 4]>,
+            key: Option<usize>,
+        },
+        Brand {
+            #[serde(flatten)]
+            input: serde_json::Value,
+        },
+        Bulk {
+            #[serde(flatten)]
+            value: serde_json::Value,
+        },
+        Vector {
+            input: String,
+        },
         Csv {
             input: String,
         },
@@ -461,6 +650,10 @@ mod web {
             product: Product,
             lang: String,
             size: String,
+        },
+        FlowFit {
+            size: String,
+            frame: [f64; 4],
         },
         Resize {
             from: String,
@@ -471,11 +664,31 @@ mod web {
         Render {
             scene: Scene,
         },
+        #[cfg(feature = "site-layout")]
+        Site {
+            input: site::Page,
+        },
     }
     fn dispatch(input: &[u8]) -> Result<serde_json::Value, String> {
         let req: Request = serde_json::from_slice(input)
             .map_err(|_| "Invalid file. Choose a Lukis project or design.")?;
         Ok(match req {
+            Request::Taste { scene, incremental } => {
+                serde_json::json!(taste::live(scene, incremental)?)
+            }
+            Request::Grid { rects, key } => serde_json::json!(tidy::grid(rects, key)),
+            Request::Brand { input } => {
+                if input["action"] == "renderPreview" && input["v"] == 2 {
+                    let scene: Scene = serde_json::from_value(input["scene"].clone())
+                        .map_err(|_| "Invalid Lukis document or colour.")?;
+                    serde_json::Value::String(render_preview(&scene)?)
+                } else if input["action"] == "logo" && input["v"] == 2 {
+                    brand_logo::request(&input)?
+                } else {
+                    brand::request(&input)?
+                }
+            }
+            Request::Bulk { value } => bulk::handle(value)?,
             Request::Vector { input } => serde_json::Value::String(vector::import(&input)?),
             Request::Csv { input } => serde_json::json!(load_csv(&input)?),
             Request::Make {
@@ -489,11 +702,23 @@ mod web {
                 }
                 serde_json::json!(make_scene(&product, &lang, &size))
             }
-            Request::Resize { from, to, method, items } => {
+            Request::FlowFit { size, frame } => serde_json::json!(resize::fit_flow(&size, frame)?),
+            Request::Resize {
+                from,
+                to,
+                method,
+                items,
+            } => {
                 serde_json::json!(resize::plan(&from, &to, method, &items)?)
             }
             Request::Render { scene } => serde_json::Value::String(render(&scene)?),
+            #[cfg(feature = "site-layout")]
+            Request::Site { input } => serde_json::json!(site::layout(&input)?),
         })
+    }
+    #[no_mangle]
+    pub extern "C" fn layer_limit() -> usize {
+        super::MAX_LAYERS
     }
     // Expose the same immutable table used by the renderer. The browser
     // takes a fresh memory view only when the user first browses icons.
@@ -505,6 +730,31 @@ mod web {
     #[no_mangle]
     pub extern "C" fn icons_len() -> usize {
         ICONS.len()
+    }
+    // Reuse the bundled renderer faces instead of embedding a second copy in HTML.
+    #[cfg(feature = "site-layout")]
+    #[no_mangle]
+    pub extern "C" fn site_font(face: u8, length: bool) -> usize {
+        let bytes: &[u8] = match face {
+            1 => include_bytes!("../fonts/Anton.ttf"),
+            2 => include_bytes!("../fonts/PlayfairDisplay.ttf"),
+            3 => include_bytes!("../fonts/JetBrainsMono.ttf"),
+            _ => return 0,
+        };
+        if length {
+            bytes.len()
+        } else {
+            bytes.as_ptr() as usize
+        }
+    }
+    // Full editor themes read a bundled typeface without a second copy.
+    #[no_mangle]
+    pub extern "C" fn face_ptr(id: u32) -> *const u8 {
+        crate::outline::interface_face(id).as_ptr()
+    }
+    #[no_mangle]
+    pub extern "C" fn face_len(id: u32) -> usize {
+        crate::outline::interface_face(id).len()
     }
     // One synchronous call at a time. The caller borrows each buffer until the next call.
     thread_local! {
@@ -524,6 +774,16 @@ mod web {
         OUTPUT.with(|v| v.borrow().len())
     }
     #[no_mangle]
+    pub extern "C" fn refine_mask(w: usize, h: usize) -> *const u8 {
+        INPUT.with(|input| {
+            OUTPUT.with(|output| {
+                let mut buf = output.borrow_mut();
+                cutout::refine(&input.borrow(), w, h, &mut buf);
+                buf.as_ptr()
+            })
+        })
+    }
+    #[no_mangle]
     pub extern "C" fn request() -> *const u8 {
         let result = INPUT.with(|v| dispatch(&v.borrow()));
         OUTPUT.with(|v| {
@@ -539,6 +799,73 @@ mod web {
 mod tests {
     use super::*;
     const DATA: &str = include_str!("../fixtures/products.csv");
+    #[test]
+    fn svg_assembly_preserves_background_metadata_and_dither() {
+        let mut s = make_scene(&load_csv(DATA).unwrap()[0], "en", "portrait");
+        s.sku = "TEST".into();
+        s.name = "A & B <C> \"D\"".into();
+        s.cta = "Go > now".into();
+        s.price = "1.00".into();
+        s.bg = "#123456".into();
+        s.layers.clear();
+        let header = r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" data-sku="TEST" data-size="portrait" data-lang="en" data-name="A &amp; B &lt;C&gt; &quot;D&quot;" data-price="1.00" data-cta="Go &gt; now" data-overflow="false">"#;
+        let background = r##"<rect width="1080" height="1350" fill="#123456"/>"##;
+        assert_eq!(render(&s).unwrap(), format!("{header}{background}</svg>"));
+        s.layers.push(layer(
+            "box",
+            "rect",
+            "",
+            [1., 2., 3., 4.],
+            "#abcdef",
+            "sans",
+            "left",
+            0.,
+        ));
+        let body = r##"<g data-layer="box" transform="translate(1 2)" fill="#abcdef"><rect width="3" height="4"/></g>"##;
+        assert_eq!(
+            render(&s).unwrap(),
+            format!("{header}{background}{body}</svg>")
+        );
+        for mode in [
+            dither::Mode::Colour,
+            dither::Mode::Mono,
+            dither::Mode::Duotone,
+        ] {
+            s.dither = Some(dither::Dither {
+                mode,
+                cell: 6,
+                amount: 50,
+                ink: "#10372e".into(),
+                paper: "#ffdb8f".into(),
+            });
+            let art = s
+                .dither
+                .as_ref()
+                .unwrap()
+                .wrap(&format!("{background}{body}"), 1080, 1350)
+                .unwrap();
+            assert_eq!(render(&s).unwrap(), format!("{header}{art}</svg>"));
+        }
+        s.dither = None;
+        s.layers[0].hidden = true;
+        assert_eq!(render(&s).unwrap(), format!("{header}{background}</svg>"));
+    }
+    #[cfg(not(feature = "perf-boards"))]
+    #[test]
+    fn production_layer_limit() {
+        let mut s = make_scene(&load_csv(DATA).unwrap()[0], "en", "portrait");
+        let mut a = s.layers[0].clone();
+        a.kind = "rect".into();
+        s.layers.clear();
+        for i in 0..100 {
+            a.id = format!("L{i}");
+            s.layers.push(a.clone());
+        }
+        assert!(render(&s).is_ok());
+        a.id = "L100".into();
+        s.layers.push(a);
+        assert!(render(&s).is_err());
+    }
     #[test]
     fn all_variants_fit() {
         let products = load_csv(DATA).unwrap();
@@ -563,6 +890,23 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn compact_preview_does_not_change_ordinary_rendering() {
+        let p = &load_csv(DATA).unwrap()[0];
+        let mut scene = make_scene(p, "en", "portrait");
+        let original = render(&scene).unwrap();
+        let compact = render_preview(&scene).unwrap();
+        assert!(compact.contains("<defs><path id=\"lkGlyph0\""));
+        assert!(compact.contains("xlink:href=\"#lkGlyph0\""));
+        assert!(compact.len() < original.len());
+        assert_eq!(render_preview(&scene).unwrap(), compact);
+        assert_eq!(render(&scene).unwrap(), original);
+        scene.layers.iter_mut().for_each(|l| l.hidden = true);
+        assert_eq!(render_preview(&scene).unwrap(), render(&scene).unwrap());
+        scene.bg = "invalid".into();
+        assert_eq!(render_preview(&scene), render(&scene));
+    }
+
     #[test]
     fn rejects_ambiguous_data() {
         for bad in ["", "-2", "12.999", "RM 1", "NaN"] {
@@ -632,7 +976,8 @@ mod studio_tests {
     }
     #[test]
     fn styled_outlines_and_explicit_lines() {
-        for face in ["poster", "sans", "mono", "condensed", "serif"] {
+        assert_eq!(outline::TYPEFACES.len(), 18);
+        for face in outline::TYPEFACES.iter().map(|t| t.id) {
             let mut s = sample();
             s.layers[0].font = face.into();
             let base = render(&s).unwrap();
@@ -648,10 +993,13 @@ mod studio_tests {
             assert_ne!(base, styled);
             assert!(styled.contains(r#"rotate(-15 500 310)" opacity="0.625""#));
             assert!(styled.contains(r#"data-overflow="false""#));
+            // Wide faces such as Monoton wrap the first line, so count rows.
+            let rows = styled.matches(" scale(").count();
+            assert!(rows >= 2, "{face}");
             assert_eq!(
                 styled.matches("<rect").count(),
-                3,
-                "two underline strokes and one background"
+                rows + 1,
+                "{face}: one underline per row and one background"
             );
             assert!(!styled.contains("<text"));
             #[cfg(not(target_arch = "wasm32"))]
@@ -660,7 +1008,15 @@ mod studio_tests {
     }
     #[test]
     fn axes_and_spacing_are_not_cosmetic_metadata() {
-        for face in ["sans", "mono", "serif"] {
+        for face in [
+            "sans",
+            "mono",
+            "serif",
+            "geometric",
+            "rounded",
+            "inscription",
+            "tech",
+        ] {
             let mut s = sample();
             s.layers[0].font = face.into();
             let a = render(&s).unwrap();

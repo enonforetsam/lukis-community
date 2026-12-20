@@ -36,13 +36,28 @@ async function loadPhotoMask(data, image) {
 }
 
 // Smooth only at boundaries, weighting nearby samples by colour distance in the source.
-function cutRefine(photo, g) {
+function cutRefine(photo, g, beforeWrite) {
   const { width: w, height: h } = photo;
   const rgb = cutCanvas(w, h);
   rgb.drawImage(photo, 0, 0);
   const pixels = rgb.getImageData(0, 0, w, h).data;
-  const out = g.getImageData(0, 0, w, h),
-    a = out.data.slice();
+  const out = g.getImageData(0, 0, w, h);
+  const n = w * h;
+  // Keep the shared WASM buffers bounded for large imports; fall back to the
+  // same full-resolution pass without growing the renderer's linear memory.
+  if (n <= 4194304 && w <= 4096 && h <= 4096) {
+    const ptr = wasm.allocate(n * 5);
+    const input = new Uint8Array(wasm.memory.buffer, ptr, n * 5);
+    input.set(pixels);
+    for (let i = 0; i < n; i++) input[4 * n + i] = out.data[i * 4 + 3];
+    const result = wasm.refine_mask(w, h);
+    if (wasm.output_len() !== n) throw Error('Invalid mask');
+    const alpha = new Uint8Array(wasm.memory.buffer, result, n);
+    for (let i = 0; i < n; i++) out.data[i * 4 + 3] = alpha[i];
+    beforeWrite();
+    return g.putImageData(out, 0, 0);
+  }
+  const a = out.data.slice();
   const weights = Float32Array.from({ length: 766 }, (_, d) => 1 / (1 + (d / 55) ** 2));
   for (let y = 1; y < h - 1; y++)
     for (let x = 1; x < w - 1; x++) {
@@ -71,6 +86,7 @@ function cutRefine(photo, g) {
         }
       out.data[p + 3] = (alpha / total - 128) * 1.12 + 128;
     }
+  beforeWrite();
   g.putImageData(out, 0, 0);
 }
 function editCutout({ photo, savedMask, root, onFinish, direct }) {
@@ -389,14 +405,27 @@ function editCutout({ photo, savedMask, root, onFinish, direct }) {
     el('Before').checked = false;
     refresh();
   };
-  el('Refine').onclick = () => {
-    save();
-    cutRefine(photo, m);
-    points = [];
-    manual = true;
-    mode = 'Erase';
-    el('Before').checked = false;
-    refresh('Smoothed the edge. Undo to compare.');
+  el('Refine').onclick = async () => {
+    busy = true;
+    refresh(uxText('Refining edges…', 'Memperhalus tepi…'));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (!panel.isConnected || !host.open) return;
+    let message;
+    try {
+      cutRefine(photo, m, save);
+      points = [];
+      manual = true;
+      mode = 'Erase';
+      el('Before').checked = false;
+      message = uxText('Smoothed the edge. Undo to compare.', 'Tepi dilicinkan. Buat asal untuk membandingkan.');
+    } catch {
+      message = uxText('Could not refine edges. Try a smaller image.', 'Tepi tidak dapat diperhalus. Cuba imej lebih kecil.');
+    } finally {
+      busy = false;
+      refresh(message);
+      if (document.activeElement === document.body || document.activeElement === host)
+        el('Refine').focus();
+    }
   };
   el('Cancel').onclick = () => exit(false);
   el('Apply').onclick = () => exit(true);

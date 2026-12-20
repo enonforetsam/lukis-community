@@ -8,8 +8,9 @@ const assert = require('node:assert/strict');
   const base = 'https://lukis.test';
   const errors = [];
   const front = pathToFileURL('dist/index.html').href;
+  // With motion allowed, the new mode applies on the next frame of its bloom.
   const picked = async (page, name) => {
-    assert.equal(await page.getAttribute('html', 'data-colour'), name);
+    await page.waitForFunction(n => document.documentElement.dataset.colour === n, name);
     assert(await page.isChecked('#homeColours input[value=' + name + ']'));
   };
   try {
@@ -80,7 +81,9 @@ const assert = require('node:assert/strict');
       await local.goto(front);
       await picked(local, 'volt');
       await local.getByRole('radio', {name: 'Sorbet'}).tap();
+      assert(await local.evaluate(() => document.documentElement.hasAttribute('data-bloom')));
       await picked(local, 'sorbet');
+      await local.waitForFunction(() => !document.documentElement.hasAttribute('data-bloom'));
       await local.tap('.hero .left .print');
       await local.waitForSelector('#newFromTemplate');
       assert.equal(await local.getAttribute('html', 'data-theme'), 'sorbet');
@@ -88,7 +91,7 @@ const assert = require('node:assert/strict');
       assert.equal(await local.evaluate(() => design().template), 'stereo');
     }
     assert.deepEqual(errors, []);
-    console.log('Volt and Sorbet passed 25 widths, keyboard, touch, storage fallback and theme handoff.');
+    console.log('Volt and Sorbet passed 25 widths, keyboard, touch, the dither bloom, storage fallback and theme handoff.');
   } finally {
     await browser.close();
   }

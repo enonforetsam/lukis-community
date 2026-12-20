@@ -82,11 +82,14 @@ def main():
     if args.source_archive:
         from zipfile import ZipFile
         with ZipFile(args.source_archive) as archive:
-            if not any(n.endswith('/Cargo.toml') for n in archive.namelist()):
-                raise SystemExit('Choose the Lukis source archive')
+            required = {'lukis/Cargo.toml', 'lukis/Cargo.lock', 'lukis/build.rs', 'lukis/build.py'}
+            missing = required.difference(archive.namelist())
+            if missing:
+                raise SystemExit('Incomplete Lukis source archive, missing ' + ', '.join(sorted(missing)))
         (OUT/SOURCE).write_bytes(args.source_archive.read_bytes())
     elif (ROOT/'.git').exists():
-        subprocess.run(['git','archive','--format=zip','--prefix=lukis/','-o',str(OUT/SOURCE),'HEAD'],check=True)
+        from publish import write_source_archive
+        write_source_archive(OUT/SOURCE)
     else:
         raise SystemExit('Pass --source-archive /path/to/Lukis-0.4-source.zip for an extracted build')
     cache = OUT/'site-previews.json'
@@ -112,6 +115,7 @@ def main():
             src = 'data:image/svg+xml;base64,' + base64.b64encode(icons.read(item['svg'])).decode()
             previews['icons'].append({'name':item['id'][5:].replace('-',' '), 'src':src})
     css += '\n' + Path('site/tour.css').read_text()
+    css += '\n' + Path('web/theme-bloom.css').read_text()
     notices.append(Path('fonts/LilitaOne-OFL.txt'))
     notices.append(Path('assets/assistants/LICENSE.txt'))
     css = css.replace('__LILITA__',data('fonts/LilitaOne.ttf','font/ttf'))
@@ -129,7 +133,7 @@ def main():
     for name,svg in previews.pop('posters').items():
         page = page.replace('__' + name.upper() + '__', svg)
     page = page.replace('__RESTAURANT__',Path('web/restaurant.js').read_text())
-    page = page.replace('__JAVASCRIPT__',Path('web/invite-prompt.js').read_text()+'\n'+Path('site/site.js').read_text()+'\n'+Path('site/tour.js').read_text()).replace('__MOTION__',Path('web/prints.js').read_text()+'\n'+Path('site/motion.js').read_text())
+    page = page.replace('__JAVASCRIPT__',Path('web/invite-prompt.js').read_text()+'\n'+Path('web/theme-bloom.js').read_text()+'\n'+Path('site/site.js').read_text()+'\n'+Path('site/tour.js').read_text()).replace('__MOTION__',Path('web/prints.js').read_text()+'\n'+Path('site/motion.js').read_text())
     page = page.replace('__PREVIEWS__',json.dumps(previews,separators=(',',':')))
     page = page.replace('__CSV__',data('fixtures/products.csv','text/csv'))
     page = page.replace('__NOTICES__','\n'.join(p.read_text() for p in notices).replace('--','- -'))

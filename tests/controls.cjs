@@ -98,6 +98,34 @@ const widths = [
         }, touch);
         if (issues.length) errors.push([width, touch ? 'touch' : 'mouse', issues]);
       }
+      if (!touch) for (const width of [1024, 1280, 1440]) {
+        await page.setViewportSize({ width, height: width === 1440 ? 900 : 800 });
+        await page.reload();
+        await page.waitForSelector('#poster svg');
+        await page.click('#fit');
+        await page.click('.target[data-id="title"]');
+        for (const selection of ['title', 'all', 'panned all']) {
+          if (selection === 'all') await page.keyboard.press('Control+a');
+          if (selection === 'panned all') {
+            const cap = await page.locator('#caption').boundingBox();
+            const board = await page.locator('#holder').boundingBox();
+            const x = board.x + board.width / 2, y = board.y + board.height / 2;
+            await page.mouse.move(x, y);
+            await page.mouse.down({ button: 'middle' });
+            await page.mouse.move(x, y + 96, { steps: 6 });
+            await page.mouse.up({ button: 'middle' });
+            await page.waitForFunction((top) => $('caption').getBoundingClientRect().top > top + 80, cap.y);
+          }
+          const overlap = await page.evaluate(() => {
+            const bar = $('onObject').getBoundingClientRect();
+            const cap = $('caption').getBoundingClientRect();
+            return !bar.height || !cap.height || (bar.bottom > cap.top && bar.top < cap.bottom &&
+              bar.left < cap.right && bar.right > cap.left);
+          });
+          if (overlap) errors.push([width, selection, 'toolbar conflicts with caption']);
+        }
+        await page.keyboard.press('Escape');
+      }
       // Phones (540px and under) move Size into a sheet; the hover tips are
       // checked at the widest width that still has the format row.
       const narrowWidth = touch ? 390 : 560;

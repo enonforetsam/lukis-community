@@ -1,0 +1,251 @@
+{
+  "id": "decor-modern",
+  "name": "Modern frames / Bingkai moden",
+  "category": "Graphics",
+  "style": "Minimal",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "modern moden",
+  "items": [
+    {
+      "id": "decor-modern-river-pebble",
+      "name": "River pebble / Batu sungai",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar stone smooth oval batu licin bujur",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M6 54C6 32 35 10 56 10C80 10 94 40 94 59C94 82 71 90 48 90C23 90 6 76 6 54Z\"/>"
+    },
+    {
+      "id": "decor-modern-butter-bean",
+      "name": "Butter bean / Kacang mentega",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar bean curve kidney kacang lengkung",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M8 40C8 17 35 5 60 10C87 15 99 40 89 67C80 92 50 98 43 78C36 58 8 66 8 40Z\"/>"
+    },
+    {
+      "id": "decor-modern-ink-pool",
+      "name": "Ink pool / Takungan dakwat",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar ink splash puddle percikan dakwat air",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#8156B1\" d=\"M8 36C6 17 25 8 41 15C60 24 69 2 85 18C99 32 80 43 90 60C102 82 76 97 57 86C41 77 28 100 12 83C-3 67 17 56 8 36Z\"/>"
+    },
+    {
+      "id": "decor-modern-mango-slice",
+      "name": "Mango slice / Hirisan mangga",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar fruit tropical drop buah tropika titisan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#F37525\" d=\"M12 74C-2 48 35 8 68 8C92 8 98 28 87 44C73 64 81 88 49 92C32 94 18 86 12 74Z\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 60C19 44 33 30 47 23\"/>"
+    },
+    {
+      "id": "decor-modern-sea-foam",
+      "name": "Sea foam / Buih laut",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar cloud bubbles soft awan gelembung lembut",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M23 76C1 74 1 45 19 39C12 17 41 6 54 23C71 10 92 28 83 45C104 56 92 84 72 78C63 95 36 93 33 75Z\"/>"
+    },
+    {
+      "id": "decor-modern-folded-petal",
+      "name": "Folded petal / Kelopak berlipat",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar flower petal botanical bunga kelopak lipatan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M12 69C-3 39 25 3 41 13C55 22 58 7 73 10C97 15 100 58 78 78C60 95 26 97 12 69Z\"/><path fill=\"#FA8576\" d=\"M12 69C-3 39 25 3 41 13C59 25 12 40 12 69Z\"/>"
+    },
+    {
+      "id": "decor-modern-rolling-swell",
+      "name": "Rolling swell / Alun ombak",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar wave ocean liquid gelombang laut cecair",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M6 62C6 44 27 48 37 32C56 1 98 20 94 54C92 75 68 89 47 80C29 72 6 88 6 62Z\"/><path fill=\"none\" stroke=\"#90C452\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M44 40C55 21 79 24 84 43\"/>"
+    },
+    {
+      "id": "decor-modern-soft-clover",
+      "name": "Soft clover / Semanggi lembut",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar flower four lobes lucky bunga empat daun tuah",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#00877A\" d=\"M50 20C74 -9 109 27 80 50C109 74 74 109 50 80C26 109 -9 74 20 50C-9 26 26 -9 50 20Z\"/>"
+    },
+    {
+      "id": "decor-modern-molten-ribbon",
+      "name": "Molten ribbon / Reben cair",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar twist flowing bend aliran lentur reben",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#F37525\" d=\"M10 34C16 6 53 0 65 23C73 39 99 40 92 67C85 93 52 100 39 78C27 58 3 65 10 34Z\"/><path fill=\"none\" stroke=\"#392440\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 42C36 39 54 56 57 75\"/>"
+    },
+    {
+      "id": "decor-modern-lagoon-ripple",
+      "name": "Lagoon ripple / Riak lagun",
+      "tags": "blob organic shape abstract background bentuk organik abstrak latar water contour line air kontur garis",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#FA8576\" d=\"M17 54C17 32 36 20 55 20C77 20 90 31 81 52C74 68 65 84 43 80C26 77 17 69 17 54Z\"/><path fill=\"none\" stroke=\"#392440\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 54C7 27 30 10 55 10C85 10 101 28 90 55C81 77 68 95 41 90C19 86 7 74 7 54Z\"/>"
+    },
+    {
+      "id": "decor-modern-round-arch",
+      "name": "Round arch / Gerbang bulat",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar roman classic klasik bulat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 92V44C14 24 30 8 50 8C70 8 86 24 86 44V92Z\"/>"
+    },
+    {
+      "id": "decor-modern-sunrise-arch",
+      "name": "Sunrise arch / Gerbang mentari",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar sun rays boho matahari sinar pagi",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#F37525\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 92V56C18 38 32 24 50 24C68 24 82 38 82 56V92Z\"/><g transform=\"rotate(-60 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(-40 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(-20 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(0 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(20 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(40 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g><g transform=\"rotate(60 50 56)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 6V14\"/></g>"
+    },
+    {
+      "id": "decor-modern-pointed-arch",
+      "name": "Pointed arch / Gerbang runcing",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar lancet pointed peak puncak tajam",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 92V58C16 34 29 20 50 8C71 20 84 34 84 58V92Z\"/>"
+    },
+    {
+      "id": "decor-modern-stepped-arch",
+      "name": "Stepped arch / Gerbang bertingkat",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar art deco steps stairs tangga tingkat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 92V44H20V32H30V28C30 17 39 8 50 8C61 8 70 17 70 28V32H80V44H90V92Z\"/>"
+    },
+    {
+      "id": "decor-modern-twin-arches",
+      "name": "Twin arches / Gerbang kembar",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar pair double couple dua pasangan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#8156B1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 84V37C8 9 50 9 50 37C50 9 92 9 92 37V84ZM50 37V84\"/>"
+    },
+    {
+      "id": "decor-modern-corner-arch",
+      "name": "Corner arch / Gerbang suku bulatan",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar quarter circle asymmetric sudut tidak simetri",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 92V8H20C58 8 88 38 88 76V92Z\"/>"
+    },
+    {
+      "id": "decor-modern-rainbow-arch",
+      "name": "Rainbow arch / Gerbang pelangi",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar open stripes layered jalur berlapis terbuka",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#F37525\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 88V52C8 29 27 10 50 10C73 10 92 29 92 52V88\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 88V52C18 34 32 20 50 20C68 20 82 34 82 52V88\"/><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 88V52C28 40 38 30 50 30C62 30 72 40 72 52V88\"/>"
+    },
+    {
+      "id": "decor-modern-trefoil-arch",
+      "name": "Trefoil arch / Gerbang tiga kelopak",
+      "tags": "arch window doorway frame photo gerbang tingkap pintu bingkai foto gambar clover lobed ornamental hiasan semanggi",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 92V60C1 45 11 26 28 28C30 1 70 1 72 28C89 26 99 45 84 60V92Z\"/>"
+    },
+    {
+      "id": "decor-modern-instant-print",
+      "name": "Instant print / Foto segera",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar snapshot camera vintage retro kamera cetakan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 92V8H88V92Z\"/><rect fill=\"#392440\" x=\"12\" y=\"74\" width=\"76\" height=\"18\" rx=\"0\"/><path fill=\"none\" stroke=\"#FA8576\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M41 84H59\"/>"
+    },
+    {
+      "id": "decor-modern-film-strip",
+      "name": "Film strip / Jalur filem",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar cinema camera negative wayang kamera negatif",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 84V16H92V84ZM8 28H92M8 72H92\"/><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/><g transform=\"translate(8 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(16 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(24 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(32 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(40 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(48 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(56 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(64 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(72 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"rotate(180 50 50)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/><g transform=\"translate(8 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(16 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(24 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(32 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(40 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(48 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(56 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(64 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g><g transform=\"translate(72 0)\"><rect fill=\"#143F48\" x=\"12\" y=\"18\" width=\"4\" height=\"8\" rx=\"0\"/></g></g>"
+    },
+    {
+      "id": "decor-modern-stamp-frame",
+      "name": "Stamp frame / Bingkai setem",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar mail travel postcard surat perjalanan poskad postage stamp setem pos",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10H90\"/><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/><g transform=\"translate(13 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(26 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(39 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(52 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(65 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10H90\"/><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/><g transform=\"translate(13 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(26 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(39 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(52 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(65 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10H90\"/><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/><g transform=\"translate(13 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(26 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(39 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(52 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(65 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10H90\"/><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/><g transform=\"translate(13 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(26 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(39 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(52 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g><g transform=\"translate(65 0)\"><ellipse fill=\"#793D32\" cx=\"17\" cy=\"10\" rx=\"6\" ry=\"6\"/></g></g><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 22H78V78H22Z\"/>"
+    },
+    {
+      "id": "decor-modern-wavy-square",
+      "name": "Wavy square / Segi empat beralun",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar wave ripple playful ombak riak ceria",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#8156B1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10C20 -2 30 22 40 10C50 -2 60 22 70 10C77 2 85 5 90 10\"/><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#8156B1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10C20 -2 30 22 40 10C50 -2 60 22 70 10C77 2 85 5 90 10\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#8156B1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10C20 -2 30 22 40 10C50 -2 60 22 70 10C77 2 85 5 90 10\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#8156B1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 10C20 -2 30 22 40 10C50 -2 60 22 70 10C77 2 85 5 90 10\"/></g>"
+    },
+    {
+      "id": "decor-modern-oval-cameo",
+      "name": "Oval cameo / Bingkai bujur",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar portrait antique jewel potret antik permata",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8C94 8 94 92 50 92C6 92 6 8 50 8Z\"/><path fill=\"#F6B939\" d=\"M10 50l7 -10 7 10 -7 10Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#F6B939\" d=\"M10 50l7 -10 7 10 -7 10Z\"/></g>"
+    },
+    {
+      "id": "decor-modern-soft-capsule",
+      "name": "Soft capsule / Bingkai kapsul",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar pill oblong rounded lonjong bujur bulat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#F37525\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M34 24H66C101 24 101 76 66 76H34C-1 76 -1 24 34 24Z\"/>"
+    },
+    {
+      "id": "decor-modern-cut-corners",
+      "name": "Cut corners / Bucu terpotong",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar octagon geometric angular segi lapan geometri sudut",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M26 10H74L90 26V74L74 90H26L10 74V26Z\"/>"
+    },
+    {
+      "id": "decor-modern-viewfinder",
+      "name": "Viewfinder / Pemidang tilik",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar focus crop lens camera fokus potong kanta kamera",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 34V14Q10 10 14 10H34\"/><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 34V14Q10 10 14 10H34\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 34V14Q10 10 14 10H34\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 34V14Q10 10 14 10H34\"/></g><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"10\" rx=\"4\" ry=\"4\"/>"
+    },
+    {
+      "id": "decor-modern-flower-mirror",
+      "name": "Flower mirror / Cermin bunga",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar petal scalloped floral kelopak berlekuk flora",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/><g transform=\"rotate(45 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(135 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(225 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g><g transform=\"rotate(315 50 50)\"><path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M37 19C37 3 63 3 63 19\"/></g>"
+    },
+    {
+      "id": "decor-modern-painted-circle",
+      "name": "Painted circle / Bulatan bercorak",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar round ring colour block bulat cincin warna",
+      "w": 100,
+      "h": 100,
+      "body": "<g transform=\"rotate(0 50 50)\"><path fill=\"none\" stroke=\"#00877A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8C73 8 92 27 92 50\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8C73 8 92 27 92 50\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8C73 8 92 27 92 50\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"none\" stroke=\"#392440\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 8C73 8 92 27 92 50\"/></g>"
+    },
+    {
+      "id": "decor-modern-freeform-mirror",
+      "name": "Freeform mirror / Cermin organik",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar blob irregular curved abstract lengkung abstrak bebas",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#FA8576\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 42C10 18 30 4 51 10C69 15 92 12 92 39C92 64 77 92 52 92C24 92 10 68 10 42Z\"/>"
+    },
+    {
+      "id": "decor-modern-taped-print",
+      "name": "Taped print / Foto berpita",
+      "tags": "photo picture frame border transparent bingkai foto gambar tepi lutsinar scrapbook tape paper collage pita pelekat kertas kolaj",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 12H88V88H12Z\"/><g transform=\"rotate(-8 50 12)\"><rect fill=\"#F6B939\" x=\"32\" y=\"7\" width=\"36\" height=\"10\" rx=\"1\"/></g><g transform=\"rotate(180 50 50)\"><g transform=\"rotate(-8 50 12)\"><rect fill=\"#F6B939\" x=\"32\" y=\"7\" width=\"36\" height=\"10\" rx=\"1\"/></g></g>"
+    }
+  ]
+}

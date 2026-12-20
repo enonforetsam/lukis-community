@@ -616,6 +616,9 @@ function reviewStudio(
         scene.layers.some((l) => l.role === role && !l.hidden),
       );
     const issues = before ? item.beforeIssues : item.issues;
+    const advice = before ? taste.check(scene) : item.taste;
+    const similar = advice?.signature.length > 1 && plan.mode === 'create' && plan.items.some(other =>
+      other !== item && JSON.stringify(other.taste?.signature) === JSON.stringify(advice.signature));
     const fixes = item.fixes || [],
       hasOriginal = item.original && fixes.length;
     const entries = plan.mode === 'edit' && plan.original ? [-1] : [];
@@ -632,6 +635,9 @@ function reviewStudio(
       <div class="glReadout">
         <div class="glItemName"><h3>${esc(item.name)}</h3></div>
         <p>${esc(item.description || '')}</p>
+        ${advice ? `<details><summary>${scene.lang==='ms'?'Semak reka bentuk':'Design check'} · ${advice.score}/100</summary>
+          ${similar ? `<p>${scene.lang==='ms'?'Susun atur ini mirip pilihan lain. Cuba alihkan tajuk.':'Another option has a similar layout. Try moving the heading.'}</p>` : ''}
+          ${advice.issues.map(i=>`<p>${esc(taste.layerName(scene,i.id))} · ${esc(taste.copy[i.code][scene.lang==='ms'?1:0])}</p>`).join('')}</details>` : ''}
         <small>1080 × ${SIZES[scene.size]} px · ${scene.layers.filter((l) => !l.hidden).length} visible layers</small>
         ${campaignReady ? action('galleryCampaign', 'Use for campaign', 'grid', 'border') : ''}
         ${
@@ -1027,7 +1033,17 @@ function reviewStudio(
       syncActions();
       toggleBrief(true);
       form.elements.title.focus();
-    } else generate();
+    } else {
+      if (!compact.matches) form.elements.title.focus({ preventScroll: true });
+      // Paint the brief first. An early edit supersedes the sample.
+      requestAnimationFrame(() => requestAnimationFrame(async () => {
+        if (!active() || busy || dirty || plan) return;
+        const restore = document.activeElement === form.elements.title;
+        await generate();
+        if (restore && active() && document.activeElement === document.body)
+          form.elements.title.focus({ preventScroll: true });
+      }));
+    }
   } else {
     if (!stillAllowed() || !incoming.current()) {
       close();

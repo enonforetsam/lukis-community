@@ -1,0 +1,162 @@
+#siteActions {
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  justify-content: center;
+  gap: 8px;
+  max-height: max(116px, 32dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#siteActions :focus-visible { outline-offset: -3px }
+#siteActions button[aria-current=true] { color:var(--paper); background:var(--ink) }
+#siteActions button[aria-current=true]:focus-visible { outline-color: var(--paper) }
+#siteActions small { font-size: var(--small); font-weight: 550; font-variant-numeric: tabular-nums }
+.bandBar, .bandFields, .bandAdd, .bandHeading, .bandRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.bandBar, .bandFields, .bandAdd { width: 100% }
+#siteActions #bandOrder {
+  background: var(--cool);
+  flex: 1;
+  justify-content: flex-start;
+}
+#bandOrder span { overflow: hidden; text-overflow: ellipsis }
+#bandOrder small { color: var(--muted); margin-left: auto }
+#bandDown svg { transform: rotate(180deg) }
+#bandDelete { color: var(--bad) }
+.bandFields:empty { display: none }
+#siteActions .bandFields { gap: 8px }
+#siteActions .bandFields button {
+  border-color: var(--edge);
+  flex: 1;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.bandFields small { display: block; color: var(--muted) }
+#siteActions label {
+  position: relative;
+  flex: 2;
+  min-width: 0;
+}
+#siteActions label span {
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+#siteActions #siteAlt {
+  line-height:20px;
+  min-height:64px;
+  max-height:110px;
+  field-sizing:content;
+  resize:none;
+  font-family:inherit;
+  width: 100%;
+  padding: 17px 8px 1px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+}
+#bandAdd { background:var(--cool) }
+@media(max-width:759px){
+ #siteActions .bandBar { width:calc(100% - 56px); order:0 }
+ #siteActions #bandAdd { width:48px;font-size:0;gap:0;padding:0;order:1 }
+ #siteActions .bandFields { order:2 }
+ #siteActions #bandOrder { min-width:0;padding:0 6px }
+ #siteActions #bandOrder small { display:none }
+}
+#bandSheet {
+  inset: auto 0 0;
+  width: min(100%, 440px);
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: 0 auto;
+  padding: 8px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: var(--rr) var(--rr) 0 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+#bandSheet[open], #bandList { display: grid; gap: 8px }
+#siteMapForm, #siteMapForm label { display:grid; gap:8px; min-width:0 }
+#siteMapForm [hidden] { display:none }
+#siteMapForm textarea, #siteMapFile { width:100%; min-width:0; min-height:48px; font:inherit; font-size:16px }
+#siteMapForm textarea { padding:8px; border:1px solid var(--edge); border-radius:var(--r); background:var(--paper); color:var(--ink) }
+#siteMapFile::file-selector-button { height:48px; padding:0 12px; border:none; color:var(--ink); background:var(--cool); border-radius:var(--r) }
+#siteMapPreview { width:100%; height:min(22dvh,168px); object-fit:contain }
+#siteMapForm footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end }
+#siteMapForm footer button { min-height:48px; padding-inline:16px }
+#siteMapStatus:empty { display:none }
+#siteMap { -webkit-tap-highlight-color:transparent }
+#siteMap:active { box-shadow:inset 0 0 0 2px currentColor }
+@media(min-width:760px){
+  #bandSheet:has(#siteMapForm) { inset:0; margin:auto; border-radius:var(--rr) }
+}
+.bandHeading { justify-content: space-between }
+#bandSheet [data-variant], #bandSheet [data-band] {
+  border: 1px solid var(--line);
+  flex: 1;
+  justify-content: flex-start;
+  padding-inline: 12px;
+  white-space: normal;
+  text-align: left;
+}
+#bandSheet button svg { margin-left: auto }
+#menuForm, #menuNames, #menuPicks, #menuItems { display:grid; gap:8px; min-width:0 }
+#menuForm strong { margin-top:8px }
+#menuNames > div, #siteActions #menuItems label { display:grid; align-items:center; gap:4px; grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere }
+#menuNames > div { grid-template-columns:repeat(2,minmax(0,1fr)) 44px 44px }
+#menuForm input, #menuForm select { width:100%; min-width:0; height:44px; padding:4px; font-size:16px; color:var(--ink); background:var(--paper); border:1px solid var(--edge); border-radius:var(--r) }
+#siteActions #menuNames button { width:44px; min-width:44px; height:44px; padding:0 }
+#menuNames button svg { margin:auto }
+#bandSheet:has(#menuForm) { grid-template-rows:auto minmax(0,1fr); overflow:hidden }
+#menuForm { grid-template-rows:minmax(0,1fr) auto; min-height:0 }
+#menuScroll { display:grid; gap:8px; overflow:auto; overscroll-behavior:contain }
+#siteActions #menuApply { height:44px }
+@media(max-width:759px), (pointer:coarse) {
+  #menuNames > div { grid-template-columns:repeat(2,minmax(0,1fr)) 48px 48px }
+  #siteActions #menuNames button { width:48px; height:48px }
+  #menuForm input, #menuForm select, #siteActions #menuApply { height:48px }
+}
+.bandRow { background: var(--paper); border-radius: var(--r) }
+.bandRow.lifting { position: relative; z-index: 1; box-shadow: var(--float); outline: 2px solid var(--action) }
+.bandGrip {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: var(--muted);
+}
+.bandGrip::before {
+  content: '';
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 1.7px) 0 0 / 6px 6px;
+}
+.lifting .bandGrip { cursor: grabbing }
+@media (min-width: 760px) {
+  #siteActions { column-gap: 16px }
+  .bandBar { width: 332px }
+  .bandFields { width: min(44vw, 480px) }
+  .bandAdd { justify-content: center }
+  #bandSheet { bottom: 16px; border-radius: var(--rr) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #bandSheet[open] { animation: bandRise 240ms cubic-bezier(.3, 0, .2, 1) }
+  #bandList:has(.lifting) .bandRow:not(.lifting) { transition: transform var(--speed) ease }
+  @keyframes bandRise { from { transform: translateY(24px); opacity: 0 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #siteActions button { transition: none; transform: none }
+}

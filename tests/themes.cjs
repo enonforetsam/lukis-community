@@ -5,7 +5,15 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const app = pathToFileURL(process.argv[2] || 'dist/Lukis.html').href;
-const themes = ['volt', 'sorbet', 'ember', 'lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum'];
+const themes = ['volt', 'sorbet', 'ember', 'lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum',
+  'terminal', 'broadsheet', 'billboard', 'arcade'];
+// Full themes: the interface face, whether body text uses it, and the large corner radius.
+const faces = {
+  terminal: ['Lukis Mono', true, '0px'],
+  broadsheet: ['Lukis Serif', false, '3px'],
+  billboard: ['Lukis Condensed', false, '0px'],
+  arcade: ['LukisHello', false, '18px'],
+};
 const errors = [];
 const current = (p) => p.locator('html').getAttribute('data-theme');
 const choice = (id) => '#themeChoices input[value="' + id + '"]';
@@ -93,6 +101,24 @@ async function shot(p, name) {
       await p.locator('#themeChoices label:has(input[value="' + id + '"])').click();
       assert(await p.isChecked(choice(id)));
       assert.equal(await current(p), id);
+      // Reduced motion changes the theme at once, without a bloom.
+      assert(!(await p.evaluate(() => document.documentElement.hasAttribute('data-bloom'))));
+      if (faces[id]) {
+        const [family, body, radius] = faces[id];
+        const type = await p.evaluate(async (family) => {
+          await document.fonts.ready;
+          return {
+            loaded: [...document.fonts].some((f) => f.family.replace(/"/g, '') === family && f.status === 'loaded'),
+            title: getComputedStyle($('dialogTitle')).fontFamily,
+            body: getComputedStyle(document.body).fontFamily,
+            radius: getComputedStyle(document.documentElement).getPropertyValue('--rr').trim(),
+          };
+        }, family);
+        assert(type.loaded, family + ' did not load for ' + id);
+        assert(type.title.replace(/"/g, '').startsWith(family), id + ' title uses ' + type.title);
+        assert.equal(type.body.replace(/"/g, '').startsWith(family), body, id + ' body uses ' + type.body);
+        assert.equal(type.radius, radius);
+      }
       assert.equal(await p.evaluate(() => localStorage.getItem('lukis.theme')), id);
       palettes.add(
         await p.evaluate(() =>
@@ -129,13 +155,24 @@ async function shot(p, name) {
       assert.deepEqual(lowContrast, [], 'Low contrast in ' + id);
       await p.click('#themeDone');
       assert(await p.isHidden('#modal'));
-      if (['classic', 'midnight', 'sorbet', 'ember', 'volt'].includes(id)) await shot(p, id);
+      // Wider faces, Terminal's monospace in particular, must not clip labels.
+      // Names that truncate by design (text-overflow: ellipsis, such as long
+      // template titles) are not clipped labels.
+      const clipped = await p.evaluate(() =>
+        [...document.querySelectorAll('body *')]
+          .filter((el) => el.checkVisibility() && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1 &&
+            getComputedStyle(el).textOverflow !== 'ellipsis' &&
+            [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+          .map((el) => el.id || el.className || el.tagName),
+      );
+      assert.deepEqual(clipped, [], id + ' clips interface text');
+      if (['classic', 'midnight', 'sorbet', 'ember', 'volt', ...Object.keys(faces)].includes(id)) await shot(p, id);
       assert.deepEqual(await snapshot(p), before, id + ' changed design, history or exports');
     }
     assert.equal(palettes.size, themes.length);
     await p.reload();
     await p.waitForSelector('#poster svg');
-    assert.equal(await current(p), 'plum');
+    assert.equal(await current(p), 'arcade');
     await p.evaluate(() => localStorage.setItem('lukis.theme', 'unknown'));
     await p.reload();
     await p.waitForSelector('#poster svg');
@@ -143,7 +180,8 @@ async function shot(p, name) {
     await p.close();
 
     const phone = await open(true);
-    await phone.tap('#studioTools');
+    await phone.tap('#project');
+    await phone.tap('#phStudio');
     await phone.tap('#tool-themes');
     await shot(phone, 'phone-picker');
     await phone.setViewportSize({ width: 320, height: 568 });
@@ -162,6 +200,60 @@ async function shot(p, name) {
     await shot(phone, 'phone-lagoon');
     await phone.close();
 
+    // A laptop screen keeps Done in view without scrolling the dialog.
+    const laptop = await open();
+    await laptop.setViewportSize({ width: 1280, height: 800 });
+    await laptop.click('#editorThemes');
+    await laptop.waitForSelector('#themeChoices');
+    assert(await laptop.evaluate(() => $('modal').scrollHeight <= $('modal').clientHeight + 1), 'Themes dialog scrolls at 1280x800');
+    await shot(laptop, 'laptop-picker');
+    await laptop.close();
+
+    // With motion allowed, the new theme blooms out from the chosen miniature
+    // and leaves no trace once it finishes.
+    const moving = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    moving.on('pageerror', (e) => errors.push(e.message));
+    await moving.goto(app);
+    await moving.waitForSelector('#poster svg');
+    await moving.click('#editorThemes');
+    await moving.waitForSelector('#themeChoices');
+    await moving.evaluate(() => {
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = (update) => (window.lastBloom = start(update));
+    });
+    // phone-sheet.js keeps its viewport variables on <html>; the bloom must add nothing.
+    const rootStyle = await moving.evaluate(() => document.documentElement.style.cssText);
+    await moving.locator('#themeChoices label:has(input[value="arcade"])').click();
+    assert(await moving.evaluate(() => document.documentElement.hasAttribute('data-bloom')));
+    const bloom = await moving.evaluate(async () => {
+      await lastBloom.ready;
+      const run = document.documentElement
+        .getAnimations({ subtree: true })
+        .find((a) => a.effect.pseudoElement === '::view-transition-new(root)');
+      run.pause();
+      run.currentTime = 240;
+      const box = document.querySelector('#themeChoices input[value="arcade"]').closest('label')
+        .querySelector('.themePreview').getBoundingClientRect();
+      const root = getComputedStyle(document.documentElement);
+      return {
+        frames: run.effect.getKeyframes().map((k) => k['--bloom']),
+        x: parseFloat(root.getPropertyValue('--bloom-x')) - (box.left + box.width / 2),
+        y: parseFloat(root.getPropertyValue('--bloom-y')) - (box.top + box.height / 2),
+      };
+    });
+    assert.equal(bloom.frames[0], '0px');
+    assert(parseFloat(bloom.frames[1]) > 900, 'Bloom stops short of the corners');
+    assert(Math.abs(bloom.x) < 1 && Math.abs(bloom.y) < 1, 'Bloom starts away from the miniature');
+    await moving.screenshot({ path: 'proof/themes/bloom.png' });
+    await moving.evaluate(() => {
+      document.documentElement.getAnimations({ subtree: true }).forEach((a) => a.play());
+      return lastBloom.finished;
+    });
+    assert.equal(await current(moving), 'arcade');
+    assert(await moving.evaluate((style) =>
+      !document.documentElement.hasAttribute('data-bloom') && document.documentElement.style.cssText === style, rootStyle));
+    await moving.close();
+
     const blocked = await open(false, true);
     await blocked.click('#editorThemes');
     await blocked.locator('label:has(input[value="midnight"])').click();
@@ -169,7 +261,7 @@ async function shot(p, name) {
     assert.equal(await current(blocked), 'midnight');
     assert.deepEqual(errors, []);
     console.log(
-      'Nine editor themes, keyboard, touch, storage fallback and identical project/history/SVG/PNG passed.',
+      'Thirteen editor themes with full-theme type, the dither bloom, keyboard, touch, storage fallback and identical project/history/SVG/PNG passed.',
     );
   } finally {
     await browser.close();

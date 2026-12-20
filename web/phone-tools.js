@@ -11,8 +11,9 @@
 //   * a tap on a font, swatch, alignment or layer order is one changeLayer step;
 //   * a slider previews on every input event with draw() on a copy, and commits
 //     one undo step when it is released (the pattern of web/bar-colour.js).
-// Tools whose property is not in the layer model are left out (no Border: shapes
-// have a fill, but no outline). Lock, Components, Brand kit, Auto layout and All
+// Tools whose property is not in the layer model are left out. Shapes get Border
+// (their outline colour) and illustrations Accent (the design's shared accent),
+// the same tools the floating bar has on wider screens (object-bars.js). Lock, Components, Brand kit, Auto layout and All
 // settings live in More, which opens the usual layer menu.
 //
 // showObjectActions (shell.js) calls toolStripSync() after every redraw of the
@@ -23,10 +24,13 @@ Object.assign(icons, {
   fade: 'M12 3s6.5 6.6 6.5 11.2A6.5 6.5 0 0 1 5.5 14.2C5.5 9.6 12 3 12 3ZM12 8.5v11',
   swap: 'M4 8h15l-4-4M20 16H5l4 4',
   cutout: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 19c0-2.5 1.8-4 4-4s4 1.5 4 4',
+  toolAccent: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z',
+  toolBorder: 'M4 4h16v16H4ZM8.5 8.5h7v7h-7Z',
 });
 
 let toolActive = ''; // id of the tool whose sheet is open
-let toolList = []; // the tools for the current selection
+let toolList = []; // the tools the strip shows for the current selection
+let toolAll = []; // every tool for it, including those only in More
 let toolSig = '';
 let toolCurrent = null; // { id, node, at } of the open sheet
 let toolSwitching = false;
@@ -46,7 +50,7 @@ function toolsFor(l, multi) {
   const done = run('done', 'Done', 'check', () => pick());
   const fade = sheet('fade', 'Fade', 'fade', fadeSheet);
   const order = sheet('layer', 'Layer', 'layers', layerSheet);
-  const copy = run('dup', 'Duplicate', 'duplicate', duplicateSelection);
+  const copy = run('dup', 'Duplicate', 'duplicate', stripDuplicate);
   const del = run('del', 'Delete', 'trash', removeLayer);
   const more = run('more', 'More', 'more', openToolMore);
   if (multi) {
@@ -62,7 +66,17 @@ function toolsFor(l, multi) {
       more,
     ];
   }
-  const colour = sheet('colour', 'Colour', 'swatch', colourSheet);
+  // Colour, Accent and Border open the swatch sheet from mobile-quick.js and
+  // phone-bars.js (Brand Kit, Change all, locks, recent colours), which the
+  // shared sheet adopts as a bottom sheet with the selection kept in view.
+  const colour = run('colour', 'Colour', 'swatch', () => {
+    phoneToolsClose();
+    phoneColours(false);
+  });
+  const paint = (prop, word, ic) => run(prop === 'stroke' ? 'border' : prop, word, ic, () => {
+    phoneToolsClose();
+    phonePaintProp(prop);
+  });
   if (toolTextKinds.includes(l.kind))
     return [
       done,
@@ -71,17 +85,18 @@ function toolsFor(l, multi) {
         beginInline(selected);
       }),
       { ...sheet('font', 'Font', 'text', fontSheet), detent: 0.5 },
-      sheet('size', 'Size', 'typeSize', sizeSheet),
+      // Letter and line spacing are in the Size sheet, under the size.
+      { ...sheet('size', 'Size', 'typeSize', sizeSheet), detent: 0.36 },
       colour,
       sheet('align', 'Align', ['left', 'center', 'right'].includes(l.align) ? l.align : 'center', alignSheet),
-      sheet('spacing', 'Spacing', 'spacing', spacingSheet),
       fade,
       order,
       copy,
       del,
       more,
     ];
-  if (['rect', 'ellipse'].includes(l.kind)) return [done, colour, fade, order, copy, del, more];
+  if (['rect', 'ellipse'].includes(l.kind))
+    return [done, colour, paint('stroke', 'Border', 'toolBorder'), fade, order, copy, del, more];
   if (l.kind === 'image')
     return [
       done,
@@ -109,6 +124,7 @@ function toolsFor(l, multi) {
     }),
     // A vector has many colours of its own and no single fill.
     ...(l.kind === 'vector' ? [] : [colour]),
+    ...(l.kind === 'art' ? [paint('accent', 'Accent', 'toolAccent')] : []),
     fade,
     order,
     copy,
@@ -117,8 +133,44 @@ function toolsFor(l, multi) {
   ];
 }
 
+// The page, selected by a tap on the empty poster (select-bars.js): its
+// background colour and photo, the same as the page bar on wider screens.
+function pageToolsFor() {
+  const photo = backgroundPhoto(design());
+  return [
+    { id: 'done', word: barWord('Done', 'Siap'), icon: 'check', run: () => pick() },
+    { id: 'pagebg', word: barWord('Colour', 'Warna'), icon: 'swatch', run: () => phoneColours(true) },
+    { id: 'pagephoto', word: photo ? barWord('Replace', 'Ganti') : barWord('Photo', 'Foto'), icon: 'photo', run: () => pagePhotoFile.click() },
+    ...(photo
+      ? [{
+          id: 'pagephotooff',
+          word: barWord('Remove', 'Buang'),
+          icon: 'trash',
+          run: () => {
+            changeLayer((_, s) => {
+              s.layers = s.layers.filter((x) => x.id !== photo.id);
+            });
+            selectPage();
+          },
+        }]
+      : []),
+  ];
+}
+
+// The strip shows at most seven tools, so it fits a phone without scrolling.
+// Done, the kind's own tools and More always show. The shared tools fill the
+// slots that are left, in the order of stripShared; the rest are in More.
+const STRIP_SLOTS = 7;
+const stripShared = ['fade', 'del', 'dup', 'layer'];
+function fitStrip(all) {
+  if (all.length <= STRIP_SLOTS) return all;
+  const room = STRIP_SLOTS - all.filter((t) => !stripShared.includes(t.id)).length;
+  const keep = new Set(stripShared.filter((id) => all.some((t) => t.id === id)).slice(0, Math.max(0, room)));
+  return all.filter((t) => !stripShared.includes(t.id) || keep.has(t.id));
+}
+
 // One undo step: copies of every selected layer, offset a little, now selected.
-function duplicateSelection() {
+function stripDuplicate() {
   if (!selection.size) return;
   changeLayer((_, s) => {
     const source = s.layers.filter((l) => selection.has(l.id));
@@ -142,7 +194,39 @@ function openToolMore() {
   if (!b) return;
   if (canvasMenu?.opener === b) return closeCanvasMenu(true);
   phoneToolsClose();
-  openObjectMenu({ rect: b.getBoundingClientRect() }, 'touch', b);
+  openCanvasMenu(phoneMoreItems(objectMenuItems(selectionCentre())), { rect: b.getBoundingClientRect() }, {
+    by: 'touch',
+    opener: b,
+    label: phoneWord('More', 'Lagi'),
+  });
+}
+// More on a phone is the layer menu without what the strip, Done and the
+// bottom bar already give, and with the strip's tools that did not fit first.
+function phoneMoreItems(items) {
+  const shown = new Set(toolList.map((t) => t.id));
+  const drop = new Set(['Cut', phoneWord('Design', 'Reka'), phoneWord('Assets', 'Aset'), phoneWord('Deselect', 'Nyahpilih')]);
+  if (shown.has('edit')) drop.add('Edit text');
+  if (shown.has('editimg')) drop.add('Edit image');
+  if (shown.has('dup')) drop.add('Duplicate');
+  if (shown.has('del')) drop.add('Delete');
+  // The Layer sheet has the four order moves.
+  if (toolAll.some((t) => t.id === 'layer')) for (const m of arrangeMoves) drop.add(m[1]);
+  const extra = toolAll
+    .filter((t) => t.sheet && !shown.has(t.id))
+    .map((t) => ({
+      label: t.id === 'layer' ? phoneWord('Layer order', 'Susunan lapisan') : t.word,
+      icon: t.icon,
+      run: () => openTool(t.id),
+    }));
+  // Every kind's way into the full inspector has the same name on a phone.
+  const kept = items
+    .filter((x) => x === '-' || !drop.has(x.label))
+    .map((x) => (x !== '-' && x.label === 'Properties' ? { ...x, label: 'All settings' } : x));
+  const out = [];
+  for (const it of [...extra, '-', ...kept])
+    if (it !== '-' || (out.length && out.at(-1) !== '-')) out.push(it);
+  while (out.at(-1) === '-') out.pop();
+  return out;
 }
 
 // ---- the strip -----------------------------------------------------------
@@ -182,15 +266,18 @@ function toolStripSync() {
   const strip = $('toolStrip');
   if (!strip) return;
   const l = selected && layer();
-  if (!phone() || !l || l.hidden || l.locked || tab === 'layers') {
+  const page = phone() && pageIsSelected();
+  if (!page && (!phone() || !l || l.hidden || l.locked || tab === 'layers')) {
     if (!strip.hidden) strip.hidden = true;
     main.classList.remove('stripOn');
     toolList = [];
+    toolAll = [];
     toolSig = '';
     phoneToolsClose();
     return;
   }
-  toolList = toolsFor(l, selection.size > 1);
+  toolAll = page ? pageToolsFor() : toolsFor(l, selection.size > 1);
+  toolList = fitStrip(toolAll);
   const sig = toolList.map((t) => t.id + t.icon + t.word).join();
   if (sig !== toolSig || strip.hidden) {
     toolSig = sig;
@@ -201,7 +288,7 @@ function toolStripSync() {
   main.classList.add('stripOn');
   if (wasHidden) stripFades();
   if (!toolActive) return;
-  if (!toolList.some((t) => t.id === toolActive)) return phoneToolsClose();
+  if (!toolAll.some((t) => t.id === toolActive)) return phoneToolsClose();
   // Another layer is selected: the same tool now edits that one.
   if (toolCurrent?.at !== toolAt()) return openTool(toolActive);
   toolCurrent.node.sync?.();
@@ -215,7 +302,7 @@ function phoneToolsClose() {
   }
 }
 function openTool(id) {
-  const t = toolList.find((x) => x.id === id);
+  const t = toolAll.find((x) => x.id === id);
   if (!t?.sheet) return;
   const node = t.sheet();
   node.classList.add('toolSheet');
@@ -315,11 +402,14 @@ function sizeSheet() {
     id: 'size', label: 'Size', min: 12, max: 400, step: 1, fmt: (v) => Math.round(v),
     set: (a, v) => (a.px = clamp(v, 12, 1600)),
   });
+  // Letter and line spacing sit under the size: one sheet for the text's measure.
+  const spacing = spacingSheet();
   const node = toolEl('<div class="tsBox"></div>');
-  node.append(row);
+  node.append(row, ...spacing.children);
   node.sync = () => {
     const px = Math.round(layer()?.px ?? 100);
     row.set(px, 12, clamp(Math.ceil((px * 2) / 10) * 10, 200, 1600));
+    spacing.sync();
   };
   return node;
 }
@@ -353,12 +443,11 @@ const toolWeightNames = {
   700: 'Bold', 800: 'Extra bold', 900: 'Black', 1000: 'Ultra',
 };
 function toolWeights(l) {
-  const normal = ['poster', 'condensed'].includes(l.font);
-  const weights = normal
+  // Same axes as the desktop weight menu; single-weight faces get synthetic bold.
+  const axis = faceAxes[l.font];
+  const weights = !axis
     ? [400, 700]
-    : l.font === 'serif'
-      ? [400, 500, 600, 700, 800, 900]
-      : Array.from({ length: l.font === 'mono' ? 8 : 10 }, (_, i) => (i + 1) * 100);
+    : Array.from({ length: 10 }, (_, i) => (i + 1) * 100).filter((w) => w >= axis[0] && w <= axis[1]);
   if (l.weight && !weights.includes(l.weight)) weights.push(l.weight);
   return [[0, 'Auto'], ...weights.map((w) => [w, toolWeightNames[w] || String(w)])];
 }
@@ -422,50 +511,6 @@ function fontSheet() {
     for (const b of chips.children) b.setAttribute('aria-checked', String(+b.dataset.weight === (l.weight || 0)));
     for (const b of faces.children) b.setAttribute('aria-checked', String(b.dataset.face === l.font));
     chips.querySelector('[aria-checked=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  };
-  return node;
-}
-
-function colourSheet() {
-  const node = toolEl('<div class="tsSwatches" role="radiogroup" aria-label="Colour"></div>');
-  let paints = barColourPaints(layer().fill);
-  let built = '';
-  const custom = () => node.querySelector('#toolColourCustom');
-  node.addEventListener('click', (e) => {
-    const sw = e.target.closest('[data-paint]');
-    if (sw) changeLayer((a) => (a.fill = sw.dataset.paint));
-    else if (e.target.closest('#toolColourCustom')) pickColour(custom());
-  });
-  // The full picker previews live with input events and commits with change.
-  node.addEventListener('input', (e) => {
-    if (e.target.id !== 'toolColourCustom') return;
-    toolPreview((a) => (a.fill = e.target.value));
-  });
-  node.addEventListener('change', (e) => {
-    if (e.target.id !== 'toolColourCustom') return;
-    const paint = e.target.value.toUpperCase();
-    if (!paints.includes(paint)) paints = [paint, ...paints].slice(0, 12);
-    changeLayer((a) => (a.fill = paint));
-  });
-  node.sync = () => {
-    const l = layer();
-    if (!l) return;
-    const now = String(l.fill).toUpperCase();
-    const hex = parsePaint(l.fill) || '#000000';
-    if (parsePaint(l.fill) && !paints.includes(now)) paints = [now, ...paints].slice(0, 12);
-    const sig = paints.join();
-    if (sig !== built) {
-      built = sig;
-      node.innerHTML =
-        '<button type="button" id="toolColourCustom" class="tsCustom" aria-label="Custom colour" aria-haspopup="dialog" aria-controls="colourPicker" value="' +
-        hex + '">' + icon('plus') + '<span>Custom</span></button>' +
-        '<label for="toolColourCustom" class="srOnly">Colour</label>' +
-        paints
-          .map((c) => '<button type="button" class="tsSwatch" role="radio" aria-checked="false" aria-label="Colour ' + c + '" data-paint="' + c + '" style="--paint:' + c + '"></button>')
-          .join('');
-    }
-    if (custom()) custom().value = hex;
-    for (const b of node.querySelectorAll('[data-paint]')) b.setAttribute('aria-checked', String(b.dataset.paint === now));
   };
   return node;
 }

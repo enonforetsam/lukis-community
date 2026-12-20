@@ -85,6 +85,72 @@ fs.mkdirSync(out, { recursive: true });
           if (overflow(scene)) throw Error('Clipped text in ' + tpl.id);
         }
       }
+      let localCopies = 0;
+      // Local templates have three distinct source layouts. Social templates
+      // only have their native platform layout, even if build receives another size.
+      for (const tpl of TEMPLATES.filter((t) => t.nameMs && !t.platform)) {
+        for (const language of ['en', 'ms']) {
+          const build = (z) => tpl.build(make(row(), language, z));
+          for (const from of sizes) {
+            const source = build(from);
+            source.template = tpl.id;
+            const edited = JSON.parse(JSON.stringify(source));
+            for (const [i, layer] of edited.layers.entries())
+              if (layer.kind === 'text') layer.text = 'Edit ' + i;
+            const frozenEdited = JSON.stringify(edited);
+            for (const to of sizes.filter((z) => z !== from)) {
+              const copy = resizedScene(source, to, 'adapt');
+              const expected = build(to);
+              assertFrames(copy, expected, tpl.id + '/' + language + '/' + from + '/' + to);
+              const editedCopy = resizedScene(edited, to, 'adapt');
+              const label = tpl.id + '/' + language + '/' + from + '/' + to;
+              if (editedCopy.layers.length !== edited.layers.length)
+                throw Error('Edited Adapt layer count changed: ' + label);
+              for (const [i, layer] of editedCopy.layers.entries()) {
+                const original = edited.layers[i];
+                if (layer.id !== original.id || layer.text !== original.text ||
+                    layer.paletteRole !== original.paletteRole)
+                  throw Error('Edited Adapt lost text or palette role: ' + label + '/' + original.id);
+              }
+              localCopies++;
+            }
+            if (JSON.stringify(edited) !== frozenEdited)
+              throw Error('Edited Adapt source changed: ' + tpl.id + '/' + language + '/' + from);
+          }
+        }
+      }
+      let socialCopies = 0;
+      for (const tpl of TEMPLATES.filter(t => t.platform)) {
+        for (const language of ['en', 'ms']) {
+          const source = tpl.build(make(row(), language, tpl.preferredSize));
+          const original = JSON.stringify(source);
+          for (const to of sizes.filter(z => z !== source.size)) {
+            const copy = resizedScene(source, to, 'adapt');
+            if (copy.size !== to || copy.lang !== language || copy.layers.length !== source.layers.length)
+              throw Error('Unexpected social copy: ' + tpl.id + '/' + to);
+            for (const [i, layer] of copy.layers.entries()) {
+              const old = source.layers[i];
+              if (layer.id !== old.id || layer.text !== old.text || layer.fill !== old.fill ||
+                  JSON.stringify(layer.layerGroup) !== JSON.stringify(old.layerGroup) ||
+                  ![layer.x, layer.y, layer.w, layer.h].every(Number.isFinite) ||
+                  layer.w <= 0 || layer.h <= 0)
+                throw Error('Invalid social layer: ' + tpl.id + '/' + to + '/' + layer.id);
+            }
+            render(copy);
+            socialCopies++;
+          }
+          if (JSON.stringify(source) !== original) throw Error('Original social layout changed: ' + tpl.id);
+        }
+      }
+      function assertFrames(copy, expected, label) {
+        if (copy.layers.length !== expected.layers.length) throw Error(label);
+        for (const [i, layer] of copy.layers.entries()) {
+          const frame = expected.layers[i];
+          if (['id', 'text', 'kind', 'rotation', 'align', 'fill'].some((k) => layer[k] !== frame[k]) ||
+              ['x', 'y', 'w', 'h', 'px'].some((k) => !near(layer[k], frame[k])))
+            throw Error('Adapt differs from gallery: ' + label + '/' + layer.id);
+        }
+      }
       let printCopies = 0;
       for (const tpl of prints) {
         const build = (size) => tpl.build(make(row(), lang, size));
@@ -125,11 +191,13 @@ fs.mkdirSync(out, { recursive: true });
       if (!near(repaired.layers[1].w, repaired.layers[1].h) ||
           near(repaired.layers[0].x, square.layers[0].x))
         throw Error('Legacy print repair lost manual positioning or kept an oval');
-      return { variants, templates, printCopies, overflowIds };
+      return { variants, templates, printCopies, localCopies, socialCopies, overflowIds };
     });
     console.log(report);
     assert.equal(report.variants, 360);
     assert.equal(report.printCopies, 48);
+    assert.equal(report.localCopies, 48 * 2 * 3 * 2);
+    assert.equal(report.socialCopies, 142);
     assert.deepEqual(report.overflowIds, []);
     const cameraReport = await p.evaluate(async () => {
       const bounds = view.getBoundingClientRect(),

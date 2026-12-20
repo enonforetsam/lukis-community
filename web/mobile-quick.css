@@ -1,0 +1,524 @@
+/* Phone quick actions: save chip, labelled Tools and AI, Quick edit sheet, share step. */
+#status .statusSave {
+  cursor: pointer;
+}
+#status .busy,
+#connectAI .phoneLabel {
+  display: none;
+}
+#connectAI .phoneLabel {
+  font-style: normal;
+}
+@keyframes saveSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes savePop {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 980px) {
+  /* The snap button moves to the zoom menu and the context menu. Edit takes its place. */
+  .tools #snap {
+    display: none;
+  }
+  #quickEdit .icon {
+    width: 20px;
+    height: 20px;
+  }
+  #status {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 2px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  #status .long {
+    display: none;
+  }
+  #status svg {
+    width: 16px;
+    height: 16px;
+  }
+  #status.fresh svg {
+    animation: savePop 0.28s ease-out;
+  }
+  #status[data-state='saving'] .busy {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: saveSpin 0.8s linear infinite;
+  }
+  #status .statusSave {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--r);
+  }
+  #status .statusSave::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3 2 21h20ZM12 10v5m0 3v.1'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3 2 21h20ZM12 10v5m0 3v.1'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #status .statusSave:active {
+    background: var(--soft);
+  }
+  /* The chip replaces the red dot on the project button. */
+  header:has(.unsaved) #projectName:before {
+    content: none;
+  }
+  header:has(.unsaved) .project::after {
+    display: none;
+  }
+  /* Tools and AI get a word under the icon, like the bottom bar. */
+  :is(#studioTools, #connectAI) {
+    flex-direction: column;
+    gap: 0;
+    min-width: 44px;
+    padding: 0 2px;
+  }
+  :is(#studioTools, #connectAI) .icon {
+    width: 18px;
+    height: 18px;
+  }
+  #studioTools span,
+  #connectAI .phoneLabel {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 12px;
+  }
+  #connectAI > span {
+    display: none;
+  }
+}
+@media (max-width: 464px) {
+  header #export {
+    margin-left: 2px;
+  }
+  header #status {
+    margin-right: auto;
+  }
+  header .project {
+    margin-right: 0;
+  }
+}
+/* Narrow phones that also show search keep only the check. */
+@media (min-width: 375px) and (max-width: 387px), (min-width: 330px) and (max-width: 343px) {
+  #status {
+    min-width: 28px;
+    width: 28px;
+  }
+  #status {
+    font-size: 0;
+    gap: 0;
+  }
+  #status .statusSave {
+    min-width: 28px;
+    gap: 0;
+  }
+}
+@media (max-width: 329px) {
+  #status {
+    display: none;
+  }
+  header:has(.unsaved) .project::after {
+    display: block;
+  }
+}
+
+/* Quick edit sheet */
+#quickShade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--veil);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#quickShade.on {
+  opacity: 1;
+}
+/* Override only the presentation of the live board, not the camera's inline geometry. */
+#viewport.quickPreview #holder {
+  left: var(--quick-x);
+  top: var(--quick-y);
+  width: var(--quick-width) !important;
+  height: var(--quick-height) !important;
+  transform: translate(-50%, -50%) !important;
+  transition: none !important;
+  outline: none;
+}
+#desk:has(.quickPreview) :is(#neighbors, #caption, #hit, #guides, #canvasBar, .tools, #phoneRail, #onObject) {
+  visibility: hidden;
+}
+body:has(.quickPreview) #quickShade {
+  background: transparent;
+}
+#quickSheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--kb, 0px);
+  z-index: 41;
+  width: min(520px, 100vw);
+  max-height: min(var(--quick-limit, 100dvh), var(--vvh, 100dvh) - var(--s));
+  margin: 0 auto;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: var(--m);
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--m) var(--l) max(var(--l), env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px 16px 0 0;
+  box-shadow: var(--elevated, 0 -8px 40px #112b2230);
+  transform: translateY(100%);
+  transition: transform 0.24s cubic-bezier(0.3, 0, 0.2, 1);
+}
+#quickSheet.on {
+  transform: none;
+}
+#quickSheet .qHead {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--m);
+}
+#quickSheet .qHead > div {
+  flex: 1;
+  min-width: 0;
+}
+#quickSheet h2 {
+  margin: 0;
+  font-size: var(--ui-5, 18px);
+  line-height: 1.2;
+}
+#quickSheet h2:focus {
+  outline: none;
+}
+#quickSheet small {
+  color: var(--muted);
+  font-size: 12px;
+}
+#quickSheet .primary {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 var(--l);
+}
+#quickSheet .seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#quickSheet .seg button {
+  min-height: 44px;
+}
+#quickSheet .qFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--m);
+}
+#quickSheet .qName {
+  grid-column: 1 / -1;
+}
+#quickSheet label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+#quickSheet input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--m);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 560;
+}
+#quickSheet input:focus-visible,
+#quickSheet button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+#quickSheet .sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  #quickShade,
+  #quickSheet {
+    transition: none;
+  }
+}
+
+/* Share step in the phone export dialog */
+#exportForm #goDownload {
+  min-height: 44px;
+  font-size: var(--body);
+}
+#exportForm .ex-share {
+  margin: 0;
+  text-align: center;
+}
+.phoneSwatches {
+  display: flex;
+  overflow-x: auto;
+  max-width: 100%;
+  gap: 2px;
+  scrollbar-width: thin;
+}
+.phoneSwatches button {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  padding: 0;
+}
+.phoneSwatches .lowContrast:not(:active,:focus-visible)::before { opacity: .7; }
+.phoneSwatches .lowContrast:is(:active,:focus-visible)::after {
+  content: '!';
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  width: 16px;
+  font: 700 12px/16px sans-serif;
+}
+#phonePaint .contrastNote { display: block; font-size: 13px; margin-block: 8px; }
+.phoneSwatches button::before {
+  content: '';
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paint);
+}
+.phoneSwatches button[aria-pressed=true]::before {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.phoneSwatches button:focus-visible {
+  outline-offset: -2px;
+}
+#quickSheet {
+  grid-template-columns: minmax(0, 1fr);
+}
+#draftBanner { display: none; }
+@media (max-width: 540px) {
+  #draftBanner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    height: 64px;
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  #draftBanner button { margin-left: auto; min-height: 48px; flex: none; }
+  #draftBanner + main { height: calc(100dvh - var(--top) - 64px); }
+}
+#quickSheet .phoneMotion, #outTypes .phoneMotion { grid-column: 1 / -1; min-height: 48px; }
+#qMore { flex-basis: 70px; color: var(--action); font-weight: 600; }
+#qMore::before { display: none; }
+#qPaint {
+  min-width: 0;
+}
+#phoneRail { display: contents; }
+#desk .phonePaintTool, #onObject #objReplace { display: none; }
+#phoneRail:has(#onObject[hidden]) #phoneInk { display: none; }
+#phonePaint {
+  margin: auto auto 0;
+  width: min(100%, 540px);
+  max-width: 100%;
+  max-height: 80dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  border-radius: 16px 16px 0 0;
+}
+#phonePaint::backdrop { background: var(--veil); }
+#phonePaint .dialogHead {
+  position: sticky;
+  top: 0;
+  padding-inline: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+#phonePaint h3 { margin: 12px 0 4px; }
+#phonePaintClose { width: 48px; height: 48px; }
+#phonePaint label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.phoneAll { border-top: 1px solid var(--line); }
+.phoneAll input { width: 20px; height: 20px; accent-color: var(--action); }
+#phonePaint .phoneCustom { width: 100%; height: 48px; justify-content: space-between; padding: 0; }
+.phoneCustom::after {
+  content: '';
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--paint);
+  border: 1px solid var(--line);
+}
+@media (max-width: 540px) {
+  header :is(#commands, #studioTools, #connectAI, #createDesign, #versions, #inspect, #preview, #save),
+  #desk #canvasBar :is(#overview, .zoom) { display: none; }
+  header #status {
+    display: flex;
+    width: auto;
+    min-width: 48px;
+    margin: 0 auto;
+    font-size: 11px;
+    gap: 1px;
+  }
+  header #status, header #status .statusSave { min-width: 48px; min-height: 48px; }
+  header :is(#undo, #redo, #export, #project) { min-width: 48px; min-height: 48px; }
+  #canvasBar { justify-content: center; }
+  #dialogBody .phoneProject { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  #dialogBody .phoneProject button { min-height: 48px; justify-content: flex-start; padding-inline: 8px; }
+  body:has(#phonePaint[open]) #holder { translate: 0 var(--paint-rise, 0px); transition: none; }
+  body:has(#phonePaint[open]) :is(#canvasBar, #caption, .tools, #phoneRail, #neighbors) { visibility: hidden; }
+  #phonePaint { max-height: min(72dvh, 100dvh - 190px); }
+  #desk .tools, #phoneRail {
+    width: min(380px, 100% - 16px);
+    gap: 0;
+  }
+  #desk .tools button { min-width: 48px; }
+  #desk .phonePaintTool, #onObject #objReplace {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0;
+    min-width: 48px;
+    min-height: 52px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .phonePaintTool i {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--paint);
+    border: 1px solid white;
+    box-shadow: 0 0 0 1px #0006;
+  }
+  #phoneRail:has(#onObject:not([hidden])) {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    z-index: 5;
+    bottom: max(var(--m), env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: var(--rr);
+  }
+  #phoneRail #onObject {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    transform: none;
+    max-width: none;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+  #phoneRail #onObject button {
+    flex: 1 0 48px;
+    min-width: 48px;
+    padding: 0;
+  }
+  #phoneRail #objEdit .icon { display: block; }
+  #phoneRail .objWord { font-size: clamp(10px, 3vw, 12px); }
+  #phoneRail #objFont { background: transparent; color: var(--ink); }
+  main:is(.right,.left) #phoneRail, #desk:has(.grabbing) #phoneRail { visibility: hidden; }
+  /* Preserve dock height for camera fitting when the selection rail replaces it. */
+  #desk:has(#onObject:not([hidden])) .tools { visibility: hidden; }
+  #quickSheet :is(label, small) { font-size: 13px; }
+  #quickSheet :is(.primary, input, .seg button) { min-height: 48px; }
+  #quickSheet:has(input:focus) { gap: 8px; }
+  #quickSheet.compact:has(input:focus) .sub { display: none; }
+  #quickSheet { padding-top: 0; }
+  #quickSheet .qHead { padding-top: 16px; }
+  #quickSheet .qHead::before, #phonePaint .dialogHead::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--muted);
+    opacity: .55;
+  }
+  #quickSheet input { scroll-margin-top: 68px; }
+  #quickSheet input::selection { color: var(--paper); background: var(--ink); }
+  #toast { bottom: calc(78px + max(12px, env(safe-area-inset-bottom))); }
+  body:has(#quickSheet.on) #toast { bottom: auto; top: 4px; }
+  #phonePaint .phoneAll { position: sticky; top: 56px; background: var(--paper); z-index: 1; }
+  #phonePaint .dialogHead { height: 56px; }
+  #phonePaint label { color: var(--ink); user-select: none; }
+  #phonePaint .phoneSwatches { gap: 0; scroll-snap-type: x proximity; }
+  #phonePaint .phoneSwatches button { flex-basis: calc(100% / var(--across)); scroll-snap-align: start; }
+  #phonePaint { --across: 6; }
+  #phonePaint .phoneSwatches button::before { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+  #hit .target.selected { box-shadow: inset 0 0 0 1px white, 0 0 0 3px #16161680; }
+}
+@media (min-width: 368px) { #phonePaint { --across: 7; } }
+@media (min-width: 416px) { #phonePaint { --across: 8; } }
+@media (max-width: 349px) {
+  #quickSheet .qFields { grid-template-columns: 1fr; }
+}

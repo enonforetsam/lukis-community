@@ -181,7 +181,30 @@ const booted = (page) => page.waitForFunction(() => !document.getElementById('bo
     const phone = await page.locator('#appUpdate').boundingBox();
     assert(phone.x >= 0 && phone.x + phone.width <= 375 && phone.y + phone.height <= 812 - 100, 'chip sits above the bottom bar');
     await page.setViewportSize({ width: 1280, height: 800 });
-    await Promise.all([page.waitForNavigation(), page.click('#appUpdate button')]);
+    // Restart must stay on this page if the write failed, even after the
+    // queue empties. A later retry waits for the actual in-flight write.
+    await page.evaluate(async () => {
+      window.originalPut = Storage.prototype.setItem;
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+      edit(() => (doc.name = 'Unsaved draft'));
+      await flushAutosave();
+      Storage.prototype.setItem = window.originalPut;
+    });
+    await page.click('#appUpdate button');
+    await page.waitForFunction(() => $('toast').textContent.includes('Restart paused'));
+    assert.equal(await page.evaluate(() => doc.name), 'Unsaved draft');
+    await page.evaluate(() => {
+      const db = draftDB;
+      const gate = new Promise((release) => { window.resumeWrite = release; });
+      draftDB = async () => { await gate; return db(); };
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+      edit(() => (doc.name = 'Saved before restart'));
+      Storage.prototype.setItem = window.originalPut;
+    });
+    await page.waitForFunction(() => draftWriting?.inline === null);
+    await page.click('#appUpdate button');
+    assert(await page.isDisabled('#appUpdate button'));
+    await Promise.all([page.waitForNavigation(), page.evaluate(() => window.resumeWrite())]);
     await booted(page);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     const after = await page.evaluate(async () => ({
@@ -192,6 +215,7 @@ const booted = (page) => page.waitForFunction(() => !document.getElementById('bo
     assert.deepEqual(after.keys, ['lukis-cutout-v1', 'lukis-editor-' + newVersion]);
     assert.deepEqual(after.cutout, ['/cutout-v1/worker.js']);
     assert.equal(after.chip, false);
+    assert.equal(await page.evaluate(() => doc.name), 'Saved before restart');
     assert.deepEqual(errors, []);
     step('update chip, restart, old cache removed, cutout cache kept');
     await context.close();

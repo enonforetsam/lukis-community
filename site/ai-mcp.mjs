@@ -94,7 +94,9 @@ const patch = object({
   rotation: number,
   weight: { type: 'integer', minimum: 0, maximum: 1000 },
   opacity: number,
-  font: choice('sans', 'serif', 'poster', 'condensed', 'mono'),
+  font: choice(
+    'sans', 'geometric', 'rounded', 'serif', 'fatface', 'inscription', 'slab', 'poster', 'condensed', 'caps', 'retro', 'comic', 'tech', 'neon', 'script', 'brush', 'calligraphy', 'mono',
+  ),
   align: choice('left', 'center', 'right'),
   fill: field('Solid colour #RRGGBB.'),
   text: field('Visible unlinked text.'),

@@ -8,13 +8,21 @@ description = "Offline bilingual campaign editor and batch renderer"
 [lib]
 crate-type = ["cdylib","rlib"]
 
+[features]
+perf-boards = []
+site-layout = ["dep:taffy"]
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-ttf-parser = "0.25"
+ttf-parser = { version = "0.25", default-features = false, features = ["std", "variable-fonts"] }
 csv = "1"
 base64 = "0.22"
 usvg = { version = "0.45", default-features = false }
+taffy = { version = "0.17", optional = true, default-features = false, features = ["std","grid","flexbox","block_layout","taffy_tree"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+resvg = { version = "0.45", default-features = false }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 blake3 = { version = "1.8", features = ["pure"] }
@@ -23,3 +31,6 @@ resvg = { version = "0.45", default-features = false, features = ["raster-images
 [profile.release]
 opt-level = 2
 strip = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"

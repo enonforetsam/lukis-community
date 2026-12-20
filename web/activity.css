@@ -96,7 +96,7 @@ button.guestDock:hover:not(:disabled) {
   background: var(--cool, #f1f1f6);
   color: var(--ink, #242429);
   font:
-    680 13px DM,
+    680 13px var(--ui-font, DM),
     sans-serif;
   cursor: pointer;
 }

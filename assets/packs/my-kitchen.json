@@ -1,0 +1,59 @@
+{
+  "id": "my-kitchen",
+  "name": "Kitchen tools / Alatan dapur",
+  "category": "Malaysia",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "cooking tools utensils alat dapur masak tradisional",
+  "items": [
+    {
+      "id": "my-kitchen-lesung-batu",
+      "name": "Stone mortar and pestle / Lesung batu dan alu",
+      "tags": "kitchen dapur traditional tradisional stone granite granit mortar pestle lesung batu alu tumbuk sambal rempah spice pounding grinding penumbuk pengisar utensils peralatan memasak",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M27 76H73L78 88Q50 98 22 88Z\"/><path fill=\"#00877A\" d=\"M9 45H91L83 72Q78 87 50 88Q22 87 17 72Z\"/><path fill=\"#143F48\" d=\"M74 52L91 45L83 72Q78 86 51 88V80Q70 79 75 65Z\"/><ellipse fill=\"#90C452\" cx=\"50\" cy=\"45\" rx=\"41\" ry=\"17\"/><ellipse fill=\"#143F48\" cx=\"50\" cy=\"45\" rx=\"32\" ry=\"11\"/><path fill=\"#00877A\" d=\"M49 47L65 10Q68 3 77 7Q85 11 81 19L65 52Q60 58 52 54Q47 52 49 47Z\"/><path fill=\"#90C452\" d=\"M53 45L68 12Q70 8 73 11Q75 12 73 16L59 49Q56 52 53 49Z\"/><path fill=\"#F37525\" d=\"M25 46Q31 37 40 42L44 48L36 53L25 50Z\"/><path fill=\"#D93B42\" d=\"M35 48Q42 43 50 48L51 53H37Z\"/><path fill=\"#90C452\" d=\"M10 45Q19 57 50 57Q79 57 90 45L88 54Q76 64 50 64Q24 64 12 54Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M23 68L25 69M36 75H39M61 69H64M29 82H31M70 78L72 76M21 45L24 43M73 40L77 42\"/>"
+    },
+    {
+      "id": "my-kitchen-batu-giling",
+      "name": "Grinding stone and roller / Batu giling dan anak batu",
+      "tags": "kitchen dapur traditional tradisional granite granit grinding stone roller batu giling anak batu penggiling kisar rempah spice paste pes kari curry slab flat utensils peralatan memasak",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M7 60L73 44L94 59V69Q94 74 86 76L29 89Q23 90 18 86L8 76Q5 73 5 68Z\"/><path fill=\"#00877A\" d=\"M11 49L71 36Q77 35 81 39L92 52Q97 58 92 63L30 79Q23 81 18 76L8 65Q3 59 7 53Z\"/><path fill=\"#90C452\" d=\"M14 52L71 40Q75 39 78 42L88 54Q91 57 86 59L28 73Q24 74 21 71L12 61Q9 57 14 52Z\"/><path fill=\"#00877A\" d=\"M7 67L19 79Q23 83 30 81V86Q24 88 20 84L10 74Q7 71 7 67Z\"/><path fill=\"#F37525\" d=\"M39 60Q47 51 62 54Q74 56 77 62L58 67L41 68Q32 65 39 60Z\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M44 60Q53 56 62 59M47 64L61 62\"/><path fill=\"#143F48\" d=\"M18 38L70 26Q79 24 85 33Q91 43 83 47L31 59Q21 62 16 52Q10 42 18 38Z\"/><path fill=\"#00877A\" d=\"M21 38L70 27Q77 26 81 32L30 45Z\"/><path fill=\"#90C452\" d=\"M24 37L69 27Q73 26 76 29L28 42Z\"/><ellipse fill=\"#00877A\" cx=\"23\" cy=\"49\" rx=\"9\" ry=\"11\" transform=\"rotate(-24 23 49)\"/><ellipse fill=\"#90C452\" cx=\"22\" cy=\"48\" rx=\"5\" ry=\"7\" transform=\"rotate(-24 22 48)\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M43 46L46 45M65 41L68 40M34 70L36 69M79 51H81M44 82L47 81M77 74L80 73\"/>"
+    },
+    {
+      "id": "my-kitchen-kukur-kelapa",
+      "name": "Coconut grater bench / Bangku kukur kelapa",
+      "tags": "kitchen dapur traditional tradisional coconut grater scraper bench kukur kelapa parut pemarut bangku wooden kayu serrated blade mata bergerigi santan coconut milk utensils peralatan memasak",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M15 59H26L21 89H10ZM49 54H59L66 84H55Z\"/><path fill=\"#392440\" d=\"M27 53H36L37 81H28ZM55 49H64L72 75H63Z\"/><path fill=\"#793D32\" d=\"M7 49L51 38Q57 37 64 41L67 47L61 57L19 68L7 62Q3 55 7 49Z\"/><path fill=\"#F37525\" d=\"M9 47L51 37Q57 36 63 40L64 45L18 59L8 56Q3 51 9 47Z\"/><path fill=\"#F6B939\" d=\"M15 48L50 40Q53 39 56 41L18 52L11 52Z\"/><path fill=\"#793D32\" d=\"M55 45Q67 40 72 31L78 24L87 28L80 41Q72 51 61 55Z\"/><path fill=\"#F37525\" d=\"M58 45Q69 39 74 30L78 27L81 29Q74 43 63 49Z\"/><path fill=\"#143F48\" d=\"M67 25L69 18L74 21L77 12L82 17L87 8L91 15L97 11L97 20L99 23L96 29Q89 36 76 35L69 32Z\"/><path fill=\"#90C452\" d=\"M75 27Q81 23 91 23L91 25Q85 30 78 30Z\"/><path fill=\"none\" stroke=\"#143F48\" stroke-width=\"2\" stroke-linecap=\"round\" d=\"M80 28L82 26M86 27L88 25\"/><g transform=\"translate(0 -20)\"><path fill=\"#793D32\" d=\"M74 62Q88 56 95 70L96 77Q92 92 80 94Q67 90 66 78Z\"/><ellipse fill=\"#793D32\" cx=\"81\" cy=\"72\" rx=\"15\" ry=\"17\" transform=\"rotate(29 81 72)\"/><ellipse fill=\"#FFF2CF\" cx=\"81\" cy=\"72\" rx=\"12\" ry=\"14\" transform=\"rotate(29 81 72)\"/><ellipse fill=\"#392440\" cx=\"81\" cy=\"72\" rx=\"7\" ry=\"9\" transform=\"rotate(29 81 72)\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M73 87L78 89M89 84L92 79\"/></g><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M17 73L15 81\"/>"
+    },
+    {
+      "id": "my-kitchen-nyiru",
+      "name": "Winnowing tray / Nyiru",
+      "tags": "kitchen dapur utensil peralatan traditional tradisional woven anyaman bamboo buluh rattan rotan winnowing tray nyiru tampi menampi beras rice padi grain bijirin shallow cetek round bulat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M5 45H95V49C95 61 75 71 50 71C25 71 5 61 5 49Z\"/><path fill=\"#F37525\" d=\"M9 54Q50 78 91 54V57Q50 80 9 57Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"45\" rx=\"45\" ry=\"22\"/><ellipse fill=\"#793D32\" cx=\"50\" cy=\"45\" rx=\"42\" ry=\"19\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"45\" rx=\"39\" ry=\"17\"/><path fill=\"none\" stroke=\"#F6B939\" stroke-width=\"3\" d=\"M19.2 35.4L54.4 60.2M32.4 31.4L69.8 58.6M48.9 29L81.9 53M65.4 30.6L87.4 45.8M12.6 42.6L36.8 59.4M19.2 53.8L54.4 29M32.4 58.6L69.8 31.4M48.9 61L83 36.2M65.4 59.4L87.4 43.4M12.6 47.4L36.8 29.8\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"2.5\" d=\"M32.4 43.4L39 48.2M46.7 33L53.3 37.8M46.7 53.8L53.3 58.6M61 43.4L67.6 48.2\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"2\" stroke-linecap=\"round\" d=\"M27 27L29 30M50 24V27M73 27L71 30M89 35L86 37M94 45H91M88 57L85 55M72 64L71 61M28 64L29 61M12 57L15 55M6 45H9M11 35L14 37\"/>"
+    },
+    {
+      "id": "my-kitchen-bamboo-steamer",
+      "name": "Bamboo steamer basket / Pengukus buluh",
+      "tags": "kitchen dapur utensil peralatan bamboo buluh steamer basket pengukus bakul kukus mengukus dim sum pau bao dumpling kuih lid penutup woven anyaman food makanan cooking masakan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M9 39H91V74C91 87 73 94 50 94C27 94 9 87 9 74Z\"/><path fill=\"#F6B939\" d=\"M13 47Q50 65 87 47V73C87 83 70 89 50 89C30 89 13 83 13 73Z\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"4\" d=\"M23 56V81M36 61V86M50 63V88M64 61V86M77 56V81\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" d=\"M11 65Q50 85 89 65\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" d=\"M14 71Q50 89 86 71\"/><path fill=\"#793D32\" d=\"M5 34Q8 21 30 17H70Q92 21 95 34V42C95 53 75 61 50 61C25 61 5 53 5 42Z\"/><path fill=\"#F37525\" d=\"M9 36Q50 57 91 36V42C91 50 71 57 50 57C29 57 9 50 9 42Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"33\" rx=\"42\" ry=\"18\"/><path fill=\"#FFF2CF\" d=\"M21 28L39 18L45 19L25 32ZM20 38L54 17L61 19L25 42ZM34 46L72 21L78 24L42 48ZM53 48L83 29L87 33L63 48Z\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M22 29L52 47M33 22L72 43M52 19L84 35\"/><path fill=\"#793D32\" d=\"M37 22V13Q37 6 44 6H56Q63 6 63 13V22L56 24V14H44V24Z\"/><path fill=\"#F6B939\" d=\"M41 21V13Q41 10 45 10H55Q59 10 59 13V21L57 22V13H43V22Z\"/>"
+    },
+    {
+      "id": "my-kitchen-wooden-rice-paddle",
+      "name": "Wooden rice paddle / Senduk nasi kayu",
+      "tags": "kitchen dapur utensil peralatan wooden wood kayu rice paddle senduk nasi sudip scoop scooping serving hidang menghidang nasi lemak nasi kandar broad lebar traditional tradisional",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M20 79L39 56C42 52 36 47 36 38C36 23 53 8 70 7C84 6 95 17 95 31C95 48 81 63 64 65C55 66 51 61 47 66L32 87C28 93 21 95 17 90C14 86 17 82 20 79Z\"/><path fill=\"#F6B939\" d=\"M24 81L43 58C47 52 41 46 41 38C41 25 55 13 70 12C81 11 90 20 90 31C90 45 78 58 63 60C54 61 49 56 43 64L28 85Q23 92 21 87Q20 85 24 81Z\"/><path fill=\"none\" stroke=\"#F37525\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M50 42L68 23M58 49L78 28M68 49L83 33M28 80L39 67\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" d=\"M47 34L60 21\"/><circle fill=\"#793D32\" cx=\"24\" cy=\"85\" r=\"2.5\"/>"
+    }
+  ]
+}

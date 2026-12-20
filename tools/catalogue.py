@@ -36,4 +36,9 @@ def catalogue(uncompressed=False):
         data.append(f'<script type="application/octet-stream" id="pack-{path.stem}">{b64}</script>')
         manifest.append(pack)
     index = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).replace("<","\\u003c")
-    return f'<script type="application/json" id="pack-index">{index}</script>' + "".join(data)
+    if uncompressed:
+        block = f'<script type="application/json" id="pack-index">{index}</script>'
+    else:
+        payload = base64.b64encode(gzip.compress(index.encode(), compresslevel=9, mtime=0)).decode()
+        block = f'<script type="application/octet-stream" id="pack-index" data-compression="gzip">{payload}</script>'
+    return block + "".join(data)

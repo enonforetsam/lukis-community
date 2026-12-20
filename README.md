@@ -49,7 +49,7 @@
 <tr>
 <td width="50%" valign="top">
 <a href="https://lukis.io/editor"><img src="docs/showcase/tile-elements.png" alt="The Elements panel showing search results for pasar malam"></a>
-<h3>5,958 ready-made elements</h3>
+<h3>6,521 ready-made elements</h3>
 <p>Icons, stickers, backgrounds, photos and Malaysian collections. Try searching <b>kucing</b>, <b>pasar malam</b> or <b>kedai mamak</b>.</p>
 </td>
 <td width="50%" valign="top">
@@ -60,7 +60,11 @@
 </tr>
 </table>
 
-Also included: on-device background removal, Brand Kit, Smart resize, linked components, Auto Layout, artwork palettes, dithering and nine editor themes.
+Choose from 90 templates, including [Malaysian small-business designs](docs/templates.md) and [seller templates](docs/social-templates.md). Add an independent artboard for a one-off design or work on a linked campaign to change all six prices together.
+
+For a Malaysian design, search **Elements** for **wau** or **jubin Peranakan**, try a **Songket**, **Peranakan** or **Batik** palette, and preview the 18 typefaces on a headline. Use [Brand](docs/brand-once.md) to review and apply colours, type and logos across designs.
+
+The editor also includes on-device background removal, Smart resize, linked components, Auto Layout, dithering and 13 editor themes.
 
 ## Get started
 
@@ -94,7 +98,7 @@ Each takes a few minutes and uses a sample project. Click a title to open it.
 In the sample campaign, a café dropped its latte price from RM 12.90 to RM 10.90. The headline on its Malay story slipped off the page. Try restoring that layer from the approved version.
 
 1. [Download the sample history](https://lukis.io/Campaign-review.lukis-history) or use [the repository copy](fixtures/Campaign-review.lukis-history).
-2. Choose **Design Git → Import history** and open **Weekend promo · RM 10.90**. On phones, find Design Git under **Tools**.
+2. Choose **Design Git → Import history** and open **Weekend promo · RM 10.90**. On phones, open **Project → Studio tools** to find Design Git.
 3. In **Design Git**, click **Compare** beside **Approved · RM 12.90**. Select the K17 Malay story.
 4. Check only **Product name** with X changing from −180 to 51. Click **Apply selected**.
 
@@ -147,18 +151,40 @@ Select a photo and choose **Remove background** to start with the centre, or ope
 
 The first smart selection downloads the 30.5 MB [MagicTouch model](https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch) and MediaPipe Tasks Vision 1.4.0 from this site. Inference runs in a browser worker. Cutout processing never uploads the photo. Manual editing works in the standalone file. Select **Apply** to save a reversible mask in the project. Export the layer as PNG for transparency. The project retains the source image, so share the PNG when the background is private.
 
-For hosted builds run `python3 site/publish.py` after building the site. The packaging script in `tools/cutout.py` checks SHA-256 fingerprints and splits the model for static hosting. The runtime and model use the [Apache 2.0 licence](assets/MagicTouch-LICENSE.txt).
+For hosted builds, run `python3 site/publish.py` from a Git checkout after building the site. The packaging script in `tools/cutout.py` checks SHA-256 fingerprints and splits the model for static hosting. The runtime and model use the [Apache 2.0 licence](assets/MagicTouch-LICENSE.txt).
 
 </details>
 
 <details>
 <summary><b>Find, edit and share elements</b> · Elements</summary>
 
-Open **Elements** to search 5,958 items across icons, stickers, graphics, backgrounds, events, Malaysian collections and photos. Try **kucing**, **pasar malam**, **kedai mamak**, **bazar Ramadan** or **wedding**. Pick a type and visual style to narrow the results. Select to centre artwork or drag to position it.
+Open **Elements** to search 6,521 items across icons, stickers, graphics, backgrounds, events, Malaysian collections and photos. Try **kucing**, **pasar malam**, **kedai mamak**, **bazar Ramadan**, **wau**, **jubin Peranakan** or **wedding**. Warisan dan permainan adds wau, kenyalang, gasing, congkak and other heritage icons as icons, badges, stamps, tiles and stickers. Jubin Peranakan has ten repeatable tiles with patterns, borders, medallions and corners. Pick a type and visual style to narrow the results. Select to centre artwork or drag to position it.
 
-Open the **…** menu on a tile, or switch on **ⓘ** beside the filters and then choose a tile. Save a favourite, see similar artwork or explore the matching collection. Saved items and recent additions are local to this browser. Select a vector on the canvas to change its colours or ungroup its parts.
+Open the **…** menu on a tile, or switch on **ⓘ** beside the filters and then choose a tile. Save a favourite, see similar artwork or explore the matching collection. Saved items and recent additions are local to this browser. Select a vector on the canvas and use **SVG colours** to change its fills, strokes and gradient stops, or **Ungroup** to edit its parts. Artwork palettes leave SVG vectors unchanged.
 
-The full build contains 107 packs of 5,600 new vectors. The browser decodes artwork only for the packs you use. **Lukis-Starter.html** has the same editor with 358 built-in items and accepts individual packs. Both editors work offline. Keep the same browser profile and file location to retain locally installed packs. Export important packs and save your designs as files.
+**Try the five original studio packs**
+
+Search in English or Malay, or browse the named collection under **Elements → Packs**.
+
+| Collection | Search examples (English / Malay) | Try it |
+| --- | --- | --- |
+| **Photo cutouts / Bingkai foto** | **guava cutout** / **potongan jambu** | Place a cropped photo behind the frame. Its opening is transparent; the frame does not crop or mask the photo for you. Keep the photo edges under the border. |
+| **Shop lettering / Tulisan kedai** | **let's go** / **jom** | Add a ready-drawn phrase and change its colours. Ungroup separates the phrase from its shadow or decoration, not individual letters. The letters are vector paths, not editable text; add a separate text layer for your own wording. |
+| **Studio swatches / Sampel corak studio** | **peacock eyes** / **mata merak** | Duplicate a swatch at the same size and place copies edge to edge for a repeating background. Inserting one swatch does not automatically fill the page. |
+| **Poster accents / Hiasan poster** | **relay arrow** / **anak panah berganti** | Place an arrow beside a price or call to action, then recolour it to match the design. |
+| **Malaysian travel prints / Cetakan kembara Malaysia** | **village house** / **rumah kampung** | Add a local scene to a poster or postcard and keep your title on a separate text layer. |
+
+**Fit a photo behind a frame**
+
+Add the photo first, then the frame. Select the photo in **Layers** and choose **Edit image**. Start with a **4:5** crop for Guava or Fan arch, or **9:16** for Pocket phone. Position the subject, then select **Apply**. Resize and position the photo on the canvas until it fills the opening without extending beyond the frame. Crop **Zoom** changes which part of the photo is visible; use the canvas resize handles to fit the photo behind the frame.
+
+For curved frames, a rectangular photo may still show outside the border. Select the photo, open **Design → Remove background → Erase**, and trim the exposed edges manually. Choose **Apply**, then check the photo and frame together. Use **Edit cutout** to refine a saved mask. The cutout view shows only the photo, not the frame; it does not clip to a frame automatically. On a keyboard, focus the cutout canvas, move with arrow keys and press Enter or Space to erase a dab.
+
+The full build contains 6,163 additional vectors across 126 packs. These include Malaysian food, heritage motifs, places, hand-lettered Malay words, festive decorations and shop signs. Try **nasi kerabu**, **wau bulan**, **rumah panjang**, **Percuma** or **ambil sendiri**. The lettering consists of vector paths, not fonts or editable text. Shop status signs use visual cues, and the QR payment stand is a non-scannable design placeholder, not a payment code.
+
+The browser decodes artwork only for the packs you use. **Lukis-Starter.html** has the same editor with 358 built-in items and accepts individual packs. Both editors work offline. Keep the same browser profile and file location to retain locally installed packs. Export important packs and save your designs as files.
+
+To move a collection from Full to Starter, open **Elements → Packs** in **Lukis.html**, choose a collection and click **Pack file**. In **Lukis-Starter.html**, choose **Elements → Packs → Import** and select the downloaded `.lukis-pack.json`. This transfers the collection through a file, without an account or network.
 
 **Share and review a collection**
 
@@ -166,6 +192,8 @@ The full build contains 107 packs of 5,600 new vectors. The browser decodes artw
 2. To share your own artwork, use **Create pack** with 1–100 static SVGs. Name the files clearly, enter keywords, credit the author and include the original source and written licence notice. Review the previews and permissions before saving the submission.
 3. Share that file with the reviewer yourself. **Import** checks the declared fields and parses every SVG. The reviewer checks authorship, source and usage rights before adding the collection. The app does not verify legal ownership or publish submissions to a server.
 4. Imported packs are local to your browser. Removing one keeps existing artwork on the canvas.
+
+Pack files preserve the collection keywords as well as each element’s names, keywords, artwork and credits. If a collection with the same name and creator is already present, the review stays open. Choose **Save submission** to keep your version before closing it. Built-in collections cannot be replaced; an imported collection can be removed under **Packs** before importing the saved version. If browser storage fails, retry **Add to library** or save the submission file instead.
 
 </details>
 
@@ -193,11 +221,11 @@ Limits are 2 MiB per SVG upload, 100 layers per design, 60 MiB per project and 3
 <details>
 <summary><b>Choose colours, themes and dither</b> · Colours</summary>
 
-Lukis opens in **Volt**, with lime lettering on cobalt blue. Pick **Sorbet** in the homepage header for bright pink and tangerine. You can switch back to **Volt** at any time. Both modes are also first in the editor’s nine themes and artwork palettes.
+Lukis opens in **Volt**, with lime lettering on cobalt blue. Pick **Sorbet** in the homepage header for bright pink and tangerine. You can switch back to **Volt** at any time. Both appear first in the editor’s colour themes and artwork palettes.
 
-- **Tools → Editor themes** changes the workspace immediately. On desktop, **Themes** in the left rail opens the same picker. This browser remembers the choice when storage is available. Project files and exports keep their own colours.
+- **Tools → Editor themes** offers nine colour themes and four full themes. **Terminal**, **Broadsheet**, **Billboard** and **Arcade** also change interface type and corners. On desktop, **Themes** in the left rail opens the same picker. This browser remembers the choice when storage is available. Project files and exports keep their own colours.
 - Click a colour swatch to preview a new paint. Drag in the picker, enter a hex or RGB value, or reuse a colour from this page. Choose **Apply** to keep it or **Cancel** to restore the original.
-- **Design → Colours → Artwork palettes** previews the current design in nine palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
+- **Design → Colours → Palettes** previews the current design in twelve palettes, including Songket, Peranakan and Batik. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval. SVG vectors, photos and locked layers keep their colours.
 - **Tools → Editor themes → Dithered desk** toggles the texture around the artwork. It starts on and stays local to this browser.
 - **Design → Colours → Dither** applies an ordered pixel pattern to the current artboard. Click off any selected layers or search for **Dither** in Quick actions. Choose Colour, Mono or Duotone, set Pixel size and Strength, and use **Original** to compare. Duotone lets you choose the ink and paper colours. **Apply** or **Remove** counts as one edit. The layers stay editable.
 
@@ -211,7 +239,7 @@ Full-design exports include the effect. Individual layer exports keep the origin
 <summary><b>Editing tips</b> · Select, type, resize, reuse and arrange</summary>
 
 - **Select and align.** Shift-click to select several objects. Drag for alignment and equal-gap measurements, or hold Alt / Option to bypass snapping. Ctrl / Cmd-click cycles through overlapping layers. Double-click a group to select one member.
-- **Preview type.** Select a headline and press **Aa** in the inspector. Try a font, weight, tracking and line height against your artwork. Apply once or press Esc to cancel. Ctrl / Cmd+K also finds tools, fonts, designs and assets.
+- **Preview type.** Select a headline and open **Typeface** in the inspector. The headline shows each of the 18 faces as you hover over a name or move with the arrow keys. The font changes only when you choose one. Press **Aa** to try a font, weight, tracking and line height against your artwork. Apply once or press Esc to cancel. Ctrl / Cmd+K also finds tools, fonts, designs and assets.
 - **Resize.** Use **Design → Smart resize**. Choose one or both formats. **Adapt** uses the template's layout where possible. **Fit** centres the composition at a uniform scale. Check the previews, then create editable copies. Copies keep Brand Kit links and detach component and CSV bindings. The original stays intact.
 - **Reuse artwork.** Select one or more layers and open **Tools → Components**. Create a source, insert a linked copy on another board, then edit the source. A local style override stays with that copy. Duplicate live catalogue fields first to freeze their current values.
 - **Arrange.** Select multiple layers and press **Shift+A** to set row or column direction, gap, padding and alignment. Resizing a frame reflows its neighbours. Auto Layout uses fixed-size boxes with one layout per component. Nested layouts and content-based sizing are outside this version.
@@ -274,7 +302,7 @@ python3 build.py
 cargo test --release --locked
 ```
 
-Open `dist/Lukis.html` in a browser. For older browsers without gzip decompression, build with `python3 build.py --uncompressed-wasm`. Large drafts use IndexedDB in the current browser. Use **Save project** to keep a portable copy.
+Open `dist/Lukis.html` in a browser. For older browsers without gzip decompression, build with `python3 build.py --uncompressed-wasm`. Large drafts use IndexedDB in the current browser. Wait for **Saved** before closing the tab. Use **Save project** to keep a portable copy before switching projects.
 
 <details>
 <summary>Build the landing page</summary>

@@ -58,14 +58,27 @@ function pagePaints() {
   return [...colours];
 }
 
-function pickColour(trigger) {
+function pickColour(trigger, commitPaint, count = 1, previewPaint) {
   const card = $('colourPicker'), pad = $('pickPad'), hue = $('pickHue');
   if (card.open) return;
-  const original = trigger.value, pack = !!trigger.closest('#packPaints');
+  const original = trigger.value, seed = original || trigger.dataset.seed;
+  const pack = !!trigger.closest('#packPaints');
   const code = $('pickHex'), rgb = [$('pickR'), $('pickG'), $('pickB')];
   const apply = $('pickConfirm'), reset = $('pickOriginal'), samples = $('pickSwatches');
+  const word = (en, ms, desktop = en) => narrow() ? phoneWord(en, ms) : desktop;
+  reset.ariaLabel = word('Restore original colour', 'Pulihkan warna asal');
+  $('pickClose').ariaLabel = $('pickClose').title = word('Close without changes', 'Tutup tanpa perubahan', 'Close without applying');
+  $('pickSample').ariaLabel = $('pickSample').title = word('Sample a screen colour', 'Pilih warna pada skrin');
+  pad.ariaLabel = word('Saturation and brightness', 'Ketepuan dan kecerahan');
+  pad.ariaDescription = word('Left and right adjust saturation. Up and down adjust brightness. Hold Shift for larger steps.',
+    'Kiri dan kanan mengubah ketepuan. Atas dan bawah mengubah kecerahan. Tahan Shift untuk langkah lebih besar.');
+  hue.ariaLabel = word('Hue', 'Rona');
+  rgb.forEach((field,i) => field.ariaLabel = word(['Red','Green','Blue'][i], ['Merah','Hijau','Biru'][i]));
+  card.querySelector('.pickPalette h3').textContent = word('Page colours', 'Warna halaman');
+  $('pickCancel').textContent = word('Cancel', 'Batal');
+  apply.lastChild.nodeValue = count > 1 ? word('Apply to ', 'Guna pada ') + count : word('Apply', 'Guna');
   const events = new AbortController();
-  let value = original, hsv = paintHSV(value, 0), frame = 0;
+  let value = seed, hsv = paintHSV(value, 0), frame = 0, dragPointer;
 
   // Only the fields and temporary render change during a preview. The existing
   // change handler owns the single edit, approval invalidation and undo entry.
@@ -73,18 +86,22 @@ function pickColour(trigger) {
     if (trigger.value === hex) return;
     trigger.value = hex;
     trigger.style.setProperty('--paint', hex);
+    if (previewPaint) previewPaint(hex);
     trigger.dispatchEvent(new Event('input', { bubbles: true }));
   }
   function finish(commit = false) {
     if (!card.open) return;
     cancelAnimationFrame(frame);
+    if (dragPointer !== undefined && pad.hasPointerCapture(dragPointer))
+      pad.releasePointerCapture(dragPointer);
     events.abort();
     trigger.removeAttribute('aria-expanded');
     main.classList.remove('pickingColour', 'pickingSheet');
     card.close();
     if (commit && value !== original) {
       preview(value);
-      trigger.dispatchEvent(new Event('change', { bubbles: true }));
+      if (commitPaint) commitPaint(value);
+      else trigger.dispatchEvent(new Event('change', { bubbles: true }));
     } else {
       preview(original);
     }
@@ -112,10 +129,12 @@ function pickColour(trigger) {
     pad.firstElementChild.style.top = (1 - hsv.v) * 100 + '%';
     const saturation = Math.round(hsv.s * 100), brightness = Math.round(hsv.v * 100);
     pad.setAttribute('aria-valuenow', saturation);
-    pad.setAttribute('aria-valuetext', saturation + '% saturation, ' + brightness + '% brightness');
+    pad.setAttribute('aria-valuetext', word(`${saturation}% saturation, ${brightness}% brightness`,
+      `Ketepuan ${saturation}%, kecerahan ${brightness}%`));
     for (const b of samples.children) b.setAttribute('aria-pressed', b.value === value);
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => preview(value));
+    // Opening a mixed or empty swatch must not preview its seed as a choice.
+    if (card.open) frame = requestAnimationFrame(() => preview(value));
   }
   function choose(hex, source) {
     hsv = paintHSV(hex, hsv.h);
@@ -139,7 +158,8 @@ function pickColour(trigger) {
     apply.disabled = !!card.querySelector('[aria-invalid=true]');
     if (apply.disabled) {
       errorMessage(code.getAttribute('aria-invalid') === 'true' ?
-        'Enter 3 or 6 hex digits.' : 'Use whole numbers from 0 to 255.');
+        word('Use a colour code like #FA0 or #FFAA00.', 'Gunakan kod warna seperti #FA0 atau #FFAA00.', 'Enter 3 or 6 hex digits.') :
+        word('Use whole numbers from 0 to 255.', 'Gunakan nombor bulat dari 0 hingga 255.'));
       return;
     }
     choose(field === code ? valid : paintHex(rgb.map((el) => Number(el.value))), field);
@@ -168,6 +188,7 @@ function pickColour(trigger) {
   pad.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     pad.setPointerCapture(e.pointerId);
+    dragPointer = e.pointerId;
     move(e);
   };
   pad.onpointermove = (e) => {
@@ -184,10 +205,10 @@ function pickColour(trigger) {
     sync();
   };
 
-  $('pickTitle').textContent = trigger.labels[0].textContent;
-  reset.style.setProperty('--original', original);
-  reset.title = 'Restore ' + original.toUpperCase();
-  reset.onclick = () => choose(original);
+  $('pickTitle').textContent = trigger.labels[0]?.textContent || trigger.textContent;
+  reset.style.setProperty('--original', seed);
+  reset.title = word('Restore ', 'Pulihkan ') + seed.toUpperCase();
+  reset.onclick = () => choose(seed);
   $('pickSample').hidden = !window.EyeDropper;
   $('pickSample').onclick = async () => {
     try {
@@ -201,7 +222,7 @@ function pickColour(trigger) {
   for (const hex of pagePaints()) {
     const b = document.createElement('button');
     b.title = hex.toUpperCase();
-    b.setAttribute('aria-label', 'Use ' + b.title);
+    b.setAttribute('aria-label', word('Use ', 'Gunakan ') + b.title);
     b.value = hex;
     b.style.setProperty('--paint', hex);
     b.onclick = () => choose(hex);

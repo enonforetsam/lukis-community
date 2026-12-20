@@ -39,7 +39,8 @@
   --highlight: #ffb792;
 }
 
-:is([data-theme='midnight'], [data-theme='lagoon'], [data-theme='plum'], [data-theme='ember'], [data-theme='volt']) {
+:is([data-theme='midnight'], [data-theme='lagoon'], [data-theme='plum'], [data-theme='ember'], [data-theme='volt'],
+  [data-theme='terminal'], [data-theme='arcade']) {
   color-scheme: dark;
   --brand-loop: #ff916c;
   --good: #83dcb2;
@@ -185,17 +186,193 @@
   --themePrint: #cdff24;
   --themePrintAlt: #d6d0ff;
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) body > header {
+/* Full themes change type and corners as well as colour. Their faces come
+   from the renderer once it starts. Until then the fallback stacks apply.
+   Arcade uses the guest greeting's Lilita lettering. */
+[data-theme='terminal'] {
+  --ui-font: 'Lukis Mono', ui-monospace, Menlo, Consolas, monospace;
+  --display-font: var(--ui-font);
+  --display-weight: 700;
+  --display-case: none;
+  --display-tracking: -0.02em;
+  /* Monospace runs wider. One step smaller keeps the header on one line. */
+  --body: 12px;
+  --small: 11px;
+  --micro: 10px;
+  --r: 0px;
+  --rr: 0px;
+  --ink: #d9ffe3;
+  --muted: #93c9a1;
+  --paper: #0e1912;
+  --board: #07100b;
+  --dot: #1d3627;
+  --line: #24402f;
+  --cool: #14261b;
+  --action: #52ff8f;
+  --hover: #a6ffc4;
+  --soft: #173a26;
+  --dock: #13261a;
+  --dockHover: #22412e;
+  --toolbar: #52ff8f;
+  --selectedInk: #06140c;
+  --highlight: #52ff8f;
+  --brand-loop: #52ff8f;
+  --themeTop: #07100b;
+  --themeRail: #0b150f;
+  --themeSpot: #52ff8f;
+  --spotInk: #06140c;
+  --themePrint: #52ff8f;
+  --themePrintAlt: #ffb547;
+}
+[data-theme='broadsheet'] {
+  --display-font: 'Lukis Serif', Georgia, 'Times New Roman', serif;
+  --display-weight: 800;
+  --display-case: none;
+  --display-tracking: -0.01em;
+  --r: 2px;
+  --rr: 3px;
+  --ink: #1b1712;
+  --muted: #5b544a;
+  --paper: #fbf7ec;
+  --board: #ebe4d2;
+  --dot: #cfc4aa;
+  --line: #ddd3bd;
+  --cool: #f3eddf;
+  --action: #b8102c;
+  --hover: #8a0a1f;
+  --soft: #f7ddd6;
+  --good: #14623f;
+  --warning: #7a4206;
+  --bad: #9e1c33;
+  --dock: #1b1712;
+  --dockHover: #3d362d;
+  --toolbar: #b8102c;
+  --selectedInk: #fffaf0;
+  --highlight: #f2b3a8;
+  --brand-loop: #b8102c;
+  --themeTop: #fbf7ec;
+  --themeRail: #f6f1e4;
+  --themeSpot: #1b1712;
+  --spotInk: #fbf7ec;
+  --themeExport: #b8102c;
+  --themePrint: #1b1712;
+  --themePrintAlt: #b8102c;
+}
+[data-theme='billboard'] {
+  --display-font: 'Lukis Condensed', Impact, 'Arial Narrow', sans-serif;
+  --display-weight: 400;
+  --display-case: uppercase;
+  --display-tracking: 0.03em;
+  --r: 0px;
+  --rr: 0px;
+  --ink: #111111;
+  --muted: #3b3826;
+  --paper: #fffdf0;
+  --board: #e9e6d8;
+  --dot: #c4bfa8;
+  --line: #111111;
+  --cool: #fff4b8;
+  --action: #111111;
+  --hover: #4a3d00;
+  --soft: #ffe14a;
+  --good: #0b5a3a;
+  --warning: #6b3a00;
+  --bad: #a1162f;
+  --dock: #111111;
+  --dockHover: #3a3a3a;
+  --toolbar: #ffd60a;
+  --selectedInk: #111111;
+  --highlight: #ffd60a;
+  --brand-loop: #111111;
+  --themeTop: #ffd60a;
+  --themeRail: #fffae0;
+  --themeSpot: #111111;
+  --spotInk: #ffd60a;
+  --themeExport: #111111;
+  --themePrint: #ffd60a;
+  --themePrintAlt: #111111;
+}
+[data-theme='arcade'] {
+  --display-font: LukisHello, 'Arial Rounded MT Bold', sans-serif;
+  --display-weight: 400;
+  --display-case: none;
+  --display-tracking: 0.01em;
+  --r: 10px;
+  --rr: 18px;
+  --ink: #fbf5ff;
+  --muted: #cdbcf2;
+  --paper: #29154f;
+  --board: #1a0c37;
+  --dot: #3c2370;
+  --line: #4a2c80;
+  --cool: #341c61;
+  --action: #7dffd4;
+  --hover: #b9ffe9;
+  --soft: #42227a;
+  --dock: #3a1f6c;
+  --dockHover: #583394;
+  --toolbar: #b48aff;
+  --selectedInk: #1a0c37;
+  --highlight: #ff7ad9;
+  --brand-loop: #ff7ad9;
+  --themeTop: #1a0c37;
+  --themeRail: #20103f;
+  --themeSpot: #7dffd4;
+  --spotInk: #1a0c37;
+  --themePrint: #b48aff;
+  --themePrintAlt: #ff7ad9;
+}
+:is([data-theme='terminal'], [data-theme='broadsheet'], [data-theme='billboard'], [data-theme='arcade'])
+  :is(h2, #dialogTitle, .themeGroupHead),
+:is(.themeName, .themeFace) {
+  font-family: var(--display-font);
+  font-weight: var(--display-weight);
+  text-transform: var(--display-case, none);
+  letter-spacing: var(--display-tracking);
+  font-synthesis: none;
+}
+.themeFace {
+  font-size: 19px;
+  fill: var(--action);
+}
+:root[data-theme='broadsheet'] body > header {
+  border-bottom: 3px double var(--ink);
+}
+:root[data-theme='billboard'] body > header {
+  border-bottom: 2px solid var(--ink);
+}
+:root[data-theme='billboard'] :is(.primary, #export) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+:root[data-theme='billboard'] #modal {
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+:root[data-theme='arcade'] :is(.primary, #export) {
+  border-radius: 999px;
+}
+:root[data-theme='terminal'] body {
+  letter-spacing: -0.02em;
+}
+:root[data-theme='terminal'] ::selection {
+  background: var(--action);
+  color: var(--selectedInk);
+}
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt'], [data-theme='terminal'],
+  [data-theme='broadsheet'], [data-theme='billboard'], [data-theme='arcade']) body > header {
   background: var(--themeTop);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail {
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt'], [data-theme='terminal'],
+  [data-theme='broadsheet'], [data-theme='billboard'], [data-theme='arcade']) #rail {
   background: var(--themeRail);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail button.active {
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt'], [data-theme='terminal'],
+  [data-theme='broadsheet'], [data-theme='billboard'], [data-theme='arcade']) #rail button.active {
   background: var(--themeSpot);
   color: var(--spotInk);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) .tools button.active:focus-visible {
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt'], [data-theme='terminal'],
+  [data-theme='broadsheet'], [data-theme='billboard'], [data-theme='arcade']) .tools button.active:focus-visible {
   outline-color: var(--activeToolIcon);
 }
 :root[data-theme='sorbet'] body > header .line {
@@ -268,9 +445,30 @@
   stroke-width: 2.6;
 }
 #themeChoices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m);
+}
+.themeGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--m);
+}
+.themeGrid.fullThemes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.themeGroupHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s);
+  margin-top: var(--xs);
+  font-size: var(--body);
+}
+.themeGroupHead span {
+  color: var(--muted);
+  font: 500 var(--small) var(--ui-font, DM), system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
 #themeChoices label {
   padding: var(--xs);
@@ -299,8 +497,12 @@
   padding-inline: var(--xxl);
 }
 @media (max-width: 520px) {
-  #themeChoices {
+  #themeChoices,
+  .themeGrid {
     gap: var(--s);
+  }
+  .themeGrid.fullThemes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #themeChoices span {
     padding-inline: 2px;
@@ -315,12 +517,26 @@
   }
 }
 @media (max-width: 359px) {
-  #themeChoices {
+  #themeChoices,
+  .themeGrid {
     gap: var(--xs);
   }
   #themeChoices span {
     padding-inline: 0;
     gap: 1px;
+  }
+}
+/* Keep Done in view on laptop screens. Scale the colour miniatures as a
+   whole rather than letterboxing them. */
+@media (max-height: 860px) {
+  #modal:has(#themeChoices) #dialogBody {
+    gap: var(--m);
+  }
+  .themeGrid:not(.fullThemes) .themePreview {
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+    height: 8.5dvh;
   }
 }
 @media (max-height: 700px) {

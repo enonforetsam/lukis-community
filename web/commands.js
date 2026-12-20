@@ -1,15 +1,33 @@
+function uxText(en, ms) {
+  return /^ms\b/i.test(navigator.language) ? ms : en;
+}
+
 // One offline search for operations, assets and every artboard in this file.
-function commandMenu() {
+function commandMenu(projectOnly = false) {
+  projectOnly = projectOnly === true;
   dialog(
-    'Quick actions',
+    projectOnly ? uxText('Find in project', 'Cari dalam projek') : 'Quick actions',
     '<div class="search">' +
       icon('search') +
       '<input id="findAction" role="searchbox" aria-controls="choices" autocomplete="off" placeholder="Search tools, assets or designs" aria-label="Search tools, assets or designs"></div><div id="choices" role="group" aria-label="Matching actions"></div><p class="keyHint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Choose <kbd>Esc</kbd> Close</p>',
   );
   const query = $('findAction'),
     list = $('choices');
+  const pageText = new Map();
+  if (projectOnly) {
+    list.setAttribute('aria-label', uxText('Matching designs', 'Reka bentuk sepadan'));
+    $('dialogBody').querySelector('.keyHint').innerHTML = uxText('<kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Choose <kbd>Esc</kbd> Close', '<kbd>↑</kbd> <kbd>↓</kbd> Navigasi <kbd>Enter</kbd> Pilih <kbd>Esc</kbd> Tutup');
+    // The modal freezes edits. Index only stored scenes, not generated campaign artwork.
+    for (const b of boardMap.values()) {
+      const scene = doc.scenes[b.id];
+      pageText.set(b.id, scene ? scene.layers.flatMap(l => [l.name, l.kind === 'text' || l.kind === 'button' ? l.text : '']).join(' ')
+        : [b.p.price_myr, b.p['cta_' + b.lang]].join(' '));
+    }
+    query.placeholder = uxText('Search designs and text', 'Cari reka bentuk dan teks');
+    query.setAttribute('aria-label', query.placeholder);
+  }
   function commandRow([id, title, glyph, description, action, terms, shortcut]) {
-    return [title, glyph, action, description + ' ' + (id === 'themes' ? 'appearance color mode dark light orange pink neon ' + editorThemeNames.join(' ') : terms || ''), shortcut];
+    return [title, glyph, action, description + ' ' + (id === 'themes' ? 'appearance color mode dark light orange pink neon font typeface type full ' + editorThemeNames.join(' ') : terms || ''), shortcut];
   }
   const grouping = layerGroupAction();
   const ops = [
@@ -20,15 +38,25 @@ function commandMenu() {
     ...(redo.length ? [['Redo', 'redo', () => $('redo').click(), 'forward', 'Ctrl Shift Z']] : []),
     ['Art Director', 'studioSpark', () => directorOpen(), 'plan nodes assistant claude campaign chat'],
     ['Connect AI', 'link', () => connectAI(), 'claude codex mcp assistant pair disconnect'],
-    ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
-    ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
+    ['New design', 'plus', () => newBoardDialog(), 'blank create artboard reka bentuk baharu'],
+    ['Add text', 'text', () => insert('text'), 'type heading label tambah teks', 'T'],
+    [uxText('Find in project', 'Cari dalam projek'), 'search', () => commandMenu(true), 'find in project cari dalam projek'],
     ...contextCommands(),
+    [uxText('Copy style', 'Salin gaya'), 'copy', copyStyle, 'copy style properties salin gaya', 'Ctrl Alt C'],
+    [uxText('Paste style', 'Tampal gaya'), 'copy', pasteStyle, 'paste style properties tampal gaya', 'Ctrl Alt V'],
     ...arrangeCommands(),
     ...designActions().map(commandRow),
-    ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],
+    ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk muat naik'],
+    [uxText('Print · PDF', 'Cetak · PDF'), 'download', () => exportMenu('pdf'), 'print cetak pdf'],
+    [uxText('Background colour', 'Warna latar'), 'paletteKit', () => {
+      if (main.classList.contains('focusOnly')) toggleFocus();
+      go(key(), false);
+      side('right');
+      pickColour($('bg'));
+    }, 'background colour color warna latar belakang'],
     ['Dither', 'dither', showDither, 'dithering pixel print texture artboard mono duotone effect'],
     ['Artwork palettes', 'paletteKit', showArtworkPalettes, 'theme colour color scheme recolour design'],
-    ['Preview design', 'play', () => previewDesign(), 'present', 'P'],
+    ['Preview design', 'play', () => previewDesign(), 'present pratonton', 'P'],
     ...(!standalone()
       ? [
           [
@@ -42,11 +70,11 @@ function commandMenu() {
     ['Fit current design', 'fit', centerBoard, 'zoom page', '0'],
     ['Show all designs', 'grid', overview, 'zoom overview', 'Shift 1'],
     ['Alignment guides', 'guides', manageGuides, 'snap lines'],
-    ['Open project', 'open', () => $('open').click(), 'lukis file json'],
+    ['Open project', 'open', () => $('open').click(), 'lukis file json buka projek'],
     ['Review changes', 'pages', () => $('reviewFile').click(), 'agent mcp incoming compare lukis file'],
     ['Import CSV', 'box', () => $('csv').click(), 'campaign products'],
-    ['Save project', 'save', () => $('save').click(), 'file download'],
-    ['Export', 'download', exportMenu, 'png svg zip json jpg webp pdf layers transparent'],
+    ['Export', 'download', exportMenu, 'download muat turun eksport png svg zip json jpg webp pdf layers transparent'],
+    ['Save project', 'save', () => $('save').click(), 'file download muat turun simpan projek'],
     [
       'Layers',
       'layers',
@@ -54,8 +82,9 @@ function commandMenu() {
         if (main.classList.contains('focusOnly')) toggleFocus();
         $('showLayers').click();
       },
-      'lock reorder hide',
+      'lock reorder hide lapisan',
     ],
+    ...selectSameActions().map(({ title, icon, run, disabled }) => [title, icon, run, 'match similar sepadan', '', disabled]),
     ...studioActions(false).map(commandRow),
     ['Keyboard shortcuts', 'help', help, 'help', '?'],
     ...rail.map(([id, title, ic]) => [title, ic, () => openSection(id), 'library browse']),
@@ -100,10 +129,11 @@ function commandMenu() {
       return words.every((w) => text.includes(w));
     };
     const rows = [];
-    function collect(name, desc, markup, fn, terms = '', matched = false) {
+    function collect(name, desc, markup, fn, terms = '', matched = false, disabled = false) {
       if (rows.length >= 44 || (!matched && !match(name + ' ' + terms))) return;
       const b = document.createElement('button');
       b.id = 'result' + rows.length;
+      b.disabled = disabled;
       b.innerHTML =
         '<i>' +
         markup +
@@ -117,6 +147,7 @@ function commandMenu() {
         fn();
       };
       b.onpointermove = () => {
+        if (b.disabled) return;
         const i = rows.indexOf(b);
         if (cursor !== i) {
           cursor = i;
@@ -129,10 +160,20 @@ function commandMenu() {
     // Prefer exact tool names over descriptions. Preserve the original order for ties.
     const rank = ([name]) => name.toLowerCase() === words.join(' ') ? 0 : match(name) ? 1 : 2;
     const ordered = words[0] ? ops.slice().sort((a,b) => rank(a) - rank(b)) : ops;
-    for (const [name, ic, fn, terms, key] of ordered) collect(name, key || 'Action', icon(ic), fn, terms);
-    if (words[0]) {
-      for (const t of TEMPLATES)
-        collect(t.name, 'Template', icon('library'), () => applyTemplate(t), 'template ' + t.category);
+    if (!projectOnly) for (const [name, ic, fn, terms, key, disabled] of ordered)
+      collect(name, key || 'Action', icon(ic), fn, terms, false, disabled);
+    if (words[0] && !projectOnly) {
+      for (const t of TEMPLATES) {
+        const name = lang === 'ms' ? t.nameMs || t.ms || t.name : t.name;
+        const b = collect(name, lang === 'ms' ? 'Templat' : 'Template', icon('library'),
+          () => applyTemplate(t), 'template templat ' + templateSearchTerms(t));
+        if (b) {
+          b.lang = lang;
+          b.dataset.template = t.id;
+          b.querySelector('span').lang = lang === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
+          b.querySelector('small').lang = lang;
+        }
+      }
       for (const [k, name] of typefaces) {
         const apply = selection.size === 1 && ['text', 'button'].includes(layer()?.kind);
         collect(name, apply ? 'Apply font' : 'Font', icon('text'), () => {
@@ -141,29 +182,37 @@ function commandMenu() {
         }, 'font type');
       }
       ensureCatalogue();
-      for (const item of assetSearch(query.value, collectionState.all, 16)) {
+      const noun = /^(?:icon|ikon)\s+|\s+(?:icon|ikon)$/i;
+      const icons = noun.test(query.value.trim());
+      const pool = icons ? collectionState.all.filter(a => a.category === 'Icons') : collectionState.all;
+      const subject = query.value.trim().replace(noun, '');
+      const term = icons && /^kongsi$/i.test(subject) ? 'share' : subject;
+      for (const item of assetSearch(term, pool, 16)) {
         const row = collect(item.name, item.photo ? 'Photo' : item.category === 'Icons' ? 'Icon' : 'Element',
           '<img class="elementPreview" alt="">', () => insertAsset(item), '', true);
         if (!row) break;
         loadAssetImage(row.querySelector('img'), item);
       }
+    }
+    if (projectOnly || words[0]) {
       for (const b of boardMap.values()) {
         if (rows.length >= 44) break;
         collect(
           boardTitle(b) + ' · ' + cap(b.size),
-          'Page',
+          uxText('Page', 'Halaman'),
           icon(b.size),
           () => go(b.id),
-          b.id + ' ' + (b.lang === 'ms' ? 'Malay Bahasa Melayu' : 'English'),
+          b.id + ' ' + (b.lang === 'ms' ? 'Malay Bahasa Melayu' : 'English') +
+            (pageText.get(b.id) || ''),
         );
       }
     }
     list.replaceChildren(...rows);
-    cursor = 0;
+    cursor = rows.findIndex((b) => !b.disabled);
     if (!rows.length) {
       const p = document.createElement('p');
       p.setAttribute('role', 'status');
-      p.textContent = 'No matches. Try “text”, “guide” or a product code.';
+      p.textContent = projectOnly ? uxText('No matching designs.', 'Tiada reka bentuk sepadan.') : 'No matches. Try “text”, “guide” or a product code.';
       list.append(p);
       return;
     }
@@ -172,7 +221,8 @@ function commandMenu() {
   }
   query.oninput = populate;
   query.onkeydown = (e) => {
-    const n = list.querySelectorAll('button').length;
+    const enabled = Array.from(list.children, (b, i) => i).filter(i => list.children[i].matches('button:enabled'));
+    const n = enabled.length;
     if (!n) return;
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -180,12 +230,12 @@ function commandMenu() {
     }
     if ((e.key === 'Home' || e.key === 'End') && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
-      cursor = e.key === 'Home' ? 0 : n - 1;
+      cursor = enabled[e.key === 'Home' ? 0 : n - 1];
       mark();
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      cursor = (cursor + n + (e.key === 'ArrowDown' ? 1 : -1)) % n;
+      cursor = enabled[(enabled.indexOf(cursor) + n + (e.key === 'ArrowDown' ? 1 : -1)) % n];
       mark();
     }
   };

@@ -22,8 +22,15 @@ async function open(browser, filename = full, width = 1440, height = 960) {
   await p.waitForSelector('#poster svg');
   await p.evaluate(() => document.fonts.ready);
   if (mobile) await p.tap('#openLeft');
-  await p.click('#rail-elements');
+  if (mobile) await p.tap('#rail-elements');
+  else await p.click('#rail-elements');
+  // A shorter sheet can leave Star outside the lazy-load viewport.
+  const star = p.locator('[data-element="star"] img').first();
+  await star.scrollIntoViewIfNeeded();
+  // Scrolling schedules IntersectionObserver. Wait until it has assigned src.
   await p.waitForFunction(() => document.querySelector('[data-element="star"] img')?.naturalWidth > 0);
+  await star.evaluate(img => img.decode());
+  assert(await star.evaluate(img => img.naturalWidth > 0));
   return p;
 }
 async function shot(p, name) {
@@ -58,13 +65,16 @@ async function pick(p, selector, file) {
         inert: document.querySelectorAll('script[id^="pack-"][type="application/octet-stream"]').length };
     });
     console.log('Initial library', meta);
-    assert.equal(meta.all, 5958);
+    assert.equal(meta.all, 6521);
     assert.equal(meta.ids, meta.all);
-    assert.equal(meta.packs, 107);
+    assert.equal(meta.packs, 126);
     assert(meta.inert > 90);
+    assert(await p.locator('[data-element="my-makan-kopitiam-cup"]').isVisible());
+    assert(await p.locator('[data-element="my-warisan-moon-kite"]').isVisible());
     await shot(p, 'browse');
     const queries = ['cat', 'kucing', 'phone', 'coffee', 'flower', 'delivery', 'birthday', 'school',
-      'wedding', 'pelita', 'merdeka', 'pasar malam', 'kedai mamak', 'bazar Ramadan', 'kopitiam', 'kenduri', 'anak panah'];
+      'wedding', 'pelita', 'merdeka', 'pasar malam', 'kedai mamak', 'bazar Ramadan', 'kopitiam', 'kenduri', 'anak panah',
+      'wau', 'kenyalang', 'jubin Peranakan'];
     const report = await p.evaluate((words) => words.map((q) => {
       const start = performance.now();
       const matches = assetSearch(q);
@@ -74,7 +84,41 @@ async function pick(p, selector, file) {
     assert(report.every(([, count]) => count > 0));
     for (const [, , id] of report.slice(0, 2)) assert.equal(id, 'core-cat');
     assert.equal(report[2][2], 'core-phone');
+    for (const [query, id] of [
+      ['kueh seri muka', 'my-makan-pandan-slice'],
+      ['kueh onde onde', 'my-makan-coconut-balls'],
+      ['kueh putu bambu', 'my-makan-putu-bambu'],
+      ['mi goreng', 'my-mee-goreng-food-truck'],
+      ['mi goreng', 'my-maggi-goreng-plate'],
+      ['halia', 'fluent-ginger-root'],
+      ['bawang putih', 'fluent-garlic'],
+      ['garam', 'fluent-salt'],
+      ['ketam', 'fluent-crab'],
+      ['sotong', 'fluent-squid'],
+      ['bawang putih emoji', 'fluent-garlic'],
+      ['makanan bawang putih', 'fluent-garlic'],
+      ['hari jadi cake', 'fluent-birthday-cake'],
+      ['kapal terbang icon', 'core-airplane-tilt'],
+    ]) {
+      await p.fill('#query', query);
+      assert(await p.locator(`[data-element="${id}"]`).isVisible(), `${query}: ${id}`);
+    }
     const types = await p.evaluate(() => assetSearch('coffee').map((i) => i.category));
+    assert.equal(await p.evaluate(() => assetSearch('bawang putih zzznotfound').length), 0);
+    assert(await p.evaluate(() => {
+      const garlic = collectionState.byId.get('fluent-garlic');
+      return assetSearch('bawang putih bawang putih', [garlic]).length === 1 &&
+        assetSearch('bawang bawang putih', [garlic]).length === 0 &&
+        assetSearch('bawang emoji putih', [garlic]).length === 0;
+    }), 'Only contiguous complete phrases should replace their words');
+    assert(!(await p.evaluate(() => assetSearch('halia').some(item => item.id === 'my-pantry-torch-ginger'))));
+    for (const query of ['daun kari', 'curry leaf', 'curry leaves', 'food daun kari', 'daun kari herb']) {
+      await p.fill('#query', query);
+      assert(await p.locator('[data-element="my-pantry-curry-leaves"]').isVisible(), query);
+      assert.equal(await p.locator('[data-element="my-nasi-kandar-daun-pisang"]').count(), 0, query);
+    }
+    await p.fill('#query', 'banana leaf');
+    assert(await p.locator('[data-element="my-nasi-kandar-daun-pisang"]').isVisible());
     assert(['Photos', 'Icons', 'Stickers'].every((c) => types.includes(c)));
     await p.fill('#query', 'pasar malam');
     await shot(p, 'pasar-malam');
@@ -153,7 +197,7 @@ async function pick(p, selector, file) {
         return [total, ids.size, errors];
       });
       console.log('Import, render and recolour', JSON.stringify(results).slice(0,900));
-      assert.deepEqual(results, [5600, 5600, []]);
+      assert.deepEqual(results, [6163, 6163, []]);
     }
     await p.close();
 
@@ -182,6 +226,7 @@ async function pick(p, selector, file) {
     await s.click('#removeCollection');
     await s.click('#confirmPackRemoval');
     await s.waitForSelector('#makePack');
+    assert(await s.locator('[data-view="Packs"]').evaluate(el => el === document.activeElement));
     assert(await s.evaluate((name) => design().layers.some((l) => l.label === name), label));
     await s.click('#makePack');
     for (const [field, val] of Object.entries({ Name: 'Studio test', Author: 'Team',
@@ -202,11 +247,35 @@ async function pick(p, selector, file) {
       await shot(m, 'phone-' + width);
       await m.fill('#query', 'pelita');
       assert(await m.evaluate(() => $('tiles').scrollWidth <= $('tiles').clientWidth + 1));
+      const tile = m.locator('.assetCell .element').first();
+      const info = m.locator('.assetCell .assetInfo').first();
+      const selectedId = await tile.getAttribute('data-element');
+      await info.scrollIntoViewIfNeeded();
+      const box = await info.boundingBox();
+      assert(box.width >= 48 && box.height >= 48);
+      const initial = await m.evaluate(() => design().layers.length);
+      assert(await tile.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }));
+      await info.tap({position: {x: 2, y: 46}});
+      await m.waitForSelector('#saveAsset');
+      assert.equal(await m.evaluate(() => design().layers.length), initial);
+      await m.tap('#close');
+      await m.waitForSelector('#modal', { state: 'hidden' });
+      await tile.tap();
+      await m.waitForFunction(n => design().layers.length === n + 1, initial);
+      assert.equal(await m.evaluate(() => layer().kind), 'vector');
+      await m.tap('#toolStrip [data-tool=done]');
+      await m.tap('#openLeft');
       await m.tap('#detailMode');
       await m.locator('.element').first().tap();
+      assert.equal(await m.evaluate(() => design().layers.length), initial + 1);
       await m.tap('#saveAsset');
+      assert.equal(await m.evaluate(() => design().layers.length), initial + 1);
       await m.tap('[data-view="Saved"]');
-      await m.locator('.element').first().tap();
+      await m.locator(`[data-element="${selectedId}"]`).tap();
+      await m.waitForFunction(n => design().layers.length === n + 2, initial);
       assert.equal(await m.evaluate(() => layer().kind), 'vector');
       await m.close();
     }

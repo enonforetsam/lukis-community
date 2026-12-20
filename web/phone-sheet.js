@@ -368,7 +368,9 @@ const phoneSheet = (() => {
     wireDrag(s);
     if (kind === 'dialog')
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !e.defaultPrevented && topSurface() === s) { e.preventDefault(); s.close('escape'); }
+        // One Escape closes one sheet: stop it here so a panel underneath
+        // (the Library, say) does not close as well.
+        if (e.key === 'Escape' && !e.defaultPrevented && topSurface() === s) { e.preventDefault(); e.stopPropagation(); s.close('escape'); }
       });
     root.classList.add('sheetOn');
     metrics();
@@ -453,13 +455,19 @@ const phoneSheet = (() => {
   // ---- native dialogs are sheets on phones -------------------------------
   const nativeShowModal = HTMLDialogElement.prototype.showModal;
   HTMLDialogElement.prototype.showModal = function () {
-    if (!phone() || this.open) return nativeShowModal.call(this);
+    // A full-screen editor (the Vid editor) opts out with data-full-screen.
+    if (!phone() || this.open || this.hasAttribute('data-full-screen')) return nativeShowModal.call(this);
+    // show() moves focus into the dialog, so note the opener first: closing
+    // gives focus back to it, as a modal dialog does.
+    const opener = document.activeElement;
     this.classList.add('phoneSheet');
     this.show();
     const el = this;
     const onClose = () => { if (!el.open) release(el); };
     this.addEventListener('close', onClose, { once: true });
     adopt(el, { kind: 'dialog', close: () => el.close() });
+    const s = surfaces.get(el);
+    if (s && opener instanceof HTMLElement && !el.contains(opener)) s.opener = opener;
   };
 
   // ---- the shared sheet --------------------------------------------------
@@ -602,7 +610,10 @@ function phoneViewSheet() {
     '</button><button type="button" data-zoom="more" aria-label="Zoom in">' + icon('plus') + '</button></div>' +
     '<div class="row"><button type="button" data-zoom="fit">' + icon('frame') + '<span>Fit</span></button>' +
     '<button type="button" data-zoom="all">' + icon('grid') + '<span>Fit all</span></button>' +
-    '<button type="button" data-zoom="new">' + icon('plus') + '<span>New design</span></button></div>';
+    '<button type="button" data-zoom="new">' + icon('plus') + '<span>New design</span></button></div>' +
+    // Snap left the bottom bar on phones (mobile-quick.css); it lives here.
+    '<div class="row"><button type="button" data-zoom="snap" id="viewSnap" aria-pressed="' + !!cam.snap + '">' +
+    icon('magnet') + '<span>' + phoneWord('Snapping', 'Lekap') + '</span></button></div>';
   node.onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -616,6 +627,9 @@ function phoneViewSheet() {
       phoneSheet.forgetCamera();
       phoneSheet.close();
       $('overview').click();
+    } else if (b.dataset.zoom === 'snap') {
+      $('snap').click();
+      b.setAttribute('aria-pressed', String(!!cam.snap));
     } else if (b.dataset.zoom === 'new') {
       phoneSheet.close();
       newBoardDialog();
@@ -628,19 +642,54 @@ function phoneViewSheet() {
 function phoneProjectRows() {
   return phone()
     ? '<div class="projectRows">' +
-        button('phView', 'Size and zoom', 'frame') +
-        button('phSearch', 'Search', 'search') +
-        button('phNew', 'New design', 'plus') +
-        button('phStudio', 'Studio tools', 'toolbox') +
-        button('phConnect', 'Connect AI', 'link') +
+        button('phView', phoneWord('Size and zoom', 'Saiz dan zum'), 'frame') +
+        button('phSearch', phoneWord('Search', 'Cari'), 'search') +
+        button('phPages', phoneWord('Pages', 'Halaman'), 'grid') +
+        '<i class="projectSep" aria-hidden="true"></i>' +
+        button('phNew', phoneWord('New design', 'Reka bentuk baharu'), 'plus') +
+        // The poster caption with Make site is hidden on phones.
+        (document.body.dataset.mode !== 'site' && $('makeSite')
+          ? button('phSite', phoneWord('Website from this poster', 'Laman web daripada poster ini'), 'pages')
+          : '') +
+        '<i class="projectSep" aria-hidden="true"></i>' +
+        button('phStudio', phoneWord('Studio tools', 'Alat studio'), 'toolbox') +
+        button('phConnect', phoneWord('Connect AI', 'Sambung AI'), 'link') +
         '</div>'
     : '';
 }
+// On a phone the Project sheet is one short list: the everyday rows, Site and
+// Vid beside the other ways to make something, the project name with Rename
+// beside it, and the file and history actions folded under one last row.
+function phoneProjectTidy() {
+  const body = $('dialogBody'),
+    rows = body.querySelector('.projectRows');
+  if (!rows || body.querySelector('.projectMore')) return;
+  const studio = $('phStudio');
+  for (const id of ['projectMode', 'projectVid']) if ($(id)) rows.insertBefore($(id), studio.previousElementSibling);
+  const name = $('name')?.closest('label');
+  if (name && $('rename')) {
+    const line = document.createElement('div');
+    line.className = 'projectName';
+    name.before(line);
+    line.append(name, $('rename'));
+  }
+  // An unreadable draft stays in sight; everything else is a click away.
+  const fold = [...body.children].filter((el) => el.tagName === 'BUTTON' && el.id !== 'rescueFile');
+  if (!fold.length) return;
+  const more = document.createElement('details');
+  more.className = 'projectMore';
+  more.innerHTML = '<summary>' + icon('more') + '<span>' + phoneWord('More project options', 'Lagi pilihan projek') + '</span></summary>';
+  more.append(...fold);
+  body.append(more);
+}
 function phoneProjectWire() {
   if (!$('phView')) return;
+  phoneProjectTidy();
   const go = (fn) => () => { closeDialog(); setTimeout(fn, 0); };
   act('phView', go(phoneViewSheet));
   act('phSearch', go(() => $('commands').click()));
+  act('phPages', go(() => openPhonePages()));
+  if ($('phSite')) act('phSite', go(() => $('makeSite').click()));
   act('phNew', go(() => newBoardDialog()));
   act('phStudio', go(() => $('studioTools').click()));
   act('phConnect', go(() => $('connectAI').click()));

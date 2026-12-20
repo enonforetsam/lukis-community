@@ -74,25 +74,39 @@ async function briefDigest(p) {
   return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
 }
 async function readClientProposal(file) {
-  if (!file || file.size > 4100000) throw Error('Choose a Lukis changes file under 4.1 MB.');
+  if (!file || file.size > 4100000)
+    throw Error(
+      uxText(
+        'Choose a Lukis changes file under 4.1 MB.',
+        'Pilih fail perubahan Lukis yang lebih kecil daripada 4.1 MB.',
+      ),
+    );
   let proposal;
   try {
     proposal = JSON.parse(await file.text());
   } catch {
-    throw Error('This is not a Lukis changes file.');
+    throw Error(uxText('This is not a Lukis changes file.', 'Ini bukan fail perubahan Lukis.'));
   }
   if (
     !proposal ||
     proposal.type !== 'lukis.changes.1' ||
     Object.keys(proposal).sort().join() !== 'changes,id,sku,type'
   )
-    throw Error('Choose the original .lukis-changes file.');
+    throw Error(
+      uxText(
+        'Choose the original .lukis-changes file.',
+        'Pilih fail .lukis-changes yang asal.',
+      ),
+    );
   const { id, sku: code, changes } = proposal;
   const p = doc.products.find((p) => p.sku === code);
   const policy = doc.clientForms?.[code];
   if (!p || !policy || typeof id !== 'string' || policy.id !== id || !Array.isArray(policy.fields))
     throw Error(
-      'Open the project saved after issuing this client form. A newer form replaces the previous one.',
+      uxText(
+        'Open the project saved after issuing this client form. A newer form replaces the previous one.',
+        'Buka projek yang disimpan selepas borang pelanggan ini dikeluarkan. Borang baharu menggantikan borang sebelumnya.',
+      ),
     );
   if (
     !changes ||
@@ -100,13 +114,23 @@ async function readClientProposal(file) {
     Array.isArray(changes) ||
     !Object.keys(changes).length
   )
-    throw Error('The client sent no changes.');
+    throw Error(
+      uxText(
+        'The client sent no changes.',
+        'Pelanggan tidak menghantar sebarang perubahan.',
+      ),
+    );
   if (
     (await briefDigest(p)) !== policy.hash ||
     p !== doc.products.find((q) => q.sku === code) ||
     policy !== doc.clientForms?.[code]
   )
-    throw Error('This product has changed since the form was issued. Send a fresh form.');
+    throw Error(
+      uxText(
+        'This product has changed since the form was issued. Send a fresh form.',
+        'Produk ini telah berubah sejak borang dikeluarkan. Hantar borang baharu.',
+      ),
+    );
   const next = { ...p },
     delta = {};
   for (const k of Object.keys(changes)) {
@@ -115,12 +139,18 @@ async function readClientProposal(file) {
       !policy.fields.includes(k) ||
       (['branch', 'date'].includes(k) && !policy.map?.[k])
     )
-      throw Error('This form tried to edit a locked field.');
+      throw Error(
+        uxText(
+          'This form tried to edit a locked field.',
+          'Borang ini cuba mengubah medan yang dikunci.',
+        ),
+      );
     const v = briefCheck(k, changes[k]);
     if (['price_myr', 'name_en', 'name_ms', 'cta_en', 'cta_ms'].includes(k)) next[k] = v;
     if (p[k] !== v) delta[k] = v;
   }
-  if (!Object.keys(delta).length) throw Error('No values changed.');
+  if (!Object.keys(delta).length)
+    throw Error(uxText('No values changed.', 'Tiada nilai yang berubah.'));
   const original = JSON.stringify(doc),
     incoming = JSON.parse(original);
   incoming.products[doc.products.indexOf(p)] = next;
@@ -129,21 +159,33 @@ async function readClientProposal(file) {
     const patched = briefUpdate(s, delta, policy.map);
     const page = key(p, s.lang, s.size);
     if (render(s) === render(patched)) continue;
-    if (overflow(patched)) throw Error('Check text fit on ' + page + '.');
+    if (overflow(patched))
+      throw Error(uxText('Check text fit on ', 'Semak sama ada teks muat pada ') + page + '.');
     if (incoming.scenes[page] || delta.branch || delta.date || (delta.photo && briefSlot(s)))
       incoming.scenes[page] = patched;
     delete incoming.approved[page];
     changed.push(page);
   }
-  if (!changed.length) throw Error('No visible pages changed.');
+  if (!changed.length)
+    throw Error(uxText('No visible pages changed.', 'Tiada halaman yang kelihatan berubah.'));
   if (enc.encode(JSON.stringify(incoming)).length > 60 * 1024 * 1024 - 512)
-    throw Error('Use a smaller photo. The project would exceed 60 MB.');
+    throw Error(
+      uxText(
+        'Use a smaller photo. The project would exceed 60 MB.',
+        'Gunakan foto yang lebih kecil. Saiz projek akan melebihi 60 MB.',
+      ),
+    );
   if (delta.photo) {
     const img = new Image();
     img.src = delta.photo;
     await img.decode();
     if (JSON.stringify(doc) !== original)
-      throw Error('Reopen the changes after finishing your edits.');
+      throw Error(
+        uxText(
+          'Reopen the changes after finishing your edits.',
+          'Buka semula fail perubahan selepas selesai menyunting.',
+        ),
+      );
   }
   incoming.focus = changed[0];
   return versionCompare(validate(incoming), 'Client edits · ' + code);
@@ -398,7 +440,8 @@ function studioPages(id, pages) {
     tray.append(f);
   }
 }
-function clientMenu() {
+function clientMenu(initialError = '') {
+  if (typeof initialError !== 'string') initialError = '';
   const p = standalone() ? null : row();
   const pages = p ? briefPages(p) : [];
   const options = pages.flatMap((s) =>
@@ -465,6 +508,7 @@ function clientMenu() {
       '<div id="clientMessage" class="danger" role="alert"></div></div>',
   );
   const message = $('clientMessage');
+  message.textContent = initialError;
   act('readClient', () => $('clientReturn').click());
   $('clientReturn').onchange = async (e) => {
     const f = e.target.files[0];
@@ -476,8 +520,9 @@ function clientMenu() {
         message.textContent = err.message;
       }
   };
-  if (!p) return;
+  if (!p) return $('readClient').focus();
   studioPages('clientPages', pages);
+  $(initialError ? 'readClient' : 'permit-' + fields[0]).focus();
   const issue = $('issueClient');
   issue.onclick = async () => {
     issue.disabled = true;
@@ -525,6 +570,7 @@ function clientMenu() {
       message.textContent = e.message;
     } finally {
       issue.disabled = false;
+      if (issue.isConnected && $('modal').open && document.activeElement === document.body) issue.focus();
     }
   };
 }

@@ -1,0 +1,251 @@
+{
+  "id": "decor-badges",
+  "name": "Stickers & badges / Pelekat & lencana",
+  "category": "Stickers",
+  "style": "Retro",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "sticker sale promosi pelekat",
+  "items": [
+    {
+      "id": "decor-badges-sun-burst",
+      "name": "Sun burst / Letusan matahari",
+      "tags": "badge lencana label starburst sale bintang jualan",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M50 1 57.6 11.7 68.8 4.7 71.7 17.6 84.6 15.4 82.4 28.3 95.3 31.2 88.3 42.4 99 50 88.3 57.6 95.3 68.8 82.4 71.7 84.6 84.6 71.7 82.4 68.8 95.3 57.6 88.3 50 99 42.4 88.3 31.2 95.3 28.3 82.4 15.4 84.6 17.6 71.7 4.7 68.8 11.7 57.6 1 50 11.7 42.4 4.7 31.2 17.6 28.3 15.4 15.4 28.3 17.6 31.2 4.7 42.4 11.7Z\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"50\" rx=\"35\" ry=\"35\"/>"
+    },
+    {
+      "id": "decor-badges-flash-burst",
+      "name": "Flash burst / Kilat promosi",
+      "tags": "badge lencana label starburst discount diskaun",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#143F48\" d=\"M50 1 60.8 16.7 78.8 10.4 78.3 29.4 96.6 34.9 85 50 96.6 65.1 78.3 70.6 78.8 89.6 60.8 83.3 50 99 39.2 83.3 21.2 89.6 21.7 70.6 3.4 65.1 15 50 3.4 34.9 21.7 29.4 21.2 10.4 39.2 16.7Z\"/><path fill=\"#FA8576\" d=\"M50 7 59.6 20.5 75.3 15.2 75.1 31.8 90.9 36.7 81 50 90.9 63.3 75.1 68.2 75.3 84.8 59.6 79.5 50 93 40.4 79.5 24.7 84.8 24.9 68.2 9.1 63.3 19 50 9.1 36.7 24.9 31.8 24.7 15.2 40.4 20.5Z\"/>"
+    },
+    {
+      "id": "decor-badges-oval-burst",
+      "name": "Oval burst / Letusan bujur",
+      "tags": "badge lencana label starburst price harga",
+      "w": 150,
+      "h": 100,
+      "body": "<g transform=\"scale(1.5 1)\"><path fill=\"#00877A\" d=\"M50 1 55.5 8.4 62.7 2.7 66.1 11.2 74.5 7.6 75.6 16.7 84.6 15.4 83.3 24.4 92.4 25.5 88.8 33.9 97.3 37.3 91.6 44.5 99 50 91.6 55.5 97.3 62.7 88.8 66.1 92.4 74.5 83.3 75.6 84.6 84.6 75.6 83.3 74.5 92.4 66.1 88.8 62.7 97.3 55.5 91.6 50 99 44.5 91.6 37.3 97.3 33.9 88.8 25.5 92.4 24.4 83.3 15.4 84.6 16.7 75.6 7.6 74.5 11.2 66.1 2.7 62.7 8.4 55.5 1 50 8.4 44.5 2.7 37.3 11.2 33.9 7.6 25.5 16.7 24.4 15.4 15.4 24.4 16.7 25.5 7.6 33.9 11.2 37.3 2.7 44.5 8.4Z\"/></g><ellipse fill=\"#FFF2CF\" cx=\"75\" cy=\"50\" rx=\"54\" ry=\"36\"/>"
+    },
+    {
+      "id": "decor-badges-petal-seal",
+      "name": "Petal seal / Cap bunga",
+      "tags": "badge lencana label stamp petals kelopak",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/><g transform=\"rotate(30 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(60 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(90 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(120 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(150 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(180 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(210 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(240 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(270 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(300 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><g transform=\"rotate(330 50 50)\"><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"15\" rx=\"13\" ry=\"13\"/></g><ellipse fill=\"#D93B42\" cx=\"50\" cy=\"50\" rx=\"39\" ry=\"39\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"50\" rx=\"35\" ry=\"35\"/><ellipse fill=\"#FA8576\" cx=\"50\" cy=\"50\" rx=\"32\" ry=\"32\"/>"
+    },
+    {
+      "id": "decor-badges-award-seal",
+      "name": "Award seal / Pingat",
+      "tags": "badge lencana label medal ribbon anugerah reben",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#D93B42\" d=\"M29 46L9 97L26 90L36 98L53 51Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#D93B42\" d=\"M29 46L9 97L26 90L36 98L53 51Z\"/></g><ellipse fill=\"#143F48\" cx=\"50\" cy=\"40\" rx=\"38\" ry=\"38\"/><ellipse fill=\"#F6B939\" cx=\"50\" cy=\"40\" rx=\"33\" ry=\"33\"/><ellipse fill=\"#143F48\" cx=\"50\" cy=\"40\" rx=\"29\" ry=\"29\"/>"
+    },
+    {
+      "id": "decor-badges-wax-seal",
+      "name": "Wax seal / Cap lilin",
+      "tags": "badge lencana label stamp letter surat",
+      "w": 100,
+      "h": 100,
+      "body": "<path fill=\"#793D32\" d=\"M53 4Q75 1 82 18Q98 25 94 48Q104 78 78 85Q66 101 45 95Q12 97 12 77Q-2 61 7 40Q4 15 26 14Q35 1 53 4\"/><ellipse fill=\"#FA8576\" cx=\"50\" cy=\"49\" rx=\"39\" ry=\"39\"/><ellipse fill=\"#793D32\" cx=\"50\" cy=\"49\" rx=\"34\" ry=\"34\"/><ellipse fill=\"#FA8576\" cx=\"50\" cy=\"49\" rx=\"29\" ry=\"29\"/>"
+    },
+    {
+      "id": "decor-badges-folded-ribbon",
+      "name": "Folded ribbon / Reben lipat",
+      "tags": "badge lencana label banner sepanduk",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"#D93B42\" d=\"M3 25H35V72H3L16 48Z\"/><path fill=\"#793D32\" d=\"M35 72L23 55H35Z\"/><g transform=\"translate(150 0) scale(-1 1)\"><path fill=\"#D93B42\" d=\"M3 25H35V72H3L16 48Z\"/><path fill=\"#793D32\" d=\"M35 72L23 55H35Z\"/></g><rect fill=\"#F6B939\" x=\"23\" y=\"8\" width=\"104\" height=\"48\" rx=\"3\"/>"
+    },
+    {
+      "id": "decor-badges-arched-ribbon",
+      "name": "Arched ribbon / Reben lengkung",
+      "tags": "badge lencana label banner sepanduk",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"#D93B42\" d=\"M3 25H35V72H3L16 48Z\"/><path fill=\"#793D32\" d=\"M35 72L23 55H35Z\"/><g transform=\"translate(150 0) scale(-1 1)\"><path fill=\"#D93B42\" d=\"M3 25H35V72H3L16 48Z\"/><path fill=\"#793D32\" d=\"M35 72L23 55H35Z\"/></g><path fill=\"#143F48\" d=\"M23 16Q75 -7 127 16V55Q75 38 23 55Z\"/>"
+    },
+    {
+      "id": "decor-badges-swallowtail",
+      "name": "Swallowtail / Ekor layang",
+      "tags": "badge lencana label ribbon flag reben panji",
+      "w": 150,
+      "h": 64,
+      "body": "<path fill=\"#00877A\" d=\"M3 5H147L130 32L147 59H3L20 32Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 12H128M22 52H128\"/>"
+    },
+    {
+      "id": "decor-badges-arrow-ribbon",
+      "name": "Arrow ribbon / Reben panah",
+      "tags": "badge lencana label direction banner arah sepanduk",
+      "w": 150,
+      "h": 72,
+      "body": "<path fill=\"#143F48\" d=\"M3 8H110V1L148 36L110 71V64H3L21 36Z\"/><path fill=\"#F6B939\" d=\"M18 14H113L139 36L113 58H18L32 36Z\"/>"
+    },
+    {
+      "id": "decor-badges-pennant",
+      "name": "Pennant / Panji",
+      "tags": "badge lencana label flag banner bendera",
+      "w": 150,
+      "h": 74,
+      "body": "<path fill=\"#D93B42\" d=\"M5 4H147L121 37L147 70H5Z\"/><rect fill=\"#143F48\" x=\"4\" y=\"3\" width=\"9\" height=\"68\" rx=\"3\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 13V61\"/>"
+    },
+    {
+      "id": "decor-badges-ribbon-buckle",
+      "name": "Ribbon buckle / Gesper reben",
+      "tags": "badge lencana label banner buckle sepanduk",
+      "w": 150,
+      "h": 80,
+      "body": "<rect fill=\"#00877A\" x=\"2\" y=\"17\" width=\"146\" height=\"46\" rx=\"4\"/><rect fill=\"#143F48\" x=\"17\" y=\"4\" width=\"116\" height=\"72\" rx=\"12\"/><rect fill=\"#FFF2CF\" x=\"22\" y=\"9\" width=\"106\" height=\"62\" rx=\"9\"/>"
+    },
+    {
+      "id": "decor-badges-string-tag",
+      "name": "String tag / Tag bertali",
+      "tags": "badge lencana label price label harga tali",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M42 40C-8 -16 -6 77 42 40\"/><path fill=\"#00877A\" d=\"M25 23L46 6H146V74H46L25 57Z\"/><ellipse fill=\"#143F48\" cx=\"39\" cy=\"40\" rx=\"7\" ry=\"7\"/><ellipse fill=\"#FFF2CF\" cx=\"39\" cy=\"40\" rx=\"3\" ry=\"3\"/><path fill=\"none\" stroke=\"#793D32\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 47Q30 46 39 40\"/>"
+    },
+    {
+      "id": "decor-badges-coupon",
+      "name": "Coupon / Kupon",
+      "tags": "badge lencana label discount voucher baucar diskaun",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"#00877A\" d=\"M4 6H146V30A10 10 0 0 0 146 50V74H4V50A10 10 0 0 0 4 30Z\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 13V19M29 27V33M29 41V47M29 55V61M29 68V70\"/>"
+    },
+    {
+      "id": "decor-badges-ticket-stub",
+      "name": "Ticket stub / Tiket masuk",
+      "tags": "badge lencana label pass admission acara",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"#143F48\" d=\"M4 20Q19 20 19 5H131Q131 20 146 20V60Q131 60 131 75H19Q19 60 4 60Z\"/><rect fill=\"#FA8576\" x=\"20\" y=\"15\" width=\"110\" height=\"50\" rx=\"7\"/>"
+    },
+    {
+      "id": "decor-badges-price-tab",
+      "name": "Price tab / Tab harga",
+      "tags": "badge lencana label tag discount tanda diskaun",
+      "w": 150,
+      "h": 80,
+      "body": "<rect fill=\"#D93B42\" x=\"4\" y=\"5\" width=\"142\" height=\"70\" rx=\"12\"/><rect fill=\"#FFF2CF\" x=\"9\" y=\"10\" width=\"132\" height=\"60\" rx=\"8\"/><rect fill=\"#D93B42\" x=\"16\" y=\"16\" width=\"118\" height=\"48\" rx=\"5\"/>"
+    },
+    {
+      "id": "decor-badges-peeling-sticker",
+      "name": "Peeling sticker / Pelekat terkopek",
+      "tags": "badge lencana label fold corner lipatan penjuru",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"#143F48\" d=\"M4 16Q4 4 16 4H134Q146 4 146 16V48L118 76H16Q4 76 4 64Z\"/><path fill=\"#F6B939\" d=\"M118 76V58Q118 48 128 48H146Z\"/>"
+    },
+    {
+      "id": "decor-badges-hanging-tag",
+      "name": "Hanging tag / Tag gantung",
+      "tags": "badge lencana label price string harga tali",
+      "w": 150,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#143F48\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M75 5V34\"/><rect fill=\"#00877A\" x=\"5\" y=\"21\" width=\"140\" height=\"64\" rx=\"10\"/><ellipse fill=\"#FFF2CF\" cx=\"75\" cy=\"30\" rx=\"5\" ry=\"5\"/><ellipse fill=\"#143F48\" cx=\"75\" cy=\"30\" rx=\"3\" ry=\"3\"/>"
+    },
+    {
+      "id": "decor-badges-speech-balloon",
+      "name": "Speech balloon / Belon dialog",
+      "tags": "badge lencana label speech bubble chat cakap mesej",
+      "w": 150,
+      "h": 95,
+      "body": "<path fill=\"#143F48\" d=\"M18 4H132Q146 4 146 18V54Q146 68 132 68H55L23 91L29 68H18Q4 68 4 54V18Q4 4 18 4Z\"/>"
+    },
+    {
+      "id": "decor-badges-whisper-bubble",
+      "name": "Whisper bubble / Buih bisikan",
+      "tags": "badge lencana label speech balloon dialog cakap",
+      "w": 150,
+      "h": 96,
+      "body": "<path fill=\"#FA8576\" d=\"M103 73Q-4 86 5 37C12 -9 143 -6 146 36Q148 55 124 66L133 91Z\"/>"
+    },
+    {
+      "id": "decor-badges-thought-bubble",
+      "name": "Thought bubble / Buih fikiran",
+      "tags": "badge lencana label cloud think awan fikir",
+      "w": 150,
+      "h": 102,
+      "body": "<ellipse fill=\"#00877A\" cx=\"29\" cy=\"47\" rx=\"26\" ry=\"26\"/><ellipse fill=\"#00877A\" cx=\"56\" cy=\"32\" rx=\"30\" ry=\"30\"/><ellipse fill=\"#00877A\" cx=\"93\" cy=\"33\" rx=\"29\" ry=\"29\"/><ellipse fill=\"#00877A\" cx=\"121\" cy=\"46\" rx=\"26\" ry=\"26\"/><ellipse fill=\"#00877A\" cx=\"74\" cy=\"54\" rx=\"53\" ry=\"25\"/><ellipse fill=\"#00877A\" cx=\"31\" cy=\"85\" rx=\"8\" ry=\"8\"/><ellipse fill=\"#00877A\" cx=\"15\" cy=\"95\" rx=\"4\" ry=\"4\"/>"
+    },
+    {
+      "id": "decor-badges-chat-stack",
+      "name": "Chat stack / Mesej bertindih",
+      "tags": "badge lencana label speech bubbles dialog sembang",
+      "w": 150,
+      "h": 96,
+      "body": "<rect fill=\"#143F48\" x=\"28\" y=\"23\" width=\"118\" height=\"52\" rx=\"14\"/><path fill=\"#143F48\" d=\"M104 70L133 92L127 68Z\"/><rect fill=\"#F6B939\" x=\"4\" y=\"4\" width=\"121\" height=\"57\" rx=\"12\"/><path fill=\"#F6B939\" d=\"M18 55L13 77L45 56Z\"/>"
+    },
+    {
+      "id": "decor-badges-shout-bubble",
+      "name": "Shout bubble / Buih jeritan",
+      "tags": "badge lencana label comic speech dialog komik",
+      "w": 150,
+      "h": 98,
+      "body": "<path fill=\"#D93B42\" d=\"M4 14L40 20L49 3L77 15L111 4L117 19L146 13L137 40L147 63L116 59L115 93L89 68L56 81L42 65L6 74L15 46Z\"/>"
+    },
+    {
+      "id": "decor-badges-review-bubble",
+      "name": "Review bubble / Buih ulasan",
+      "tags": "badge lencana label speech rating komen bintang",
+      "w": 150,
+      "h": 96,
+      "body": "<rect fill=\"#143F48\" x=\"3\" y=\"4\" width=\"144\" height=\"69\" rx=\"13\"/><path fill=\"#143F48\" d=\"M55 70L75 91L95 70Z\"/><path fill=\"#F6B939\" d=\"M57 10 59.4 14.8 64.6 15.5 60.8 19.2 61.7 24.5 57 22 52.3 24.5 53.2 19.2 49.4 15.5 54.6 14.8Z\"/><g transform=\"translate(18 0)\"><path fill=\"#F6B939\" d=\"M57 10 59.4 14.8 64.6 15.5 60.8 19.2 61.7 24.5 57 22 52.3 24.5 53.2 19.2 49.4 15.5 54.6 14.8Z\"/></g><g transform=\"translate(36 0)\"><path fill=\"#F6B939\" d=\"M57 10 59.4 14.8 64.6 15.5 60.8 19.2 61.7 24.5 57 22 52.3 24.5 53.2 19.2 49.4 15.5 54.6 14.8Z\"/></g>"
+    },
+    {
+      "id": "decor-badges-postage-stamp",
+      "name": "Postage stamp / Setem pos",
+      "tags": "badge lencana label mail letter surat",
+      "w": 150,
+      "h": 90,
+      "body": "<rect fill=\"#143F48\" x=\"10\" y=\"10\" width=\"130\" height=\"70\" rx=\"0\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/><g transform=\"translate(16 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(32 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(48 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(64 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(80 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(96 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><g transform=\"translate(112 0)\"><ellipse fill=\"#143F48\" cx=\"19\" cy=\"11\" rx=\"9\" ry=\"9\"/><ellipse fill=\"#143F48\" cx=\"19\" cy=\"79\" rx=\"9\" ry=\"9\"/></g><ellipse fill=\"#143F48\" cx=\"11\" cy=\"21\" rx=\"9\" ry=\"9\"/><g transform=\"translate(150 0) scale(-1 1)\"><ellipse fill=\"#143F48\" cx=\"11\" cy=\"21\" rx=\"9\" ry=\"9\"/></g><ellipse fill=\"#143F48\" cx=\"11\" cy=\"37\" rx=\"9\" ry=\"9\"/><g transform=\"translate(150 0) scale(-1 1)\"><ellipse fill=\"#143F48\" cx=\"11\" cy=\"37\" rx=\"9\" ry=\"9\"/></g><ellipse fill=\"#143F48\" cx=\"11\" cy=\"53\" rx=\"9\" ry=\"9\"/><g transform=\"translate(150 0) scale(-1 1)\"><ellipse fill=\"#143F48\" cx=\"11\" cy=\"53\" rx=\"9\" ry=\"9\"/></g><ellipse fill=\"#143F48\" cx=\"11\" cy=\"69\" rx=\"9\" ry=\"9\"/><g transform=\"translate(150 0) scale(-1 1)\"><ellipse fill=\"#143F48\" cx=\"11\" cy=\"69\" rx=\"9\" ry=\"9\"/></g><rect fill=\"#FFF2CF\" x=\"18\" y=\"18\" width=\"114\" height=\"54\" rx=\"0\"/>"
+    },
+    {
+      "id": "decor-badges-ink-stamp",
+      "name": "Ink stamp / Cap dakwat",
+      "tags": "badge lencana label rubber stamp getah",
+      "w": 150,
+      "h": 80,
+      "body": "<path fill=\"none\" stroke=\"#D93B42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 6H144V74H6ZM14 17H136M14 63H136\"/>"
+    },
+    {
+      "id": "decor-badges-round-stamp",
+      "name": "Round stamp / Cap bulat",
+      "tags": "badge lencana label seal circle cop",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"48\" ry=\"48\"/><ellipse fill=\"#FFF2CF\" cx=\"50\" cy=\"50\" rx=\"43\" ry=\"43\"/><ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"39\" ry=\"39\"/><path fill=\"#F6B939\" d=\"M20 43 21.8 47.6 26.7 47.8 22.9 50.9 24.1 55.7 20 53 15.9 55.7 17.1 50.9 13.3 47.8 18.2 47.6Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill=\"#F6B939\" d=\"M20 43 21.8 47.6 26.7 47.8 22.9 50.9 24.1 55.7 20 53 15.9 55.7 17.1 50.9 13.3 47.8 18.2 47.6Z\"/></g>"
+    },
+    {
+      "id": "decor-badges-percent-disc",
+      "name": "Percent disc / Bulatan peratus",
+      "tags": "badge lencana label percentage discount diskaun sale",
+      "w": 100,
+      "h": 100,
+      "body": "<ellipse fill=\"#143F48\" cx=\"50\" cy=\"50\" rx=\"47\" ry=\"47\"/><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 79L71 21\"/><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/><g transform=\"rotate(180 50 50)\"><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/></g>"
+    },
+    {
+      "id": "decor-badges-discount-ticket",
+      "name": "Discount ticket / Tiket diskaun",
+      "tags": "badge lencana label percent voucher peratus baucar",
+      "w": 150,
+      "h": 80,
+      "body": "<rect fill=\"#D93B42\" x=\"4\" y=\"8\" width=\"142\" height=\"64\" rx=\"8\"/><rect fill=\"#143F48\" x=\"9\" y=\"13\" width=\"50\" height=\"54\" rx=\"5\"/><g transform=\"translate(9 15) scale(0.5)\"><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 79L71 21\"/><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/><g transform=\"rotate(180 50 50)\"><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/></g></g>"
+    },
+    {
+      "id": "decor-badges-percent-tab",
+      "name": "Percent tab / Tab peratus",
+      "tags": "badge lencana label sale percentage discount jualan diskaun",
+      "w": 150,
+      "h": 80,
+      "body": "<rect fill=\"#F6B939\" x=\"3\" y=\"12\" width=\"143\" height=\"56\" rx=\"24\"/><ellipse fill=\"#143F48\" cx=\"113\" cy=\"40\" rx=\"35\" ry=\"35\"/><g transform=\"translate(78 5) scale(0.7)\"><path fill=\"none\" stroke=\"#FFF2CF\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M29 79L71 21\"/><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/><g transform=\"rotate(180 50 50)\"><ellipse fill=\"#FFF2CF\" cx=\"31\" cy=\"31\" rx=\"14\" ry=\"14\"/><ellipse fill=\"#143F48\" cx=\"31\" cy=\"31\" rx=\"6\" ry=\"6\"/></g></g>"
+    }
+  ]
+}
