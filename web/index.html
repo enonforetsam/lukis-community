@@ -15,7 +15,8 @@
    <use href="#lukisMark" width="100" height="100"/>
   </svg>
   <span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
- <div id="modes" role="group" aria-label="Mode / Mod"><button data-mode="design" aria-pressed="true">Design</button><button data-mode="site" aria-pressed="false">Site</button><button id="vidMode" data-vid-launch aria-haspopup="dialog">Vid</button></div>
+ <div id="modes" role="group" aria-label="Mode"><button data-mode="design" aria-pressed="true">Design</button><button data-mode="site" aria-pressed="false">Site</button><button id="vidMode" data-vid-launch aria-haspopup="dialog">Vid</button></div>
+ <button type="button" id="uiLanguage" aria-label="Interface language" aria-controls="uiLanguageMenu" aria-haspopup="menu" aria-expanded="false"><span class="uiFlag" aria-hidden="true"></span><b>EN</b><i data-icon="down"></i></button>
  <div id="status" role="status"></div>
  <i class="line wide"></i>
  <button id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" data-icon="undo"></button><button id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" data-icon="redo"></button>
@@ -32,6 +33,11 @@
  <button id="connectAI" title="Connect AI" aria-label="Connect AI"><i data-icon="link"></i><span>Connect AI</span><em class="phoneLabel" aria-hidden="true">AI</em></button>
  <button class="primary" id="export" aria-label="Export"><i data-icon="download"></i>Export</button>
 </header>
+<div id="uiLanguageMenu" role="menu" aria-label="Interface language" hidden>
+ <strong>Interface language</strong>
+ <button type="button" role="menuitemradio" lang="en" data-ui-language="en" tabindex="-1"><span class="uiFlag" aria-hidden="true"></span>English<i data-icon="check"></i></button>
+ <button type="button" role="menuitemradio" lang="ms" data-ui-language="ms" tabindex="-1"><span class="uiFlag" aria-hidden="true"></span>Bahasa Melayu<i data-icon="check"></i></button>
+</div>
 <main>
  <aside id="left" aria-label="Library">
  <nav id="rail" aria-label="Library sections"></nav>
@@ -41,7 +47,7 @@
    <div class="sideHead"><h2>Products <span id="count"></span></h2><div class="spacer"></div><button id="closeProducts" title="Collapse library" aria-label="Collapse library" data-icon="sidebar"></button><button id="newProduct" aria-label="Add product" title="Add product" data-icon="plus"></button></div>
    <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search products" placeholder="Search products"></div>
    <div id="products"></div>
-   <div class="import"><button id="import" class="border" aria-label="Update prices / Kemas kini harga"><i data-icon="upload"></i>Update prices</button></div></div>
+   <div class="import"><button id="import" class="border" aria-label="Update prices"><i data-icon="upload"></i>Update prices</button></div></div>
  </div>
  </aside>
 

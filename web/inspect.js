@@ -301,7 +301,7 @@ function inspectMenu(scope = 'one') {
       .filter(([, v]) => v[1].length)
       .map(
         ([id, [title, ids]]) =>
-          '<option value="' + id + '">' + esc(title) + ' · ' + ids.length + '</option>',
+          '<option value="' + id + '">' + esc(interfaceLabel(title)) + ' · ' + ids.length + '</option>',
       )
       .join('');
   dialog(
@@ -348,7 +348,7 @@ function inspectMenu(scope = 'one') {
       ? b.p.name_en
       : b.p.sku + ' · ' + b.p['name_' + b.lang] + ' · ' + b.lang.toUpperCase()) +
     ' · ' +
-    cap(b.size);
+    interfaceLabel(cap(b.size));
   const textLayer = (l) => l.kind === 'text' || l.kind === 'button';
   const goTo = (id, layerId) => {
     closeDialog();
@@ -485,7 +485,7 @@ function inspectMenu(scope = 'one') {
       const b = boardMap.get(r.id);
       const brief = b.p.independent ? b.p.name_en : b.p.sku + ' · ' + b.lang.toUpperCase();
       menu.add(
-        new Option(window.innerWidth < 460 ? brief + ' · ' + cap(b.size) : boardLabel(b), r.id),
+        new Option(window.innerWidth < 460 ? brief + ' · ' + interfaceLabel(cap(b.size)) : boardLabel(b), r.id),
       );
     }
     display(message);

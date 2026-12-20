@@ -346,7 +346,7 @@ function versionMenu(selectedProject, notice = '') {
             (repo.id === r.id ? 'selected' : '') +
             '>' +
             esc(r.title) +
-            (r.id === own.id ? ' · Current' : ' · ' + esc(versionWhen(r.commits.at(-1).time))) +
+            (r.id === own.id ? uxText(' · Current', ' · Semasa') : ' · ' + esc(versionWhen(r.commits.at(-1).time))) +
             '</option>',
         )
         .join('') +

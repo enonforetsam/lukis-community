@@ -241,7 +241,7 @@ function showInLayers() {
 }
 
 function selectSameActions(keyboard = false) {
-  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  const tr = (en, ms) => uiLanguage === 'ms' ? ms : en;
   if (!desktopTools.matches || !selected || !selection.has(selected)) return [];
   const source = layer();
   if (!source || source.hidden || source.locked) return [];
@@ -362,7 +362,7 @@ function objectMenuItems(at, keyboard = false) {
           },
         ]
       : []),
-    ...(same.length ? [{ label: lang === 'ms' ? 'Pilih yang sama' : 'Select same', icon: 'layerSelect',
+    ...(same.length ? [{ label: uiLanguage === 'ms' ? 'Pilih yang sama' : 'Select same', icon: 'layerSelect',
       submenu: same, disabled: same.every(item => item.disabled) }] : []),
     { label: one ? 'Align to page' : 'Align', icon: 'middle', submenu: align },
     ...(grouping

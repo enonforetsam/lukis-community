@@ -635,9 +635,9 @@ function reviewStudio(
       <div class="glReadout">
         <div class="glItemName"><h3>${esc(item.name)}</h3></div>
         <p>${esc(item.description || '')}</p>
-        ${advice ? `<details><summary>${scene.lang==='ms'?'Semak reka bentuk':'Design check'} · ${advice.score}/100</summary>
-          ${similar ? `<p>${scene.lang==='ms'?'Susun atur ini mirip pilihan lain. Cuba alihkan tajuk.':'Another option has a similar layout. Try moving the heading.'}</p>` : ''}
-          ${advice.issues.map(i=>`<p>${esc(taste.layerName(scene,i.id))} · ${esc(taste.copy[i.code][scene.lang==='ms'?1:0])}</p>`).join('')}</details>` : ''}
+        ${advice ? `<details><summary>${uiLanguage==='ms'?'Semak reka bentuk':'Design check'} · ${advice.score}/100</summary>
+          ${similar ? `<p>${uiLanguage==='ms'?'Susun atur ini mirip pilihan lain. Cuba alihkan tajuk.':'Another option has a similar layout. Try moving the heading.'}</p>` : ''}
+          ${advice.issues.map(i=>`<p>${esc(taste.layerName(scene,i.id))} · ${esc(taste.copy[i.code][uiLanguage==='ms'?1:0])}</p>`).join('')}</details>` : ''}
         <small>1080 × ${SIZES[scene.size]} px · ${scene.layers.filter((l) => !l.hidden).length} visible layers</small>
         ${campaignReady ? action('galleryCampaign', 'Use for campaign', 'grid', 'border') : ''}
         ${

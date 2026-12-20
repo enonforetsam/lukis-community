@@ -329,7 +329,7 @@
     if (i % 2) {
       badge.className = 'assistantMarks';
       badge.append(...Array.from(document.getElementById('inviteCursor').children, logo => logo.cloneNode(true)));
-    } else badge.textContent = 'You';
+    } else badge.textContent = homeText('You', 'Anda');
     desk.append(sample);
     return sample.querySelector('.print');
   });
@@ -382,7 +382,7 @@
     link.classList.toggle('low-title', !!lowTitle);
     link.href = href;
     link.querySelector('.art-label span').textContent = name;
-    link.setAttribute('aria-label', 'Edit the ' + name + ' template');
+    link.setAttribute('aria-label', homeText('Edit the ' + name + ' template', 'Edit templat ' + name));
     return { art, lowTitle };
   }
 
@@ -467,14 +467,28 @@
   }
   const status = document.getElementById('printStatus');
   const all = document.getElementById('allPrints');
+  function labelGrid() {
+    all.querySelector('span').textContent = expanded ? homeText('Show pair', 'Lihat dua') : homeText('View all 8', 'Lihat semua 8');
+  }
+  labelGrid();
+  window.addEventListener('lukis:home-language', () => {
+    labelGrid();
+    status.textContent = '';
+    for (const link of links) {
+      const badge = link.querySelector('.cursor span:not(.assistantMarks)');
+      if (badge) badge.textContent = homeText('You', 'Anda');
+      const name = link.querySelector('.art-label span').textContent;
+      if (name) link.setAttribute('aria-label', homeText('Edit the ' + name + ' template', 'Edit templat ' + name));
+    }
+  });
   all.addEventListener('click', () => {
     clear();
     expanded = !expanded;
     all.setAttribute('aria-expanded', String(expanded));
-    all.querySelector('span').textContent = expanded ? 'Show pair' : 'View all 8';
+    labelGrid();
     desk.classList.toggle('all', expanded);
     fillGrid();
-    status.textContent = expanded ? 'Showing all eight posters.' : 'Showing two posters.';
+    status.textContent = expanded ? homeText('Showing all eight posters.', 'Kesemua lapan poster dipaparkan.') : homeText('Showing two posters.', 'Dua poster dipaparkan.');
     update();
   });
   document.getElementById('shufflePrints').addEventListener('click', () => {
@@ -482,7 +496,7 @@
     pair.forEach((link, i) => mount(link, nextId(i)));
     if (expanded) fillGrid(true);
     const names = pair.map(link => link.querySelector('.art-label span').textContent);
-    status.textContent = (expanded ? 'New set starting with ' : 'Showing ') + names.join(' and ') + '.';
+    status.textContent = (expanded ? homeText('New set starting with ', 'Set baharu bermula dengan ') : homeText('Showing ', 'Memaparkan ')) + names.join(homeText(' and ', ' dan ')) + '.';
     update();
   });
 })();

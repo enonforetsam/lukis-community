@@ -31,7 +31,7 @@ function tidyGrid() {
 
 function layoutTools(layers) {
   const fixed = alignmentKey(layers);
-  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  const tr = (en, ms) => uiLanguage === 'ms' ? ms : en;
   const box = $('panel').querySelector('.alignment');
   box.querySelector('h3').insertAdjacentHTML('afterend', opts('keyLayer', tr('Key layer', 'Lapisan rujukan'),
     [['', tr('None', 'Tiada')], ...layers.map((l,i) => [l.id, `${i+1}. ${l.label || label(l)}`])], fixed?.id || ''));

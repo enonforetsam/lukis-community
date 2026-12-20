@@ -18,8 +18,8 @@ const taste = (() => {
     fit: ['Try fewer words or a wider box.', 'Pendekkan ayat atau lebarkan kotak.'],
     review: ['Check the letters against the picture or colour by eye.', 'Semak sendiri kejelasan tulisan pada gambar atau warna ini.'],
   };
-  let ms, showHeat = false, frame = 0;
-  const t = (en, bm) => (ms ?? (lang === 'ms')) ? bm : en;
+  let showHeat = false, frame = 0;
+  const t = (en, bm) => (uiLanguage === 'ms') ? bm : en;
   let previous = [], lastView, lastReport;
   const fields = ['id','kind','text','x','y','w','h','fill','font','align','px','hidden','weight',
     'italic','underline','tracking','leading','rotation','opacity','locked','paint','role'];
@@ -317,7 +317,7 @@ const taste = (() => {
       el.scrollIntoView({block:'nearest'});
       ($('tasteApply') || $('tasteBack')).focus({preventScroll:true});
     }
-    $('tasteLang').onclick = () => {ms=t(true,false);panelView(scene,report);$('tasteLang').focus()};
+    $('tasteLang').onclick = () => {interfaceLocale.choose(t('ms','en'));$('tasteLang')?.focus()};
     $('tasteHeat').onclick = () => {
       ++view;
       showHeat = !showHeat;

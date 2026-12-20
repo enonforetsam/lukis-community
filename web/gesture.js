@@ -359,7 +359,7 @@ function objectPinch(first, start) {
 }
 // Only the immediately resulting scene and selection inherit the drag offset.
 let duplicateStep;
-const copyMessage = (en, ms) => lang === 'ms' ? ms : en;
+const copyMessage = (en, ms) => uiLanguage === 'ms' ? ms : en;
 function copiesFit(scene, count) {
   const limit = wasm.layer_limit();
   if (scene.layers.length + count <= limit) return true;
@@ -838,7 +838,7 @@ function shortcuts(e) {
   }
 }
 function help() {
-  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  const tr = (en, ms) => uiLanguage === 'ms' ? ms : en;
   const mod = macKeys ? '⌘' : 'Ctrl', alt = macKeys ? '⌥' : 'Alt';
   const click = tr('click', 'klik');
   const groups = [

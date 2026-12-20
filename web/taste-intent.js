@@ -38,7 +38,7 @@ const tasteIntent = (() => {
     return '';
   }
 
-  function picker(scene, t = (en, bm) => lang === 'ms' ? bm : en) {
+  function picker(scene, t = (en, bm) => uiLanguage === 'ms' ? bm : en) {
     const current = get(scene, key());
     return `<fieldset id="tasteIntent">
       <legend>${t('What should people notice first?', 'Apa yang patut orang lihat dahulu?')}</legend>

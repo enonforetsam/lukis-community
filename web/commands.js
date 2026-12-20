@@ -1,5 +1,5 @@
 function uxText(en, ms) {
-  return /^ms\b/i.test(navigator.language) ? ms : en;
+  return uiLanguage === 'ms' ? ms : en;
 }
 
 // One offline search for operations, assets and every artboard in this file.
@@ -130,7 +130,7 @@ function commandMenu(projectOnly = false) {
     };
     const rows = [];
     function collect(name, desc, markup, fn, terms = '', matched = false, disabled = false) {
-      if (rows.length >= 44 || (!matched && !match(name + ' ' + terms))) return;
+      if (rows.length >= 44 || (!matched && !match(name + ' ' + interfaceLabel(name) + ' ' + terms))) return;
       const b = document.createElement('button');
       b.id = 'result' + rows.length;
       b.disabled = disabled;
@@ -164,14 +164,14 @@ function commandMenu(projectOnly = false) {
       collect(name, key || 'Action', icon(ic), fn, terms, false, disabled);
     if (words[0] && !projectOnly) {
       for (const t of TEMPLATES) {
-        const name = lang === 'ms' ? t.nameMs || t.ms || t.name : t.name;
-        const b = collect(name, lang === 'ms' ? 'Templat' : 'Template', icon('library'),
+        const name = uiLanguage === 'ms' ? t.nameMs || t.ms || t.name : t.name;
+        const b = collect(name, uiLanguage === 'ms' ? 'Templat' : 'Template', icon('library'),
           () => applyTemplate(t), 'template templat ' + templateSearchTerms(t));
         if (b) {
-          b.lang = lang;
+          b.lang = uiLanguage;
           b.dataset.template = t.id;
-          b.querySelector('span').lang = lang === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
-          b.querySelector('small').lang = lang;
+          b.querySelector('span').lang = uiLanguage === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
+          b.querySelector('small').lang = uiLanguage;
         }
       }
       for (const [k, name] of typefaces) {

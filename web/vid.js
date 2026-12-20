@@ -370,7 +370,7 @@ async function makeReel(boardId,{preset,format='portrait',boards=[boardId]}={}) 
 }
 async function openVid(request) {
   if($('vidEditor')) return;
-  const t=(en,ms)=>lang==='ms'?ms:en;
+  const t=(en,ms)=>uiLanguage==='ms'?ms:en;
   const board=key(), scene=design(), movie=readMovie(doc,board);
   const {film}=movie, last=film.frames-1;
   const layers=scene.layers.filter(l=>!l.hidden && !l.locked).reverse();

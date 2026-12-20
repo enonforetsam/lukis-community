@@ -29,7 +29,7 @@ sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.rs", "build.py", "fixtu
            "tests/inspect.cjs", "tests/studio-tools.cjs", "tests/production.cjs",
            "tests/asset-loading.cjs", "tests/autosave.cjs", "tests/camera.cjs", "tests/fast-edit.cjs",
            "tests/drag.cjs", "tests/worker.cjs", "tests/batch-cache.py", "tests/perf",
-           "tests/controls.cjs", "tests/brand-demo.cjs", "tests/dropdowns.cjs", "tests/appearance.cjs", "tests/stars.cjs", "tests/picker.cjs", "tests/dither.cjs", "tests/palettes.cjs", "tests/themes.cjs", "tests/loading.cjs", "tests/motion.cjs", "tests/check-production.py", "site/build.py", "site/site.js", "site/page.css", "site/motion.js",
+           "tests/controls.cjs", "tests/brand-demo.cjs", "tests/dropdowns.cjs", "tests/language.cjs", "tests/appearance.cjs", "tests/stars.cjs", "tests/picker.cjs", "tests/dither.cjs", "tests/palettes.cjs", "tests/themes.cjs", "tests/loading.cjs", "tests/motion.cjs", "tests/check-production.py", "site/build.py", "site/site.js", "site/page.css", "site/motion.js",
            "site/index.html", "site/render.cjs", "site/publish.py", "site/edge.mjs", "site/sw.js", "tests/offline.cjs", "site/ai-invite.mjs", "site/invite-help.mjs", "site/ai-auth.mjs", "site/ai-link.mjs", "site/ai-mcp.mjs", "wrangler.jsonc",
            "tests/activity.cjs", "tests/guest-hello.cjs", "tests/ai-invite.mjs", "tests/ai-create.cjs", "tests/invite-web.cjs", "tests/invite-home.cjs", "tests/ai-design.cjs", "tests/ai-auth.mjs", "tests/ai-web.cjs", "docs/connect.md",
            "tests/mcp-sdk.cjs", "tests/mcp.py", "tests/assets.cjs", "tests/elements.cjs", "tests/uploads.cjs",

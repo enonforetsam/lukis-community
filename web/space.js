@@ -261,9 +261,9 @@ function camera() {
     act('addPage', () => newBoardDialog());
   }
   const makeSite = $('makeSite');
-  makeSite.title = lang === 'ms' ? 'Bina laman web daripada poster ini' : 'Make a website from this poster';
+  makeSite.title = uiLanguage === 'ms' ? 'Bina laman web daripada poster ini' : 'Make a website from this poster';
   makeSite.setAttribute('aria-label',makeSite.title);
-  makeSite.textContent = lang === 'ms' ? 'Bina laman' : 'Make site';
+  makeSite.textContent = uiLanguage === 'ms' ? 'Bina laman' : 'Make site';
   cap.hidden = cam.z < 0.14;
   positionActions();
   // At overview scale, keep artboard images stationary within a single moving layer.
@@ -619,11 +619,11 @@ function newBoardDialog(tpl) {
       opts(
         'boardContent',
         'Start with',
-        [['blank', 'Blank'], ['copy', 'Copy current layout'], ...TEMPLATES.filter(t => !t.platform).map((t) => [t.id, t.name])],
+        [['blank', 'Blank'], ['copy', 'Copy current layout'], ...TEMPLATES.filter(t => !t.platform).map((t) => [t.id, uiLanguage === 'ms' ? t.nameMs || t.ms || t.name : t.name])],
         tpl?.id || 'blank',
       ) +
       button('createBoard', 'Add artboard', 'plus', 'primary') +
-      (narrow() ? button('bulkNewDesign', lang === 'ms' ? 'Tampal jadual harga' : 'Paste price table', 'upload', 'border') : ''),
+      (narrow() ? button('bulkNewDesign', uiLanguage === 'ms' ? 'Tampal jadual harga' : 'Paste price table', 'upload', 'border') : ''),
   );
   decorateNewBoard();
   if (narrow()) act('bulkNewDesign', openBulkCreate);

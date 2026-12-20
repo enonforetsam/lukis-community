@@ -445,7 +445,7 @@ function artboardActions() {
     ' · ' +
     b.lang.toUpperCase() +
     ' · ' +
-    cap(b.size) +
+    interfaceLabel(cap(b.size)) +
     '</span></div><div class="grid">' +
     button('boardDup', 'Duplicate', 'copy') +
     button('boardSet', 'Select all 6', 'grid') +

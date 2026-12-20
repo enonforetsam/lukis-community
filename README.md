@@ -62,6 +62,8 @@
 
 Choose from 90 templates, including [Malaysian small-business designs](docs/templates.md) and [seller templates](docs/social-templates.md). Add an independent artboard for a one-off design or work on a linked campaign to change all six prices together.
 
+Choose **EN** or **BM** from the flag menu on the homepage or editor toolbar. Lukis remembers your choice in this browser. To switch the text on a campaign design, use **Artwork language** under **Campaign** or in **Quick edit** on your phone.
+
 For a Malaysian design, search **Elements** for **wau** or **jubin Peranakan**, try a **Songket**, **Peranakan** or **Batik** palette, and preview the 18 typefaces on a headline. Use [Brand](docs/brand-once.md) to review and apply colours, type and logos across designs.
 
 The editor also includes on-device background removal, Smart resize, linked components, Auto Layout, dithering and 13 editor themes.

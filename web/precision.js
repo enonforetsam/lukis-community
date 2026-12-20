@@ -167,8 +167,8 @@ desktopTools.addEventListener('change', () => {
         if (Math.abs(p - q) < 0.05) return;
         const mark = distanceMark(axis, Math.min(p, q), Math.abs(p - q), cross);
         mark.classList.add('hoverMeasure');
-        distances.push((axis === 'x' ? (lang === 'ms' ? 'Mendatar' : 'Horizontal') :
-          (lang === 'ms' ? 'Menegak' : 'Vertical')) + ': ' + mark.textContent);
+        distances.push((axis === 'x' ? (uiLanguage === 'ms' ? 'Mendatar' : 'Horizontal') :
+          (uiLanguage === 'ms' ? 'Menegak' : 'Vertical')) + ': ' + mark.textContent);
       };
       if (a.end <= b.start) line(a.end, b.start);
       else if (b.end <= a.start) line(b.end, a.start);
@@ -177,7 +177,7 @@ desktopTools.addEventListener('change', () => {
         line(a.end, b.end);
       }
     }
-    const description = distances.join(', ') || (lang === 'ms' ? 'Tiada jarak' : 'No gap');
+    const description = distances.join(', ') || (uiLanguage === 'ms' ? 'Tiada jarak' : 'No gap');
     node?.setAttribute('aria-description', description);
     outline.setAttribute('role', 'status');
     outline.setAttribute('aria-label', label(other) + '. ' + description);

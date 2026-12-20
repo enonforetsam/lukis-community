@@ -146,7 +146,7 @@ function resizeDialog() {
   const source = copyScene(design()),
     current = key(),
     name = row()['name_' + source.lang];
-  const ms = source.lang === 'ms';
+  const ms = uiLanguage === 'ms';
   const text = (en, malay) => ms ? malay : en;
   const sizeName = z => ms ? ({ square: 'Petak', portrait: 'Potret', story: 'Cerita',
     product: 'Produk', cover: 'Muka depan', event: 'Acara', post: 'Siaran',
@@ -155,7 +155,7 @@ function resizeDialog() {
   const showError = e => {
     dialog(text('Check your changes', 'Semak perubahan anda'),
       '<p id="resizeError" class="danger">' + esc(e.message || e) + '</p>' +
-      button('okay', text('Go back', 'Kembali'), '', 'border'), source.lang);
+      button('okay', text('Go back', 'Kembali'), '', 'border'), uiLanguage);
     $('okay').onclick = closeDialog;
     $('okay').setAttribute('aria-describedby', 'resizeError');
     $('okay').focus();
@@ -210,7 +210,7 @@ function resizeDialog() {
         ${button('resizeCreate', text('Create copy', 'Cipta salinan'), 'plus', 'primary')}
       </div>
     </section>`,
-    source.lang,
+    uiLanguage,
   );
   $('modal').addEventListener('close', release, { once: true });
   const revealFormat = target => {

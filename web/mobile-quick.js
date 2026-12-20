@@ -7,7 +7,7 @@ let quickOpen = false,
   quickFrame,
   quickObserver;
 const quickIds = { prodName: 'qName', price: 'qPrice', cta: 'qCta' };
-const phoneWord = (en, ms) => lang === 'ms' ? ms : en;
+const phoneWord = (en, ms) => uiLanguage === 'ms' ? ms : en;
 const phoneRecents = [];
 
 function phoneTools(l) {
@@ -233,7 +233,7 @@ async function phoneMotion() {
 function quickLabels() {
   if ($('qMotion')) $('qMotion').textContent = phoneWord('Make it move','Jadikan video');
   $('quickTitle').textContent = phoneWord('Quick edit', 'Sunting pantas');
-  $('quickDone').textContent = phoneWord('Done', 'Siap');
+  $('quickDone').textContent = phoneWord('Done', 'Selesai');
   if (!$('qName')) return;
   for (const [id, en, ms] of [['qName','Product name · 3 sizes','Nama produk · 3 saiz'],
     ['qPrice','Price (RM) · 6 versions','Harga (RM) · 6 versi'], ['qCta','Button text · 3 sizes','Teks butang · 3 saiz']])
@@ -252,7 +252,7 @@ function renderQuickEdit() {
     esc(p.sku || '') +
     '</small></div><button type="button" id="quickDone" class="primary">Done</button></div>' +
     (editable
-      ? '<div class="seg lang" role="group" aria-label="Language">' +
+      ? '<span class="artLanguage">Artwork language</span><div class="seg lang" role="group" aria-label="Artwork language">' +
         langs
           .map(
             (k) =>

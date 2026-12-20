@@ -2,7 +2,7 @@ const siteFonts = [...document.styleSheets].flatMap(s => [...s.cssRules])
   .filter(rule => rule.type === CSSRule.FONT_FACE_RULE)
   .map(rule => rule.style.src.match(/data:font[^"')]+/)?.[0]).filter(Boolean);
 let siteWidth = 390, siteLocale = 'en', siteSelection = 'hero';
-const siteText = (en, ms) => siteLocale === 'en' ? en : ms;
+const siteText = (en, ms) => uiLanguage === 'en' ? en : ms;
 
 function siteUpdate(fn) {
   edit(fn);
@@ -91,10 +91,6 @@ function siteToolbar() {
   });
   for (const b of tools.querySelectorAll('[data-locale]')) b.setAttribute('aria-pressed',b.dataset.locale === siteLocale);
   $('siteExport').textContent = t('Export','Eksport') + ' ZIP';
-  $('export').setAttribute('aria-label',t('Export','Eksport'));
-  $('export').lastChild.textContent = t('Export','Eksport');
-  $('modes').querySelector('[data-mode=site]').textContent = t('Site','Laman');
-  $('modes').querySelector('[data-mode=design]').textContent = t('Design','Reka');
   tools.onclick = e => {
     const { width, locale } = e.target.dataset;
     if (width) {
@@ -114,7 +110,7 @@ function showSite() {
   const panel = $('sitePanel') || document.body.appendChild(document.createElement('section'));
   panel.id = 'sitePanel';
   if (!panel.children.length) panel.innerHTML = '<div id="siteTools"></div><div id="siteStatus" role="status"></div><div id="siteCanvas"></div><div id="siteActions"></div>';
-  panel.lang = siteLocale;
+  panel.lang = uiLanguage;
   siteToolbar();
   siteActions();
   $('siteExport').onclick = async e => {

@@ -14,6 +14,107 @@ document.addEventListener('keydown', (e) => {
     $('menu').focus();
   }
 });
+const homeLanguageKey = 'lukis.uiLanguage';
+const homeText = (en, ms) => document.documentElement.lang === 'ms' ? ms : en;
+let homeLanguageChoice;
+
+// Capture only explicitly labelled copy. Keep controls, links, SVGs and user input intact.
+// The pipe separates direct text nodes around inline markup like <em> and <br>.
+function setupHomeLanguage() {
+  const trigger = $('homeLanguage');
+  const list = $('homeLanguageChoices');
+  const choices = [...list.querySelectorAll('[data-language]')];
+  const changes = [];
+  const copy = (node, ms) => {
+    const en = node.data;
+    const translated = en.replace(en.trim(), ms ?? en.trim());
+    changes.push(() => { node.data = homeText(en, translated); });
+  };
+  for (const el of document.querySelectorAll('[data-ms]')) {
+    const words = el.dataset.ms.split('|');
+    for (const node of el.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE && node.data.trim()) copy(node, words.shift());
+    }
+  }
+  for (const [key, name] of [['label', 'aria-label'], ['alt', 'alt'], ['title', 'title']]) {
+    for (const el of document.querySelectorAll('[data-ms-' + key + ']')) {
+      const en = el.getAttribute(name);
+      const ms = el.getAttribute('data-ms-' + key);
+      changes.push(() => el.setAttribute(name, homeText(en, ms)));
+    }
+  }
+  const source = document.querySelector('.navend .src');
+  const repo = $('sourceLink');
+  if ($('github-star').hidden) {
+    copy(source.lastChild, 'Kod sumber');
+    copy(repo.firstChild, 'Muat turun sumber');
+  } else copy(repo.firstChild, 'Lihat di GitHub');
+  const note = document.querySelector('footer p').firstChild;
+  copy(note, 'Dibina dengan Rust dan WebAssembly.' + (note.data.endsWith('WebAssembly') ? '' :
+    ' Lawatan dikira tanpa kuki dan tidak merangkumi rekaan anda.'));
+  function close(restore) {
+    list.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restore) trigger.focus({ preventScroll: true });
+  }
+  function apply(code) {
+    homeLanguageChoice = code === 'ms' || code === 'en' ? code : null;
+    document.documentElement.lang = homeLanguageChoice || 'en';
+    document.title = homeText('Lukis — Open-source design studio', 'Lukis — Studio rekaan sumber terbuka');
+    trigger.querySelector('use').setAttribute('href', '#flag-' + document.documentElement.lang);
+    trigger.querySelector('span').textContent = homeText('EN', 'BM');
+    const label = homeText('Language, English', 'Bahasa, Bahasa Melayu');
+    trigger.setAttribute('aria-label', label);
+    trigger.title = label;
+    for (const item of choices)
+      item.setAttribute('aria-pressed', String(item.dataset.language === document.documentElement.lang));
+    for (const update of changes) update();
+    window.dispatchEvent(new Event('lukis:home-language'));
+  }
+  function restore() {
+    let choice = homeLanguageChoice;
+    try { choice = localStorage.getItem(homeLanguageKey); } catch {}
+    apply(choice);
+  }
+  function open() {
+    menu(false);
+    list.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    list.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  }
+  trigger.onclick = () => list.hidden ? open() : close(true);
+  for (const button of choices) {
+    button.onclick = () => {
+      close(true);
+      const code = button.dataset.language;
+      try { localStorage.setItem(homeLanguageKey, code); } catch {}
+      apply(code);
+    };
+  }
+  trigger.parentElement.addEventListener('keydown', event => {
+    const key = event.key;
+    if (key === 'Escape' && !list.hidden) close(true);
+    else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+      if (list.hidden) open();
+      const next = key === 'Home' ? choices[0] : key === 'End' ? choices.at(-1) :
+        choices.find(button => button !== document.activeElement);
+      next.focus();
+    } else return;
+    event.preventDefault();
+  });
+  for (const name of ['click', 'focusin']) {
+    document.addEventListener(name, e => {
+      if (!list.hidden && !trigger.parentElement.contains(e.target)) close(false);
+    });
+  }
+  restore();
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  window.addEventListener('storage', event => {
+    if (event.key === homeLanguageKey || event.key === null) restore();
+  });
+}
+setupHomeLanguage();
+
 function group(box, onChange) {
   const buttons = [...box.querySelectorAll('button')];
   buttons.forEach((b) => {
@@ -34,11 +135,21 @@ function setupBrandDemo() {
   const drafts = new Map(keys.map((id) => [id, RestaurantKit.initial(id)]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const roots = {};
-  let current, example, state, boards, faces, titles, previous;
+  let current, example, state, boards, faces, titles, previous, proofKind;
   let inView = false,
     playing = !reduced.matches,
     timer;
 
+  const terms = {
+    Restaurant: 'Restoran', Café: 'Kafe', Toast: 'Roti', 'Takeaway box': 'Kotak makanan',
+    Barbershop: 'Kedai gunting', Barber: 'Gunting', 'Service poster': 'Poster perkhidmatan',
+    'Barber badge': 'Lencana', 'Loyalty card': 'Kad kesetiaan', Shears: 'Gunting', Crown: 'Mahkota', Gem: 'Permata',
+    School: 'Sekolah', 'Open day poster': 'Poster hari terbuka', 'School emblem': 'Lencana sekolah',
+    Notebook: 'Buku nota', Book: 'Buku', Pencil: 'Pensel', Event: 'Acara', 'Festival poster': 'Poster pesta',
+    'Event logo': 'Logo acara', Ticket: 'Tiket', Vinyl: 'Piring', Bolt: 'Kilat', Music: 'Muzik',
+    Cherry: 'Ceri', Berry: 'Beri', Ocean: 'Laut', Plum: 'Plum', Classic: 'Klasik', Pine: 'Pain', Disco: 'Disko',
+  };
+  const term = name => homeText(name, terms[name] || name);
   function schedule() {
     clearTimeout(timer);
     if (!inView || !playing || document.hidden || preview.open) return;
@@ -49,7 +160,7 @@ function setupBrandDemo() {
   }
   function play(value) {
     playing = value;
-    const label = playing ? 'Pause rotation' : 'Play rotation';
+    const label = playing ? homeText('Pause rotation', 'Jeda giliran') : homeText('Play rotation', 'Sambung giliran');
     $('kitPlay').setAttribute('aria-label', label);
     $('kitPlay').title = label;
     $('kitPlay').dataset.playing = String(playing);
@@ -61,12 +172,9 @@ function setupBrandDemo() {
     announce();
   }
   for (const key of keys) {
-    const item = RestaurantKit.examples[key];
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.kit = key;
-    button.textContent = item.tab;
-    button.title = item.title;
     button.onclick = () => choose(key);
     $('kitTabs').append(button);
   }
@@ -102,8 +210,8 @@ function setupBrandDemo() {
 
   function mount(kind, board) {
     const button = $(kind + 'Art');
-    button.title = 'Preview and save ' + titles[kind].toLowerCase();
-    button.setAttribute('aria-label', 'Enlarge ' + titles[kind].toLowerCase());
+    button.title = homeText('Preview and save ', 'Pratonton dan simpan ') + titles[kind].toLowerCase();
+    button.setAttribute('aria-label', homeText('Enlarge ', 'Besarkan ') + titles[kind].toLowerCase());
     button.innerHTML = board.svg;
     const svg = button.firstElementChild;
     svg.setAttribute('aria-hidden', 'true');
@@ -123,6 +231,7 @@ function setupBrandDemo() {
     roots[kind] = { svg, name, shape };
     button.onclick = () => {
       play(false);
+      proofKind = kind;
       $('proofTitle').textContent = titles[kind];
       $('proofArt').replaceChildren(svg.cloneNode(true));
       $('proofError').hidden = true;
@@ -146,36 +255,40 @@ function setupBrandDemo() {
     return button;
   }
 
-  function select(id) {
-    const animate = current && !reduced.matches;
+  function select(id, refresh = false) {
+    const animate = !refresh && current && !reduced.matches;
     current = id;
     section.dataset.kit = id;
     example = RestaurantKit.examples[id];
     state = drafts.get(id);
     previous = null;
-    titles = example.pieces;
+    titles = Object.fromEntries(Object.entries(example.pieces).map(([key, name]) => [key, term(name)]));
     ({ boards, faces } = DATA.brandSets[id]);
-    const title = example.title.toLowerCase();
+    const title = term(example.title).toLowerCase();
     $('kitTitle').textContent = title + '.';
-    $('restaurantLabel').textContent = example.title + ' name';
-    $('markLabel').textContent = id === 'restaurant' ? 'Mascot' : 'Symbol';
-    field.placeholder = 'Your ' + title;
+    $('restaurantLabel').textContent = homeText(example.title + ' name', 'Nama ' + title);
+    $('markLabel').textContent = id === 'restaurant' ? homeText('Mascot', 'Maskot') : homeText('Symbol', 'Simbol');
+    field.placeholder = homeText('Your ' + title, term(example.title) + ' anda');
     field.value = state.restaurant;
-    for (const button of $('kitTabs').children)
+    for (const button of $('kitTabs').children) {
+      const item = RestaurantKit.examples[button.dataset.kit];
+      button.textContent = term(item.tab);
+      button.title = term(item.title);
       button.setAttribute('aria-pressed', String(button.dataset.kit === id));
+    }
     for (const [kind, board] of Object.entries(boards)) mount(kind, board);
     $('mascots').replaceChildren();
     for (const [key, label] of Object.entries(example.marks)) {
-      const b = choice('mascots', 'mascot', key, label);
+      const b = choice('mascots', 'mascot', key, term(label));
       b.innerHTML =
         '<svg aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none">' +
         faces[key] +
         '</svg>';
-      b.append(label);
+      b.append(term(label));
     }
     $('paint').replaceChildren();
     for (const [key, colors] of Object.entries(example.palettes)) {
-      const b = choice('paint', 'palette', key, key[0].toUpperCase() + key.slice(1));
+      const b = choice('paint', 'palette', key, term(key[0].toUpperCase() + key.slice(1)));
       b.style.setProperty('--a', colors[3]);
       b.style.setProperty('--b', colors[2]);
     }
@@ -217,15 +330,15 @@ function setupBrandDemo() {
   };
   function announce() {
     $('kitStatus').textContent =
-      example.title +
+      term(example.title) +
       '. ' +
       Object.values(titles).join(', ') +
-      ' for ' +
+      homeText(' for ', ' untuk ') +
       (state.restaurant || field.placeholder) +
       '. ' +
-      example.marks[state.mascot] +
+      term(example.marks[state.mascot]) +
       ', ' +
-      state.palette +
+      term(state.palette[0].toUpperCase() + state.palette.slice(1)).toLowerCase() +
       '.';
   }
 
@@ -260,8 +373,8 @@ function setupBrandDemo() {
     $('nameHint').textContent = config
       ? ''
       : field.value.trim()
-        ? 'Use Latin letters, numbers or simple punctuation.'
-        : 'Enter a name to open your designs in Lukis.';
+        ? homeText('Use Latin letters, numbers or simple punctuation.', 'Gunakan huruf Latin, nombor atau tanda baca ringkas.')
+        : homeText('Enter a name to open your designs in Lukis.', 'Masukkan nama untuk membuka rekaan anda di Lukis.');
     if (config) {
       link.href = editor + '#' + new URLSearchParams(config);
       link.removeAttribute('aria-disabled');
@@ -290,6 +403,12 @@ function setupBrandDemo() {
   });
   field.addEventListener('focus', () => field.select());
   window.addEventListener('pageshow', update);
+  window.addEventListener('lukis:home-language', () => {
+    select(current, true);
+    play(playing);
+    if (preview.open) $('proofTitle').textContent = titles[proofKind];
+    announce();
+  });
   select(keys[0]);
   play(playing);
   document.fonts.load('90px Lilita').then(fitNames);
@@ -320,7 +439,7 @@ function setupBrandDemo() {
       a.click();
     } catch {
       $('proofError').textContent =
-        'Couldn’t save the PNG here. You can also export it from the editor.';
+        homeText('Couldn’t save the PNG here. You can also export it from the editor.', 'PNG gagal disimpan di sini. Anda boleh mengeksportnya daripada editor.');
       $('proofError').hidden = false;
     } finally {
       $('saveProof').disabled = false;
@@ -333,13 +452,15 @@ function price(button) {
   const amount = (Number(cents) / 100).toFixed(2);
   const href = editor + '#offer=' + amount;
   const cards = [];
+  const formats = { square: 'segi empat', portrait: 'potret', story: 'cerita' };
   for (const lang of ['en', 'ms'])
     for (const format of ['square', 'portrait', 'story']) {
-      const caption = (lang === 'en' ? 'EN' : 'MS') + ' / ' + format;
+      const caption = (lang === 'en' ? 'EN' : homeText('MS', 'BM')) + ' / ' + homeText(format, formats[format]);
       const card = document.createElement('figure');
       const img = new Image();
       img.src = DATA.images[[cents, lang, format].join('-')];
-      img.alt = (lang === 'en' ? 'English' : 'Malay') + ' ' + format + ' at RM ' + amount;
+      img.alt = homeText((lang === 'en' ? 'English' : 'Malay') + ' ' + format + ' at RM ',
+        formats[format] + ' dalam bahasa ' + (lang === 'en' ? 'Inggeris' : 'Melayu') + ' pada harga RM ') + amount;
       const label = document.createElement('figcaption');
       label.textContent = caption;
       card.append(img, label);
@@ -348,7 +469,7 @@ function price(button) {
   $('gallery').replaceChildren(...cards);
   $('review').href = href;
   $('change').textContent =
-    cents === '1290' ? 'Original price · 180 unchanged' : '6 changed · 174 unchanged';
+    cents === '1290' ? homeText('Original price · 180 unchanged', 'Harga asal · 180 kekal') : homeText('6 changed · 174 unchanged', '6 berubah · 174 kekal');
 }
 group($('prices'), price);
 const order = [
@@ -374,12 +495,12 @@ function shelf() {
   $('more').hidden = templates.length <= 4;
   $('more').setAttribute('aria-expanded', expanded);
   $('more').innerHTML =
-    (expanded ? 'Show fewer' : 'Show all ' + templates.length + ' templates') +
+    (expanded ? homeText('Show fewer', 'Tunjukkan kurang') : homeText('Show all ' + templates.length + ' templates', 'Semua ' + templates.length + ' templat')) +
     ' <svg aria-hidden="true"><use href="#down"/></svg>';
   const links = templates.slice(0, expanded ? templates.length : 4).map((t) => {
     const card = document.createElement('a');
     card.href = editor + '#template=' + t.id;
-    card.setAttribute('aria-label', 'Use ' + t.name + ' template');
+    card.setAttribute('aria-label', homeText('Use ' + t.name + ' template', 'Gunakan templat ' + t.name));
     card.className = 'tile';
     const img = new Image();
     img.alt = '';
@@ -394,14 +515,16 @@ function shelf() {
   });
   $('shelf').replaceChildren(...links);
 }
-for (const name of ['All', 'Events', 'Social', 'Food', 'Brand']) {
+const categories = { All: 'Semua', Events: 'Acara', Social: 'Sosial', Food: 'Makanan', Brand: 'Jenama' };
+for (const name of Object.keys(categories)) {
   const b = document.createElement('button');
-  b.textContent = name;
+  b.dataset.category = name;
+  b.textContent = homeText(name, categories[name]);
   b.setAttribute('aria-pressed', name === 'All');
   $('filters').appendChild(b);
 }
 group($('filters'), (b) => {
-  category = b.textContent;
+  category = b.dataset.category;
   expanded = false;
   shelf();
 });
@@ -431,12 +554,12 @@ function setupMcpBar() {
     try {
       await navigator.clipboard.writeText(endpoint);
       button.setAttribute('data-copied', '');
-      notifyCopy('MCP URL copied');
+      notifyCopy(homeText('MCP URL copied', 'URL MCP disalin'));
       reset = setTimeout(() => button.removeAttribute('data-copied'), 2200);
     } catch {
       field.focus();
       field.select();
-      notifyCopy('Copy the selected URL manually.');
+      notifyCopy(homeText('Copy the selected URL manually.', 'Salin URL yang dipilih secara manual.'));
     }
   };
 }
@@ -447,9 +570,15 @@ function setupInvite() {
   const key = 'lukis.pendingInvite';
   const destination = '/editor#invite';
   let agent;
+  function inviteHint() {
+    const name = $('inviteAgents').querySelector('[aria-pressed=true]').textContent;
+    $('inviteHint').textContent = homeText('Paste into a new ' + name + ' chat, then approve in Lukis.',
+      'Tampal dalam sembang ' + name + ' baharu, kemudian luluskan di Lukis.');
+  }
+  window.addEventListener('lukis:home-language', inviteHint);
   group($('inviteAgents'), (b) => {
     agent = b.dataset.agent;
-    $('inviteHint').textContent = 'Paste into a new ' + b.textContent + ' chat, then approve in Lukis.';
+    inviteHint();
   });
   button.onclick = async () => {
     if (button.disabled) return;
@@ -480,42 +609,45 @@ function showSetup(button) {
   const codex = button === codexClient;
   const web = !savedFiles && button === firstClient;
   const hint = $('setupHint');
-  $('copy').setAttribute('aria-label', web ? 'Copy connector URL' : 'Copy setup commands');
+  $('copy').setAttribute('aria-label', web ? homeText('Copy connector URL', 'Salin URL penyambung') : homeText('Copy setup commands', 'Salin perintah persediaan'));
   if (savedFiles) {
-    hint.textContent = 'With Rust installed, run these commands in the source folder on macOS or Linux.';
+    hint.textContent = homeText('With Rust installed, run these commands in the source folder on macOS or Linux.', 'Selepas memasang Rust, jalankan perintah ini dalam folder sumber pada macOS atau Linux.');
     const launch = codex ? 'codex mcp add lukis' : 'claude mcp add --transport stdio lukis';
     $('cli').textContent =
       'cargo build --release --locked\nmkdir -p designs\n' +
       launch +
       ' -- "$PWD/target/release/lukis" mcp --workspace "$PWD/designs"';
-    $('authorizeHint').textContent = 'Start a new chat. The local server can read saved files in the designs folder. It cannot see an open tab.';
+    $('authorizeHint').textContent = homeText('Start a new chat. The local server can read saved files in the designs folder. It cannot see an open tab.', 'Mulakan sembang baharu. Pelayan tempatan boleh membaca fail yang disimpan dalam folder designs. Pelayan tidak dapat melihat tab yang terbuka.');
     return;
   }
   if (web) {
-    hint.innerHTML = 'Add this URL as a custom connector in <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Claude Connectors ↗</a>. Choose OAuth and Automatic registration (DCR).';
+    hint.innerHTML = homeText('Add this URL as a custom connector in ', 'Tambahkan URL ini sebagai penyambung tersuai dalam ') +
+      '<a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Claude Connectors ↗</a>' +
+      homeText('. Choose OAuth and Automatic registration (DCR).', '. Pilih OAuth dan pendaftaran automatik (DCR).');
     $('cli').textContent = endpoint;
   } else {
     const login = codex ? 'codex' : 'claude';
-    hint.innerHTML = 'Run this in your terminal. If already configured, run <code>' + login + ' mcp login lukis-web</code> to reconnect.';
+    hint.innerHTML = homeText('Run this in your terminal. If already configured, run ', 'Jalankan perintah ini dalam terminal. Jika sudah disediakan, jalankan ') +
+      '<code>' + login + ' mcp login lukis-web</code>' + homeText(' to reconnect.', ' untuk menyambung semula.');
     $('cli').textContent = codex
       ? 'codex mcp add lukis-web --url ' + endpoint
       : 'claude mcp add --transport http lukis-web ' + endpoint + '\nclaude mcp login lukis-web';
   }
-  $('authorizeHint').innerHTML = 'Choose what to share in <b>Connect AI</b>. Keep the editor open. Enter the 12-character code only on the Lukis authorization page within five minutes.';
+  $('authorizeHint').innerHTML = homeText('Choose what to share in <b>Connect AI</b>. Keep the editor open. Enter the 12-character code only on the Lukis authorization page within five minutes.', 'Pilih bahan untuk dikongsi dalam <b>Sambung AI</b>. Biarkan editor terbuka. Masukkan kod 12 aksara dalam masa lima minit di halaman kebenaran Lukis sahaja.');
 }
 function setupMode() {
   $('hostedIntro').hidden = savedFiles;
   $('localIntro').hidden = !savedFiles;
   $('onlineSetup').hidden = !offline;
   $('changeSetup').hidden = offline;
-  $('changeSetup').textContent = savedFiles ? 'Use the live editor instead' : 'Use saved files instead';
+  $('changeSetup').textContent = savedFiles ? homeText('Use the live editor instead', 'Gunakan editor dalam talian') : homeText('Use saved files instead', 'Gunakan fail tersimpan');
   firstClient.textContent = savedFiles ? 'Claude Code' : 'Claude';
   codeClient.hidden = savedFiles;
   $('task').textContent = savedFiles
-    ? 'Use Lukis to preview K17 at RM 10.90 in the sample. Show the Malay story and list affected designs. Wait for my approval before saving a copy.'
-    : 'Use Lukis Web to read the shared design. Preview a soft yellow background and send me the proposal to review in Lukis.';
-  $('agentPrivacy').textContent = (savedFiles ? '' : 'No Lukis account or API key needed. ') +
-    'Your AI provider may receive design text and previews.';
+    ? homeText('Use Lukis to preview K17 at RM 10.90 in the sample. Show the Malay story and list affected designs. Wait for my approval before saving a copy.', 'Gunakan Lukis untuk mempratonton K17 pada harga RM 10.90 dalam contoh. Tunjukkan paparan cerita bahasa Melayu dan senaraikan rekaan yang terlibat. Tunggu kelulusan saya sebelum menyimpan salinan.')
+    : homeText('Use Lukis Web to read the shared design. Preview a soft yellow background and send me the proposal to review in Lukis.', 'Gunakan Lukis Web untuk membaca rekaan yang dikongsi. Tunjukkan pratonton latar kuning lembut dan hantar cadangan itu untuk saya semak di Lukis.');
+  $('agentPrivacy').textContent = (savedFiles ? '' : homeText('No Lukis account or API key needed. ', 'Akaun Lukis dan kunci API tidak diperlukan. ')) +
+    homeText('Your AI provider may receive design text and previews.', 'Penyedia AI anda mungkin menerima teks dan pratonton rekaan.');
 }
 setupMode();
 group($('clients'), showSetup);
@@ -536,7 +668,7 @@ function notifyCopy(message) {
 async function copy(content) {
   try {
     await navigator.clipboard.writeText(content);
-    notifyCopy('Copied to clipboard');
+    notifyCopy(homeText('Copied to clipboard', 'Disalin ke papan klip'));
   } catch {
     $('fallback').value = content;
     $('manual').showModal();
@@ -564,15 +696,30 @@ async function loadStarCount() {
       notation: 'compact',
       maximumFractionDigits: 1,
     }).format(stars);
-    const total = stars.toLocaleString('en') + (stars === 1 ? ' star' : ' stars');
-    count.title = total;
+    function describeStars() {
+      const total = stars.toLocaleString('en') + homeText(stars === 1 ? ' star' : ' stars', ' bintang');
+      count.title = total;
+      star.setAttribute('aria-label', homeText('Star Lukis on GitHub, ', 'Bintangi Lukis di GitHub, ') + total);
+    }
+    describeStars();
     count.hidden = false;
-    star.setAttribute('aria-label', 'Star Lukis on GitHub, ' + total);
+    window.addEventListener('lukis:home-language', describeStars);
   } catch {
     // The link works even if a cached count isn't available.
   }
 }
 loadStarCount();
+
+window.addEventListener('lukis:home-language', () => {
+  price($('prices').querySelector('[aria-pressed=true]'));
+  for (const button of $('filters').children) {
+    const name = button.dataset.category;
+    button.textContent = homeText(name, categories[name]);
+  }
+  shelf();
+  setupMode();
+  showSetup($('clients').querySelector('[aria-pressed=true]'));
+});
 
 // Only an explicit choice here should replace a personal editor theme.
 (() => {
@@ -616,6 +763,8 @@ loadStarCount();
       if (!a || a.hasAttribute('download')) return;
       const url = new URL(a.href);
       if (url.protocol !== 'file:' || url.pathname !== target.pathname) return;
+      if (homeLanguageChoice) url.searchParams.set('uiLanguage', homeLanguageChoice);
+      else url.searchParams.delete('uiLanguage');
       if (handoff) url.searchParams.set('theme', handoff);
       else url.searchParams.delete('theme');
       a.href = url;

@@ -40,7 +40,7 @@ function modeModule(id) {
 }
 async function openVid() {
   try { await (await modeModule('vid')).open(); }
-  catch(e) { error(lang==='ms'?'Vid tidak dapat dibuka. Semak projek.':'Cannot open Vid. Check the project.'); }
+  catch(e) { error(uiLanguage==='ms'?'Vid tidak dapat dibuka. Semak projek.':'Cannot open Vid. Check the project.'); }
 }
 
 window.vid={async makeReel(boardId=key(),options={}) {

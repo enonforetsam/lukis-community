@@ -22,11 +22,12 @@ function drawLayers() {
   let available = stack.filter((l) => !l.locked).map((l) => l.id);
   const previous = $('layerStack');
   const query = previous?.dataset.board === key() ? $('layerSearch')?.value : '';
-  const ms = lang === 'ms';
+  const ms = uiLanguage === 'ms';
   const placeholder = ms ? 'Cari lapisan' : 'Search layers';
   const scroll = previous?.scrollTop || 0;
   const name = (l) =>
-    typeof l.label === 'string' && l.label ? l.label : String(label(l) || cap(l.kind));
+    typeof l.label === 'string' && l.label ? l.label :
+      Object.hasOwn(names, l.id) ? interfaceLabel(names[l.id]) : String(label(l) || cap(l.kind));
   const kinds = {
     text: 'text',
     button: 'text',

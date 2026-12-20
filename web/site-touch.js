@@ -11,7 +11,7 @@ function siteActions() {
   const layout = t('Layout', 'Susun atur');
   const arrow = (id, name, disabled) => `<button id="${id}" aria-label="${name}" title="${name}" ${disabled ? 'disabled' : ''}>${icon('up')}</button>`;
   const days = () => doc.business.days === 'Mo-Sa' ? t('Mon–Sat', 'Isnin–Sabtu') : t('Every day', 'Setiap hari');
-  root.lang = siteLocale;
+  root.lang = uiLanguage;
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', order);
   root.innerHTML = (band ? `<div class="bandBar">

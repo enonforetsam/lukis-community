@@ -1,0 +1,84 @@
+/* The flag is a visual cue. Text and accessible names always identify the language. */
+body > header #uiLanguage {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; padding: 0 8px; margin-inline: 2px;
+  border-radius: var(--r); line-height: 1; font-size: 12px;
+}
+#uiLanguage b { font-weight: 700; }
+#uiLanguage[aria-expanded=true], #uiLanguage:hover { background: var(--cool); color: var(--ink); }
+#uiLanguage .icon { width: 12px; height: 12px; }
+.uiFlag { flex: none; width: 21px; height: 14px; border-radius: 2px; overflow: hidden; outline: 1px solid #80808055; }
+.uiFlag svg { display: block; width: 100%; height: 100%; }
+#uiLanguageMenu {
+  position: fixed; z-index: 10000; width: min(224px, 100vw - 16px); padding: 6px;
+  background: var(--paper); color: var(--ink); border-radius: var(--rr);
+  border: 1px solid var(--line); box-shadow: 0 10px 40px #10103029, 0 2px 6px #0001;
+}
+#uiLanguageMenu[hidden] { display: none; }
+#uiLanguageMenu strong {
+  display: block; font-size: 12px; color: var(--muted); font-weight: 600;
+  padding: 8px 10px 9px; margin: 0 0 4px; border-bottom: 1px solid var(--line);
+}
+#uiLanguageMenu button {
+  display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: flex-start;
+  font-size: 14px; padding: 0 10px; gap: 12px; border-radius: var(--r);
+}
+#uiLanguageMenu button[aria-checked=true] { background: var(--cool); font-weight: 700; }
+#uiLanguageMenu button:hover { background: var(--soft); color: var(--hover); }
+#uiLanguageMenu .icon { margin-left: auto; }
+#uiLanguageMenu button[aria-checked=false] .icon { visibility: hidden; }
+.artLanguage { display: block; margin-bottom: 5px; font-size: var(--small); color: var(--muted); }
+#quickSheet .artLanguage { margin: 0; }
+@media (max-width: 1720px) {
+  body > header #commands { min-width: 44px; width: 44px; justify-content:center; }
+  body > header #commands :is(span, kbd) { display: none; }
+}
+@media (max-width: 1550px) { html[lang=ms] body > header #connectAI span { display:none; } }
+@media (max-width: 1480px) { body > header #createDesign span { display:none; } }
+@media (min-width: 981px) and (max-width: 1439px) {
+  body > header #studioTools span { display: none; }
+}
+@media (max-width: 1310px) {
+  body > header :is(#versions,#inspect,#save) span { display: none; }
+}
+@media (max-width: 1200px) {
+  body > header :is(.logo,.line) {display:none}
+}
+@media (max-width: 980px) {
+  body > header #uiLanguage { min-height:44px; margin-inline:0; gap:5px; }
+}
+@media (max-width: 720px) {
+  body > header #uiLanguage { padding-inline:5px; }
+  body > header #uiLanguage .icon { display: none; }
+}
+@media (max-width: 540px) {
+  body > header #uiLanguage { min-height: 48px; font-size:11px; }
+  body > header #project { flex:0 0 auto; }
+  html[lang=ms] #desk .tools span { font-size:10px; }
+}
+@media (max-width: 370px) {
+  body > header #export { margin-left:0; padding-inline:7px; }
+  body > header #uiLanguage { flex-direction: column; gap:3px; padding-inline:0; }
+  body > header #status { font-size:10px; gap:2px; }
+  body > header #status svg {display:none}
+}
+body > header #status {white-space:nowrap}
+@media (max-width: 1940px) {
+  html[lang=ms] body > header #status .long {display:none}
+  html[lang=ms] body > header #createDesign span {display:none}
+  html[lang=ms] body > header #commands {min-width:44px;width:44px;justify-content:center}
+  html[lang=ms] body > header #commands :is(span,kbd) {display:none}
+}
+@media (max-width: 1550px) {
+  html[lang=ms] body > header :is(#versions,#inspect,#save) span {display:none}
+}
+@media (max-width: 1440px) {
+  html[lang=ms] body > header #studioTools span {display:none}
+}
+@media (max-width: 980px) {
+  body > header #modes { display: none; }
+}
+@media (min-width: 541px) and (max-width: 590px) {
+  body > header #projectName { display:none; }
+  body > header #project { min-width: 44px; }
+}

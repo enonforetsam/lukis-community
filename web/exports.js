@@ -87,7 +87,7 @@ function exportChoices() {
   const choices = {
     one: ['Current design', [{ b: current }]],
     layers: ['Selected layers', picked],
-    carousel: [lang === 'ms' ? 'Set slaid ini' : 'Current carousel', carousel],
+    carousel: [uiLanguage === 'ms' ? 'Set slaid ini' : 'Current carousel', carousel],
     visible: ['All visible layers', visible],
     six: ['This product', standalone() ? [] : campaign.filter(({ b }) => b.p.sku === sku)],
     boards: ['Extra artboards', extra],
@@ -117,16 +117,17 @@ function exportMenu(requested, ids) {
         ? 'layers'
         : 'one';
   const scopes = Object.entries(choices).map(([id, [text, list]]) => {
+    text = interfaceLabel(text);
     if (list[0].layer) return [id, text + ' (' + list.length + ')'];
     if (id === 'carousel') return [id, text + ' · ' + list.length +
-      (lang === 'ms' ? ' slaid' : list.length === 1 ? ' slide' : ' slides')];
+      (uiLanguage === 'ms' ? ' slaid' : list.length === 1 ? ' slide' : ' slides')];
     return [
       id,
-      text + (id === 'one' ? '' : ' · ' + list.length + (list.length === 1 ? ' design' : ' designs')),
+      text + (id === 'one' ? '' : ' · ' + list.length + (uiLanguage === 'ms' ? ' reka bentuk' : list.length === 1 ? ' design' : ' designs')),
     ];
   });
   const phone = matchMedia('(max-width: 600px)').matches;
-  const exportWord = (en, ms) => phone ? phoneWord(en, ms) : en;
+  const exportWord = phoneWord;
   const exported = n => exportWord(n === 1 ? 'File exported' : n + ' files exported', n + ' fail dieksport');
   const formatChoice = (id, text = outputTypes[id][0]) =>
     `<label><input type="checkbox" name="format" value="${id}" id="out-${id}"${id === (requested === 'pdf' ? 'pdf' : 'png') ? ' checked' : ''}><span>${text}</span></label>`;
@@ -293,11 +294,11 @@ function exportMenu(requested, ids) {
         ' · ' + Math.ceil(box.w - 1e-8) * scale() + ' × ' + Math.ceil(box.h - 1e-8) * scale() + ' px';
     }
     counter.textContent = count
-      ? count + (count === 1 ? ' file' : ' files in one ZIP') + dimensions
+      ? count + (count === 1 ? exportWord(' file',' fail') : exportWord(' files in one ZIP',' fail dalam satu ZIP')) + dimensions
       : 'Choose at least one file type';
     const firstName = exportNames([first], filename.value)[0];
     example.textContent = count
-      ? firstName + '.' + formats[0] + (count > 1 ? '  + ' + (count - 1) + ' more' : '')
+      ? firstName + '.' + formats[0] + (count > 1 ? '  + ' + (count - 1) + exportWord(' more', ' lagi') : '')
       : '';
     example.title = example.textContent;
     submit.disabled = !count;

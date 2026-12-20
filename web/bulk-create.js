@@ -105,7 +105,7 @@ const bulkWords = {
   excludeHelp: ['Only rows with missing or invalid product details will be skipped. Their existing products stay unchanged. Problems in the remaining designs still need fixing.', 'Hanya baris dengan butiran produk yang tidak lengkap atau tidak sah akan dilangkau. Produk sedia ada bagi baris tersebut kekal tanpa perubahan. Masalah pada reka bentuk selebihnya masih perlu dibaiki.'],
   excludeReview: ['These rows will not be applied. No existing products will be removed.', 'Baris ini tidak akan digunakan. Tiada produk sedia ada akan dibuang.'],
 };
-function bulkText(key, language = bulkUI?.language || lang) {
+function bulkText(key, language = bulkUI?.language || uiLanguage) {
   return bulkWords[key]?.[language === 'ms' ? 1 : 0] || key;
 }
 function bulkFailure(key, detail = '') {
@@ -262,7 +262,7 @@ function openBulkCreate() {
   bulkRelease();
   const opener = document.activeElement;
   side();
-  bulkUI = { language: lang, input: '', map: undefined, options: { allowRm: true }, page: 0, size: 'square', opener };
+  bulkUI = { language: uiLanguage, input: '', map: undefined, options: { allowRm: true }, page: 0, size: 'square', opener };
   bulkIntake();
 }
 function bulkIntake() {

@@ -12,7 +12,7 @@ const pagePhotoFile = Object.assign(document.createElement('input'), {
   hidden: true,
 });
 document.body.append(pagePhotoFile);
-const barWord = (en, ms) => (lang === 'ms' ? ms : en);
+const barWord = (en, ms) => (uiLanguage === 'ms' ? ms : en);
 const barText = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function selectPage() {

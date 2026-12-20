@@ -1,4 +1,4 @@
-const brandWords = (en, ms) => lang === 'ms' ? ms : en;
+const brandWords = (en, ms) => uiLanguage === 'ms' ? ms : en;
 const brandRoleNames = () => ({
   paper: brandWords('Paper', 'Latar'), ink: brandWords('Ink', 'Teks'),
   accent: brandWords('Accent', 'Aksen'), heading: brandWords('Heading', 'Tajuk'),

@@ -27,39 +27,52 @@ try {
 <symbol id="frame" viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M6 3v18M18 3v18"/></symbol>
 <symbol id="mouse" viewBox="0 0 33 36"><path d="M2 2 13 32l4-13 13-4Z" stroke="white" stroke-width="2.5" fill="currentColor"/></symbol>
 <symbol id="closed" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="flag-en" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="white" stroke-width="8" d="M0 0l60 40M0 40L60 0"/><path stroke="#c8102e" stroke-width="3" d="M-2 1l30 20m4-2 30 20M2 41l30-20m-4-2L58-1"/><path stroke="white" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></symbol>
+<symbol id="flag-ms" viewBox="0 0 42 28" aria-hidden="true"><path fill="#fff" d="M0 0h42v28H0z"/><path stroke="#dc1427" stroke-width="2" d="M0 1h42M0 5h42M0 9h42M0 13h42M0 17h42M0 21h42M0 25h42"/><path fill="#011e66" d="M0 0h22v16H0z"/><path fill="#ffcf00" d="M11.5 2.2a6.25 6.25 0 1 0 0 11.6 5.6 5.6 0 1 1 0-11.6M14.4 3.0 14.8 6.1 16.6 3.5 15.6 6.4 18.3 4.9 16.2 7.1 19.3 6.9 16.4 8.0 19.3 9.1 16.2 8.9 18.3 11.1 15.6 9.6 16.6 12.5 14.8 9.9 14.4 13.0 14.0 9.9 12.2 12.5 13.2 9.6 10.5 11.1 12.6 8.9 9.5 9.1 12.4 8.0 9.5 6.9 12.6 7.1 10.5 4.9 13.2 6.4 12.2 3.5 14.0 6.1Z"/></symbol>
 </defs></svg>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-ms="Langkau ke kandungan">Skip to content</a>
 <header class="frame" id="top">
- <a class="logo" href="#top" aria-label="Lukis home">__WORDMARK__</a>
- <nav aria-label="Primary" id="nav"><a href="#campaign">Brand demo</a><a href="#studio">Studio tools</a><a href="#templates">Templates</a><a href="#mcp">Connect AI</a><a href="#faq">FAQ</a></nav>
+ <a class="logo" href="#top" aria-label="Lukis home" data-ms-label="Halaman utama Lukis">__WORDMARK__</a>
+ <nav aria-label="Primary" id="nav" data-ms-label="Utama"><a href="#campaign" data-ms="Demo jenama">Brand demo</a><a href="#studio" data-ms="Alat studio">Studio tools</a><a href="#templates" data-ms="Templat">Templates</a><a href="#mcp" data-ms="Sambung AI">Connect AI</a><a href="#faq" data-ms="Soalan lazim">FAQ</a></nav>
  <div class="navend"><a class="src" href="__REPO__"><svg><use href="#code"/></svg>__GITHUB__</a>
-  <div id="homeColours" role="radiogroup" aria-label="Colour mode">
-   <label data-chip="volt" title="Volt mode">
+  <div id="homeColours" role="radiogroup" aria-label="Colour mode" data-ms-label="Mod warna">
+   <label data-chip="volt" title="Volt mode" data-ms-title="Mod Volt">
     <input type="radio" name="colour" value="volt" aria-label="Volt" checked>
     <span class="modeSample" aria-hidden="true"></span><span class="modeName">Volt</span>
    </label>
-   <label data-chip="sorbet" title="Sorbet mode">
+   <label data-chip="sorbet" title="Sorbet mode" data-ms-title="Mod Sorbet">
     <input type="radio" name="colour" value="sorbet" aria-label="Sorbet">
     <span class="modeSample" aria-hidden="true"></span><span class="modeName">Sorbet</span>
    </label>
   </div>
-  <a class="btn ink" href="__EDITOR__" aria-label="Open editor"><span>Open<span class="editorText"> editor</span></span> <svg><use href="#link"/></svg></a>
+  <div class="home-locale">
+   <button id="homeLanguage" type="button" aria-expanded="false" aria-controls="homeLanguageChoices" aria-label="Language, English">
+    <svg class="langFlag" aria-hidden="true"><use href="#flag-en"/></svg>
+    <span>EN</span>
+    <svg class="langArrow" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+   </button>
+   <div id="homeLanguageChoices" role="group" aria-label="Language" data-ms-label="Bahasa" hidden>
+    <button type="button" lang="en" data-language="en" aria-pressed="true"><svg class="langFlag" aria-hidden="true"><use href="#flag-en"/></svg>English</button>
+    <button type="button" lang="ms" data-language="ms" aria-pressed="false"><svg class="langFlag" aria-hidden="true"><use href="#flag-ms"/></svg>Bahasa Melayu</button>
+   </div>
+  </div>
+  <a class="btn ink" href="__EDITOR__" aria-label="Open editor" data-ms-label="Buka editor"><span data-ms="Buka">Open<span class="editorText"> editor</span></span> <svg><use href="#link"/></svg></a>
  <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
 </header>
 <main id="main">
  <section class="hero">
    <div class="paper left">
-    <a href="__EDITOR__#template=stereo" class="print" aria-label="Edit the Stereo Nights template">__STEREO__
+    <a href="__EDITOR__#template=stereo" class="print" aria-label="Edit the Stereo Nights template" data-ms-label="Edit templat Stereo Nights">__STEREO__
      <span class="guides" aria-hidden="true"></span>
      <span aria-hidden="true" class="selection sun-box"><b></b><b></b><b></b><b></b></span>
      <span class="highlight" aria-hidden="true"></span>
      <span class="caret" aria-hidden="true"></span>
-     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span>You</span></span></span>
+     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span data-ms="Anda">You</span></span></span>
     </a>
     <svg class="rays" viewBox="0 0 80 70" aria-hidden="true"><path d="M15 51 7 17m21 35Q32 31 46 9M43 58l26-22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
    </div>
    <div class="paper right">
-    <a href="__EDITOR__#template=flower-market" class="print" aria-label="Edit the Flower Market template">__MARKET__<i></i><i></i><i></i><i></i>
+    <a href="__EDITOR__#template=flower-market" class="print" aria-label="Edit the Flower Market template" data-ms-label="Edit templat Flower Market">__MARKET__<i></i><i></i><i></i><i></i>
      <span aria-hidden="true" class="selection flower-box"><b></b><b></b><b></b><b></b></span>
      <span class="palette" aria-hidden="true"><b></b><b></b><b></b><em></em></span>
      <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span class="assistantMarks" id="inviteCursor"><img alt="ChatGPT" src="__CHATGPT__"><img alt="Claude" src="__CLAUDE__"><img alt="DeepSeek" src="__DEEPSEEK__"></span></span></span>
@@ -68,34 +81,34 @@ try {
    </div>
    <div class="intro">
     <div class="kicker">
-     <span class="studio-label"><svg aria-hidden="true"><use href="#mark"/></svg>Open-source design studio</span>
+     <span class="studio-label" data-ms="Studio rekaan sumber terbuka"><svg aria-hidden="true"><use href="#mark"/></svg>Open-source design studio</span>
      <a id="github-star" href="__REPO__" __HIDE_STAR__>
       <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.2 6.9 1-5 4.85 1.2 6.85-6.1-3.2-6.1 3.2 1.2-6.85-5-4.85 6.9-1Z"/></svg>
-      <span class="star-label">Star on GitHub</span>
+      <span class="star-label" data-ms="Bintangi di GitHub">Star on GitHub</span>
       <svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
       <span id="star-count" hidden></span>
      </a>
     </div>
-    <h1>One design.<br><em>Every</em> version.</h1>
-    <p>Describe a poster in chat. Watch it take shape in Lukis, then fine-tune each layer.</p>
-    <div id="mcpBar" role="group" aria-label="Connect with MCP">
+    <h1 data-ms="Satu rekaan.|versi.">One design.<br><em data-ms="Semua">Every</em> version.</h1>
+    <p data-ms="Terangkan poster yang anda mahukan dalam sembang. Lihat hasilnya di Lukis dan kemaskan setiap lapisan.">Describe a poster in chat. Watch it take shape in Lukis, then fine-tune each layer.</p>
+    <div id="mcpBar" role="group" aria-label="Connect with MCP" data-ms-label="Sambung melalui MCP">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2v5m5-5v5m-8 0h11v3a5.5 5.5 0 0 1-11 0zM15.5 16v1.5A4.5 4.5 0 0 1 11 22H8a5 5 0 0 1-5-5v-4"/></svg>
-     <div class="mcpText"><input id="mcpUrl" type="text" value="https://lukis.io/mcp" readonly aria-label="MCP server URL" spellcheck="false"></div>
-     <button type="button" id="copyMcp" aria-label="Copy MCP server URL" title="Copy MCP server URL">
+     <div class="mcpText"><input id="mcpUrl" type="text" value="https://lukis.io/mcp" readonly aria-label="MCP server URL" spellcheck="false" data-ms-label="URL pelayan MCP"></div>
+     <button type="button" id="copyMcp" aria-label="Copy MCP server URL" title="Copy MCP server URL" data-ms-label="Salin URL pelayan MCP" data-ms-title="Salin URL pelayan MCP">
       <svg aria-hidden="true"><use href="#icon-copy"/></svg>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></svg>
      </button>
-     <a id="pairEditor" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" aria-label="Pair in editor"><span>Pair<span class="pairLabel"> in editor</span></span><svg aria-hidden="true"><use href="#link"/></svg></a>
+     <a id="pairEditor" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" aria-label="Pair in editor" data-ms-label="Paut ke editor"><span data-ms="Paut">Pair<span class="pairLabel" data-ms="ke editor"> in editor</span></span><svg aria-hidden="true"><use href="#link"/></svg></a>
     </div>
    </div>
  </section>
  <section id="examples" class="frame examples" aria-labelledby="printHeading">
   <div class="print-copy">
-   <div class="print-label">Poster examples</div>
-   <h2 id="printHeading">Pick a print.<br>Make it <em>yours.</em></h2>
-   <p>Open a poster to change the colours, edit the text or move any shape.</p>
+   <div class="print-label" data-ms="Contoh poster">Poster examples</div>
+   <h2 id="printHeading" data-ms="Pilih poster.|Ikut">Pick a print.<br>Make it <em data-ms="gaya anda.">yours.</em></h2>
+   <p data-ms="Buka poster untuk menukar warna, mengedit teks atau mengalihkan bentuk.">Open a poster to change the colours, edit the text or move any shape.</p>
    <div class="print-actions">
-    <button type="button" id="shufflePrints" class="btn primary" aria-controls="prints">
+    <button type="button" id="shufflePrints" class="btn primary" aria-controls="prints" data-ms="Acak poster">
      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-4-4 4 4-4 4"/></svg>Shuffle prints
     </button>
     <button type="button" id="allPrints" class="btn outline" aria-expanded="false" aria-controls="prints">
@@ -104,7 +117,7 @@ try {
    </div>
    <span id="printStatus" class="visually-hidden" role="status"></span>
   </div>
-  <div class="worktop" id="prints" role="group" aria-label="Editable posters">
+  <div class="worktop" id="prints" role="group" aria-label="Editable posters" data-ms-label="Poster yang boleh diedit">
    <template id="printLink">
     <div class="sample">
      <a class="print">
@@ -117,15 +130,15 @@ try {
  </section>
  <section id="campaign" class="frame demo" aria-labelledby="demotitle">
   <div class="kit-heading">
-   <h2 id="demotitle">Brand your <em id="kitTitle">restaurant.</em></h2>
+   <h2 id="demotitle" data-ms="Bina jenama">Brand your <em id="kitTitle">restaurant.</em></h2>
    <div class="kit-switch">
-    <div id="kitTabs" role="group" aria-label="Choose a brand example"></div>
+    <div id="kitTabs" role="group" aria-label="Choose a brand example" data-ms-label="Pilih contoh jenama"></div>
     <button id="kitPlay" type="button" aria-label="Pause rotation" data-playing="true">
      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path class="play" d="M3 1l12 7-12 7z"/></svg>
     </button>
    </div>
   </div>
-  <div class="kit-stage" id="kitStage" role="group" aria-label="Preview the three designs">
+  <div class="kit-stage" id="kitStage" role="group" aria-label="Preview the three designs" data-ms-label="Pratonton tiga rekaan">
    <div class="kit-scene">
     <button type="button" id="menuArt" class="kit-art" aria-label="Enlarge menu" aria-haspopup="dialog"></button>
     <button type="button" id="logoArt" class="kit-art" aria-label="Enlarge logo" aria-haspopup="dialog"></button>
@@ -136,94 +149,94 @@ try {
    <label for="restaurant" id="restaurantLabel">Restaurant name</label>
    <div class="name-field">
     <input id="restaurant" maxlength="20" value="Kedai Pagi" autocomplete="off" spellcheck="false" placeholder="Your restaurant" aria-labelledby="restaurantLabel" aria-describedby="nameHint">
-    <button type="button" id="roll" aria-label="Suggest a name" title="Suggest a name">
+    <button type="button" id="roll" aria-label="Suggest a name" title="Suggest a name" data-ms-label="Cadangkan nama" data-ms-title="Cadangkan nama">
      <svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/></g></svg>
     </button>
    </div>
    <p id="nameHint" aria-live="polite" hidden></p>
    <fieldset><legend id="markLabel">Mascot</legend><div class="mascot-picks" id="mascots"></div></fieldset>
-   <fieldset><legend>Colours</legend><div class="paint-picks" id="paint"></div></fieldset>
+   <fieldset><legend data-ms="Warna">Colours</legend><div class="paint-picks" id="paint"></div></fieldset>
    <div class="mix-actions">
-    <a class="btn primary" id="createKit" href="__EDITOR__#restaurant=Kedai+Pagi&amp;mascot=bao&amp;palette=cherry">Open in editor <svg aria-hidden="true"><use href="#link"/></svg></a>
-    <button id="mix" type="button" class="btn outline"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-4-4 4 4-4 4"/></svg>Remix</button>
+    <a class="btn primary" id="createKit" href="__EDITOR__#restaurant=Kedai+Pagi&amp;mascot=bao&amp;palette=cherry" data-ms="Buka editor">Open in editor <svg aria-hidden="true"><use href="#link"/></svg></a>
+    <button id="mix" type="button" class="btn outline" data-ms="Ubah gaya"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-4-4 4 4-4 4"/></svg>Remix</button>
    </div>
    <span class="visually-hidden" id="kitStatus" role="status"></span>
   </div>
   <dialog id="proof" aria-labelledby="proofTitle">
-   <div class="proof-bar"><strong id="proofTitle"></strong><button id="dismissProof" aria-label="Close preview" type="button"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+   <div class="proof-bar"><strong id="proofTitle"></strong><button id="dismissProof" aria-label="Close preview" type="button" data-ms-label="Tutup pratonton"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
    <div id="proofArt"></div>
-   <button id="saveProof" type="button" class="btn primary">Save PNG <svg aria-hidden="true"><use href="#down"/></svg></button>
+   <button id="saveProof" type="button" class="btn primary" data-ms="Simpan PNG">Save PNG <svg aria-hidden="true"><use href="#down"/></svg></button>
    <p id="proofError" role="status" hidden></p>
   </dialog>
  </section>
  __STUDIO__
  <section id="templates" class="frame block" aria-labelledby="templatetitle">
-   <div class="eyeline">THE LIBRARY</div>
-   <div class="row"><h2 id="templatetitle">Pick a <em>starting point.</em></h2><div id="filters" class="choices" role="group" aria-label="Template category"></div></div>
+   <div class="eyeline" data-ms="PUSTAKA">THE LIBRARY</div>
+   <div class="row"><h2 id="templatetitle" data-ms="Pilih">Pick a <em data-ms="templat.">starting point.</em></h2><div id="filters" class="choices" role="group" aria-label="Template category" data-ms-label="Kategori templat"></div></div>
    <div class="shelf" id="shelf"></div>
    <div class="showmore"><button class="btn outline" id="more" aria-controls="shelf" aria-expanded="false">Show all 12 templates <svg><use href="#down"/></svg></button></div>
  </section>
  <section id="mcp" class="agents" aria-labelledby="agentTitle">
  <div class="frame pair">
  <div>
-   <div class="eyeline">CONNECT AI · MCP</div>
-   <h2 id="agentTitle">Your canvas. <br><em>Your call.</em></h2>
+   <div class="eyeline" data-ms="SAMBUNG AI · MCP">CONNECT AI · MCP</div>
+   <h2 id="agentTitle" data-ms="Kanvas anda.">Your canvas. <br><em data-ms="Anda tentukan.">Your call.</em></h2>
    <div id="hostedIntro">
-     <p>Share one page with Codex or Claude for up to 30 minutes. You can include all six versions to update prices. Review every edit in Lukis before it goes on the canvas.</p>
-     <a class="btn inverse" id="connectEditor" href="__EDITOR__#connect" target="_blank" rel="noopener">Connect AI in Lukis <svg aria-hidden="true"><use href="#link"/></svg></a>
+     <p data-ms="Kongsi satu halaman dengan Codex atau Claude selama 30 minit. Sertakan keenam-enam versi untuk mengemas kini harga. Semak setiap perubahan di Lukis sebelum menerapkannya pada kanvas.">Share one page with Codex or Claude for up to 30 minutes. You can include all six versions to update prices. Review every edit in Lukis before it goes on the canvas.</p>
+     <a class="btn inverse" id="connectEditor" href="__EDITOR__#connect" target="_blank" rel="noopener" data-ms="Sambung AI di Lukis">Connect AI in Lukis <svg aria-hidden="true"><use href="#link"/></svg></a>
    </div>
    <div id="localIntro" hidden>
-     <p>Save a .lukis file in a dedicated folder. Ask Claude Code or Codex to make a copy, then drag it onto the original in Lukis to compare.</p>
-     <a class="btn inverse" href="__SOURCE__" download>Get the Rust source <svg aria-hidden="true"><use href="#down"/></svg></a>
+     <p data-ms="Simpan fail .lukis dalam folder khas. Minta Claude Code atau Codex membuat salinan. Seret salinan itu ke atas rekaan asal di Lukis untuk membandingkannya.">Save a .lukis file in a dedicated folder. Ask Claude Code or Codex to make a copy, then drag it onto the original in Lukis to compare.</p>
+     <a class="btn inverse" href="__SOURCE__" download data-ms="Muat turun kod sumber Rust">Get the Rust source <svg aria-hidden="true"><use href="#down"/></svg></a>
    </div>
-   <a class="textlink" id="promptOnline" href="https://lukis.io/editor#invite">Invite via prompt <svg aria-hidden="true"><use href="#link"/></svg></a>
+   <a class="textlink" id="promptOnline" href="https://lukis.io/editor#invite" data-ms="Jemput melalui arahan">Invite via prompt <svg aria-hidden="true"><use href="#link"/></svg></a>
    <button type="button" class="textlink" id="changeSetup">Use saved files instead</button>
-   <a class="textlink" id="onlineSetup" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" hidden>Connect online <svg aria-hidden="true"><use href="#link"/></svg></a>
+   <a class="textlink" id="onlineSetup" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" hidden data-ms="Sambung dalam talian">Connect online <svg aria-hidden="true"><use href="#link"/></svg></a>
  </div>
  <div class="agentBox">
- <div id="clients" class="choices" role="group" aria-label="MCP client"><button aria-pressed="true">Claude</button><button aria-pressed="false">Codex</button><button aria-pressed="false">Claude Code</button></div>
+ <div id="clients" class="choices" role="group" aria-label="MCP client" data-ms-label="Klien MCP"><button aria-pressed="true">Claude</button><button aria-pressed="false">Codex</button><button aria-pressed="false">Claude Code</button></div>
  <div id="setupSteps" aria-live="polite">
    <p class="caption" id="setupHint"></p>
    <div class="terminal"><pre id="cli"></pre><button aria-label="Copy connector URL" id="copy"><svg aria-hidden="true"><use href="#icon-copy"/></svg></button></div>
    <p class="caption" id="authorizeHint"></p>
  </div>
- <div class="sampleHeader"><span>Try this prompt</span><button type="button" id="prompt" aria-label="Copy sample prompt"><svg aria-hidden="true"><use href="#icon-copy"/></svg> Copy prompt</button></div>
+ <div class="sampleHeader"><span data-ms="Cuba arahan ini">Try this prompt</span><button type="button" id="prompt" aria-label="Copy sample prompt" data-ms-label="Salin contoh arahan" data-ms="Salin arahan"><svg aria-hidden="true"><use href="#icon-copy"/></svg> Copy prompt</button></div>
  <blockquote id="task"></blockquote>
  <p class="caption privacy" id="agentPrivacy"></p>
  </div></div>
     <div id="inviteHome" class="frame" hidden>
-     <h3>Invite via prompt</h3>
+     <h3 data-ms="Jemput melalui arahan">Invite via prompt</h3>
      <div class="buttons">
-      <div id="inviteAgents" role="group" aria-label="Choose your assistant">
+      <div id="inviteAgents" role="group" aria-label="Choose your assistant" data-ms-label="Pilih pembantu anda">
        <button type="button" aria-pressed="true" data-agent="codex"><svg aria-hidden="true"><use href="#mouse"/></svg>Codex</button>
        <button type="button" aria-pressed="false" data-agent="claude"><svg aria-hidden="true"><use href="#mouse"/></svg>Claude Code</button>
       </div>
-      <button type="button" class="btn" id="copyInvite" aria-describedby="inviteHint"><svg aria-hidden="true"><use href="#icon-copy"/></svg>Copy prompt</button>
+      <button type="button" class="btn" id="copyInvite" aria-describedby="inviteHint" data-ms="Salin arahan"><svg aria-hidden="true"><use href="#icon-copy"/></svg>Copy prompt</button>
      </div>
      <p class="free" id="inviteHint" aria-live="polite"></p>
     </div>
  </section>
  <section id="faq" class="frame block questions" aria-labelledby="faqtitle">
-  <h2 id="faqtitle">Good to <em>know.</em></h2>
+  <h2 id="faqtitle" data-ms="Soalan">Good to <em data-ms="lazim.">know.</em></h2>
   <div>
-  <details><summary>Can I use Lukis without an account?</summary><p>Yes. Open the editor in a modern browser with WebAssembly. Your work stays in your browser unless you choose to share it. Use Save to keep a portable .lukis project before switching devices or clearing storage.</p><a class="inline" download href="__EDITOR__">Download the offline editor <svg><use href="#down"/></svg></a></details>
-  <details><summary>Can I use Lukis without internet?</summary><p>Yes. Open the editor once while you are online, then choose Project › Install Lukis app. It opens from your Home Screen, Dock or Start menu and works offline. AI, invites and sharing need a connection. To keep a copy as a single HTML file, use Download the offline editor above.</p></details>
-  <details><summary>Can I use my own products?</summary><p>Open Products, choose Import CSV and follow the example columns. Lukis uses one price across three formats and two languages. Keep your product codes stable to preserve layout edits when you import again.</p><a id="csv" class="inline" download="lukis-products.csv" href="__CSV__">Download the 30-product CSV <svg><use href="#down"/></svg></a></details>
-  <details><summary>How do I invite my AI?</summary><p>In the <a class="inline" href="#mcp">Connect AI</a> section, find Invite via prompt. Select Codex or Claude Code and copy the prompt. Keep the editor open. Paste the prompt into a new chat that can run terminal commands and access the web. Compare the numbers in both windows before you approve. You can review each design before adding it. For Claude in the browser, use <a class="inline" href="#mcp">Connect AI</a>.</p></details>
-  <details><summary>Can an agent overwrite my project?</summary><p>The live connector sends proposals to the editor. You can apply or discard them and disconnect at any time. The local file tools save a new copy and refuse to overwrite files. Other tools your agent uses may have separate permissions.</p></details>
-  <details><summary>Does everyone need an AI subscription?</summary><p>No. The editor, included assets and exports work offline. Connect AI requires the online editor and your own AI client. Your provider’s usage limits and charges may apply.</p></details>
-  <details><summary>How do I try Design Git?</summary><p>Download the sample below. Open Design Git in the editor, choose Import history and switch to Weekend promo. Inspect highlights a clipped title on the Malay story. Compare with the approved version and restore only Product name to keep the new price.</p><p>On phones, look under Tools. Versions stay in this browser. Use Export history to back up branches separately from your .lukis file.</p><a class="inline" href="Campaign-review.lukis-history" download>Download sample history <svg><use href="#down"/></svg></a></details>
-  <details><summary>What does Inspect check?</summary><p>Look for overlapping or clipped text, uneven spacing, invalid artwork and prices that differ from your product list. Review a single design, a whole campaign or changes since the last checkpoint. Contrast estimates work best on solid colours. Check text over photos yourself.</p></details>
-  <details><summary>Can a client change just the price?</summary><p>Choose Client editor under Tools. Allow only the price, download the form and save your designer project. Share the offline HTML and source ZIP with your client. Review their returned .lukis-changes file in the same project. Anyone with the form can inspect its included artwork.</p></details>
-  <details><summary>How do I remove a photo background?</summary><p>Select the photo in the editor and choose Remove background. Tap Keep or Remove to guide the selection, then use Erase and Restore for fine details. MagicTouch downloads on first use and runs on your device. The brushes also work offline.</p></details>
-  <details><summary>What can I export and share?</summary><p>Upload SVG, PNG, JPG or WebP files. Export a whole design or individual layers as PNG, SVG, JPG, WebP, flattened PDF or editable JSON. Choose several formats to download one ZIP. Send the full .lukis project to another designer. Editable PNGs and SVGs include layer data. Projects can include originals behind crops. To share only the finished artwork, export a PNG with editing data off.</p></details>
-  <details><summary>Is Lukis open source?</summary><p>The editor, command line and local MCP tools are available under AGPL-3.0-only. The source includes build steps and separate font, icon and image credits.</p><a class="inline" href="__REPO__">__CODELINK__ <svg><use href="#link"/></svg></a></details>
+  <details><summary data-ms="Bolehkah saya menggunakan Lukis tanpa akaun?">Can I use Lukis without an account?</summary><p data-ms="Ya. Buka editor dalam pelayar moden yang menyokong WebAssembly. Hasil kerja anda kekal dalam pelayar melainkan anda memilih untuk berkongsi. Pilih Simpan untuk menyimpan fail projek .lukis sebelum bertukar peranti atau mengosongkan storan.">Yes. Open the editor in a modern browser with WebAssembly. Your work stays in your browser unless you choose to share it. Use Save to keep a portable .lukis project before switching devices or clearing storage.</p><a class="inline" download href="__EDITOR__" data-ms="Muat turun editor luar talian">Download the offline editor <svg><use href="#down"/></svg></a></details>
+  <details><summary data-ms="Bolehkah saya menggunakan Lukis tanpa internet?">Can I use Lukis without internet?</summary><p data-ms="Ya. Buka editor sekali semasa dalam talian dan pilih Projek › Pasang aplikasi Lukis. Kemudian buka aplikasi dari skrin utama, Dock atau menu Mula. AI, jemputan dan perkongsian memerlukan internet. Untuk menyimpan satu fail HTML, muat turun editor luar talian di atas.">Yes. Open the editor once while you are online, then choose Project › Install Lukis app. It opens from your Home Screen, Dock or Start menu and works offline. AI, invites and sharing need a connection. To keep a copy as a single HTML file, use Download the offline editor above.</p></details>
+  <details><summary data-ms="Bolehkah saya menggunakan produk sendiri?">Can I use my own products?</summary><p data-ms="Buka Produk, pilih Import CSV dan ikut contoh lajur. Lukis menggunakan satu harga untuk tiga format dalam dua bahasa. Kekalkan kod produk supaya susun atur yang telah diedit tidak berubah apabila anda mengimport semula.">Open Products, choose Import CSV and follow the example columns. Lukis uses one price across three formats and two languages. Keep your product codes stable to preserve layout edits when you import again.</p><a id="csv" class="inline" download="lukis-products.csv" href="__CSV__" data-ms="Muat turun CSV untuk 30 produk">Download the 30-product CSV <svg><use href="#down"/></svg></a></details>
+  <details><summary data-ms="Bagaimanakah saya menjemput pembantu AI?">How do I invite my AI?</summary><p data-ms="Dalam|cari Jemput melalui arahan. Pilih Codex atau Claude Code dan salin arahan. Biarkan editor terbuka. Tampal arahan dalam sembang baharu yang boleh menjalankan perintah terminal dan mengakses web. Padankan nombor dalam kedua-dua tetingkap sebelum memberikan kebenaran. Anda boleh menyemak setiap rekaan sebelum menambahnya. Untuk Claude dalam pelayar, gunakan|.">In the <a class="inline" href="#mcp" data-ms="Sambung AI">Connect AI</a> section, find Invite via prompt. Select Codex or Claude Code and copy the prompt. Keep the editor open. Paste the prompt into a new chat that can run terminal commands and access the web. Compare the numbers in both windows before you approve. You can review each design before adding it. For Claude in the browser, use <a class="inline" href="#mcp" data-ms="Sambung AI">Connect AI</a>.</p></details>
+  <details><summary data-ms="Bolehkah ejen menulis ganti projek saya?">Can an agent overwrite my project?</summary><p data-ms="Penyambung menghantar cadangan ke editor. Anda boleh menerima atau menolaknya dan memutuskan sambungan pada bila-bila masa. Alat fail tempatan menyimpan salinan baharu dan tidak menulis ganti fail. Alat lain yang digunakan oleh ejen anda mungkin mempunyai kebenaran tersendiri.">The live connector sends proposals to the editor. You can apply or discard them and disconnect at any time. The local file tools save a new copy and refuse to overwrite files. Other tools your agent uses may have separate permissions.</p></details>
+  <details><summary data-ms="Adakah semua orang perlu melanggan AI?">Does everyone need an AI subscription?</summary><p data-ms="Tidak. Editor, aset yang disertakan dan fungsi eksport boleh digunakan di luar talian. Untuk menyambung AI, gunakan editor dalam talian dan klien AI anda sendiri. Had penggunaan dan caj penyedia anda mungkin dikenakan.">No. The editor, included assets and exports work offline. Connect AI requires the online editor and your own AI client. Your provider’s usage limits and charges may apply.</p></details>
+  <details><summary data-ms="Bagaimanakah saya boleh mencuba Design Git?">How do I try Design Git?</summary><p data-ms="Muat turun contoh di bawah. Buka Design Git dalam editor, pilih Import sejarah dan beralih ke Weekend promo. Fungsi Semak menandakan tajuk yang terpotong pada paparan cerita bahasa Melayu. Bandingkan dengan versi yang diluluskan dan pulihkan nama produk sahaja untuk mengekalkan harga baharu.">Download the sample below. Open Design Git in the editor, choose Import history and switch to Weekend promo. Inspect highlights a clipped title on the Malay story. Compare with the approved version and restore only Product name to keep the new price.</p><p data-ms="Pada telefon, lihat menu Alat. Versi disimpan dalam pelayar ini. Gunakan Eksport sejarah untuk menyandarkan cabang secara berasingan daripada fail .lukis anda.">On phones, look under Tools. Versions stay in this browser. Use Export history to back up branches separately from your .lukis file.</p><a class="inline" href="Campaign-review.lukis-history" download data-ms="Muat turun contoh sejarah">Download sample history <svg><use href="#down"/></svg></a></details>
+  <details><summary data-ms="Apakah yang diperiksa oleh fungsi Semak?">What does Inspect check?</summary><p data-ms="Kenal pasti teks bertindih atau terpotong, jarak tidak sekata, grafik tidak sah dan harga yang berbeza daripada senarai produk. Semak satu rekaan, seluruh kempen atau perubahan sejak titik semak terakhir. Anggaran kontras paling tepat pada latar warna sekata. Semak sendiri teks di atas foto.">Look for overlapping or clipped text, uneven spacing, invalid artwork and prices that differ from your product list. Review a single design, a whole campaign or changes since the last checkpoint. Contrast estimates work best on solid colours. Check text over photos yourself.</p></details>
+  <details><summary data-ms="Bolehkah pelanggan mengubah harga sahaja?">Can a client change just the price?</summary><p data-ms="Pilih Editor pelanggan di bawah Alat. Benarkan perubahan harga sahaja, muat turun borang dan simpan projek anda. Kongsi fail HTML luar talian dan ZIP sumber dengan pelanggan. Semak fail .lukis-changes yang dikembalikan dalam projek yang sama. Sesiapa yang mempunyai borang boleh melihat grafik di dalamnya.">Choose Client editor under Tools. Allow only the price, download the form and save your designer project. Share the offline HTML and source ZIP with your client. Review their returned .lukis-changes file in the same project. Anyone with the form can inspect its included artwork.</p></details>
+  <details><summary data-ms="Apa cara untuk membuang latar foto?">How do I remove a photo background?</summary><p data-ms="Pilih foto dalam editor dan tekan Buang latar. Ketik Kekalkan atau Buang untuk menentukan kawasan pilihan. Gunakan Padam dan Pulihkan untuk butiran halus. MagicTouch dimuat turun pada penggunaan pertama dan berjalan pada peranti anda. Berus juga berfungsi di luar talian.">Select the photo in the editor and choose Remove background. Tap Keep or Remove to guide the selection, then use Erase and Restore for fine details. MagicTouch downloads on first use and runs on your device. The brushes also work offline.</p></details>
+  <details><summary data-ms="Apakah yang boleh saya eksport dan kongsi?">What can I export and share?</summary><p data-ms="Muat naik fail SVG, PNG, JPG atau WebP. Eksport seluruh rekaan atau lapisan tertentu sebagai PNG, SVG, JPG, WebP, PDF rata atau JSON yang boleh diedit. Pilih beberapa format untuk memuat turun satu ZIP. Anda boleh menghantar projek .lukis penuh kepada pereka lain. PNG dan SVG yang boleh diedit mengandungi data lapisan. Projek mungkin menyertakan foto asal sebelum dipangkas. Untuk berkongsi hasil akhir sahaja, eksport PNG tanpa data suntingan.">Upload SVG, PNG, JPG or WebP files. Export a whole design or individual layers as PNG, SVG, JPG, WebP, flattened PDF or editable JSON. Choose several formats to download one ZIP. Send the full .lukis project to another designer. Editable PNGs and SVGs include layer data. Projects can include originals behind crops. To share only the finished artwork, export a PNG with editing data off.</p></details>
+  <details><summary data-ms="Adakah Lukis perisian sumber terbuka?">Is Lukis open source?</summary><p data-ms="Editor, alat baris perintah dan alat MCP tempatan tersedia di bawah lesen AGPL-3.0-only. Kod sumber merangkumi langkah binaan serta kredit fon, ikon dan imej.">The editor, command line and local MCP tools are available under AGPL-3.0-only. The source includes build steps and separate font, icon and image credits.</p><a id="sourceLink" class="inline" href="__REPO__">__CODELINK__ <svg><use href="#link"/></svg></a></details>
   </div>
  </section>
 </main>
-<footer><div class="frame"><a class="logo" href="#top" aria-label="Lukis home">__WORDMARK__</a><p>Made with Rust &amp; WebAssembly</p><a href="__SOURCE__">Source ZIP</a><a href="__EDITOR__">Open editor <svg><use href="#link"/></svg></a></div></footer>
+<footer><div class="frame"><a class="logo" href="#top" aria-label="Lukis home" data-ms-label="Halaman utama Lukis">__WORDMARK__</a><p>Made with Rust &amp; WebAssembly</p><a href="__SOURCE__" data-ms="ZIP sumber">Source ZIP</a><a href="__EDITOR__" data-ms="Buka editor">Open editor <svg><use href="#link"/></svg></a></div></footer>
 <div id="toast" role="status"></div>
-<dialog id="manual"><div class="row"><strong>Copy this text</strong><button id="dismiss" class="btn ink">Done</button></div><textarea id="fallback" aria-label="Text to copy" rows="7" readonly></textarea></dialog>
+<dialog id="manual"><div class="row"><strong data-ms="Salin teks ini">Copy this text</strong><button id="dismiss" class="btn ink" data-ms="Selesai">Done</button></div><textarea id="fallback" aria-label="Text to copy" rows="7" readonly data-ms-label="Teks untuk disalin"></textarea></dialog>
 <script>const DATA=__PREVIEWS__;__RESTAURANT__
 __JAVASCRIPT__</script>
 <script>__MOTION__</script>

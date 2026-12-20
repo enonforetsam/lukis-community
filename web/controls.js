@@ -301,7 +301,7 @@ function wireMultiOpacity(input, editable) {
 
 function sharedProperties(layers) {
   const multi = layers.length > 1;
-  const tr = (en, ms) => lang === 'ms' ? ms : en;
+  const tr = (en, ms) => uiLanguage === 'ms' ? ms : en;
   const mixed = tr('Mixed', 'Berbeza');
   const text = (l) => ['text', 'button'].includes(l.kind);
   const fields = [

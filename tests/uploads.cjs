@@ -274,6 +274,7 @@ const errors = [];
 
     const ms = await browser.newPage({ locale: 'ms-MY' });
     ms.on('pageerror', (e) => errors.push(e.message));
+    await ms.addInitScript(() => localStorage.setItem('lukis.uiLanguage', 'ms'));
     await ms.goto(url);
     await ms.waitForSelector('#poster svg');
     await ms.click('#project');

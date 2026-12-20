@@ -184,7 +184,7 @@ function showLibrary(id, initial = false) {
     productList();
     return;
   }
-  const templateMalay = id === 'templates' && lang === 'ms';
+  const templateMalay = id === 'templates' && uiLanguage === 'ms';
   const title = templateMalay ? 'Templat' : rail.find((item) => item[0] === id)[1];
   const searchLabel = templateMalay ? 'Cari templat' : 'Search ' + id;
   $('catalog').innerHTML =
@@ -207,8 +207,8 @@ function showLibrary(id, initial = false) {
   act('closeLib', foldLibrary);
   let indexing = id === 'elements' && !collectionState.sets;
   if (id === 'templates') {
-    $('catalog').querySelector('h2').lang = lang;
-    $('query').lang = lang;
+    $('catalog').querySelector('h2').lang = uiLanguage;
+    $('query').lang = uiLanguage;
   }
   if ($('query'))
     $('query').oninput = (e) => {
@@ -237,7 +237,7 @@ function showLibrary(id, initial = false) {
       '<div id="cats" role="group">' +
       ['All', ...new Set(TEMPLATES.map((t) => t.category))]
         .map((k) => {
-          return button('c-' + k, templateCategory(k, lang), '', k === filterBy ? 'active' : '');
+          return button('c-' + k, templateCategory(k, uiLanguage), '', k === filterBy ? 'active' : '');
         })
         .join('') +
       '</div>';
@@ -252,7 +252,7 @@ function showLibrary(id, initial = false) {
       filters[(next + filters.length) % filters.length].focus();
     };
     for (const b of filters) {
-      b.lang = lang === 'ms' && templateCategoriesMs[b.id.slice(2)] ? 'ms' : 'en';
+      b.lang = uiLanguage === 'ms' && templateCategoriesMs[b.id.slice(2)] ? 'ms' : 'en';
       b.setAttribute('aria-pressed', String(b.id === 'c-' + filterBy));
       b.onclick = () => {
         filterBy = b.id.slice(2);
@@ -358,19 +358,19 @@ function tiles() {
     list.append(h);
   }
   if (section === 'templates') {
-    list.lang = lang;
-    $('cats').setAttribute('aria-label', lang === 'ms' ? 'Kategori templat' : 'Template categories');
+    list.lang = uiLanguage;
+    $('cats').setAttribute('aria-label', uiLanguage === 'ms' ? 'Kategori templat' : 'Template categories');
     const heading = $('catalog').querySelector('h2');
-    heading.textContent = lang === 'ms' ? 'Templat' : 'Templates';
-    heading.lang = lang;
+    heading.textContent = uiLanguage === 'ms' ? 'Templat' : 'Templates';
+    heading.lang = uiLanguage;
     const search = $('query');
-    search.lang = lang;
-    search.placeholder = lang === 'ms' ? 'Cari templat' : 'Search templates';
+    search.lang = uiLanguage;
+    search.placeholder = uiLanguage === 'ms' ? 'Cari templat' : 'Search templates';
     search.setAttribute('aria-label', search.placeholder);
     for (const b of $('cats').querySelectorAll('button')) {
       const category = b.id.slice(2);
-      b.textContent = templateCategory(category, lang);
-      b.lang = lang === 'ms' && templateCategoriesMs[category] ? 'ms' : 'en';
+      b.textContent = templateCategory(category, uiLanguage);
+      b.lang = uiLanguage === 'ms' && templateCategoriesMs[category] ? 'ms' : 'en';
     }
     const ref = make(doc.products[0], lang, 'portrait');
     thumbnailRevision = currentThumbnailRevision();
@@ -390,7 +390,7 @@ function tiles() {
     }, { root: list, rootMargin: '200px 0px' });
     for (const t of TEMPLATES) {
       if (!match(templateSearchTerms(t), t.category)) continue;
-      const label = lang === 'ms' ? t.nameMs || t.ms || t.name : t.name;
+      const label = uiLanguage === 'ms' ? t.nameMs || t.ms || t.name : t.name;
       const b = card(
         label,
         '<img alt="" width="' + (t.width || 1080) + '" height="' + (t.height || 1350) + '" decoding="async"><span class="ellipsis">' + esc(label) + '</span>',
@@ -399,13 +399,13 @@ function tiles() {
       );
       b.dataset.template = t.id;
       b.classList.toggle('wideTemplate', t.width > t.height);
-      b.lang = lang === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
+      b.lang = uiLanguage === 'ms' && (t.nameMs || t.ms) ? 'ms' : 'en';
       templateObserver.observe(b);
     }
     const count = $('templateCount');
     const total = list.children.length;
-    const message = lang === 'ms' ? total + ' templat' : total + (total === 1 ? ' template' : ' templates');
-    count.lang = lang;
+    const message = uiLanguage === 'ms' ? total + ' templat' : total + (total === 1 ? ' template' : ' templates');
+    count.lang = uiLanguage;
     if (count.textContent !== message) count.textContent = message;
   } else if (section === 'icons') {
     for (const [k, tag] of Object.entries(ICON_NAMES)) {
@@ -472,7 +472,7 @@ function tiles() {
         '<em></em><span class="ellipsis">' +
           esc(boardTitle(b)) +
           '<small>' +
-          cap(b.size) +
+          interfaceLabel(cap(b.size)) +
           '</small></span>',
         () => go(b.id),
         'pageItem' + (b.id === key() ? ' active' : ''),
@@ -505,14 +505,14 @@ function tiles() {
     $('iconCount').textContent = count + (count === 1 ? ' icon' : ' icons');
   }
   if (!list.children.length) {
-    const ms = section === 'templates' && lang === 'ms';
+    const ms = section === 'templates' && uiLanguage === 'ms';
     list.innerHTML =
       '<div class="noResults"><h3>' + (ms ? 'Tiada hasil' : 'No results') + '</h3><p>' +
       (ms ? 'Cuba nama atau kategori lain.' : 'Try a different name or category.') +
       '</p><button id="clearFilters" class="border">' + (ms ? 'Kosongkan penapis' : 'Clear filters') + '</button></div>';
     if (section === 'templates') {
       $('clearFilters').className = 'primary';
-      list.firstElementChild.lang = lang;
+      list.firstElementChild.lang = uiLanguage;
     }
     act('clearFilters', () => {
       const templates = section === 'templates';
@@ -571,10 +571,10 @@ function applyTemplate(t) {
     const current = nextSize === size && nextLang === lang;
     for (const z of Object.keys(SIZES)) {
       const control = $('try-' + z);
-      if (t.nameMs && control.lang !== nextLang) {
-        control.lang = nextLang;
+      if (t.nameMs && control.lang !== uiLanguage) {
+        control.lang = uiLanguage;
         const names = { square: 'Petak', portrait: 'Potret', story: 'Cerita' };
-        control.lastChild.textContent = nextLang === 'ms' ? names[z] : cap(z);
+        control.lastChild.textContent = uiLanguage === 'ms' ? names[z] : cap(z);
       }
       control.setAttribute('aria-pressed', String(z === nextSize));
       control.classList.toggle('active', z === nextSize);
@@ -586,27 +586,27 @@ function applyTemplate(t) {
       img.parentElement.scrollTop = 0;
     }
     if (t.nameMs) {
-      const ms = nextLang === 'ms';
-      choices.lang = nextLang;
+      const ms = uiLanguage === 'ms';
+      choices.lang = uiLanguage;
       choices.setAttribute('aria-label', ms ? 'Format templat' : 'Template format');
       const languages = $('try-en').parentElement;
-      languages.lang = nextLang;
+      languages.lang = uiLanguage;
       languages.setAttribute('aria-label', ms ? 'Bahasa templat' : 'Template language');
       $('dialogTitle').textContent = ms ? t.nameMs : t.name;
-      $('dialogTitle').lang = nextLang;
-      $('close').lang = nextLang;
+      $('dialogTitle').lang = uiLanguage;
+      $('close').lang = uiLanguage;
       $('close').setAttribute('aria-label', ms ? 'Tutup' : 'Close');
       img.lang = nextLang;
       img.alt = $('dialogTitle').textContent;
-      img.parentElement.lang = nextLang;
+      img.parentElement.lang = uiLanguage;
       img.parentElement.setAttribute('aria-label', ms ? 'Pratonton templat' : 'Template preview');
       const note = $('dialogBody').querySelector('p');
-      note.lang = nextLang;
+      note.lang = uiLanguage;
       note.textContent = ms ? 'Anda boleh sunting semua elemen. Teks contoh tidak dipautkan kepada kempen anda.'
         : 'You can edit everything. Sample text isn’t linked to your campaign.';
       $('newFromTemplate').innerHTML = icon('plus') + (ms ? 'Tambah papan seni baharu' : 'Add as new artboard');
       $('useTemplate').innerHTML = icon('library') + (ms ? 'Ganti susun atur semasa' : 'Replace current layout');
-      for (const id of ['newFromTemplate', 'useTemplate']) $(id).lang = nextLang;
+      for (const id of ['newFromTemplate', 'useTemplate']) $(id).lang = uiLanguage;
       for (const l of ['en', 'ms']) {
         const b = $('try-' + l);
         b.classList.toggle('active', l === nextLang);
@@ -615,7 +615,7 @@ function applyTemplate(t) {
     }
     $('useTemplate').hidden = !current;
     if (empty) {
-      $('useTemplate').innerHTML = icon('check') + (t.nameMs && nextLang === 'ms' ? 'Guna pada halaman ini' : 'Use on this page');
+      $('useTemplate').innerHTML = icon('check') + (t.nameMs && uiLanguage === 'ms' ? 'Guna pada halaman ini' : 'Use on this page');
       $('useTemplate').className = 'primary';
       $('newFromTemplate').className = current ? 'border' : 'primary';
       $('newFromTemplate').before($('useTemplate'));
@@ -678,7 +678,7 @@ function applyTemplate(t) {
     });
     side();
     centerBoard();
-    const ms = t.nameMs && nextLang === 'ms';
+    const ms = t.nameMs && uiLanguage === 'ms';
     toast(ms ? 'Susun atur digunakan · Buat asal untuk kembali' : 'Layout applied · Undo to revert');
     $('toast').lang = ms ? 'ms' : 'en';
   });

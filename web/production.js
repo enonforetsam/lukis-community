@@ -251,8 +251,9 @@ function wireExportExtras(form, choices, update) {
     scan.disabled = false;
     scan.dataset.state = errors ? 'errors' : flagged.length ? 'warnings' : 'clear';
     const label = flagged.length
-      ? flagged.length + ' of ' + items.length + ' to review'
-      : 'No warnings in ' + items.length + (items.length === 1 ? ' design' : ' designs');
+      ? uxText(flagged.length + ' of ' + items.length + ' to review', flagged.length + ' daripada ' + items.length + ' perlu disemak')
+      : uxText('No warnings in ' + items.length + (items.length === 1 ? ' design' : ' designs'),
+          'Tiada amaran bagi ' + items.length + ' reka bentuk');
     scan.innerHTML =
       icon('checkScan') + '<span>' + esc(label) + '</span><b>Inspect</b>' + icon('next');
     scan.onclick = () => inspectMenu(flagged.length ? flagged : ids);

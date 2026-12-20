@@ -735,8 +735,8 @@ function socialPreview(t) {
   const build = i => t.build(make(row(), language, t.preferredSize), i);
   const previews = new Map();
   function show() {
-    const ms = language === 'ms';
-    $('modal').lang = language;
+    const ms = uiLanguage === 'ms';
+    $('modal').lang = uiLanguage;
     $('close').setAttribute('aria-label', ms ? 'Tutup' : 'Close');
     $('socialLanguages').setAttribute('aria-label', ms ? 'Bahasa' : 'Language');
     if (t.slides > 1) $('socialSlides').setAttribute('aria-label', ms ? 'Slaid' : 'Slides');
@@ -748,7 +748,7 @@ function socialPreview(t) {
     img.src = previews.get(key);
     $('dialogTitle').textContent = img.alt = ms ? t.nameMs : t.name;
     const label = ms ? 'Slaid' : 'Slide';
-    const platform = templateCategory(t.category, language);
+    const platform = templateCategory(t.category, uiLanguage);
     $('socialInfo').textContent = `${platform} · ${t.width} × ${t.height} px` +
       (t.slides > 1 ? ` · ${label} ${slide + 1}/${t.slides}` : '');
     for (const id of [...langs, ...(t.slides > 1 ? pages : [])]) {

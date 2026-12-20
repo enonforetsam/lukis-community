@@ -55,41 +55,46 @@
         title ? (price ? '1290' : '1090') + '-ms-story' : price ? 'clipped-main' : 'clipped'
       ];
     poster.alt =
-      'Malay story at RM ' + amount + (title ? ' with title restored' : ' with a clipped title');
+      homeText('Malay story at RM ', 'Cerita bahasa Melayu pada harga RM ') + amount + (title ? homeText(' with title restored', ' dengan tajuk yang dipulihkan') : homeText(' with a clipped title', ' dengan tajuk terpotong'));
     $('branch-state').textContent =
-      (title ? 'Title restored' : 'Title clipped') +
+      (title ? homeText('Title restored', 'Tajuk dipulihkan') : homeText('Title clipped', 'Tajuk terpotong')) +
       ' · RM ' +
       amount +
-      (price ? ' restored' : ' kept');
+      (price ? homeText(' restored', ' dipulihkan') : homeText(' kept', ' dikekalkan'));
   };
   $('fix-title').onchange = $('fix-price').onchange = state;
   state();
-  $('scan-fix').onclick = () => {
-    const broken = $('inspect-page').classList.toggle('is-clipped');
+  const renderScan = () => {
+    const broken = $('inspect-page').classList.contains('is-clipped');
     $('scan-poster').src = DATA.images[broken ? 'clipped' : '1090-ms-story'];
     $('scan-poster').alt = broken
-      ? 'Story with a clipped Malay headline'
-      : 'The full Malay title now fits';
-    $('issue-title').textContent = broken ? '1 issue to review' : 'Headline fixed';
+      ? homeText('Story with a clipped Malay headline', 'Cerita dengan tajuk bahasa Melayu terpotong')
+      : homeText('The full Malay title now fits', 'Tajuk bahasa Melayu kini muat sepenuhnya');
+    $('issue-title').textContent = broken ? homeText('1 issue to review', '1 isu untuk disemak') : homeText('Headline fixed', 'Tajuk dibetulkan');
     $('issue-body').textContent = broken
-      ? 'The product name extends beyond the left edge.'
-      : 'The title fits. All six designs keep the new price.';
-    $('scan-fix').textContent = broken ? 'Move inside' : 'Undo fix';
+      ? homeText('The product name extends beyond the left edge.', 'Nama produk melepasi tepi kiri.')
+      : homeText('The title fits. All six designs keep the new price.', 'Tajuk sudah muat. Harga baharu kekal pada keenam-enam rekaan.');
+    $('scan-fix').textContent = broken ? homeText('Move inside', 'Alih ke dalam') : homeText('Undo fix', 'Buat asal');
   };
+  $('scan-fix').onclick = () => {
+    $('inspect-page').classList.toggle('is-clipped');
+    renderScan();
+  };
+  renderScan();
   $('sample-price').onchange = () => {
     const cents = $('sample-price').value;
     for (const lang of ['en', 'ms']) {
       const el = $('client-' + lang);
       el.src = DATA.images[cents + '-' + lang + '-portrait'];
       el.alt =
-        (lang === 'en' ? 'English' : 'Malay') +
-        ' latte poster at RM ' +
+        homeText((lang === 'en' ? 'English' : 'Malay') + ' latte poster at RM ',
+          'Poster latte dalam bahasa ' + (lang === 'en' ? 'Inggeris' : 'Melayu') + ' pada harga RM ') +
         (Number(cents) / 100).toFixed(2);
     }
   };
   $('sample-price').onchange();
   group($('demo-background'), (b) =>
-    $('icon-samples').classList.toggle('dark', b.textContent === 'Dark'),
+    $('icon-samples').classList.toggle('dark', b === $('demo-background').lastElementChild),
   );
   for (const item of DATA.icons) {
     const img = new Image();
@@ -97,14 +102,21 @@
     img.src = item.src;
     $('icon-samples').append(img);
   }
-  group($('demo-mode'), (b) => {
-    const mode = b.textContent;
+  function renderMode(b) {
+    const mode = ['Feed', 'Story', 'Dim'][[...$('demo-mode').children].indexOf(b)];
     $('scene-preview').dataset.mode = mode;
     $('preview-note').textContent = {
-      Feed: 'Feed · 4∶5 portrait',
-      Story: 'Story · 9∶16 centre crop',
-      Dim: 'Low light · simulated',
+      Feed: homeText('Feed · 4∶5 portrait', 'Suapan · Potret 4∶5'),
+      Story: homeText('Story · 9∶16 centre crop', 'Cerita · Pangkas tengah 9∶16'),
+      Dim: homeText('Low light · simulated', 'Malap · Simulasi'),
     }[mode];
+  }
+  group($('demo-mode'), renderMode);
+  window.addEventListener('lukis:home-language', () => {
+    state();
+    renderScan();
+    $('sample-price').onchange();
+    renderMode($('demo-mode').querySelector('[aria-pressed=true]'));
   });
   openLink();
 })();

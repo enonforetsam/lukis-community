@@ -203,7 +203,7 @@ function side(which = '') {
   keepInView();
   phoneSheet.panels(which);
 }
-function dialog(title, body, language = 'en', owner) {
+function dialog(title, body, language = uiLanguage, owner) {
   $('modal').dispatchEvent(new CustomEvent('dialogreplace', { detail: owner }));
   $('modal').onkeydown = null;
   $('modal').lang = language;
@@ -635,7 +635,7 @@ function panelContent() {
   $('tabTaste').classList.toggle('active',tab==='taste');
   for (const id of ['tabDesign','tabLayers','tabTaste'])
     $(id).setAttribute('aria-pressed',String($(id).classList.contains('active')));
-  $('tabTaste').textContent=lang==='ms'?'Semak':'Check';
+  $('tabTaste').textContent=uiLanguage==='ms'?'Semak':'Check';
   if (tab === 'taste') return taste.panelView(s);
   $('tasteOverlay').replaceChildren();
   if (tab === 'layers') return drawLayers();
@@ -661,7 +661,7 @@ function panelContent() {
     '</button>' +
     '<div id="campaignBody" ' +
     (foldCampaign ? 'hidden' : '') +
-    '><div class="seg lang">' +
+    '><span class="artLanguage">Artwork language</span><div class="seg lang" role="group" aria-label="Artwork language">' +
     button('en', 'English', '', lang === 'en' ? 'active' : '') +
     button('ms', 'Bahasa Melayu', '', lang === 'ms' ? 'active' : '') +
     '</div>' +
@@ -678,7 +678,7 @@ function panelContent() {
     '<div class="grid">' +
     button('variants', 'Compare 6', 'grid') +
     button('apply', 'Reuse layout', 'layers') +
-    '</div>' + button('bulkCampaign', lang === 'ms' ? 'Kemas kini harga' : 'Update prices', 'upload', 'border') + '</div></section>' +
+    '</div>' + button('bulkCampaign', uiLanguage === 'ms' ? 'Kemas kini harga' : 'Update prices', 'upload', 'border') + '</div></section>' +
     '<section class="group review"><div class="row"><h3>Review</h3><span class="sub" id="reviewCount">' +
     Object.keys(doc.approved).length +
     ' / ' +
@@ -1266,8 +1266,8 @@ function projectMenu() {
     phoneProjectRows() +
       field('name', 'Project name', doc.name) +
       button('rename', 'Rename project', 'check') +
-      button('projectMode', document.body.dataset.mode === 'site' ? (lang === 'ms' ? 'Reka bentuk' : 'Design') : (lang === 'ms' ? 'Laman web' : 'Site'), 'pages') +
-      button('projectVid', lang === 'ms' ? 'Video' : 'Vid', 'play') +
+      button('projectMode', document.body.dataset.mode === 'site' ? (uiLanguage === 'ms' ? 'Reka bentuk' : 'Design') : (uiLanguage === 'ms' ? 'Laman web' : 'Site'), 'pages') +
+      button('projectVid', uiLanguage === 'ms' ? 'Video' : 'Vid', 'play') +
       button('new', 'New blank project', 'plus') +
       button('read', 'Open .lukis or scene JSON', 'file') +
       button('reviewChanges', 'Review changes', 'pages') +
@@ -1665,6 +1665,7 @@ async function start() {
     if (!main.classList.contains('shifting')) fit();
   }).observe($('viewport'));
   setupShell();
+  interfaceLocale.start();
   paint();
   appRail();
   save();
