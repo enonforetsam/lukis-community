@@ -289,10 +289,12 @@ const errors = [];
     assert.equal(await ms.locator('#okay').innerText(), 'Kembali');
     assert.equal(await ms.locator('#retryImage:focus').innerText(), 'Pilih imej lain');
     assert.deepEqual(await ms.evaluate(() => [design().layers.length, undo.length]), [0, history]);
-    // Chromium sometimes drops the file picker when Retry is pressed while the
-    // dialog is still animating in (also before the 2026-12-19 merge).
+    // Install Chromium's file chooser interception before the keyboard action.
+    // A single Promise.all can let the key event outrun its protocol setup.
+    const retryChooser = ms.waitForEvent('filechooser');
     await ms.waitForFunction(() => !$('modal').getAnimations().length);
-    const [chooser] = await Promise.all([ms.waitForEvent('filechooser'), ms.keyboard.press('Enter')]);
+    await ms.keyboard.press('Enter');
+    const chooser = await retryChooser;
     await chooser.setFiles(png);
     await ms.waitForFunction(() => !importingArtwork && design().layers.length === 1);
     assert.equal(await ms.evaluate(() => $('modal').open), false);
