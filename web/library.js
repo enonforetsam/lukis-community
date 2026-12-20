@@ -6,6 +6,7 @@ function templateCategory(category, language) {
 Object.assign(templateCategoriesMs, {
   'WhatsApp catalogue': 'Katalog WhatsApp', 'Instagram carousel': 'Slaid Instagram',
   'WhatsApp Status': 'Status WhatsApp', 'TikTok Cover': 'Muka depan TikTok',
+  'Instagram Story': 'Cerita Instagram',
 });
 const templateSearchTerms = (t) => [t.name, t.nameMs, t.ms, t.category, t.preferredSize,
   templateCategory(t.category, 'en'), templateCategory(t.category, 'ms'),
@@ -164,6 +165,51 @@ function iconCategoryFilter(options) {
 }
 
 
+function templateFilters(options) {
+  options.innerHTML =
+    '<div class="templateFilter">' + icon('options') +
+    '<select id="cats"></select>' +
+    '<button id="clearCategory" class="border" hidden>' + icon('close') + '</button></div>';
+  const select = $('cats');
+  const platforms = document.createElement('optgroup');
+  const seen = new Set(['All']);
+  select.add(new Option('', 'All'));
+  // Keep the same category keys for both languages, including platform formats.
+  for (const { category, platform } of TEMPLATES) {
+    if (seen.has(category)) continue;
+    seen.add(category);
+    (platform ? platforms : select).append(new Option('', category));
+  }
+  if (platforms.childElementCount) select.append(platforms);
+  labelTemplateFilters(select);
+  function apply(category) {
+    select.value = filterBy = category;
+    $('clearCategory').hidden = category === 'All';
+    tiles();
+  }
+  on('cats', apply);
+  act('clearCategory', () => {
+    apply('All');
+    select.focus({ preventScroll: true });
+  });
+}
+
+function labelTemplateFilters(select) {
+  if (select.lang === uiLanguage) return;
+  select.lang = uiLanguage;
+  select.setAttribute('aria-label', uxText('Template categories', 'Kategori templat'));
+  const platforms = select.querySelector('optgroup');
+  if (platforms) platforms.label = uxText('Platforms', 'Platform');
+  for (const option of select.options) {
+    option.textContent = option.value === 'All'
+      ? uxText('All categories', 'Semua kategori')
+      : templateCategory(option.value, uiLanguage);
+  }
+  const clear = $('clearCategory');
+  clear.title = uxText('Clear category', 'Kosongkan kategori');
+  clear.setAttribute('aria-label', clear.title);
+}
+
 function showLibrary(id, initial = false) {
   setFold('foldLeft', false);
   $('tiles')?.io?.disconnect();
@@ -232,38 +278,7 @@ function showLibrary(id, initial = false) {
   }
   if (id === 'elements') elementOptions(options);
   if (id === 'icons') iconFilters(options);
-  if (id === 'templates') {
-    options.innerHTML =
-      '<div id="cats" role="group">' +
-      ['All', ...new Set(TEMPLATES.map((t) => t.category))]
-        .map((k) => {
-          return button('c-' + k, templateCategory(k, uiLanguage), '', k === filterBy ? 'active' : '');
-        })
-        .join('') +
-      '</div>';
-    const filters = [...options.querySelectorAll('button')];
-    $('cats').onkeydown = (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const i = filters.indexOf(event.target);
-      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: filters.length - 1 }[event.key];
-      if (i < 0 || !Number.isInteger(next)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      filters[(next + filters.length) % filters.length].focus();
-    };
-    for (const b of filters) {
-      b.lang = uiLanguage === 'ms' && templateCategoriesMs[b.id.slice(2)] ? 'ms' : 'en';
-      b.setAttribute('aria-pressed', String(b.id === 'c-' + filterBy));
-      b.onclick = () => {
-        filterBy = b.id.slice(2);
-        for (const a of filters) {
-          a.classList.toggle('active', a === b);
-          a.setAttribute('aria-pressed', String(a === b));
-        }
-        tiles();
-      };
-    }
-  }
+  if (id === 'templates') templateFilters(options);
   if (id === 'photos') {
     options.innerHTML =
       button('upload', 'Upload images', 'upload', 'border full') +
@@ -359,7 +374,7 @@ function tiles() {
   }
   if (section === 'templates') {
     list.lang = uiLanguage;
-    $('cats').setAttribute('aria-label', uiLanguage === 'ms' ? 'Kategori templat' : 'Template categories');
+    labelTemplateFilters($('cats'));
     const heading = $('catalog').querySelector('h2');
     heading.textContent = uiLanguage === 'ms' ? 'Templat' : 'Templates';
     heading.lang = uiLanguage;
@@ -367,11 +382,6 @@ function tiles() {
     search.lang = uiLanguage;
     search.placeholder = uiLanguage === 'ms' ? 'Cari templat' : 'Search templates';
     search.setAttribute('aria-label', search.placeholder);
-    for (const b of $('cats').querySelectorAll('button')) {
-      const category = b.id.slice(2);
-      b.textContent = templateCategory(category, uiLanguage);
-      b.lang = uiLanguage === 'ms' && templateCategoriesMs[category] ? 'ms' : 'en';
-    }
     const ref = make(doc.products[0], lang, 'portrait');
     thumbnailRevision = currentThumbnailRevision();
     const generation = JSON.stringify(ref);

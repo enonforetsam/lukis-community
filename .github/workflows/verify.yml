@@ -34,3 +34,4 @@ jobs:
           node tests/themes.cjs
           node tests/dropdowns.cjs
           node tests/language.cjs
+          node tests/template-categories.cjs

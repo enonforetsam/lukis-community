@@ -271,41 +271,6 @@ main.panelMotion :is(#left, #right, #libraryBody, #shade) {
 input::placeholder {
   color: var(--muted);
 }
-#cats {
-  display: flex;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px;
-  padding: 0;
-}
-#cats button {
-  flex: none;
-  padding: 0 6px;
-  min-width: 0;
-  min-height: 32px;
-  font-size: 11.5px;
-  letter-spacing: -0.014em;
-  color: var(--muted);
-  font-weight: 560;
-  border-radius: 6px;
-}
-#cats button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -3px;
-}
-#cats button.active {
-  background: var(--ink);
-  color: var(--paper);
-}
-@media (pointer: coarse) {
-  #cats button {
-    min-width: 44px;
-    min-height: 44px;
-  }
-}
 #options {
   margin: 0 14px 12px;
 }
@@ -1272,9 +1237,6 @@ dialog:has(#photoTools) #dialogBody {
   #status span {
     display: none;
   }
-  #cats button {
-    padding-inline: 4px;
-  }
   #panel .group {
     padding-inline: 14px;
   }
@@ -1381,10 +1343,6 @@ dialog:has(#photoTools) #dialogBody {
   #catalog .sideHead,
   #productPanel .sideHead {
     margin-right: 10px;
-  }
-  #cats button {
-    min-height: 38px;
-    padding-inline: 5px;
   }
   #panel .seg button,
   #panel .seg:not(.lang) button,
@@ -1664,10 +1622,6 @@ dialog:has(#photoTools) #dialogBody {
   #catalog .search,
   #options {
     margin-inline: 10px;
-  }
-  #cats button {
-    padding-inline: 2px;
-    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

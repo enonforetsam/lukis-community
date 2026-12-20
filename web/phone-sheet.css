@@ -42,18 +42,7 @@
     color: var(--muted);
   }
 
-  /* ---- Library: the categories are one row of chips that scrolls sideways */
-  #left #cats {
-    display: flex;
-    gap: var(--s);
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  #left #cats::-webkit-scrollbar {
-    display: none;
-  }
-  #left #cats button,
+  /* ---- Library ---------------------------------------------------------- */
   #left #options :is(.assetNav button, .assetFilters select, .assetFilters button) {
     flex: none;
     width: auto;
