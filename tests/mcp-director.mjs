@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { registerHooks } from 'node:module';
 import test from 'node:test';
+import designGuide from '../tools/design-guide.cjs';
 
 const hook = registerHooks({
   resolve(name, context, next) {
@@ -133,6 +134,7 @@ test('Art Director grants expose only scoped tools and reject even cached canvas
     const method = discover ? 'server/discover' : 'initialize';
     const { result: { instructions } } = await f.rpc(method, {}, { discover });
     assert.match(instructions, /only this connected assistant/);
+    assert.ok(instructions.includes(designGuide));
     assert.match(instructions, /Higgsfield.*Never check prices.*spend credits.*free tools/);
     assert.doesNotMatch(instructions, /campaign_artwork|lukis_create_design|lukis_export_package/);
     const { tools } = (await f.rpc('tools/list', {}, { discover })).result;

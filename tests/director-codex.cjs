@@ -128,6 +128,9 @@ test('isolates model turn, accepts only validated fields and no image generation
     history:[{role:'user',text:'an earlier question'}],images:[{bytes:view,mimeType:'image/jpeg'}]});
   assert.deepEqual(answer,{action:'chat',reply:'Ready',model:'test-model'});
   const {args, prompt, refs} = trace(false);
+  const setting = args.find(arg => arg.startsWith('developer_instructions='));
+  const instructions = JSON.parse(setting.slice('developer_instructions='.length));
+  assert.ok(instructions.includes(require('../tools/design-guide.cjs')));
   assert.equal(refs.length,1);
   assert.match(prompt,/an earlier question/);
   assert.equal(args[args.indexOf('--model')+1],'chosen');

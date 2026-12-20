@@ -46,11 +46,13 @@ sources.extend(['site/community.md', 'site/community.gitignore', 'site/tour.html
                 'fixtures/Lukis-Reactions-Pack.zip', 'fixtures/Lukis-exports.zip', 'tests/tour.cjs'])
 CONNECTOR='Lukis-Connect.zip'
 connector_files=['tools/'+f for f in ('campaign-browser.cjs','campaign-logo.cjs','serve-director.cjs',
-  'director-codex.cjs','director-image.cjs','director-claude.cjs','director-pair.html')]
+  'director-codex.cjs','director-image.cjs','director-claude.cjs','director-pair.html',
+  'design-guide.cjs','design-knowledge.json')]
 connector_files.extend(['tools/connector/'+f for f in ['start.cjs','start.command','README.txt','package.json','package-lock.json']])
 sources.extend(connector_files+['docs/director-web.md','tests/director-guest.cjs','tests/director-invite.mjs',
   'tests/director-engine.mjs','tests/director-ui.cjs','tests/director-codex.cjs','tests/director-image.cjs',
   'tests/director-claude.cjs','tests/director-edit.cjs','tests/director-server.cjs','tests/director-chat.cjs','tests/director-vector.cjs'])
+sources.extend(['tools/design-lab', 'docs/design-knowledge.md', 'docs/design-styles.png', 'tests/design-knowledge.cjs'])
 # build.py bundles the Mediabunny video muxer and its licence into the editor.
 sources.extend(['spikes/s3/vendor/mediabunny.min.mjs', 'spikes/s3/vendor/MEDIABUNNY-LICENSE-MPL-2.0.txt'])
 sources.extend(['site/brand-read.mjs','tests/brand-read.mjs','tests/mcp-director.mjs','tests/mcp-browser.cjs'])

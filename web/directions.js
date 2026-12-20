@@ -355,6 +355,11 @@ function studioGraphic(subject, variant, ink, paper, spot, feature) {
 
 // Create fresh, independently editable scenes. Never inherit hidden layers,
 // customer assets, campaign bindings, metadata or approvals from the source.
+// Explicit opt-in. The gallery and connected assistants use the same brief field.
+const studioPosterStyles = [
+  'Lukis Swiss', 'Lukis Editorial', 'Lukis Gig', 'Lukis Playful', 'Lukis Minimal', 'Lukis Deco',
+];
+
 async function studioDirections(brief, source, brandKit = [], pageArt = null, reference = []) {
   if (!brief || typeof brief !== 'object' || Array.isArray(brief))
     throw Error('Enter a design brief with a title.');
@@ -384,7 +389,9 @@ async function studioDirections(brief, source, brandKit = [], pageArt = null, re
   if (!Object.hasOwn(SIZES, size)) throw Error('Choose a supported artboard size.');
   if (!['', 'game', 'website', 'app', 'food', 'event', 'product'].includes(kind))
     throw Error('Choose a supported brief category.');
-  const subject = [title, context, eyebrow, subtitle, style].join(' ').toLowerCase();
+  const preset = studioPosterStyles.find((name) => name.toLowerCase() === style.toLowerCase());
+  // A style such as Lukis Gig is not evidence that the subject is music.
+  const subject = [title, context, eyebrow, subtitle, preset ? '' : style].join(' ').toLowerCase();
   const restrained = /\b(minimal\w*|quiet|clean|simple|sparse|subtle|ringkas)\b/i.test(style);
   const formal = /\b(elegant|lux\w*|premium|serif|classic|mewah)\b/i.test(style);
   const bold = /\b(bold|impact|loud|maximal\w*|tebal)\b/i.test(style);
@@ -942,6 +949,40 @@ async function studioDirections(brief, source, brandKit = [], pageArt = null, re
   const directions = pageArt
     ? studioArtPosters(pageArt, board, { title, eyebrow, subtitle, price, cta })
     : [playful(), await editorial(), electric()];
+  // Leave the full Studio pipeline in charge of long copy, brand links, sampled
+  // palettes, photos and artwork. Never truncate the brief to force a preset.
+  if (preset && !pageArt && !brandKit?.length && !reference?.length &&
+      (!asset || asset.startsWith('icon:')) &&
+      title.length <= 19 && eyebrow.length <= 23 && subtitle.length <= 38 &&
+      price.length <= 10 && cta.length <= 16 &&
+      typeof composePoster === 'function' && typeof lukisKnowledge !== 'undefined') {
+    const key = preset.slice(6).toLowerCase();
+    const tuning = lukisKnowledge?.styles?.[key]?.tuning;
+    if (tuning) {
+      const fallback = {
+        city: 'buildings-fill', games: 'game-controller-fill',
+        website: 'browser-fill', app: 'device-mobile-fill',
+      }[graphic];
+      const icon = subjectArt?.kind === 'icon' ? subjectArt.text : mark?.text || fallback;
+      const copy = { title, eyebrow, subtitle, price, cta };
+      if (icon && Object.hasOwn(SYMBOLS, icon)) copy.symbol = icon;
+      const scene = composePoster(copy, { sku, lang, size }, key, tuning);
+      if (!overflow(scene)) {
+        directions[0] = {
+          name: preset,
+          description: 'Editable poster using the shared Lukis design settings.',
+          scene,
+        };
+      }
+    }
+  }
+  if (!preset && !brandKit?.length && !pageArt && !reference?.length &&
+      !asset && kind === 'product' && directions[0]?.name === 'Playful') {
+    const candidate = structuredClone(directions[0].scene);
+    if (applyProductLesson({ title, kind }, candidate, lukisProducts) && !overflow(candidate)) {
+      directions[0].scene = candidate;
+    }
+  }
   for (const { scene } of directions) {
     if (overflow(scene)) throw Error('Shorten the brief so the text fits the chosen format.');
   }

@@ -280,7 +280,15 @@ function reviewStudio(
       ${fieldFor('eyebrow', 'Top label')}
       ${fieldFor('subtitle', 'Subtitle')}
       <div class="glPair">${fieldFor('price', 'Price')}${fieldFor('cta', 'Call to action')}</div>
+      <div class="glPair">
       ${fieldFor('style', 'Art direction', 240)}
+      <label id="galleryPresetLabel" title="Use short copy and automatic artwork">Poster styles
+        <select id="galleryPreset">
+          <option value="">Choose style…</option>
+          ${studioPosterStyles.map((name) => '<option>' + esc(name) + '</option>').join('')}
+        </select>
+      </label>
+      </div>
       <div class="glAd" hidden>
         <button type="button" class="border" id="copyArtBrief">${icon('copy')}Copy art brief</button>
         <small>For an image assistant. Copies the brand name, headline, scene notes, art direction and format only.</small>
@@ -834,6 +842,14 @@ function reviewStudio(
   if (local) {
     act('galleryDirector', () => { release(); directorOpen(); });
     studioResearchForm(form);
+    $('galleryPreset').onchange = (event) => {
+      const picker = event.target;
+      if (!picker.value) return;
+      const field = form.elements.namedItem('style');
+      field.value = picker.value;
+      picker.value = '';
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    };
     reference = studioVisualReference(form, change, active);
     const ad = $('galleryCampaignAd'), logoSelect = $('studioLogo'), fields = form.elements;
     const manual = $('artBriefText'), feedback = $('artBriefStatus');
@@ -850,6 +866,7 @@ function reviewStudio(
       for (const field of [fields.eyebrow, fields.price])
         field.labels[0].hidden = field.disabled = on;
       form.classList.toggle('glAdMode', on);
+      $('galleryPresetLabel').hidden = on;
       if (on) $('glContext').open = true;
       const assets = fields.asset_id;
       if (on && assets.selectedOptions[0]?.closest('optgroup')) assets.value = '';

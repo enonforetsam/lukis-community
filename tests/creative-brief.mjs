@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { invitation } from '../site/ai-invite.mjs';
 import { connector } from '../site/ai-mcp.mjs';
 import { promotionBrief } from '../site/invite-help.mjs';
+import designGuide from '../tools/design-guide.cjs';
 
 const origin = 'https://lukis.test';
 const env = {
@@ -55,6 +56,8 @@ test('both invitations request a product brief after approval and share a resear
     assert.equal(response.headers.get('Set-Cookie'), null);
     const guide = await response.text();
     assert.ok(guide.includes(promotionBrief));
+    assert.match(designGuide, /Lukis design guide/);
+    assert.ok(guide.includes(designGuide));
     assert.match(guide, /explicitly shared page/);
     assert.match(guide, /invite cannot import external artwork/);
   }
@@ -64,6 +67,7 @@ test('both MCP handshakes carry the visual brief and explain how to place a shar
   for (const method of ['initialize', 'server/discover']) {
     const { result } = await rpc(method);
     assert.ok(result.instructions.includes(promotionBrief));
+    assert.ok(result.instructions.includes(designGuide));
     assert.match(result.instructions, /brief\.style/);
     assert.match(result.instructions, /Brand Kit grant.*lukis_get_brand_kit.*lukis_edit_layers/);
     assert.match(result.instructions, /Compare the contact sheet with the reference/);

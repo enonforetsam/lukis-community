@@ -61,6 +61,7 @@ async function guest(page) {
       assert.equal(data.prompt, undefined);
       assert.equal(data.provider, undefined);
       assert.match(data.instructions, /Never use another AI/);
+      assert.ok(data.instructions.includes(require('../tools/design-guide.cjs')));
       if (node) assert.equal(data.node, node);
       return data;
     }

@@ -81,6 +81,8 @@ test('one isolated, tool-free client turn transmits context only through stdin a
   const history = Array.from({ length: 11 }, (_, i) => ({ role: 'user', text: 'Earlier turn ' + i, private: true }));
   const result = await askClaude({ message, history, node: 'type', brief, images, model: 'sonnet' });
   assert.equal(seen.binary, 'claude');
+  const instructions = seen.args[seen.args.indexOf('--system-prompt') + 1];
+  assert.ok(instructions.includes(require('../tools/design-guide.cjs')));
   assert(!seen.options.shell);
   assert.equal(seen.args[seen.args.indexOf('--tools') + 1], '');
   assert(seen.args.includes('--no-session-persistence'));

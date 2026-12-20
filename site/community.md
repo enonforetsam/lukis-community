@@ -260,6 +260,8 @@ More detail: [Studio walkthrough and tests](docs/studio.md) · [Review someone e
 
 ## Connect Claude Code or Codex
 
+This source build includes a [shared design guide and six editable poster styles](docs/design-knowledge.md). Open **AI Studio → Poster styles** or ask a connected assistant for “Lukis Swiss” or “Lukis Editorial”. The guide ships with the editor and connector. No training service is required to use it.
+
 Use [Art Director](#art-director) for a new ad. For other tasks, choose what to share with your assistant. Review proposed changes in the editor before applying them.
 
 | Way in | Best for | Start |

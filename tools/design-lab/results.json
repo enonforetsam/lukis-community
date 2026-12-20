@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-20",
+  "styles": {
+    "swiss": {
+      "axis": "colour",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "loss": 3
+      },
+      "test": {
+        "split": 5
+      }
+    },
+    "editorial": {
+      "axis": "space",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "tie": 3
+      },
+      "test": {
+        "tie": 5
+      }
+    },
+    "gig": {
+      "axis": "hierarchy",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "tie": 2,
+        "win": 1
+      },
+      "test": {
+        "split": 3,
+        "loss": 2
+      }
+    },
+    "playful": {
+      "axis": "layout",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "loss": 1,
+        "tie": 2
+      },
+      "test": {
+        "win": 3,
+        "split": 2
+      }
+    },
+    "minimal": {
+      "axis": "type",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "tie": 3
+      },
+      "test": {
+        "tie": 5
+      }
+    },
+    "deco": {
+      "axis": "colour",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "tie": 3
+      },
+      "test": {
+        "tie": 5
+      }
+    }
+  }
+}

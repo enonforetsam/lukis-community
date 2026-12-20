@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "core": {
+    "layout": "Composition — start with the message and one focal subject. Sketch two distinct arrangements. Align the copy and subject to a shared grid, decide where the eye enters and balance empty space against visual weight.",
+    "type": "Typography — choose a display face suited to the voice and a readable supporting face. Fit the actual words in each language. Check line breaks, punctuation and small copy after rendering.",
+    "colour": "Colour — assign paper, ink and one accent a purpose. Check text against the surface under it, including images. Aim for at least 4.5 to 1 contrast for small copy. Use shape or weight alongside colour.",
+    "space": "Spacing — repeat a base interval, tighten related items and leave a larger gap between groups. Protect edges and story controls. Reflow when the frame changes.",
+    "hierarchy": "Visual hierarchy — settle the first read, second read and action. Give the most important information the strongest scale or contrast. Inspect at phone width, remove competing details and check the brief again."
+  },
+  "styles": {
+    "swiss": {
+      "description": "Swiss · asymmetric four-column grid, strict edges and one signal colour",
+      "choices": {
+        "layout": [
+          "headline above a right-hand graphic",
+          "image first, left block above title"
+        ],
+        "type": [
+          "heavy sans",
+          "condensed headline and mono label"
+        ],
+        "colour": [
+          "white with red",
+          "yellow with blue"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    },
+    "editorial": {
+      "description": "Editorial · masthead, framed still life and a quiet colophon",
+      "choices": {
+        "layout": [
+          "masthead first",
+          "still life first"
+        ],
+        "type": [
+          "serif display",
+          "sans display with serif support"
+        ],
+        "colour": [
+          "cream, green and rust",
+          "blush and plum"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    },
+    "gig": {
+      "description": "Gig · concert bill with rhythmic bands, a bold disc and a high contrast footer",
+      "choices": {
+        "layout": [
+          "centred bill above art",
+          "offset art above left title"
+        ],
+        "type": [
+          "condensed display",
+          "bold poster face"
+        ],
+        "colour": [
+          "indigo and acid yellow",
+          "oxblood and ivory"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    },
+    "playful": {
+      "description": "Playful · paper seal, chunky type and a small repeat motif",
+      "choices": {
+        "layout": [
+          "centred seal below title",
+          "off-axis seal above title"
+        ],
+        "type": [
+          "rounded poster face",
+          "bold sans"
+        ],
+        "colour": [
+          "yellow and coral",
+          "pink and teal"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    },
+    "minimal": {
+      "description": "Minimal · restrained edges, off-centre mark and generous negative space",
+      "choices": {
+        "layout": [
+          "left, symbol first",
+          "right, title first"
+        ],
+        "type": [
+          "quiet sans",
+          "serif headline"
+        ],
+        "colour": [
+          "chalk and sage",
+          "dark teal and apricot"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    },
+    "deco": {
+      "description": "Deco · symmetric frame, stepped fan and a central medallion",
+      "choices": {
+        "layout": [
+          "title above medallion",
+          "medallion above title"
+        ],
+        "type": [
+          "formal serif",
+          "condensed display"
+        ],
+        "colour": [
+          "teal and gold",
+          "plum and copper"
+        ],
+        "space": [
+          "standard gutters",
+          "wider margins and gutters"
+        ],
+        "hierarchy": [
+          "balanced title and offer",
+          "emphasise headline over offer"
+        ]
+      },
+      "tuning": {
+        "layout": 0,
+        "type": 0,
+        "colour": 0,
+        "space": 0,
+        "hierarchy": 0
+      }
+    }
+  }
+}

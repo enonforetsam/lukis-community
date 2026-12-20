@@ -35,3 +35,6 @@ jobs:
           node tests/dropdowns.cjs
           node tests/language.cjs
           node tests/template-categories.cjs
+          node --test tests/creative-brief.mjs tests/mcp-director.mjs tests/director-claude.cjs tests/director-codex.cjs
+          node tests/design-knowledge.cjs
+          python3 -B tools/design-lab/test_score.py
