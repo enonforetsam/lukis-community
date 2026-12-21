@@ -14,7 +14,7 @@
       "termos"
     ],
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\">\n<g stroke=\"#331F2B\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path fill=\"#FF6537\" d=\"M154 61C154 30 171 10 200 10C229 10 246 30 246 61H221C221 45 214 35 200 35C186 35 179 45 179 61Z\"/>\n<path fill=\"#FFF1C6\" d=\"M150 84H250V109Q250 117 263 124C284 135 293 150 293 175V355Q293 388 259 388H141Q107 388 107 355V175C107 150 116 135 137 124Q150 117 150 109Z\"/>\n<path fill=\"#147065\" d=\"M107 173H293V350H107Z\"/>\n<path fill=\"#FF6537\" d=\"M107 340H293V358Q293 388 259 388H141Q107 388 107 358Z\"/>\n<path fill=\"#147065\" d=\"M135 74Q135 60 149 60H251Q265 60 265 74V99H135Z\"/>\n<path fill=\"none\" stroke=\"#FFF1C6\" stroke-width=\"7\" d=\"M159 73V86M180 73V86M201 73V86M222 73V86M243 73V86\"/>\n<path fill=\"#FFF1C6\" stroke-width=\"7\" d=\"M200 203C194 219 165 249 165 269C165 291 181 305 200 305C219 305 235 291 235 269C235 249 206 219 200 203Z\"/>\n<path fill=\"none\" stroke=\"#147065\" stroke-width=\"8\" d=\"M181 266Q181 284 199 288\"/>\n</g></svg>",
-    "scale": 1.2,
+    "scale": 1.34,
     "tilt": 0
   },
   "camera": {

@@ -1,45 +1,22 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "styles": {
     "swiss": {
-      "axis": "colour",
-      "before": 0,
-      "proposed": 1,
-      "accepted": false,
-      "train": {
-        "loss": 3
-      },
-      "test": {
-        "split": 5
-      }
-    },
-    "editorial": {
-      "axis": "space",
-      "before": 0,
-      "proposed": 1,
-      "accepted": false,
-      "train": {
-        "tie": 3
-      },
-      "test": {
-        "tie": 5
-      }
-    },
-    "gig": {
       "axis": "hierarchy",
       "before": 0,
       "proposed": 1,
       "accepted": false,
       "train": {
-        "tie": 2,
+        "tie": 1,
+        "loss": 1,
         "win": 1
       },
       "test": {
-        "split": 3,
-        "loss": 2
+        "split": 4,
+        "tie": 1
       }
     },
-    "playful": {
+    "editorial": {
       "axis": "layout",
       "before": 0,
       "proposed": 1,
@@ -49,11 +26,11 @@
         "tie": 2
       },
       "test": {
-        "win": 3,
-        "split": 2
+        "split": 4,
+        "win": 1
       }
     },
-    "minimal": {
+    "gig": {
       "axis": "type",
       "before": 0,
       "proposed": 1,
@@ -65,7 +42,7 @@
         "tie": 5
       }
     },
-    "deco": {
+    "playful": {
       "axis": "colour",
       "before": 0,
       "proposed": 1,
@@ -75,6 +52,102 @@
       },
       "test": {
         "tie": 5
+      }
+    },
+    "minimal": {
+      "axis": "space",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "loss": 1,
+        "tie": 2
+      },
+      "test": {
+        "tie": 5
+      }
+    },
+    "deco": {
+      "axis": "hierarchy",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "loss": 2,
+        "tie": 1
+      },
+      "test": {
+        "split": 2,
+        "tie": 3
+      }
+    }
+  },
+  "products": {
+    "backpack": {
+      "status": "audit",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 3
+      }
+    },
+    "flask": {
+      "status": "adopted",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "win": 2,
+        "tie": 1
+      }
+    },
+    "camera": {
+      "status": "audit",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 3
+      }
+    },
+    "headphones": {
+      "status": "audit",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 3
+      }
+    },
+    "watch": {
+      "status": "audit",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 3
+      }
+    },
+    "umbrella": {
+      "status": "audit",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 3
       }
     }
   }
