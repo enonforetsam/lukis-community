@@ -1,48 +1,33 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "styles": {
     "swiss": {
-      "axis": "hierarchy",
-      "before": 0,
-      "proposed": 1,
-      "accepted": false,
-      "train": {
-        "tie": 1,
-        "loss": 1,
-        "win": 1
-      },
-      "test": {
-        "split": 4,
-        "tie": 1
-      }
-    },
-    "editorial": {
       "axis": "layout",
       "before": 0,
       "proposed": 1,
       "accepted": false,
       "train": {
-        "loss": 1,
-        "tie": 2
+        "loss": 3
       },
       "test": {
-        "split": 4,
-        "win": 1
+        "loss": 4,
+        "split": 1
       }
     },
-    "gig": {
+    "editorial": {
       "axis": "type",
       "before": 0,
       "proposed": 1,
       "accepted": false,
       "train": {
-        "tie": 3
+        "loss": 3
       },
       "test": {
-        "tie": 5
+        "split": 3,
+        "loss": 2
       }
     },
-    "playful": {
+    "gig": {
       "axis": "colour",
       "before": 0,
       "proposed": 1,
@@ -54,47 +39,47 @@
         "tie": 5
       }
     },
-    "minimal": {
+    "playful": {
       "axis": "space",
       "before": 0,
       "proposed": 1,
       "accepted": false,
       "train": {
-        "loss": 1,
-        "tie": 2
+        "tie": 3
       },
       "test": {
         "tie": 5
       }
     },
-    "deco": {
+    "minimal": {
       "axis": "hierarchy",
       "before": 0,
       "proposed": 1,
       "accepted": false,
       "train": {
-        "loss": 2,
+        "win": 2,
         "tie": 1
       },
       "test": {
-        "split": 2,
-        "tie": 3
+        "tie": 3,
+        "split": 2
+      }
+    },
+    "deco": {
+      "axis": "layout",
+      "before": 0,
+      "proposed": 1,
+      "accepted": false,
+      "train": {
+        "loss": 3
+      },
+      "test": {
+        "tie": 5
       }
     }
   },
   "products": {
     "backpack": {
-      "status": "audit",
-      "wins": 5,
-      "losses": 0,
-      "ties": 0,
-      "split": 0,
-      "neither": 0,
-      "train": {
-        "tie": 3
-      }
-    },
-    "flask": {
       "status": "adopted",
       "wins": 5,
       "losses": 0,
@@ -102,11 +87,10 @@
       "split": 0,
       "neither": 0,
       "train": {
-        "win": 2,
-        "tie": 1
+        "win": 3
       }
     },
-    "camera": {
+    "flask": {
       "status": "audit",
       "wins": 5,
       "losses": 0,
@@ -114,7 +98,20 @@
       "split": 0,
       "neither": 0,
       "train": {
-        "tie": 3
+        "loss": 2,
+        "tie": 1
+      }
+    },
+    "camera": {
+      "status": "adopted",
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "split": 0,
+      "neither": 0,
+      "train": {
+        "tie": 1,
+        "win": 2
       }
     },
     "headphones": {
@@ -147,7 +144,8 @@
       "split": 0,
       "neither": 0,
       "train": {
-        "tie": 3
+        "win": 1,
+        "tie": 2
       }
     }
   }

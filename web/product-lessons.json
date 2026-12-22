@@ -5,7 +5,7 @@
       "beg galas"
     ],
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\">\n<g transform=\"translate(20 1)\" stroke=\"#611722\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path fill=\"#FFBC39\" d=\"M131 58V28Q131 8 151 8H209Q229 8 229 28V58H208V38Q208 29 199 29H161Q152 29 152 38V58Z\"/>\n<path fill=\"#611722\" d=\"M86 81Q39 67 30 102L18 235Q14 282 62 296L76 276Q39 262 46 223L56 120Q56 99 80 111ZM274 81Q321 67 330 102L342 235Q346 282 298 296L284 276Q321 262 314 223L304 120Q304 99 280 111Z\"/>\n<path fill=\"#1A695F\" d=\"M62 235L14 224L18 337Q18 355 43 355H91ZM298 235L346 224L342 337Q342 355 317 355H269Z\"/>\n<path fill=\"#FFBD3B\" d=\"M55 143Q60 41 180 41Q300 41 305 143L320 347Q322 389 280 389H80Q38 389 40 347Z\"/>\n<path fill=\"#FFF1BE\" d=\"M53 121Q55 41 180 41Q305 41 307 121L301 148Q295 171 273 171H87Q65 171 59 148Z\"/>\n<path fill=\"#1A695F\" d=\"M46 316Q82 334 180 334Q278 334 314 316L320 347Q322 389 280 389H80Q38 389 40 347Z\"/>\n<path fill=\"#FF643C\" d=\"M90 242Q90 225 111 225H249Q270 225 270 242L277 315Q279 346 250 346H110Q81 346 83 315Z\"/>\n<path fill=\"none\" d=\"M94 258H266M235 259V284\"/>\n<path fill=\"#1A695F\" d=\"M89 80H118V201Q103 219 89 201ZM242 80H271V201Q257 219 242 201Z\"/>\n<path fill=\"#FFF1BE\" stroke-width=\"7\" d=\"M80 144H127V175H80ZM233 144H280V175H233Z\"/>\n<path fill=\"#1A695F\" stroke-width=\"6\" d=\"M142 127L171 84L188 106L201 94L223 127Z\"/>\n<path fill=\"none\" stroke-width=\"7\" d=\"M19 249L45 256M341 249L315 256\"/>\n</g></svg>",
-    "scale": 1.2,
+    "scale": 1.34,
     "tilt": 0
   },
   "flask": {
@@ -23,7 +23,7 @@
       "kamera"
     ],
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\">\n<g stroke=\"#302030\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path fill=\"#FF623E\" d=\"M45 106V80Q45 69 56 69H99Q110 69 110 80V106Z\"/>\n<path fill=\"#196D64\" d=\"M305 103V87H353V103Z\"/>\n<path fill=\"#FFF0C6\" d=\"M16 127Q16 96 46 96H136L161 56Q167 46 182 46H245Q261 46 267 56L291 96H354Q384 96 384 127V305Q384 335 354 335H46Q16 335 16 305Z\"/>\n<path fill=\"#196D64\" d=\"M16 161H384V290H16Z\"/>\n<path fill=\"#FF623E\" d=\"M16 149H63Q81 149 81 169V288Q81 303 66 303H16Z\"/>\n<path fill=\"#FFF0C6\" d=\"M38 184V267M57 184V267\"/>\n<path fill=\"#196D64\" stroke-width=\"8\" d=\"M175 77H251V106H175Z\"/>\n<circle cx=\"213\" cy=\"235\" r=\"114\" fill=\"#FF623E\"/>\n<circle cx=\"213\" cy=\"235\" r=\"91\" fill=\"#FFF0C6\"/>\n<circle cx=\"213\" cy=\"235\" r=\"68\" fill=\"#196D64\"/>\n<circle cx=\"213\" cy=\"235\" r=\"38\" fill=\"#302030\"/>\n<circle cx=\"190\" cy=\"211\" r=\"17\" fill=\"#FFF0C6\" stroke=\"none\"/>\n<path fill=\"none\" stroke=\"#FFF0C6\" stroke-width=\"8\" d=\"M264 241Q261 271 233 282\"/>\n<circle cx=\"346\" cy=\"128\" r=\"11\" fill=\"#FF623E\" stroke-width=\"7\"/>\n</g></svg>",
-    "scale": 1.2,
+    "scale": 1.29,
     "tilt": 0
   },
   "headphones": {
