@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "styles": {
     "swiss": {
       "axis": "layout",
@@ -7,11 +7,12 @@
       "proposed": 1,
       "accepted": false,
       "train": {
-        "loss": 3
+        "loss": 2,
+        "win": 1
       },
       "test": {
-        "loss": 4,
-        "split": 1
+        "loss": 3,
+        "split": 2
       }
     },
     "editorial": {
@@ -23,8 +24,8 @@
         "loss": 3
       },
       "test": {
-        "split": 3,
-        "loss": 2
+        "loss": 2,
+        "split": 3
       }
     },
     "gig": {
@@ -57,12 +58,12 @@
       "proposed": 1,
       "accepted": false,
       "train": {
-        "win": 2,
-        "tie": 1
+        "tie": 2,
+        "win": 1
       },
       "test": {
-        "tie": 3,
-        "split": 2
+        "tie": 4,
+        "split": 1
       }
     },
     "deco": {
@@ -71,7 +72,8 @@
       "proposed": 1,
       "accepted": false,
       "train": {
-        "loss": 3
+        "loss": 2,
+        "tie": 1
       },
       "test": {
         "tie": 5
@@ -80,14 +82,14 @@
   },
   "products": {
     "backpack": {
-      "status": "adopted",
+      "status": "audit",
       "wins": 5,
       "losses": 0,
       "ties": 0,
       "split": 0,
       "neither": 0,
       "train": {
-        "win": 3
+        "tie": 3
       }
     },
     "flask": {
@@ -98,20 +100,18 @@
       "split": 0,
       "neither": 0,
       "train": {
-        "loss": 2,
-        "tie": 1
+        "loss": 3
       }
     },
     "camera": {
-      "status": "adopted",
+      "status": "audit",
       "wins": 5,
       "losses": 0,
       "ties": 0,
       "split": 0,
       "neither": 0,
       "train": {
-        "tie": 1,
-        "win": 2
+        "loss": 3
       }
     },
     "headphones": {
@@ -126,14 +126,14 @@
       }
     },
     "watch": {
-      "status": "audit",
+      "status": "adopted",
       "wins": 5,
       "losses": 0,
       "ties": 0,
       "split": 0,
       "neither": 0,
       "train": {
-        "tie": 3
+        "win": 3
       }
     },
     "umbrella": {
@@ -144,8 +144,7 @@
       "split": 0,
       "neither": 0,
       "train": {
-        "win": 1,
-        "tie": 2
+        "tie": 3
       }
     }
   }

@@ -41,7 +41,7 @@
       "jam tangan"
     ],
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\">\n<g stroke=\"#302030\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path fill=\"#196D64\" d=\"M140 12H260L277 104V296L260 388H140L123 296V104Z\"/>\n<path fill=\"none\" stroke=\"#FFF0C6\" stroke-width=\"7\" d=\"M157 33H243M155 54H245M155 346H245M157 367H243\"/>\n<path fill=\"#FFF0C6\" d=\"M117 82H283L302 135V265L283 318H117L98 265V135Z\"/>\n<path fill=\"#FF623E\" d=\"M318 178H351Q360 178 360 188V212Q360 222 351 222H318Z\"/>\n<circle cx=\"200\" cy=\"200\" r=\"133\" fill=\"#FF623E\"/>\n<circle cx=\"200\" cy=\"200\" r=\"111\" fill=\"#FFF0C6\"/>\n<path fill=\"none\" d=\"M200 108V129M200 271V292M108 200H129M271 200H292\"/>\n<path fill=\"none\" stroke-width=\"8\" d=\"M154 120L160 130M246 120L240 130M120 154L130 160M280 154L270 160M120 246L130 240M280 246L270 240M154 280L160 270M246 280L240 270\"/>\n<path fill=\"none\" stroke=\"#196D64\" stroke-width=\"9\" d=\"M200 200L232 263\"/>\n<path fill=\"none\" stroke-width=\"20\" d=\"M150 166L200 200L262 150\"/>\n<circle cx=\"200\" cy=\"200\" r=\"14\" fill=\"#FF623E\" stroke-width=\"8\"/>\n</g></svg>",
-    "scale": 1.2,
+    "scale": 1.34,
     "tilt": 0
   },
   "umbrella": {
